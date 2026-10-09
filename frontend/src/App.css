@@ -1,0 +1,120 @@
+:root {
+  /* LIGHT THEME */
+  --bg-main: #FCFAF7;
+  --bg-card: #FFFFFF;
+  --bg-navbar: #1A1A1A;
+
+  --text-primary: #1A1A1A;
+  --text-secondary: #737373;
+  --text-inverse: #FFFFFF;
+
+  --border-color: #E5E5E5;
+
+  --accent-primary: #C5A059; /* Muted Gold */
+  --accent-secondary: #2C3E50;
+
+  --link-hover-bg: rgba(197, 160, 89, 0.1);
+  --link-active-color: #C5A059;
+  --link-active-bg: rgba(197, 160, 89, 0.2);
+
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.09);
+}
+
+body.dark {
+  /* DARK MODE */
+  --bg-main: #121212;       
+  --bg-card: #1E1E1E;       
+  --bg-navbar: #000000;     
+
+  --text-primary: #F5F5F5;   
+  --text-secondary: #A0A0A0; 
+  --text-inverse: #FFFFFF;   
+
+  --border-color: #333333;   
+
+  --accent-primary: #D4AF37; 
+  --accent-secondary: #5D6D7E;
+
+  --link-hover-bg: rgba(212, 175, 55, 0.15);
+  --link-active-color: #D4AF37;
+  --link-active-bg: rgba(212, 175, 55, 0.25);
+
+  --shadow-soft: 0 14px 44px rgba(0, 0, 0, 0.72);
+}
+
+
+
+/* ===============================
+   GLOBAL STYLES
+================================= */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: radial-gradient(
+      1200px 600px at 10% -10%,
+      rgba(197, 160, 89, 0.18),
+      transparent 60%
+    ),
+    linear-gradient(180deg, var(--bg-main), rgba(0, 0, 0, 0) 60%),
+    var(--bg-main);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-content {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  width: 100%;
+}
+
+
+@media (max-width: 720px) {
+  .app-content {
+    padding: 20px 12px 32px;
+  }
+}
+
+/* ===============================
+   SHARED BUTTONS
+================================= */
+
+.primary-btn,
+.secondary-btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primary-btn {
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+}
+
+.secondary-btn {
+  background: transparent;
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.primary-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.primary-btn:hover:not(:disabled),
+.secondary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}

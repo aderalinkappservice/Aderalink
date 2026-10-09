@@ -1,0 +1,200 @@
+import { NavLink } from 'react-router-dom';
+import { LuLanguages, LuMoonStar, LuSun, LuUser } from 'react-icons/lu';
+import { useEffect, useRef, useState } from 'react';
+import { useI18n } from '../i18n';
+import './Navbar.css';
+
+function Navbar({ user, logoutUser, darkMode, setDarkMode }) {
+  const navLinkClass = ({ isActive }) =>
+    `nav-link${isActive ? ' active' : ''}`;
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const profileRef = useRef(null);
+  const { language, setLanguage, t } = useI18n();
+
+  useEffect(() => {
+    if (!isProfileOpen) return undefined;
+    const handleClick = (event) => {
+      if (!profileRef.current) return;
+      if (!profileRef.current.contains(event.target)) {
+        setIsProfileOpen(false);
+      }
+    };
+    window.addEventListener('click', handleClick);
+    return () => window.removeEventListener('click', handleClick);
+  }, [isProfileOpen]);
+
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+    const handleClick = (event) => {
+      const target = event.target;
+      if (target?.closest?.('.navbar-menu')) return;
+      if (target?.closest?.('.navbar-toggle')) return;
+      setIsMenuOpen(false);
+    };
+    window.addEventListener('click', handleClick);
+    return () => window.removeEventListener('click', handleClick);
+  }, [isMenuOpen]);
+
+  return (
+    <nav className="navbar">
+      <div className="navbar-inner">
+        <button
+          type="button"
+          className="navbar-toggle"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          aria-label={t('Toggle navigation')}
+          aria-expanded={isMenuOpen}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        <h1 className="navbar-brand">{t('Home Renting App')}</h1>
+
+        <div className="navbar-links">
+          <NavLink to="/" end className={navLinkClass}>
+            {t('Home')}
+          </NavLink>
+
+          <NavLink to="/contact" className={navLinkClass}>
+            {t('Contact')}
+          </NavLink>
+
+          {!user && (
+            <NavLink to="/login" className={navLinkClass}>
+              {t('Login')}
+            </NavLink>
+          )}
+
+          {user && (
+            <>
+              <NavLink to="/dashboard" className={navLinkClass}>
+                {t('My Properties')}
+              </NavLink>
+              <div className="nav-profile-menu" ref={profileRef}>
+                <button
+                  type="button"
+                  className="nav-profile"
+                  onClick={() => setIsProfileOpen((open) => !open)}
+                  aria-haspopup="menu"
+                  aria-expanded={isProfileOpen}
+                >
+                  {user.avatar ? (
+                    <img
+                      src={user.avatar}
+                      alt=""
+                      className="nav-profile-avatar"
+                    />
+                  ) : (
+                    <LuUser size={20} />
+                  )}
+                  <span>{user.name || t('Profile')}</span>
+                </button>
+                {isProfileOpen && (
+                  <div className="nav-profile-dropdown" role="menu">
+                    <NavLink to="/settings" className="nav-dropdown-item">
+                      {t('Edit Profile')}
+                    </NavLink>
+                    <button
+                      type="button"
+                      className="nav-dropdown-item"
+                      onClick={() => {
+                        setIsProfileOpen(false);
+                        logoutUser();
+                      }}
+                    >
+                      {t('Logout')}
+                    </button>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+
+          <button
+            onClick={() => setDarkMode(!darkMode)}
+            className="theme-toggle"
+            aria-label={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
+            title={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
+          >
+            {darkMode ? <LuSun size={22.5} /> : <LuMoonStar size={22.5} />}
+          </button>
+
+          <button
+            type="button"
+            className="theme-toggle language-toggle"
+            onClick={() => setLanguage(language === 'am' ? 'en' : 'am')}
+            aria-label={language === 'am' ? t('English') : t('Amharic')}
+            title={language === 'am' ? t('English') : t('Amharic')}
+          >
+            <LuLanguages size={18} />
+            <span>{language === 'am' ? 'EN' : 'አማ'}</span>
+          </button>
+        </div>
+
+        <div className={`navbar-menu ${isMenuOpen ? 'is-open' : ''}`}>
+          {user && (
+            <div className="nav-menu-profile">
+              {user.avatar ? (
+                <img
+                  src={user.avatar}
+                  alt=""
+                  className="nav-menu-avatar"
+                />
+              ) : (
+                <LuUser size={20} />
+              )}
+              <span>{user.name || t('Profile')}</span>
+            </div>
+          )}
+          <NavLink to="/" end className={navLinkClass}>
+            {t('Home')}
+          </NavLink>
+          <NavLink to="/contact" className={navLinkClass}>
+            {t('Contact')}
+          </NavLink>
+          {!user && (
+            <NavLink to="/login" className={navLinkClass}>
+              {t('Login')}
+            </NavLink>
+          )}
+          {user && (
+            <>
+              <NavLink to="/dashboard" className={navLinkClass}>
+                {t('My Properties')}
+              </NavLink>
+              <NavLink to="/settings" className={navLinkClass}>
+                {t('Settings')}
+              </NavLink>
+              <button onClick={logoutUser} className="nav-link">
+                {t('Logout')}
+              </button>
+            </>
+          )}
+          <button
+            onClick={() => setDarkMode(!darkMode)}
+            className="theme-toggle"
+            aria-label={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
+            title={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
+          >
+            {darkMode ? <LuSun size={22.5} /> : <LuMoonStar size={22.5} />}
+          </button>
+          <button
+            type="button"
+            className="theme-toggle language-toggle"
+            onClick={() => setLanguage(language === 'am' ? 'en' : 'am')}
+            aria-label={language === 'am' ? t('English') : t('Amharic')}
+            title={language === 'am' ? t('English') : t('Amharic')}
+          >
+            <LuLanguages size={18} />
+            <span>{language === 'am' ? 'EN' : 'አማ'}</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  );
+}
+
+export default Navbar;

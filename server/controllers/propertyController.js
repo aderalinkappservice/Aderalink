@@ -1,0 +1,271 @@
+const Property = require("../models/Property");
+const cloudinary = require("../config/cloudinary");
+
+const escapeRegex = (string) =>
+  String(string).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const isValidPhone = (phone) => /^\+251\d{9}$/.test(phone || "");
+
+// @desc    Add new property
+// @route   POST /api/properties
+// @access  Private
+const createProperty = async (req, res) => {
+  try {
+    const {
+      title,
+      description,
+      price,
+      location,
+      images,
+      coordinates,
+    } = req.body;
+
+    if (!title || !description || !location) {
+      return res.status(400).json({ message: "Please fill all required fields" });
+    }
+    if (price === undefined || price === null || price === "") {
+      return res.status(400).json({ message: "Please add a price" });
+    }
+    const parsedPrice = Number(price);
+    if (!Number.isFinite(parsedPrice) || parsedPrice <= 0) {
+      return res.status(400).json({ message: "Please add a valid price" });
+    }
+    if (
+      coordinates &&
+      (typeof coordinates.lat !== "number" || typeof coordinates.lng !== "number")
+    ) {
+      return res.status(400).json({ message: "Invalid map coordinates" });
+    }
+    if (!isValidPhone(req.user.phone)) {
+      return res.status(400).json({
+        message:
+          "Please add your phone number (+251XXXXXXXXX) in profile settings before creating a listing",
+      });
+    }
+
+    const property = await Property.create({
+      title,
+      description,
+      price: parsedPrice,
+      location,
+      coordinates: coordinates || undefined,
+      images,
+      owner: req.user._id, // owner is logged-in user
+    });
+
+    res.status(201).json(property);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Upload property image (Cloudinary)
+// @route   POST /api/properties/upload
+// @access  Private
+const uploadPropertyImage = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ message: "No image uploaded" });
+    }
+
+    const result = await new Promise((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        { folder: "home-renting-app/properties" },
+        (error, uploaded) => {
+          if (error) {
+            reject(error);
+            return;
+          }
+          resolve(uploaded);
+        }
+      );
+
+      stream.end(req.file.buffer);
+    });
+
+    res.json({ url: result.secure_url, publicId: result.public_id });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Get all properties
+// @route   GET /api/properties
+// @access  Public
+const getProperties = async (req, res) => {
+  try {
+    const properties = await Property.find()
+      .sort({ createdAt: -1 })
+      .populate("owner", "name email phone");
+    res.json(properties);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Get logged-in user's properties
+// @route   GET /api/properties/my
+// @access  Private
+const getMyProperties = async (req, res) => {
+  try {
+    const properties = await Property.find({ owner: req.user._id })
+      .sort({ createdAt: -1 })
+      .populate("owner", "name email phone");
+    res.json(properties);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Get property by id
+// @route   GET /api/properties/:id
+// @access  Public
+const getPropertyById = async (req, res) => {
+  try {
+    const property = await Property.findById(req.params.id).populate("owner", "name email phone");
+    if (!property) {
+      return res.status(404).json({ message: "Property not found" });
+    }
+    res.json(property);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Update property
+// @route   PUT /api/properties/:id
+// @access  Private (Owner only)
+const updateProperty = async (req, res) => {
+  try {
+    const property = await Property.findById(req.params.id);
+
+    if (!property) {
+      return res.status(404).json({ message: "Property not found" });
+    }
+
+    // Only owner can update (403 Forbidden)
+    if (property.owner.toString() !== req.user._id.toString()) {
+      return res.status(403).json({ message: "Not authorized to modify this property" });
+    }
+
+    const {
+      title,
+      description,
+      price,
+      location,
+      images,
+      isAvailable,
+      coordinates,
+    } = req.body;
+
+    if (title !== undefined) property.title = title;
+    if (description !== undefined) property.description = description;
+    if (price !== undefined) {
+      const parsedPrice = Number(price);
+      if (!Number.isFinite(parsedPrice) || parsedPrice <= 0) {
+        return res.status(400).json({ message: "Please add a valid price" });
+      }
+      property.price = parsedPrice;
+    }
+    if (location !== undefined) property.location = location;
+    if (images !== undefined) property.images = images;
+    if (coordinates) {
+      if (
+        typeof coordinates.lat !== "number" ||
+        typeof coordinates.lng !== "number"
+      ) {
+        return res.status(400).json({ message: "Invalid map coordinates" });
+      }
+      property.coordinates = coordinates;
+    }
+    if (isAvailable !== undefined) property.isAvailable = isAvailable;
+
+    const updatedProperty = await property.save();
+
+    res.json(updatedProperty);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Delete property
+// @route   DELETE /api/properties/:id
+// @access  Private (Owner only)
+const deleteProperty = async (req, res) => {
+  try {
+    const property = await Property.findById(req.params.id);
+
+    if (!property) {
+      return res.status(404).json({ message: "Property not found" });
+    }
+
+    // Only owner can delete (403 Forbidden)
+    if (property.owner.toString() !== req.user._id.toString()) {
+      return res.status(403).json({ message: "Not authorized to delete this property" });
+    }
+
+    // Best-effort cleanup of Cloudinary images
+    if (Array.isArray(property.images)) {
+      for (const imgUrl of property.images) {
+        try {
+          const match = String(imgUrl).match(/home-renting-app\/properties\/[^.]+/);
+          if (match) {
+            await cloudinary.uploader.destroy(match[0]);
+          }
+        } catch (cleanupErr) {
+          console.warn("Cloudinary asset cleanup error:", cleanupErr.message);
+        }
+      }
+    }
+
+    await property.deleteOne();
+
+    res.json({ message: "Property removed" });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+
+// @desc    Search/filter properties
+// @route   GET /api/properties/search
+// @access  Public
+const searchProperties = async (req, res) => {
+  try {
+    const { location, minPrice, maxPrice, isAvailable } = req.query;
+
+    const query = {};
+
+    if (location && typeof location === "string" && location.trim()) {
+      query.location = { $regex: escapeRegex(location.trim()), $options: "i" };
+    }
+    if (isAvailable !== undefined && isAvailable !== "any") {
+      query.isAvailable = isAvailable === "true";
+    }
+    if (minPrice && !isNaN(Number(minPrice))) {
+      query.price = { ...query.price, $gte: Number(minPrice) };
+    }
+    if (maxPrice && !isNaN(Number(maxPrice))) {
+      query.price = { ...query.price, $lte: Number(maxPrice) };
+    }
+
+    const properties = await Property.find(query)
+      .sort({ createdAt: -1 })
+      .populate("owner", "name email phone");
+    res.json(properties);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+
+module.exports = {
+  createProperty,
+  uploadPropertyImage,
+  getProperties,
+  getMyProperties,
+  getPropertyById,
+  updateProperty,
+  deleteProperty,
+  searchProperties,
+};

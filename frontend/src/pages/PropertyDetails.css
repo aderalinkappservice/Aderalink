@@ -1,0 +1,106 @@
+.property-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.property-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.property-details-header h2 {
+  margin: 6px 0 4px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-primary);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.property-details-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 22px;
+}
+
+.property-image-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  box-shadow: var(--shadow-soft);
+}
+
+.property-image-panel img {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  max-height: 360px;
+}
+
+.property-image-placeholder {
+  height: 280px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px dashed var(--border-color);
+  color: var(--text-secondary);
+  background: var(--bg-main);
+}
+
+.property-meta {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.price-pill {
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.property-info-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+  box-shadow: var(--shadow-soft);
+}
+
+.property-details-muted {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.property-details-error {
+  color: #c0392b;
+}
+
+@media (max-width: 900px) {
+  .property-details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .property-details-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

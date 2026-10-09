@@ -1,0 +1,85 @@
+.map-picker {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  background: #f8fafc;
+  display: grid;
+  gap: 10px;
+}
+
+.map-picker.is-readonly {
+  border-color: #d1d5db;
+}
+
+.map-canvas {
+  width: 100%;
+}
+
+.map-search {
+  display: flex;
+  gap: 8px;
+  padding: 12px 12px 0;
+}
+
+.map-search input {
+  flex: 1;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.map-search button {
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #0f766e;
+  color: #fff;
+  cursor: pointer;
+}
+
+.map-search-results {
+  display: grid;
+  gap: 6px;
+  padding: 0 12px;
+}
+
+.map-search-results button {
+  text-align: left;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.map-search-error {
+  margin: 0;
+  padding: 0 12px;
+  font-size: 0.85rem;
+  color: #b91c1c;
+}
+
+.map-search-empty {
+  margin: 0;
+  padding: 0 12px;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.map-hint {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  color: #475569;
+  background: #f1f5f9;
+}
+
+@media (max-width: 600px) {
+  .map-search {
+    flex-direction: column;
+  }
+
+  .map-search button {
+    width: 100%;
+  }
+}

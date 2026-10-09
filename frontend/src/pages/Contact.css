@@ -1,0 +1,121 @@
+/* ===============================
+   CONTACT PAGE
+================================= */
+
+.contact-page {
+  display: grid;
+  gap: 24px;
+}
+
+.contact-hero {
+  padding: 28px;
+  border-radius: 18px;
+  background: linear-gradient(
+      120deg,
+      rgba(197, 160, 89, 0.18),
+      rgba(255, 255, 255, 0)
+    ),
+    var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-soft);
+}
+
+.contact-kicker {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-primary);
+  font-weight: 700;
+}
+
+.contact-hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+}
+
+.contact-hero p {
+  margin: 0;
+  color: var(--text-secondary);
+  max-width: 560px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.contact-card {
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+}
+
+.contact-card h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.contact-card p {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.contact-card span {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.contact-panel {
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-main);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.contact-panel h3 {
+  margin: 0 0 6px;
+}
+
+.contact-panel p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.contact-action {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  color: var(--text-inverse);
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-action:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+@media (max-width: 720px) {
+  .contact-panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,93 @@
+import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import Navbar from './components/Navbar';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+import CreateListing from './pages/CreateListing';
+import PropertyDetails from './pages/PropertyDetails';
+import Contact from './pages/Contact';
+import Settings from './pages/Settings';
+import Footer from './components/Footer';
+import './App.css';
+
+import { AuthProvider, useAuth } from './context/AuthContext';
+
+function AppContent() {
+  const { user, token, login, logout, updateUser } = useAuth();
+  const [darkMode, setDarkMode] = useState(
+    localStorage.getItem('theme') === 'dark'
+  );
+
+  useEffect(() => {
+    document.body.className = darkMode ? 'dark' : '';
+    localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+  }, [darkMode]);
+
+  return (
+    <BrowserRouter>
+      <div className="app-shell">
+        <Navbar
+          user={user}
+          logoutUser={logout}
+          darkMode={darkMode}
+          setDarkMode={setDarkMode}
+        />
+        <main className="app-content">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/property/:id" element={<PropertyDetails />} />
+            <Route
+              path="/login"
+              element={<Login loginUser={login} />}
+            />
+            <Route path="/register" element={<Register />} />
+            <Route
+              path="/dashboard"
+              element={
+                token ? (
+                  <Dashboard token={token} user={user} />
+                ) : (
+                  <Navigate to="/login" />
+                )
+              }
+            />
+            <Route
+              path="/settings"
+              element={
+                token ? (
+                  <Settings user={user} token={token} onUpdateUser={updateUser} />
+                ) : (
+                  <Navigate to="/login" />
+                )
+              }
+            />
+            <Route
+              path="/create-listing"
+              element={
+                token ? (
+                  <CreateListing token={token} user={user} />
+                ) : (
+                  <Navigate to="/login" />
+                )
+              }
+            />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </BrowserRouter>
+  );
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <AppContent />
+    </AuthProvider>
+  );
+}
+
+export default App;
