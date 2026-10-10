@@ -12,10 +12,14 @@ const {
   togglePropertyAvailabilityAdmin,
   getAllReports,
   updateReportStatus,
+  changeAdminPassword,
 } = require("../controllers/adminController");
 
 // All admin routes require authentication and admin role
 router.use(protect, adminOnly);
+
+// Admin account password change
+router.put("/change-password", changeAdminPassword);
 
 // Metrics
 router.get("/metrics", getDashboardMetrics);

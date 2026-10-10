@@ -1023,3 +1023,26 @@ body.dark .tab-pill {
   }
 }
 
+/* Password Modal Form */
+.admin-pw-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-pw-modal-hint {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  color: var(--text-secondary, #6b7280);
+  background: rgba(74, 93, 78, 0.08);
+  padding: 10px 14px;
+  border-radius: 8px;
+  border-left: 3px solid var(--accent-primary, #4A5D4E);
+}
+
+body.dark .admin-pw-modal-hint {
+  background: rgba(126, 156, 133, 0.12);
+  color: #d1d5db;
+}
+
+

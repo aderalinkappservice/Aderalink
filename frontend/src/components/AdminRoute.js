@@ -10,7 +10,7 @@ export default function AdminRoute({ children }) {
   const { t } = useI18n();
 
   if (!token) {
-    return <Navigate to="/login" state={{ from: location.pathname }} replace />;
+    return <Navigate to="/admin-portal/login" state={{ from: location.pathname }} replace />;
   }
 
   if (!isAdmin) {
@@ -35,20 +35,37 @@ export default function AdminRoute({ children }) {
           {t('You must have administrator privileges to access this dashboard. Logged in as: ')}
           <strong>{user?.email || user?.name}</strong>.
         </p>
-        <Link
-          to="/"
-          style={{
-            display: 'inline-block',
-            padding: '10px 24px',
-            backgroundColor: 'var(--accent-primary, #4A5D4E)',
-            color: '#ffffff',
-            borderRadius: '8px',
-            textDecoration: 'none',
-            fontWeight: 500,
-          }}
-        >
-          {t('Return to Home')}
-        </Link>
+        <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
+          <Link
+            to="/admin-portal/login"
+            style={{
+              display: 'inline-block',
+              padding: '10px 20px',
+              backgroundColor: 'var(--accent-primary, #4A5D4E)',
+              color: '#ffffff',
+              borderRadius: '8px',
+              textDecoration: 'none',
+              fontWeight: 500,
+            }}
+          >
+            {t('Login as Admin')}
+          </Link>
+          <Link
+            to="/"
+            style={{
+              display: 'inline-block',
+              padding: '10px 20px',
+              backgroundColor: 'transparent',
+              border: '1px solid var(--border-color, #e5e7eb)',
+              color: 'var(--text-primary, #111827)',
+              borderRadius: '8px',
+              textDecoration: 'none',
+              fontWeight: 500,
+            }}
+          >
+            {t('Return to Home')}
+          </Link>
+        </div>
       </div>
     );
   }

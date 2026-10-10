@@ -16,6 +16,9 @@ import {
   LuMail,
   LuCalendar,
   LuEye,
+  LuEyeOff,
+  LuLock,
+  LuKey,
 } from 'react-icons/lu';
 import { apiFetch } from '../../api';
 import { useAuth } from '../../context/AuthContext';
@@ -57,6 +60,52 @@ export default function AdminDashboard() {
     message: '',
     onConfirm: null,
   });
+
+  // Change Password Modal State
+  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+  const [pwCurrent, setPwCurrent] = useState('');
+  const [pwNew, setPwNew] = useState('');
+  const [pwConfirm, setPwConfirm] = useState('');
+  const [pwShowCurrent, setPwShowCurrent] = useState(false);
+  const [pwShowNew, setPwShowNew] = useState(false);
+  const [pwLoading, setPwLoading] = useState(false);
+  const [pwError, setPwError] = useState('');
+
+  const handleUpdatePassword = async (e) => {
+    e.preventDefault();
+    setPwError('');
+
+    if (!pwCurrent || !pwNew) {
+      setPwError(t('Please fill in both current and new passwords'));
+      return;
+    }
+    if (pwNew.length < 6) {
+      setPwError(t('New password must be at least 6 characters'));
+      return;
+    }
+    if (pwNew !== pwConfirm) {
+      setPwError(t('New passwords do not match'));
+      return;
+    }
+
+    setPwLoading(true);
+    try {
+      await apiFetch('/admin/change-password', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ currentPassword: pwCurrent, newPassword: pwNew }),
+      });
+      setIsPasswordModalOpen(false);
+      setPwCurrent('');
+      setPwNew('');
+      setPwConfirm('');
+      showNotification(t('Admin password updated successfully!'));
+    } catch (err) {
+      setPwError(err.message || 'Failed to update password');
+    } finally {
+      setPwLoading(false);
+    }
+  };
 
   const showNotification = (msg) => {
     setActionMessage(msg);
@@ -283,6 +332,21 @@ export default function AdminDashboard() {
             <span className="admin-pulse-dot" />
             {t('Logged in as')}: <strong>{user?.name || user?.email}</strong>
           </span>
+          <button
+            type="button"
+            className="admin-btn admin-btn-secondary"
+            onClick={() => {
+              setIsPasswordModalOpen(true);
+              setPwCurrent('');
+              setPwNew('');
+              setPwConfirm('');
+              setPwError('');
+            }}
+            title={t('Change Admin Password')}
+          >
+            <LuKey size={16} />
+            <span>{t('Change Password')}</span>
+          </button>
           <button
             type="button"
             className="admin-btn admin-btn-secondary"
@@ -997,6 +1061,100 @@ export default function AdminDashboard() {
               </button>
             </div>
           </div>
+        </Modal>
+      )}
+
+      {/* Change Admin Password Modal */}
+      {isPasswordModalOpen && (
+        <Modal
+          isOpen={isPasswordModalOpen}
+          onClose={() => setIsPasswordModalOpen(false)}
+          title={t('Change Admin Password')}
+        >
+          <form onSubmit={handleUpdatePassword} className="admin-pw-modal-form">
+            <p className="admin-pw-modal-hint">
+              {t(
+                'Initial default mock password is "adminpassword123". Enter your current password below to set a new password.'
+              )}
+            </p>
+
+            {pwError && <div className="admin-login-error">{pwError}</div>}
+
+            <div className="admin-form-group">
+              <label>{t('Current Password')}</label>
+              <div className="admin-input-wrap">
+                <LuLock size={16} className="admin-input-icon" />
+                <input
+                  type={pwShowCurrent ? 'text' : 'password'}
+                  placeholder="••••••••••••"
+                  value={pwCurrent}
+                  onChange={(e) => setPwCurrent(e.target.value)}
+                  required
+                />
+                <button
+                  type="button"
+                  className="admin-pw-toggle"
+                  onClick={() => setPwShowCurrent(!pwShowCurrent)}
+                  tabIndex="-1"
+                >
+                  {pwShowCurrent ? <LuEyeOff size={16} /> : <LuEye size={16} />}
+                </button>
+              </div>
+            </div>
+
+            <div className="admin-form-group">
+              <label>{t('New Password')}</label>
+              <div className="admin-input-wrap">
+                <LuLock size={16} className="admin-input-icon" />
+                <input
+                  type={pwShowNew ? 'text' : 'password'}
+                  placeholder={t('At least 6 characters')}
+                  value={pwNew}
+                  onChange={(e) => setPwNew(e.target.value)}
+                  required
+                />
+                <button
+                  type="button"
+                  className="admin-pw-toggle"
+                  onClick={() => setPwShowNew(!pwShowNew)}
+                  tabIndex="-1"
+                >
+                  {pwShowNew ? <LuEyeOff size={16} /> : <LuEye size={16} />}
+                </button>
+              </div>
+            </div>
+
+            <div className="admin-form-group">
+              <label>{t('Confirm New Password')}</label>
+              <div className="admin-input-wrap">
+                <LuLock size={16} className="admin-input-icon" />
+                <input
+                  type={pwShowNew ? 'text' : 'password'}
+                  placeholder={t('Repeat new password')}
+                  value={pwConfirm}
+                  onChange={(e) => setPwConfirm(e.target.value)}
+                  required
+                />
+              </div>
+            </div>
+
+            <div className="admin-confirm-actions" style={{ marginTop: '20px' }}>
+              <button
+                type="button"
+                className="admin-btn admin-btn-secondary"
+                onClick={() => setIsPasswordModalOpen(false)}
+              >
+                {t('Cancel')}
+              </button>
+              <button
+                type="submit"
+                className="admin-btn btn-success"
+                disabled={pwLoading}
+              >
+                {pwLoading ? t('Updating...') : t('Save New Password')}
+              </button>
+            </div>
+          </form>
         </Modal>
       )}
     </div>

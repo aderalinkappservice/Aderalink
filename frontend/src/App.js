@@ -12,6 +12,7 @@ import Settings from './pages/Settings';
 import Bookmarks from './pages/Bookmarks';
 import AdminRoute from './components/AdminRoute';
 import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminLogin from './pages/admin/AdminLogin';
 import Footer from './components/Footer';
 import './App.css';
 
@@ -99,8 +100,10 @@ function AppContent() {
                 )
               }
             />
+            <Route path="/admin-portal/login" element={<AdminLogin />} />
+            <Route path="/admin/login" element={<Navigate to="/admin-portal/login" replace />} />
             <Route
-              path="/admin/*"
+              path="/admin-portal/*"
               element={
                 <AdminRoute>
                   <AdminDashboard />
@@ -108,13 +111,15 @@ function AppContent() {
               }
             />
             <Route
-              path="/admin"
+              path="/admin-portal"
               element={
                 <AdminRoute>
                   <AdminDashboard />
                 </AdminRoute>
               }
             />
+            <Route path="/admin/*" element={<Navigate to="/admin-portal" replace />} />
+            <Route path="/admin" element={<Navigate to="/admin-portal" replace />} />
           </Routes>
         </main>
         <Footer />

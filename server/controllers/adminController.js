@@ -350,6 +350,47 @@ const updateReportStatus = async (req, res) => {
   }
 };
 
+// @desc    Change admin password
+// @route   PUT /api/admin/change-password
+// @access  Private/Admin
+const changeAdminPassword = async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body || {};
+
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({
+        message: "Please provide current password and new password",
+      });
+    }
+
+    if (newPassword.length < 6) {
+      return res.status(400).json({
+        message: "New password must be at least 6 characters long",
+      });
+    }
+
+    const adminUser = await User.findById(req.user._id);
+    if (!adminUser) {
+      return res.status(404).json({ message: "Admin user not found" });
+    }
+
+    const bcrypt = require("bcryptjs");
+    const isMatch = await bcrypt.compare(currentPassword, adminUser.password);
+    if (!isMatch) {
+      return res.status(400).json({ message: "Current password is incorrect" });
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    adminUser.password = await bcrypt.hash(newPassword, salt);
+    await adminUser.save();
+
+    res.json({ message: "Admin password successfully updated" });
+  } catch (error) {
+    console.error("Error in changeAdminPassword:", error);
+    res.status(500).json({ message: "Failed to update password", error: error.message });
+  }
+};
+
 module.exports = {
   getDashboardMetrics,
   getAllUsers,
@@ -360,5 +401,6 @@ module.exports = {
   togglePropertyAvailabilityAdmin,
   getAllReports,
   updateReportStatus,
+  changeAdminPassword,
 };
 
