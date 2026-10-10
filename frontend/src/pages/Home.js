@@ -188,7 +188,7 @@ function Home() {
               name="minPrice"
               value={filters.minPrice}
               onChange={handleFilterChange}
-              placeholder="0"
+              placeholder="0 ETB"
               min="0"
             />
           </label>
@@ -200,7 +200,7 @@ function Home() {
               name="maxPrice"
               value={filters.maxPrice}
               onChange={handleFilterChange}
-              placeholder="5000"
+              placeholder="e.g. 20000 ETB"
               min="0"
             />
           </label>

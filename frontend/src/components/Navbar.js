@@ -149,26 +149,32 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode }) {
               <span>{user.name || t('Profile')}</span>
             </div>
           )}
-          <NavLink to="/" end className={navLinkClass}>
+          <NavLink to="/" end className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
             {t('Home')}
           </NavLink>
-          <NavLink to="/contact" className={navLinkClass}>
+          <NavLink to="/contact" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
             {t('Contact')}
           </NavLink>
           {!user && (
-            <NavLink to="/login" className={navLinkClass}>
+            <NavLink to="/login" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
               {t('Login')}
             </NavLink>
           )}
           {user && (
             <>
-              <NavLink to="/dashboard" className={navLinkClass}>
+              <NavLink to="/dashboard" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
                 {t('My Properties')}
               </NavLink>
-              <NavLink to="/settings" className={navLinkClass}>
+              <NavLink to="/settings" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
                 {t('Settings')}
               </NavLink>
-              <button onClick={logoutUser} className="nav-link">
+              <button
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  logoutUser();
+                }}
+                className="nav-link"
+              >
                 {t('Logout')}
               </button>
             </>

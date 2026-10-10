@@ -25,18 +25,29 @@ function PropertyCard({ property }) {
             e.currentTarget.src = PLACEHOLDER_IMAGE;
           }}
         />
+        <span
+          className={`property-badge ${
+            property.isAvailable !== false ? 'available' : 'unavailable'
+          }`}
+        >
+          {property.isAvailable !== false ? t('Available') : t('Unavailable')}
+        </span>
       </div>
 
       <div className="property-content">
         <h3 className="property-title">{property.title}</h3>
         <p className="property-location">{property.location}</p>
-        <p className="property-price">
-          {property.price ? property.price.toLocaleString() : '0'} ETB/ month
-        </p>
 
-        <Link to={`/property/${property._id}`} className="view-btn">
-          {t('View Details')}
-        </Link>
+        <div className="property-footer">
+          <p className="property-price">
+            {property.price ? property.price.toLocaleString() : '0'}{' '}
+            <span>ETB / mo</span>
+          </p>
+
+          <Link to={`/property/${property._id}`} className="view-btn">
+            {t('View Details')} →
+          </Link>
+        </div>
       </div>
     </article>
   );

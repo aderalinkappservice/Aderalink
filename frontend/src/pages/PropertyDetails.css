@@ -59,18 +59,100 @@
 }
 
 .property-meta {
-  display: grid;
-  gap: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 0.9rem;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.status-pill.is-available {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.status-pill.is-unavailable {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.host-card {
+  margin-top: 10px;
+  padding: 16px;
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.host-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.host-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  color: var(--btn-primary-text, #1A1A1A);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.host-info h4 {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+.host-badge {
+  font-size: 0.8rem;
   color: var(--text-secondary);
+}
+
+.host-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.call-host-btn,
+.email-host-btn {
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 10px 14px;
+  border-radius: 10px;
+  display: block;
 }
 
 .price-pill {
   background: var(--accent-primary);
-  color: var(--text-inverse);
-  padding: 8px 14px;
+  color: var(--btn-primary-text, #1A1A1A);
+  padding: 8px 16px;
   border-radius: 999px;
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 1rem;
 }
 
 .property-info-panel {

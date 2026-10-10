@@ -18,6 +18,7 @@
   --link-active-bg: rgba(197, 160, 89, 0.2);
 
   --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.09);
+  --btn-primary-text: #1A1A1A;
 }
 
 body.dark {
@@ -40,6 +41,7 @@ body.dark {
   --link-active-bg: rgba(212, 175, 55, 0.25);
 
   --shadow-soft: 0 14px 44px rgba(0, 0, 0, 0.72);
+  --btn-primary-text: #121212;
 }
 
 
@@ -70,16 +72,16 @@ body {
 
 .app-content {
   flex: 1;
-  max-width: 1100px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 24px 16px 40px;
+  padding: 24px 20px 48px;
   width: 100%;
 }
 
 
 @media (max-width: 720px) {
   .app-content {
-    padding: 20px 12px 32px;
+    padding: 20px 14px 36px;
   }
 }
 
@@ -89,7 +91,7 @@ body {
 
 .primary-btn,
 .secondary-btn {
-  padding: 10px 16px;
+  padding: 11px 18px;
   border-radius: 10px;
   border: 1px solid transparent;
   font-weight: 600;
@@ -99,7 +101,7 @@ body {
 
 .primary-btn {
   background: var(--accent-primary);
-  color: var(--text-inverse);
+  color: var(--btn-primary-text);
 }
 
 .secondary-btn {

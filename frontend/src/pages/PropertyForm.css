@@ -38,27 +38,26 @@
   color: var(--text-secondary);
 }
 
-.property-form input {
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 10px 12px;
-  background: var(--bg-main);
-  color: var(--text-primary);
-  transition: border 0.2s ease, box-shadow 0.2s ease;
-}
-
+.property-form input,
 .property-form select {
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  padding: 10px 12px;
+  padding: 12px 14px;
   background: var(--bg-main);
   color: var(--text-primary);
+  font-size: 0.95rem;
   transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.property-form input:focus,
+.property-form select:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.25);
 }
 
 .property-form select:hover {
   border-color: var(--accent-primary);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-primary) 28%, transparent);
 }
 
 .required-star {

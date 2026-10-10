@@ -89,16 +89,42 @@ function PropertyDetails() {
             <div className="property-image-placeholder">{t('No image')}</div>
           )}
           <div className="property-meta">
-            <span>
-              {t('Status')}: {property.isAvailable ? t('Available') : t('Unavailable')}
+            <span className={`status-pill ${property.isAvailable !== false ? 'is-available' : 'is-unavailable'}`}>
+              {property.isAvailable !== false ? `● ${t('Available')}` : `○ ${t('Unavailable')}`}
             </span>
-            {property.owner && (
-              <span>
-                {t('Listed by')} {property.owner.name} ({property.owner.email}
-                {property.owner.phone ? ` • ${property.owner.phone}` : ''})
-              </span>
-            )}
           </div>
+
+          {property.owner && (
+            <div className="host-card">
+              <div className="host-header">
+                <div className="host-avatar">
+                  {property.owner.name ? property.owner.name[0].toUpperCase() : 'H'}
+                </div>
+                <div className="host-info">
+                  <h4>{property.owner.name}</h4>
+                  <span className="host-badge">{t('Verified Landlord')}</span>
+                </div>
+              </div>
+              <div className="host-actions">
+                {property.owner.phone && (
+                  <a
+                    href={`tel:${property.owner.phone}`}
+                    className="primary-btn call-host-btn"
+                  >
+                    📞 {t('Call Owner')} ({property.owner.phone})
+                  </a>
+                )}
+                {property.owner.email && (
+                  <a
+                    href={`mailto:${property.owner.email}`}
+                    className="secondary-btn email-host-btn"
+                  >
+                    ✉️ {property.owner.email}
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="property-info-panel">

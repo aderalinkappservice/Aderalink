@@ -17,11 +17,37 @@
 }
 
 .property-image {
+  position: relative;
   width: 100%;
-  height: 180px;
+  height: 200px;
   border-radius: 12px;
   overflow: hidden;
-  background: #f2f2f2;
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+}
+
+.property-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.property-badge.available {
+  background: rgba(16, 185, 129, 0.9);
+  color: #ffffff;
+}
+
+.property-badge.unavailable {
+  background: rgba(239, 68, 68, 0.9);
+  color: #ffffff;
 }
 
 .property-image img {
@@ -29,37 +55,82 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.35s ease;
+}
+
+.property-card:hover .property-image img {
+  transform: scale(1.04);
+}
+
+.property-content {
+  margin-top: 12px;
 }
 
 .property-title {
-  margin: 0 0 8px;
-  font-size: 1.05rem;
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  font-weight: 600;
   color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .property-location {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
+  font-size: 0.9rem;
   color: var(--text-secondary);
+}
+
+.property-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
 }
 
 .property-price {
   margin: 0;
-  color: var(--accent-secondary);
+  color: var(--text-primary);
+  font-size: 1.05rem;
   font-weight: 700;
 }
-.view-btn{
+
+.property-price span {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--link-hover-bg);
   color: var(--accent-primary);
+  border: 1px solid rgba(197, 160, 89, 0.3);
   text-decoration: none;
+  font-size: 0.85rem;
   font-weight: 600;
-  
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.view-btn:hover {
+  background: var(--accent-primary);
+  color: var(--btn-primary-text, #1A1A1A);
+  transform: translateX(2px);
 }
 
 @media (max-width: 600px) {
   .property-card {
-    padding: 16px;
+    padding: 14px;
   }
 
   .property-image {
-    height: 160px;
+    height: 180px;
   }
 }
