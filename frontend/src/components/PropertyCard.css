@@ -40,18 +40,19 @@
   border-radius: 999px;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 .property-badge.available {
   background: var(--badge-avail-bg);
   color: var(--badge-avail-text);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(33, 68, 28, 0.18);
 }
 
 .property-badge.unavailable {
   background: var(--badge-unavail-bg);
   color: var(--badge-unavail-text);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(138, 41, 28, 0.18);
 }
 
 .property-image img {

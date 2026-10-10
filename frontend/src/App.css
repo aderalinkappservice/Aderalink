@@ -98,11 +98,11 @@ body.dark {
   --link-active-color: #C8BA9F;
   --link-active-bg: rgba(200, 186, 159, 0.22);
 
-  /* Status Badges */
-  --badge-avail-bg: rgba(158, 178, 143, 0.18);
-  --badge-avail-text: #B4CCA6;
-  --badge-unavail-bg: rgba(239, 68, 68, 0.18);
-  --badge-unavail-text: #F87171;
+  /* Status Badges (Identical across both themes) */
+  --badge-avail-bg: #E8F0E4;
+  --badge-avail-text: #21441C;
+  --badge-unavail-bg: #FCEBE8;
+  --badge-unavail-text: #8A291C;
 
   /* Ambient Effects */
   --focus-ring: rgba(158, 178, 143, 0.32);

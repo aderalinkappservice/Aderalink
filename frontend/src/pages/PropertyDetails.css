@@ -94,13 +94,13 @@
 .status-pill.is-available {
   background: var(--badge-avail-bg);
   color: var(--badge-avail-text);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(33, 68, 28, 0.18);
 }
 
 .status-pill.is-unavailable {
   background: var(--badge-unavail-bg);
   color: var(--badge-unavail-text);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(138, 41, 28, 0.18);
 }
 
 .host-card {
