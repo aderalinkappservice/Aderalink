@@ -26,9 +26,8 @@ function Footer() {
 
         <div className="footer-contact">
           <h3>{t('Contact')}</h3>
-          <p>support@homerent.com</p>
-          <p>+251 911 234 567</p>
-          <p>Addis Ababa, Bole Road</p>
+          <p>aderalink11@gmail.com</p>
+          <p>+251969901111</p>
         </div>
       </div>
 
