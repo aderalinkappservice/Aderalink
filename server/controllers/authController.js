@@ -62,6 +62,7 @@ const registerUser = async (req, res) => {
       role: user.role,
       phone: user.phone,
       avatar: user.avatar,
+      bookmarks: (user.bookmarks || []).map((id) => id.toString()),
       token,
     });
   } catch (error) {
@@ -110,6 +111,7 @@ const loginUser = async (req, res) => {
       role: user.role,
       phone: user.phone,
       avatar: user.avatar,
+      bookmarks: (user.bookmarks || []).map((id) => id.toString()),
       token,
     });
   } catch (error) {

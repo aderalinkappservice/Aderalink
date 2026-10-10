@@ -18,6 +18,7 @@ function Home() {
   const [isSearching, setIsSearching] = useState(false);
   const [isSearchPopupOpen, setIsSearchPopupOpen] = useState(false);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+  const [loginModalMessage, setLoginModalMessage] = useState('');
   const [selectedPropertyId, setSelectedPropertyId] = useState(null);
   const [filters, setFilters] = useState({
     location: '',
@@ -206,10 +207,17 @@ function Home() {
   const handleViewDetails = (property) => {
     if (!isAuthenticated) {
       setSelectedPropertyId(property._id);
+      setLoginModalMessage(t('You must sign in to view details'));
       setIsLoginModalOpen(true);
       return;
     }
     navigate(`/property/${property._id}`);
+  };
+
+  const handleRequireLogin = (propertyId) => {
+    setSelectedPropertyId(propertyId);
+    setLoginModalMessage(t('You must sign in to bookmark listings'));
+    setIsLoginModalOpen(true);
   };
 
   return (
@@ -382,6 +390,7 @@ function Home() {
               key={property._id}
               property={property}
               onViewDetails={handleViewDetails}
+              onRequireLogin={handleRequireLogin}
             />
           ))
         ) : (
@@ -398,7 +407,7 @@ function Home() {
       >
         <div className="login-modal-content">
           <p className="login-modal-message">
-            {t('You must sign in to view details')}
+            {loginModalMessage || t('You must sign in to view details')}
           </p>
           <div className="login-modal-actions">
             <button

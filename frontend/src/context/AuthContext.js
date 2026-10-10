@@ -35,6 +35,7 @@ export function AuthProvider({ children }) {
       role: data.role,
       phone: data.phone,
       avatar: data.avatar,
+      bookmarks: data.bookmarks || [],
     };
 
     if (tokenValue) {

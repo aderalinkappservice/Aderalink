@@ -46,6 +46,49 @@
   color: var(--text-secondary);
 }
 
+.property-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-self: center;
+}
+
+.details-bookmark-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-soft);
+}
+
+.details-bookmark-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+.details-bookmark-btn.is-bookmarked {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(28, 30, 23, 0.2);
+}
+
+.details-bookmark-btn.is-bookmarked:hover {
+  background: var(--btn-primary-hover);
+  color: var(--btn-primary-text);
+}
+
 .price-pill {
   background: var(--accent-primary);
   color: #FFFFFF;

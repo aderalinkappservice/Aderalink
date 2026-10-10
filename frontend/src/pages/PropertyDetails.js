@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { LuBookmark, LuBookmarkCheck } from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
+import { useBookmarks } from '../context/BookmarkContext';
 import MapPicker from '../components/MapPicker';
 import './PropertyDetails.css';
 
@@ -11,6 +13,7 @@ function PropertyDetails() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const { t } = useI18n();
+  const { isBookmarked, toggleBookmark } = useBookmarks();
 
   useEffect(() => {
     let isMounted = true;
@@ -76,8 +79,20 @@ function PropertyDetails() {
           <h2>{property.title}</h2>
           <p className="property-location">{property.location}</p>
         </div>
-        <div className="price-pill">
-          {property.price ? property.price.toLocaleString() : '0'} ETB / month
+        <div className="property-header-actions">
+          <button
+            type="button"
+            className={`details-bookmark-btn ${isBookmarked(property._id) ? 'is-bookmarked' : ''}`}
+            onClick={() => toggleBookmark(property._id)}
+            aria-label={isBookmarked(property._id) ? t('Remove bookmark') : t('Bookmark property')}
+            title={isBookmarked(property._id) ? t('Remove bookmark') : t('Bookmark property')}
+          >
+            {isBookmarked(property._id) ? <LuBookmarkCheck size={18} /> : <LuBookmark size={18} />}
+            <span>{isBookmarked(property._id) ? t('Saved') : t('Save')}</span>
+          </button>
+          <div className="price-pill">
+            {property.price ? property.price.toLocaleString() : '0'} ETB / month
+          </div>
         </div>
       </div>
 

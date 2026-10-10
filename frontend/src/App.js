@@ -9,10 +9,12 @@ import CreateListing from './pages/CreateListing';
 import PropertyDetails from './pages/PropertyDetails';
 import Contact from './pages/Contact';
 import Settings from './pages/Settings';
+import Bookmarks from './pages/Bookmarks';
 import Footer from './components/Footer';
 import './App.css';
 
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { BookmarkProvider } from './context/BookmarkContext';
 
 function ProtectedPropertyDetails({ token }) {
   const location = useLocation();
@@ -85,6 +87,16 @@ function AppContent() {
                 )
               }
             />
+            <Route
+              path="/bookmarks"
+              element={
+                token ? (
+                  <Bookmarks />
+                ) : (
+                  <Navigate to="/login" />
+                )
+              }
+            />
           </Routes>
         </main>
         <Footer />
@@ -96,7 +108,9 @@ function AppContent() {
 function App() {
   return (
     <AuthProvider>
-      <AppContent />
+      <BookmarkProvider>
+        <AppContent />
+      </BookmarkProvider>
     </AuthProvider>
   );
 }

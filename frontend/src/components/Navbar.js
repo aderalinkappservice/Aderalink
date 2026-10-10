@@ -59,9 +59,14 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode }) {
           </NavLink>
 
           {user && (
-            <NavLink to="/dashboard" className={navLinkClass}>
-              {t('My Properties')}
-            </NavLink>
+            <>
+              <NavLink to="/dashboard" className={navLinkClass}>
+                {t('My Properties')}
+              </NavLink>
+              <NavLink to="/bookmarks" className={navLinkClass}>
+                {t('Bookmarks')}
+              </NavLink>
+            </>
           )}
 
           <NavLink to="/contact" className={navLinkClass}>
@@ -96,7 +101,18 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode }) {
               </button>
               {isProfileOpen && (
                 <div className="nav-profile-dropdown" role="menu">
-                  <NavLink to="/settings" className="nav-dropdown-item">
+                  <NavLink
+                    to="/bookmarks"
+                    className="nav-dropdown-item"
+                    onClick={() => setIsProfileOpen(false)}
+                  >
+                    {t('Bookmarks')}
+                  </NavLink>
+                  <NavLink
+                    to="/settings"
+                    className="nav-dropdown-item"
+                    onClick={() => setIsProfileOpen(false)}
+                  >
                     {t('Edit Profile')}
                   </NavLink>
                   <button
@@ -157,6 +173,9 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode }) {
             <>
               <NavLink to="/dashboard" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
                 {t('My Properties')}
+              </NavLink>
+              <NavLink to="/bookmarks" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                {t('Bookmarks')}
               </NavLink>
               <NavLink to="/settings" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
                 {t('Settings')}

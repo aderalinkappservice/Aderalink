@@ -26,6 +26,12 @@ const userSchema = new mongoose.Schema(
     avatar: {
       type: String,
     },
+    bookmarks: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Property",
+      },
+    ],
   },
   { timestamps: true }
 );

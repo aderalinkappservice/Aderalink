@@ -1,4 +1,5 @@
 const User = require("../models/User");
+const Property = require("../models/Property");
 const cloudinary = require("../config/cloudinary");
 
 const normalizePhone = (value) => {
@@ -111,4 +112,126 @@ const updateUserProfile = async (req, res) => {
   }
 };
 
-module.exports = { updateUserProfile, uploadUserAvatar };
+// @desc    Get user bookmarked properties
+// @route   GET /api/users/bookmarks
+// @access  Private
+const getUserBookmarks = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id).populate({
+      path: "bookmarks",
+      populate: {
+        path: "owner",
+        select: "name email phone avatar",
+      },
+    });
+
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    const validBookmarks = (user.bookmarks || []).filter(Boolean);
+    if (validBookmarks.length !== (user.bookmarks || []).length) {
+      user.bookmarks = validBookmarks.map((b) => b._id);
+      await user.save();
+    }
+
+    res.json(validBookmarks);
+  } catch (error) {
+    res.status(500).json({ message: "Failed to fetch bookmarks", error: error.message });
+  }
+};
+
+// @desc    Get user bookmarked property IDs
+// @route   GET /api/users/bookmarks/ids
+// @access  Private
+const getUserBookmarkIds = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id).select("bookmarks");
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    const ids = (user.bookmarks || []).map((id) => id.toString());
+    res.json(ids);
+  } catch (error) {
+    res.status(500).json({ message: "Failed to fetch bookmark IDs", error: error.message });
+  }
+};
+
+// @desc    Toggle bookmark a property
+// @route   POST /api/users/bookmarks/:id
+// @access  Private
+const toggleBookmark = async (req, res) => {
+  try {
+    const propertyId = req.params.id;
+    const property = await Property.findById(propertyId);
+    if (!property) {
+      return res.status(404).json({ message: "Property not found" });
+    }
+
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    user.bookmarks = user.bookmarks || [];
+    const index = user.bookmarks.findIndex(
+      (bId) => bId.toString() === propertyId
+    );
+
+    let isBookmarked = false;
+    if (index > -1) {
+      user.bookmarks.splice(index, 1);
+      isBookmarked = false;
+    } else {
+      user.bookmarks.push(propertyId);
+      isBookmarked = true;
+    }
+
+    await user.save();
+
+    res.json({
+      isBookmarked,
+      bookmarks: user.bookmarks.map((id) => id.toString()),
+      message: isBookmarked
+        ? "Property added to bookmarks"
+        : "Property removed from bookmarks",
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Failed to update bookmark", error: error.message });
+  }
+};
+
+// @desc    Remove bookmark for a property
+// @route   DELETE /api/users/bookmarks/:id
+// @access  Private
+const removeBookmark = async (req, res) => {
+  try {
+    const propertyId = req.params.id;
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    user.bookmarks = (user.bookmarks || []).filter(
+      (bId) => bId.toString() !== propertyId
+    );
+    await user.save();
+
+    res.json({
+      isBookmarked: false,
+      bookmarks: user.bookmarks.map((id) => id.toString()),
+      message: "Property removed from bookmarks",
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Failed to remove bookmark", error: error.message });
+  }
+};
+
+module.exports = {
+  updateUserProfile,
+  uploadUserAvatar,
+  getUserBookmarks,
+  getUserBookmarkIds,
+  toggleBookmark,
+  removeBookmark,
+};

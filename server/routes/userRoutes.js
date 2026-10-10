@@ -2,7 +2,14 @@ const express = require("express");
 const router = express.Router();
 const { protect } = require("../middleware/authMiddleware");
 const { upload } = require("../middleware/uploadMiddleware");
-const { updateUserProfile, uploadUserAvatar } = require("../controllers/userController");
+const {
+  updateUserProfile,
+  uploadUserAvatar,
+  getUserBookmarks,
+  getUserBookmarkIds,
+  toggleBookmark,
+  removeBookmark,
+} = require("../controllers/userController");
 
 // User routes
 router.get("/me", protect, (req, res) => {
@@ -11,5 +18,11 @@ router.get("/me", protect, (req, res) => {
 
 router.put("/me", protect, updateUserProfile);
 router.post("/avatar", protect, upload.single("avatar"), uploadUserAvatar);
+
+// Bookmark routes
+router.get("/bookmarks", protect, getUserBookmarks);
+router.get("/bookmarks/ids", protect, getUserBookmarkIds);
+router.post("/bookmarks/:id", protect, toggleBookmark);
+router.delete("/bookmarks/:id", protect, removeBookmark);
 
 module.exports = router;
