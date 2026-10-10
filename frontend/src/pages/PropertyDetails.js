@@ -128,16 +128,20 @@ function PropertyDetails() {
         </div>
 
         <div className="property-info-panel">
-          <h3>{t('Description')}</h3>
-          <p>{property.description}</p>
-          <h3>{t('Map Preview')}</h3>
-          {property.coordinates ? (
-            <MapPicker value={property.coordinates} readOnly height={320} />
-          ) : (
-            <p className="property-details-muted">
-              {t('No coordinates available for this listing.')}
-            </p>
-          )}
+          <div className="property-description-block">
+            <h3>{t('Description')}</h3>
+            <p className="property-description-text">{property.description}</p>
+          </div>
+          <div className="property-map-block">
+            <h3>{t('Map Preview')}</h3>
+            {property.coordinates ? (
+              <MapPicker value={property.coordinates} readOnly height={200} />
+            ) : (
+              <p className="property-details-muted">
+                {t('No coordinates available for this listing.')}
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </section>
