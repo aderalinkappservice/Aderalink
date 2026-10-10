@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { LuEye, LuEyeOff } from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
 import './Auth.css';
@@ -7,6 +8,7 @@ import './Auth.css';
 function Login({ loginUser }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const location = useLocation();
@@ -56,12 +58,23 @@ function Login({ loginUser }) {
         />
 
         <label>{t('Password')}</label>
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
+        <div className="password-input-wrapper">
+          <input
+            type={showPassword ? 'text' : 'password'}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <button
+            type="button"
+            className="password-toggle-btn"
+            onClick={() => setShowPassword((prev) => !prev)}
+            aria-label={showPassword ? t('Hide password') : t('Show password')}
+            title={showPassword ? t('Hide password') : t('Show password')}
+          >
+            {showPassword ? <LuEyeOff size={18} /> : <LuEye size={18} />}
+          </button>
+        </div>
 
         <button type="submit" disabled={isSubmitting}>
           {isSubmitting ? t('Signing in...') : t('Sign In')}

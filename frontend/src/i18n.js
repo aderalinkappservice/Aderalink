@@ -156,6 +156,8 @@ const amharic = {
   'Open search filters': 'የፍለጋ ማጣሪያዎችን ክፈት',
   'Sign In Required': 'መግባት ያስፈልጋል',
   'You must sign in to view details': 'የንብረቱን ዝርዝር መረጃ ለማየት እባክዎ መጀመሪያ ይግቡ',
+  'Show password': 'የይለፍ ቃል አሳይ',
+  'Hide password': 'የይለፍ ቃል ደብቅ',
 };
 
 const dictionaries = {

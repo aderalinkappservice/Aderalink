@@ -51,6 +51,7 @@
 }
 
 .auth-form input {
+  width: 100%;
   border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 12px 14px;
@@ -67,7 +68,50 @@
   box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
-.auth-form button {
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-input-wrapper input {
+  padding-right: 44px;
+}
+
+.auth-form .password-toggle-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  box-shadow: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.auth-form .password-toggle-btn:hover {
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  transform: translateY(-50%);
+  box-shadow: none;
+}
+
+.auth-form .password-toggle-btn:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 1px;
+}
+
+.auth-form button[type="submit"] {
   border: none;
   border-radius: 999px;
   padding: 13px 20px;
@@ -82,7 +126,7 @@
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.auth-form button:hover {
+.auth-form button[type="submit"]:hover {
   background: var(--btn-primary-hover);
   transform: translateY(-1px);
   box-shadow: 0 6px 18px rgba(28, 30, 23, 0.18);
