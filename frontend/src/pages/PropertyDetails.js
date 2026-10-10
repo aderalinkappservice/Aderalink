@@ -3,17 +3,26 @@ import { Link, useParams } from 'react-router-dom';
 import { LuBookmark, LuBookmarkCheck } from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
+import { useAuth } from '../context/AuthContext';
 import { useBookmarks } from '../context/BookmarkContext';
 import MapPicker from '../components/MapPicker';
 import './PropertyDetails.css';
 
 function PropertyDetails() {
   const { id } = useParams();
+  const { user } = useAuth();
   const [property, setProperty] = useState(null);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const { t } = useI18n();
   const { isBookmarked, toggleBookmark } = useBookmarks();
+
+  const isOwner = Boolean(
+    user && (
+      (property?.owner?._id && String(property.owner._id) === String(user._id)) ||
+      (property?.owner && String(property.owner) === String(user._id))
+    )
+  );
 
   useEffect(() => {
     let isMounted = true;
@@ -80,16 +89,18 @@ function PropertyDetails() {
           <p className="property-location">{property.location}</p>
         </div>
         <div className="property-header-actions">
-          <button
-            type="button"
-            className={`details-bookmark-btn ${isBookmarked(property._id) ? 'is-bookmarked' : ''}`}
-            onClick={() => toggleBookmark(property._id)}
-            aria-label={isBookmarked(property._id) ? t('Remove bookmark') : t('Bookmark property')}
-            title={isBookmarked(property._id) ? t('Remove bookmark') : t('Bookmark property')}
-          >
-            {isBookmarked(property._id) ? <LuBookmarkCheck size={18} /> : <LuBookmark size={18} />}
-            <span>{isBookmarked(property._id) ? t('Saved') : t('Save')}</span>
-          </button>
+          {!isOwner && (
+            <button
+              type="button"
+              className={`details-bookmark-btn ${isBookmarked(property._id) ? 'is-bookmarked' : ''}`}
+              onClick={() => toggleBookmark(property._id)}
+              aria-label={isBookmarked(property._id) ? t('Remove bookmark') : t('Bookmark property')}
+              title={isBookmarked(property._id) ? t('Remove bookmark') : t('Bookmark property')}
+            >
+              {isBookmarked(property._id) ? <LuBookmarkCheck size={18} /> : <LuBookmark size={18} />}
+              <span>{isBookmarked(property._id) ? t('Saved') : t('Save')}</span>
+            </button>
+          )}
           <div className="price-pill">
             {property.price ? property.price.toLocaleString() : '0'} ETB / month
           </div>

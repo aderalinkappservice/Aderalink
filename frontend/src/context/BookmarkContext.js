@@ -115,7 +115,7 @@ export function BookmarkProvider({ children }) {
       setBookmarkedIds(list.map((item) => String(item._id)));
       return list;
     } catch (err) {
-      setError(err.message);
+      setError(err.message === 'Route not found' ? '' : err.message);
       return [];
     } finally {
       setIsLoadingBookmarks(false);

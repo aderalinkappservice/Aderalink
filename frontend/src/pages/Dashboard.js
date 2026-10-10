@@ -387,7 +387,7 @@ function Dashboard({ token }) {
           <div className="dashboard-properties">
             {properties.map((property) => (
               <div key={property._id} className="property-manage-item">
-                <PropertyCard property={property} />
+                <PropertyCard property={property} showBookmark={false} />
                 <div className="property-manage-actions">
                   <button
                     type="button"
