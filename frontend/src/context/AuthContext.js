@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { API_BASE_URL } from '../api';
 
 const AuthContext = createContext(null);
 
@@ -61,6 +62,29 @@ export function AuthProvider({ children }) {
     window.addEventListener('auth:expired', handleAuthExpired);
     return () => window.removeEventListener('auth:expired', handleAuthExpired);
   }, [logout]);
+
+  // Sync user profile from backend on app load to ensure fresh roles & status
+  useEffect(() => {
+    if (!token) return undefined;
+    let isMounted = true;
+    fetch(`${API_BASE_URL}/users/me`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((fresh) => {
+        if (!fresh || !isMounted) return;
+        setUser((prev) => {
+          const merged = { ...prev, ...fresh };
+          localStorage.setItem('user', JSON.stringify(merged));
+          return merged;
+        });
+      })
+      .catch(() => {});
+
+    return () => {
+      isMounted = false;
+    };
+  }, [token]);
 
   const isAdmin = Boolean(
     user &&
