@@ -50,16 +50,29 @@
   color: var(--accent-secondary);
 }
 
-.footer-links a {
+.footer-links a,
+.footer-contact a {
   color: rgba(247, 245, 238, 0.78);
   text-decoration: none;
   font-size: 0.92rem;
   transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-contact a:hover {
   color: var(--accent-secondary);
   transform: translateX(2px);
+}
+
+.footer-contact a svg {
+  flex-shrink: 0;
+  color: var(--accent-secondary);
+  opacity: 0.85;
 }
 
 .footer-contact p {

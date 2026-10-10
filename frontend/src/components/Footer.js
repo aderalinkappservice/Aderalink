@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom';
+import { LuMail, LuPhone, LuCode } from 'react-icons/lu';
 import { useI18n } from '../i18n';
 import './Footer.css';
 
@@ -21,13 +22,26 @@ function Footer() {
           <h3>{t('Explore')}</h3>
           <NavLink to="/">{t('Home')}</NavLink>
           <a href="/#listings">{t('Listings')}</a>
-          <NavLink to="/contact">{t('Contact')}</NavLink>
         </div>
 
         <div className="footer-contact">
           <h3>{t('Contact')}</h3>
-          <p>aderalink11@gmail.com</p>
-          <p>+251969901111</p>
+          <a href="mailto:aderalink11@gmail.com" className="footer-contact-link">
+            <LuMail size={15} />
+            <span>aderalink11@gmail.com</span>
+          </a>
+          <a href="tel:+251969901111" className="footer-contact-link">
+            <LuPhone size={15} />
+            <span>+251969901111</span>
+          </a>
+          <a
+            href={`mailto:${process.env.REACT_APP_DEV_EMAIL || 'ashenafinatnael9@gmail.com'}`}
+            className="footer-contact-link"
+            title={t('Developer')}
+          >
+            <LuCode size={15} />
+            <span>{process.env.REACT_APP_DEV_EMAIL || 'ashenafinatnael9@gmail.com'}</span>
+          </a>
         </div>
       </div>
 

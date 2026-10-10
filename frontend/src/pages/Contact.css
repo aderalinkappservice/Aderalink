@@ -99,6 +99,17 @@ body.dark .contact-hero {
   word-break: break-word;
 }
 
+.contact-link {
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact-link:hover {
+  color: var(--accent-primary);
+  text-decoration: underline;
+}
+
 .contact-card span {
   color: var(--text-secondary);
   font-size: 0.9rem;

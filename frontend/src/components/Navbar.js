@@ -93,10 +93,6 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                 </>
               )}
 
-              <NavLink to="/contact" className={navLinkClass}>
-                {t('Contact')}
-              </NavLink>
-
               {!user && (
                 <NavLink to="/login" className={navLinkClass}>
                   {t('Login')}
@@ -247,9 +243,6 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                   {t('Login')}
                 </NavLink>
               )}
-              <NavLink to="/contact" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-                {t('Contact')}
-              </NavLink>
             </>
           )}
           <button

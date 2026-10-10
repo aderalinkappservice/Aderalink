@@ -19,17 +19,32 @@ function Contact() {
       <div className="contact-grid">
         <div className="contact-card">
           <h2>{t('Call us')}</h2>
-          <p>+251969901111</p>
+          <p>
+            <a href="tel:+251969901111" className="contact-link">
+              +251969901111
+            </a>
+          </p>
           <span>{t('Mon - Sat, 8:00 AM - 6:00 PM')}</span>
         </div>
         <div className="contact-card">
           <h2>{t('Email')}</h2>
-          <p>aderalink11@gmail.com</p>
+          <p>
+            <a href="mailto:aderalink11@gmail.com" className="contact-link">
+              aderalink11@gmail.com
+            </a>
+          </p>
           <span>{t('We reply within 24 hours')}</span>
         </div>
         <div className="contact-card">
           <h2>{t('Developer')}</h2>
-          <p>{process.env.REACT_APP_DEV_EMAIL || 'aderalink11@gmail.com'}</p>
+          <p>
+            <a
+              href={`mailto:${process.env.REACT_APP_DEV_EMAIL || 'ashenafinatnael9@gmail.com'}`}
+              className="contact-link"
+            >
+              {process.env.REACT_APP_DEV_EMAIL || 'ashenafinatnael9@gmail.com'}
+            </a>
+          </p>
           <span>{t('For technical issues and feedback')}</span>
         </div>
       </div>
