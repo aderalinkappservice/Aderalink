@@ -5,6 +5,7 @@ import { apiFetch, API_BASE_URL } from '../api';
 import { useI18n } from '../i18n';
 import locationOptions, { getLocationLabel } from '../constants/locationOptions';
 import MapLocationModal from '../components/MapLocationModal';
+import Modal from '../components/Modal';
 import './Dashboard.css';
 
 function PropertyEditor({ property, token, onCancel, onSaved }) {
@@ -202,12 +203,13 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
           </select>
         </label>
 
-        <label>
+        <label className="property-full-width">
           {t('Description')}
-          <input
-            type="text"
+          <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
+            rows={3}
+            placeholder={t('Add description...')}
           />
         </label>
 
@@ -248,7 +250,16 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
           />
         </label>
 
-        <label>
+        <label className="property-edit-toggle">
+          <span>{t('Available')}</span>
+          <input
+            type="checkbox"
+            checked={isAvailable}
+            onChange={(e) => setIsAvailable(e.target.checked)}
+          />
+        </label>
+
+        <label className="property-full-width">
           {t('Property Image (optional)')}
           <div
             className={`image-dropzone ${isDragging ? 'is-dragging' : ''}`}
@@ -293,25 +304,16 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
             )}
           </div>
         </label>
-
-        <label className="property-edit-toggle">
-          <span>{t('Available')}</span>
-          <input
-            type="checkbox"
-            checked={isAvailable}
-            onChange={(e) => setIsAvailable(e.target.checked)}
-          />
-        </label>
       </div>
 
       {error && <p className="property-edit-error">{error}</p>}
 
       <div className="property-edit-actions">
-        <button type="submit" className="primary-btn" disabled={isSaving}>
-          {isSaving ? t('Saving...') : t('Save Changes')}
-        </button>
         <button type="button" className="secondary-btn" onClick={onCancel}>
           {t('Cancel')}
+        </button>
+        <button type="submit" className="primary-btn" disabled={isSaving}>
+          {isSaving ? t('Saving...') : t('Save Changes')}
         </button>
       </div>
     </form>
@@ -321,7 +323,7 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
 function Dashboard({ token }) {
   const [properties, setProperties] = useState([]);
   const [error, setError] = useState('');
-  const [editingId, setEditingId] = useState(null);
+  const [editingProperty, setEditingProperty] = useState(null);
   const [deletingId, setDeletingId] = useState(null);
   const { t } = useI18n();
 
@@ -390,15 +392,9 @@ function Dashboard({ token }) {
                   <button
                     type="button"
                     className="secondary-btn"
-                    onClick={() =>
-                      setEditingId((current) =>
-                        current === property._id ? null : property._id
-                      )
-                    }
+                    onClick={() => setEditingProperty(property)}
                   >
-                    {editingId === property._id
-                      ? t('Close Editor')
-                      : t('Edit Listing')}
+                    {t('Edit Listing')}
                   </button>
                   <button
                     type="button"
@@ -409,17 +405,6 @@ function Dashboard({ token }) {
                     {deletingId === property._id ? t('Deleting...') : t('Delete')}
                   </button>
                 </div>
-                {editingId === property._id && (
-                  <PropertyEditor
-                    property={property}
-                    token={token}
-                    onCancel={() => setEditingId(null)}
-                    onSaved={async () => {
-                      await loadMyProperties();
-                      setEditingId(null);
-                    }}
-                  />
-                )}
               </div>
             ))}
           </div>
@@ -427,6 +412,26 @@ function Dashboard({ token }) {
           <p>{t('No listings yet.')}</p>
         )}
       </section>
+
+      {/* Edit Listing Modal Popup */}
+      <Modal
+        open={Boolean(editingProperty)}
+        onClose={() => setEditingProperty(null)}
+        title={t('Edit Listing')}
+      >
+        {editingProperty && (
+          <PropertyEditor
+            key={editingProperty._id}
+            property={editingProperty}
+            token={token}
+            onCancel={() => setEditingProperty(null)}
+            onSaved={async () => {
+              await loadMyProperties();
+              setEditingProperty(null);
+            }}
+          />
+        )}
+      </Modal>
     </section>
   );
 }
