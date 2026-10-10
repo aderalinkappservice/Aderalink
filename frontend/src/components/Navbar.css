@@ -56,7 +56,7 @@
   width: 22px;
   height: 2px;
   background: #F7F5EE;
-  border-radius: 999px;
+  border-radius: 2px;
   transition: transform 0.2s ease;
 }
 
@@ -66,7 +66,7 @@
   left: 16px;
   background: #1C1E17;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
+  border-radius: 6px;
   padding: 12px;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
   display: none;
@@ -89,7 +89,7 @@
 .nav-menu-avatar {
   width: 28px;
   height: 28px;
-  border-radius: 999px;
+  border-radius: 4px;
   object-fit: cover;
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
@@ -109,7 +109,7 @@
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: rgba(255, 255, 255, 0.1);
   color: #F7F5EE;
   text-decoration: none;
@@ -127,7 +127,7 @@
 .nav-profile-avatar {
   width: 24px;
   height: 24px;
-  border-radius: 999px;
+  border-radius: 4px;
   object-fit: cover;
   border: 1px solid rgba(255, 255, 255, 0.4);
 }
@@ -143,7 +143,7 @@
   top: calc(100% + 8px);
   background: #1C1E17;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
+  border-radius: 6px;
   min-width: 170px;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
   display: grid;
@@ -155,7 +155,7 @@
   border: none;
   background: transparent;
   padding: 9px 12px;
-  border-radius: 8px;
+  border-radius: 4px;
   color: #F7F5EE;
   text-decoration: none;
   text-align: left;
@@ -176,7 +176,7 @@
   text-decoration: none;
   position: relative;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: 4px;
   border: none;
   background: transparent;
   cursor: pointer;
@@ -204,11 +204,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: none;
-  border-radius: 999px;
+  border-radius: 4px;
   background: transparent;
   color: #F7F5EE;
   cursor: pointer;
@@ -223,10 +223,10 @@
 
 .language-toggle {
   width: auto;
-  border-radius: 999px;
+  border-radius: 4px;
   gap: 6px;
-  padding: 0 14px;
-  height: 38px;
+  padding: 0 12px;
+  height: 34px;
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.02em;

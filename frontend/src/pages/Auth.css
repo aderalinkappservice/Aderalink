@@ -7,7 +7,7 @@
   margin: 48px auto;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 22px;
+  border-radius: 6px;
   padding: 36px 32px;
   box-shadow: var(--shadow-soft);
   transition: all 0.3s ease;
@@ -53,7 +53,7 @@
 .auth-form input {
   width: 100%;
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 12px 14px;
   background: var(--bg-main);
   color: var(--text-primary);
@@ -91,7 +91,7 @@
   height: 34px;
   padding: 0;
   border: none;
-  border-radius: 8px;
+  border-radius: 4px;
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
@@ -113,8 +113,8 @@
 
 .auth-form button[type="submit"] {
   border: none;
-  border-radius: 999px;
-  padding: 13px 20px;
+  border-radius: 4px;
+  padding: 12px 20px;
   background: var(--btn-primary-bg);
   color: var(--btn-primary-text);
   font-family: var(--font-body);
@@ -144,7 +144,7 @@
   color: var(--badge-unavail-text);
   border: 1px solid rgba(239, 68, 68, 0.2);
   padding: 10px 14px;
-  border-radius: 10px;
+  border-radius: 4px;
   font-size: 0.9rem;
   margin-bottom: 12px;
 }

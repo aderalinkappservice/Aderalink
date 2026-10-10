@@ -1,5 +1,5 @@
 .map-picker {
-  border-radius: 16px;
+  border-radius: 6px;
   overflow: hidden;
   border: 1px solid var(--border-color);
   background: var(--bg-surface-subtle);
@@ -60,7 +60,7 @@
 .map-canvas .leaflet-bar {
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-soft);
-  border-radius: 10px;
+  border-radius: 4px;
   overflow: hidden;
 }
 
@@ -92,7 +92,7 @@
   background: var(--bg-card);
   color: var(--text-secondary);
   font-size: 0.72rem;
-  border-top-left-radius: 6px;
+  border-top-left-radius: 4px;
   padding: 2px 6px;
 }
 
@@ -109,7 +109,7 @@
 .map-search input {
   flex: 1;
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: 4px;
   padding: 10px 12px;
   background: var(--bg-card);
   color: var(--text-primary);
@@ -124,7 +124,7 @@
 
 .map-search button {
   border: none;
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 10px 18px;
   background: var(--btn-primary-bg);
   color: var(--btn-primary-text);
@@ -147,7 +147,7 @@
 .map-search-results button {
   text-align: left;
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: 4px;
   padding: 10px 12px;
   background: var(--bg-card);
   color: var(--text-primary);

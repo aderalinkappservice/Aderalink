@@ -26,7 +26,7 @@
   padding: 26px;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 20px;
+  border-radius: 6px;
   box-shadow: var(--shadow-soft);
 }
 
@@ -40,7 +40,7 @@
 
 .settings-form input {
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 12px 14px;
   background: var(--bg-main);
   color: var(--text-primary);
@@ -60,7 +60,7 @@
   align-items: center;
   gap: 8px;
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 0 14px;
   background: var(--bg-main);
   color: var(--text-primary);
@@ -95,7 +95,7 @@
 .avatar-preview {
   width: 84px;
   height: 84px;
-  border-radius: 16px;
+  border-radius: 6px;
   border: 1px dashed var(--border-color);
   display: grid;
   place-items: center;

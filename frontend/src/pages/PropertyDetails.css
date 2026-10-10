@@ -17,7 +17,7 @@
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: 4px;
   background: var(--bg-surface-subtle);
   color: var(--text-primary);
   border: 1px solid var(--border-color);
@@ -71,7 +71,7 @@ body.dark .back-link:hover {
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  border-radius: 999px;
+  border-radius: 4px;
   border: 1px solid var(--border-color);
   background: var(--bg-card);
   color: var(--text-primary);
@@ -104,8 +104,8 @@ body.dark .back-link:hover {
 .price-pill {
   background: var(--accent-primary);
   color: #FFFFFF;
-  padding: 8px 18px;
-  border-radius: 999px;
+  padding: 8px 16px;
+  border-radius: 4px;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.05rem;
@@ -128,7 +128,7 @@ body.dark .price-pill {
 .property-image-panel {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 18px;
+  border-radius: 6px;
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -139,7 +139,7 @@ body.dark .price-pill {
 .property-image-panel img {
   width: 100%;
   height: 200px;
-  border-radius: 12px;
+  border-radius: 4px;
   object-fit: cover;
 }
 
@@ -147,7 +147,7 @@ body.dark .price-pill {
   height: 200px;
   display: grid;
   place-items: center;
-  border-radius: 12px;
+  border-radius: 4px;
   border: 1px dashed var(--border-color);
   color: var(--text-secondary);
   background: var(--bg-surface-subtle);
@@ -166,8 +166,8 @@ body.dark .price-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 12px;
-  border-radius: 999px;
+  padding: 4px 10px;
+  border-radius: 4px;
   font-family: var(--font-body);
   font-size: 0.78rem;
   font-weight: 700;
@@ -192,7 +192,7 @@ body.dark .price-pill {
   padding: 12px 14px;
   background: var(--bg-surface-subtle);
   border: 1px solid var(--border-color);
-  border-radius: 14px;
+  border-radius: 6px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -238,7 +238,7 @@ body.dark .host-avatar {
   color: var(--accent-primary);
   background: rgba(75, 83, 65, 0.1);
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: 4px;
   display: inline-block;
 }
 
@@ -261,7 +261,7 @@ body.dark .host-badge {
   font-size: 0.88rem;
   font-weight: 600;
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: 4px;
   display: block;
   transition: all 0.2s ease;
 }
@@ -292,7 +292,7 @@ body.dark .host-badge {
 .property-info-panel {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 18px;
+  border-radius: 6px;
   padding: 16px;
   display: flex;
   flex-direction: column;

@@ -6,7 +6,7 @@
   margin-top: 24px;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 14px;
+  border-radius: 6px;
   padding: 22px;
   box-shadow: var(--shadow-soft);
 }
@@ -41,7 +41,7 @@
 .property-form input,
 .property-form select {
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 12px 14px;
   background: var(--bg-main);
   color: var(--text-primary);
@@ -72,7 +72,7 @@
   align-items: center;
   gap: 8px;
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 4px;
   padding: 0 14px;
   background: var(--bg-main);
   color: var(--text-primary);
@@ -99,7 +99,7 @@
 
 .image-dropzone {
   border: 2px dashed var(--border-color);
-  border-radius: 14px;
+  border-radius: 6px;
   padding: 20px;
   background: var(--bg-main);
   transition: border 0.2s ease, background 0.2s ease;
@@ -134,7 +134,7 @@
 .image-preview img {
   max-width: 100%;
   max-height: 220px;
-  border-radius: 12px;
+  border-radius: 4px;
   object-fit: cover;
 }
 
@@ -150,7 +150,7 @@
 .image-meta button {
   border: 1px solid var(--border-color);
   background: transparent;
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 6px 14px;
   cursor: pointer;
   color: var(--text-primary);
@@ -169,7 +169,7 @@
 
 .property-form button {
   border: none;
-  border-radius: 999px;
+  border-radius: 4px;
   padding: 12px 20px;
   background: var(--btn-primary-bg);
   color: var(--btn-primary-text);
