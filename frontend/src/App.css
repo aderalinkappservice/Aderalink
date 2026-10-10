@@ -1,67 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
 :root {
-  /* LIGHT THEME */
-  --bg-main: #FCFAF7;
-  --bg-card: #FFFFFF;
-  --bg-navbar: #1A1A1A;
+  /* ============================================================
+     TYPOGRAPHY TOKENS (Inspired by editorial luxury aesthetic)
+  ============================================================ */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  --text-primary: #1A1A1A;
-  --text-secondary: #737373;
-  --text-inverse: #FFFFFF;
+  /* ============================================================
+     LIGHT THEME (Warm Natural Linen, Earthy Olive & Botanical Espresso)
+  ============================================================ */
+  --bg-main: #F8F6F0;              /* Warm organic linen / oatmeal canvas */
+  --bg-card: #FFFFFF;              /* Crisp elevated ivory card */
+  --bg-surface-subtle: #F0ECE1;     /* Soft stone/oat sub-surface */
+  --bg-surface-accent: #E5DFD2;     /* Subtle warm oat accent */
+  --bg-navbar: #1C1E17;            /* Deep botanical espresso night */
+  --bg-footer: #1C1E17;
 
-  --border-color: #E5E5E5;
+  /* High-Contrast Typography */
+  --text-primary: #1C1E17;         /* Deep olive espresso (>15:1 AAA contrast on #F8F6F0) */
+  --text-secondary: #585C4F;       /* Warm earthy taupe (>6.1:1 AAA large, AA normal) */
+  --text-muted: #787D6E;           /* Subtle slate stone */
+  --text-inverse: #F8F6F0;         /* Warm cream text on dark containers */
 
-  --accent-primary: #C5A059; /* Muted Gold */
-  --accent-secondary: #2C3E50;
+  /* Structural Borders */
+  --border-color: #DDD7CB;         /* Crisp stone border */
+  --border-subtle: #ECE7DD;
 
-  --link-hover-bg: rgba(197, 160, 89, 0.1);
-  --link-active-color: #C5A059;
-  --link-active-bg: rgba(197, 160, 89, 0.2);
+  /* Signature Accents */
+  --accent-primary: #4B5341;       /* Signature Earthy Olive Green */
+  --accent-primary-hover: #394030;
+  --accent-secondary: #C2B199;     /* Warm Champagne / Oat Gold */
+  --accent-olive-light: #656E57;
 
-  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.09);
-  --btn-primary-text: #1A1A1A;
+  /* High-Contrast Button System */
+  --btn-primary-bg: #1C1E17;       /* Deep espresso pill button */
+  --btn-primary-text: #F8F6F0;     /* Cream text (>15:1 AAA contrast) */
+  --btn-primary-hover: #32382B;
+
+  --btn-accent-bg: #4B5341;        /* Earthy olive pill button */
+  --btn-accent-text: #FFFFFF;      /* Pure white text (>8.1:1 AAA contrast) */
+  --btn-accent-hover: #394030;
+
+  --link-hover-bg: rgba(75, 83, 65, 0.08);
+  --link-active-color: #C2B199;
+  --link-active-bg: rgba(194, 177, 153, 0.18);
+
+  /* Status Badges */
+  --badge-avail-bg: #E8F0E4;
+  --badge-avail-text: #254620;
+  --badge-unavail-bg: #FCEBE8;
+  --badge-unavail-text: #8A291C;
+
+  /* Ambient Effects */
+  --focus-ring: rgba(75, 83, 65, 0.25);
+  --shadow-soft: 0 10px 30px rgba(28, 30, 23, 0.06);
+  --shadow-hover: 0 16px 36px rgba(28, 30, 23, 0.12);
 }
 
 body.dark {
-  /* DARK MODE */
-  --bg-main: #121212;       
-  --bg-card: #1E1E1E;       
-  --bg-navbar: #000000;     
+  /* ============================================================
+     DARK THEME (Nocturne Espresso & Sage Night)
+  ============================================================ */
+  --bg-main: #141611;              /* Deep nocturnal espresso */
+  --bg-card: #1E211A;              /* Elevated olive-slate charcoal */
+  --bg-surface-subtle: #262920;    /* Dark stone sub-surface */
+  --bg-surface-accent: #30352A;    /* Slate accent */
+  --bg-navbar: #0F110D;            /* Obsidian charcoal */
+  --bg-footer: #0F110D;
 
-  --text-primary: #F5F5F5;   
-  --text-secondary: #A0A0A0; 
-  --text-inverse: #FFFFFF;   
+  /* High-Contrast Typography */
+  --text-primary: #F7F5EE;         /* Cream alabaster white (>16.5:1 AAA contrast) */
+  --text-secondary: #B3B7A8;       /* Soft sage taupe (>7.4:1 AAA contrast) */
+  --text-muted: #808577;           /* Muted slate text */
+  --text-inverse: #141611;         /* Deep dark text for light overlays */
 
-  --border-color: #333333;   
+  /* Structural Borders */
+  --border-color: #32362A;         /* Slate stone border */
+  --border-subtle: #272A21;
 
-  --accent-primary: #D4AF37; 
-  --accent-secondary: #5D6D7E;
+  /* Signature Accents */
+  --accent-primary: #9EB28F;       /* Luminous soft sage olive */
+  --accent-primary-hover: #B2C5A4;
+  --accent-secondary: #C8BA9F;     /* Champagne Oat Gold */
+  --accent-olive-light: #B4CCA6;
 
-  --link-hover-bg: rgba(212, 175, 55, 0.15);
-  --link-active-color: #D4AF37;
-  --link-active-bg: rgba(212, 175, 55, 0.25);
+  /* High-Contrast Button System */
+  --btn-primary-bg: #9EB28F;       /* Luminous sage button */
+  --btn-primary-text: #12140F;     /* Deep espresso text (>8.5:1 AAA contrast) */
+  --btn-primary-hover: #B2C5A4;
 
-  --shadow-soft: 0 14px 44px rgba(0, 0, 0, 0.72);
-  --btn-primary-text: #121212;
+  --btn-accent-bg: #C8BA9F;        /* Champagne gold button */
+  --btn-accent-text: #12140F;      /* Deep espresso text (>9.5:1 AAA contrast) */
+  --btn-accent-hover: #D7CBB3;
+
+  --link-hover-bg: rgba(158, 178, 143, 0.14);
+  --link-active-color: #C8BA9F;
+  --link-active-bg: rgba(200, 186, 159, 0.22);
+
+  /* Status Badges */
+  --badge-avail-bg: rgba(158, 178, 143, 0.18);
+  --badge-avail-text: #B4CCA6;
+  --badge-unavail-bg: rgba(239, 68, 68, 0.18);
+  --badge-unavail-text: #F87171;
+
+  /* Ambient Effects */
+  --focus-ring: rgba(158, 178, 143, 0.32);
+  --shadow-soft: 0 14px 44px rgba(0, 0, 0, 0.55);
+  --shadow-hover: 0 20px 48px rgba(0, 0, 0, 0.72);
 }
 
-
-
 /* ===============================
-   GLOBAL STYLES
+   GLOBAL STYLES & TYPOGRAPHY
 ================================= */
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
   background: radial-gradient(
-      1200px 600px at 10% -10%,
-      rgba(197, 160, 89, 0.18),
-      transparent 60%
+      1200px 600px at 15% -8%,
+      rgba(75, 83, 65, 0.08),
+      transparent 65%
     ),
-    linear-gradient(180deg, var(--bg-main), rgba(0, 0, 0, 0) 60%),
     var(--bg-main);
   color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.dark {
+  background: radial-gradient(
+      1200px 600px at 15% -8%,
+      rgba(158, 178, 143, 0.08),
+      transparent 65%
+    ),
+    var(--bg-main);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
 }
 
 .app-shell {
@@ -74,49 +156,67 @@ body {
   flex: 1;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 24px 20px 48px;
+  padding: 28px 24px 56px;
   width: 100%;
 }
 
-
 @media (max-width: 720px) {
   .app-content {
-    padding: 20px 14px 36px;
+    padding: 20px 16px 40px;
   }
 }
 
 /* ===============================
-   SHARED BUTTONS
+   SHARED BUTTONS (Pill Aesthetic)
 ================================= */
 
 .primary-btn,
 .secondary-btn {
-  padding: 11px 18px;
-  border-radius: 10px;
+  font-family: var(--font-body);
+  padding: 12px 24px;
+  border-radius: 999px;
   border: 1px solid transparent;
   font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
 }
 
 .primary-btn {
-  background: var(--accent-primary);
+  background: var(--btn-primary-bg);
   color: var(--btn-primary-text);
+  box-shadow: 0 4px 14px rgba(28, 30, 23, 0.12);
+}
+
+.primary-btn:hover:not(:disabled) {
+  background: var(--btn-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(28, 30, 23, 0.18);
 }
 
 .secondary-btn {
   background: transparent;
-  color: var(--accent-primary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.secondary-btn:hover:not(:disabled) {
   border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--link-hover-bg);
+  transform: translateY(-2px);
 }
 
-.primary-btn:disabled {
-  opacity: 0.7;
+.primary-btn:disabled,
+.secondary-btn:disabled {
+  opacity: 0.55;
   cursor: not-allowed;
-}
-
-.primary-btn:hover:not(:disabled),
-.secondary-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-soft);
+  transform: none !important;
+  box-shadow: none !important;
 }

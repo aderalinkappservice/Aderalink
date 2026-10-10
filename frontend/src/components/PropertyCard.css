@@ -1,53 +1,57 @@
 /* ===============================
-   PROPERTY CARD
+   PROPERTY CARD (Organic Luxury Card)
 ================================= */
 
 .property-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 14px;
-  padding: 18px;
+  border-radius: 20px;
+  padding: 16px;
   box-shadow: var(--shadow-soft);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .property-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent-secondary);
 }
 
 .property-image {
   position: relative;
   width: 100%;
   height: 200px;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
-  background: var(--bg-main);
-  border: 1px solid var(--border-color);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
 }
 
 .property-badge {
   position: absolute;
   top: 10px;
   left: 10px;
-  font-size: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 4px 10px;
+  letter-spacing: 0.06em;
+  padding: 4px 12px;
   border-radius: 999px;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .property-badge.available {
-  background: rgba(16, 185, 129, 0.9);
-  color: #ffffff;
+  background: var(--badge-avail-bg);
+  color: var(--badge-avail-text);
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .property-badge.unavailable {
-  background: rgba(239, 68, 68, 0.9);
-  color: #ffffff;
+  background: var(--badge-unavail-bg);
+  color: var(--badge-unavail-text);
+  border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .property-image img {
@@ -63,13 +67,15 @@
 }
 
 .property-content {
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .property-title {
   margin: 0 0 6px;
-  font-size: 1.1rem;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
@@ -77,8 +83,9 @@
 }
 
 .property-location {
-  margin: 0 0 12px;
-  font-size: 0.9rem;
+  margin: 0 0 14px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
   color: var(--text-secondary);
 }
 
@@ -87,18 +94,21 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-top: 10px;
+  padding-top: 12px;
   border-top: 1px solid var(--border-color);
 }
 
 .property-price {
   margin: 0;
+  font-family: var(--font-display);
   color: var(--text-primary);
-  font-size: 1.05rem;
+  font-size: 1.25rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .property-price span {
+  font-family: var(--font-body);
   font-size: 0.8rem;
   color: var(--text-secondary);
   font-weight: 500;
@@ -107,22 +117,29 @@
 .view-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 14px;
+  gap: 6px;
+  padding: 8px 16px;
   border-radius: 999px;
-  background: var(--link-hover-bg);
-  color: var(--accent-primary);
-  border: 1px solid rgba(197, 160, 89, 0.3);
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
   text-decoration: none;
+  font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 600;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  transition: all 0.2s ease;
 }
 
 .view-btn:hover {
   background: var(--accent-primary);
-  color: var(--btn-primary-text, #1A1A1A);
+  color: #FFFFFF;
+  border-color: var(--accent-primary);
   transform: translateX(2px);
+}
+
+body.dark .view-btn:hover {
+  background: var(--accent-primary);
+  color: #12140F;
 }
 
 @media (max-width: 600px) {

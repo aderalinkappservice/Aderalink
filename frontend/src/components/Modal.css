@@ -1,19 +1,20 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(20, 22, 17, 0.65);
   display: grid;
   place-items: center;
   padding: 20px;
   z-index: 1001;
+  backdrop-filter: blur(4px);
 }
 
 .modal-card {
   width: min(880px, 100%);
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 18px;
-  box-shadow: var(--shadow-soft);
+  border-radius: 20px;
+  box-shadow: var(--shadow-hover);
   display: grid;
   gap: 12px;
   max-height: 90vh;
@@ -22,18 +23,22 @@
 
 .modal-card.is-compact {
   width: min(420px, 100%);
-  border-radius: 14px;
+  border-radius: 18px;
 }
 
 .modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 18px 0;
+  padding: 18px 20px 0;
 }
 
 .modal-header h4 {
   margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
 }
 
 .modal-close {

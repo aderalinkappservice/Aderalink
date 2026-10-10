@@ -15,6 +15,14 @@
   gap: 16px;
   flex-wrap: wrap;
 }
+.dashboard-header h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--text-primary);
+}
+
 .primary-btn {
   text-decoration: none;
 }
@@ -28,34 +36,40 @@
 .dashboard-stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .dashboard-stats article {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 14px;
-  padding: 18px;
+  border-radius: 18px;
+  padding: 22px 18px;
   box-shadow: var(--shadow-soft);
   text-align: center;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .dashboard-stats article:hover {
   transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
 }
 
 .dashboard-stats h4 {
   margin: 0 0 8px;
-  font-size: 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   color: var(--text-secondary);
 }
 
 .dashboard-stats p {
   margin: 0;
-  font-size: 1.3rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
   font-weight: 700;
-  color: var(--accent-primary);
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
 }
 
 .dashboard-properties {
@@ -145,18 +159,21 @@
 }
 
 .phone-input:focus-within {
-  outline: 2px solid rgba(0, 102, 102, 0.2);
+  outline: none;
   border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .property-edit-grid input:focus {
-  outline: 2px solid rgba(0, 102, 102, 0.2);
+  outline: none;
   border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .property-edit-grid select:focus {
-  outline: 2px solid rgba(0, 102, 102, 0.2);
+  outline: none;
   border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .property-edit-grid select option {
