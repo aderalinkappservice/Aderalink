@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { LuBookmark, LuBookmarkCheck } from 'react-icons/lu';
 import { useI18n } from '../i18n';
-import { useAuth } from '../context/AuthContext';
 import { useBookmarks } from '../context/BookmarkContext';
 import normalizeImageUrl from '../utils/normalizeImageUrl';
 import './PropertyCard.css';
@@ -16,7 +15,6 @@ function PropertyCard({
   showBookmark = true,
 }) {
   const { t } = useI18n();
-  const { user } = useAuth();
   const { isBookmarked, toggleBookmark } = useBookmarks();
   if (!property) return null;
 
@@ -24,16 +22,7 @@ function PropertyCard({
     property.images?.[0] || property.image || property.imageUrl || '';
   const imageUrl = normalizeImageUrl(rawImage) || PLACEHOLDER_IMAGE;
   const bookmarked = isBookmarked(property._id);
-
-  // Do not show bookmark button on properties owned by the current user
-  const isOwner = Boolean(
-    user && (
-      (property?.owner?._id && String(property.owner._id) === String(user._id)) ||
-      (property?.owner && String(property.owner) === String(user._id))
-    )
-  );
-  const canBookmark = showBookmark && !isOwner;
-  const isMarked = canBookmark && bookmarked;
+  const canBookmark = showBookmark !== false;
 
   const handleViewDetails = (e) => {
     if (onViewDetails) {
@@ -52,7 +41,7 @@ function PropertyCard({
   };
 
   return (
-    <article className={`property-card ${isMarked ? 'is-bookmarked' : ''}`}>
+    <article className="property-card">
       <div className="property-image">
         <img
           src={imageUrl}
@@ -62,29 +51,22 @@ function PropertyCard({
             e.currentTarget.src = PLACEHOLDER_IMAGE;
           }}
         />
-        <div className="property-badges">
-          <span
-            className={`property-badge ${
-              property.isAvailable !== false ? 'available' : 'unavailable'
-            }`}
-          >
-            {property.isAvailable !== false ? t('Available') : t('Unavailable')}
-          </span>
-          {isMarked && (
-            <span className="property-badge bookmarked-tag">
-              ★ {t('Saved')}
-            </span>
-          )}
-        </div>
+        <span
+          className={`property-badge ${
+            property.isAvailable !== false ? 'available' : 'unavailable'
+          }`}
+        >
+          {property.isAvailable !== false ? t('Available') : t('Unavailable')}
+        </span>
         {canBookmark && (
           <button
             type="button"
-            className={`property-bookmark-btn ${isMarked ? 'is-bookmarked' : ''}`}
+            className={`property-bookmark-btn ${bookmarked ? 'is-bookmarked' : ''}`}
             onClick={handleBookmarkClick}
-            aria-label={isMarked ? t('Remove bookmark') : t('Bookmark property')}
-            title={isMarked ? t('Remove bookmark') : t('Bookmark property')}
+            aria-label={bookmarked ? t('Remove bookmark') : t('Bookmark property')}
+            title={bookmarked ? t('Remove bookmark') : t('Bookmark property')}
           >
-            {isMarked ? <LuBookmarkCheck size={18} /> : <LuBookmark size={18} />}
+            {bookmarked ? <LuBookmarkCheck size={18} /> : <LuBookmark size={18} />}
           </button>
         )}
       </div>

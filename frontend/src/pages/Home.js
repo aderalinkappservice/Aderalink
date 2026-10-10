@@ -1,16 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LuSearch, LuSlidersHorizontal } from 'react-icons/lu';
+import { LuSearch, LuSlidersHorizontal, LuBookmark, LuBookmarkCheck } from 'react-icons/lu';
 import PropertyCard from '../components/PropertyCard';
 import Modal from '../components/Modal';
 import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
+import { useBookmarks } from '../context/BookmarkContext';
 import { useI18n } from '../i18n';
 import locationOptions, { getLocationLabel } from '../constants/locationOptions';
 import './Home.css';
 
 function Home() {
   const { isAuthenticated } = useAuth();
+  const { isBookmarked, toggleBookmark } = useBookmarks();
   const navigate = useNavigate();
   const [properties, setProperties] = useState([]);
   const [featuredProperty, setFeaturedProperty] = useState(null);
@@ -268,7 +270,27 @@ function Home() {
         </div>
         <div className="hero-media">
           <div className="hero-card">
-            <h3>{t('Featured Today')}</h3>
+            <div className="hero-card-header">
+              <h3>{t('Featured Today')}</h3>
+              {featuredProperty && (
+                <button
+                  type="button"
+                  className={`property-bookmark-btn hero-bookmark-btn ${isBookmarked(featuredProperty._id) ? 'is-bookmarked' : ''}`}
+                  onClick={async (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const result = await toggleBookmark(featuredProperty._id);
+                    if (result?.requireAuth) {
+                      handleRequireLogin(featuredProperty._id);
+                    }
+                  }}
+                  aria-label={isBookmarked(featuredProperty._id) ? t('Remove bookmark') : t('Bookmark property')}
+                  title={isBookmarked(featuredProperty._id) ? t('Remove bookmark') : t('Bookmark property')}
+                >
+                  {isBookmarked(featuredProperty._id) ? <LuBookmarkCheck size={18} /> : <LuBookmark size={18} />}
+                </button>
+              )}
+            </div>
             {featuredProperty ? (
               <>
                 <p>
