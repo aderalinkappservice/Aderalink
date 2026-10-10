@@ -1,8 +1,9 @@
 const express = require("express");
 const router = express.Router();
-const { protect } = require("../middleware/authMiddleware");
-const { adminOnly } = require("../middleware/adminMiddleware");
+const { protectAdmin } = require("../middleware/adminMiddleware");
 const {
+  adminLogin,
+  getAdminProfile,
   getDashboardMetrics,
   getAllUsers,
   updateUserStatus,
@@ -15,10 +16,14 @@ const {
   changeAdminPassword,
 } = require("../controllers/adminController");
 
-// All admin routes require authentication and admin role
-router.use(protect, adminOnly);
+// Public admin authentication endpoint
+router.post("/login", adminLogin);
 
-// Admin account password change
+// All subsequent admin routes require valid administrator token
+router.use(protectAdmin);
+
+// Admin profile & password change
+router.get("/me", getAdminProfile);
 router.put("/change-password", changeAdminPassword);
 
 // Metrics
@@ -39,4 +44,3 @@ router.get("/reports", getAllReports);
 router.patch("/reports/:id", updateReportStatus);
 
 module.exports = router;
-

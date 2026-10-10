@@ -61,11 +61,15 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
               <NavLink to="/admin-portal" className={navLinkClass}>
                 {t('Dashboard')}
               </NavLink>
-              {user && (
+              {localStorage.getItem('adminToken') && (
                 <button
                   type="button"
                   className="nav-link"
-                  onClick={logoutUser}
+                  onClick={() => {
+                    localStorage.removeItem('adminToken');
+                    localStorage.removeItem('adminUser');
+                    window.location.href = '/admin-portal/login';
+                  }}
                   style={{ background: 'none', border: 'none', cursor: 'pointer' }}
                 >
                   {t('Logout')}
@@ -197,11 +201,13 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
               >
                 {t('Dashboard')}
               </NavLink>
-              {user && (
+              {localStorage.getItem('adminToken') && (
                 <button
                   onClick={() => {
                     setIsMenuOpen(false);
-                    logoutUser();
+                    localStorage.removeItem('adminToken');
+                    localStorage.removeItem('adminUser');
+                    window.location.href = '/admin-portal/login';
                   }}
                   className="nav-link"
                 >

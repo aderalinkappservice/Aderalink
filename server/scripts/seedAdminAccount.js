@@ -1,6 +1,7 @@
 require("dotenv").config({ path: require("path").resolve(__dirname, "../.env") });
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
+const Admin = require("../models/Admin");
 const User = require("../models/User");
 
 async function seedAdmin() {
@@ -11,31 +12,44 @@ async function seedAdmin() {
     const email = "admin@home.et";
     const defaultPassword = "adminpassword123";
 
-    let admin = await User.findOne({ email });
+    // 1. Remove admin@home.et from User collection if it exists
+    await User.deleteMany({ email: email.toLowerCase().trim() });
+    console.log("Cleaned up any admin entries from User collection.");
+
+    // 2. Ensure Biruk has only regular user roles
+    const biruk = await User.findOne({ email: "biruk@home" });
+    if (biruk) {
+      biruk.role = ["tenant"];
+      await biruk.save();
+      console.log("Reset Biruk's user role to ['tenant'].");
+    }
+
+    // 3. Seed into Admin collection
+    let admin = await Admin.findOne({ email });
 
     if (!admin) {
       const salt = await bcrypt.genSalt(10);
       const hashedPassword = await bcrypt.hash(defaultPassword, salt);
 
-      admin = await User.create({
-        name: "System Admin",
+      admin = await Admin.create({
+        name: "System Administrator",
         email,
         password: hashedPassword,
-        role: ["admin"],
         isActive: true,
       });
 
-      console.log("Created dedicated admin account:");
+      console.log("Created administrator in dedicated Admin collection:");
       console.log(`Email: ${email}`);
-      console.log(`Mock Password: ${defaultPassword}`);
+      console.log(`Password: ${defaultPassword}`);
     } else {
-      if (!admin.role.includes("admin")) {
-        admin.role.push("admin");
-      }
-      admin.isActive = true;
-      await admin.save();
-      console.log(`Admin account already exists: ${email}`);
+      console.log(`Admin account already exists in Admin collection: ${email}`);
     }
+
+    // Display counts
+    const adminCount = await Admin.countDocuments();
+    const userCount = await User.countDocuments();
+    console.log(`Total in Admin collection: ${adminCount}`);
+    console.log(`Total in User collection: ${userCount}`);
 
     process.exit(0);
   } catch (err) {
@@ -45,4 +59,3 @@ async function seedAdmin() {
 }
 
 seedAdmin();
-

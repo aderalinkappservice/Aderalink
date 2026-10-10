@@ -1,6 +1,9 @@
 const User = require("../models/User");
 const Property = require("../models/Property");
 const Report = require("../models/Report");
+const Admin = require("../models/Admin");
+const bcrypt = require("bcryptjs");
+const jwt = require("jsonwebtoken");
 
 // @desc    Get top-level dashboard metrics
 // @route   GET /api/admin/metrics
@@ -175,18 +178,10 @@ const updateUserRole = async (req, res) => {
     }
 
     // Validate role values
-    const validRoles = ["tenant", "landlord", "admin"];
+    const validRoles = ["tenant", "landlord"];
     const sanitizedRole = role.filter((r) => validRoles.includes(r));
     if (sanitizedRole.length === 0) {
-      return res.status(400).json({ message: "At least one valid role is required" });
-    }
-
-    // Guard: Do not allow the last admin or oneself to remove their own admin role
-    if (
-      String(req.user._id) === String(id) &&
-      !sanitizedRole.includes("admin")
-    ) {
-      return res.status(400).json({ message: "You cannot revoke your own admin role" });
+      return res.status(400).json({ message: "At least one valid user role (tenant, landlord) is required" });
     }
 
     const user = await User.findById(id);
@@ -352,6 +347,71 @@ const updateReportStatus = async (req, res) => {
 
 // @desc    Change admin password
 // @route   PUT /api/admin/change-password
+// @desc    Admin login (authenticates strictly against Admin collection)
+// @route   POST /api/admin/login
+// @access  Public
+const adminLogin = async (req, res) => {
+  try {
+    const { email, password } = req.body || {};
+
+    if (!email || !password) {
+      return res.status(400).json({ message: "Please provide admin email and password" });
+    }
+
+    const normalizedEmail = String(email).toLowerCase().trim();
+
+    // Query exclusively from the Admin collection!
+    const admin = await Admin.findOne({ email: normalizedEmail });
+
+    if (!admin) {
+      return res.status(401).json({ message: "Invalid administrator credentials" });
+    }
+
+    if (admin.isActive === false) {
+      return res.status(403).json({ message: "Administrator account has been deactivated" });
+    }
+
+    const isMatch = await bcrypt.compare(password, admin.password);
+    if (!isMatch) {
+      return res.status(401).json({ message: "Invalid administrator credentials" });
+    }
+
+    admin.lastLogin = new Date();
+    await admin.save();
+
+    const token = jwt.sign(
+      { id: admin._id, type: "admin" },
+      process.env.JWT_SECRET,
+      { expiresIn: "7d" }
+    );
+
+    res.json({
+      _id: admin._id,
+      name: admin.name,
+      email: admin.email,
+      role: "admin",
+      token,
+    });
+  } catch (error) {
+    console.error("Error in adminLogin:", error);
+    res.status(500).json({ message: "Admin authentication failed", error: error.message });
+  }
+};
+
+// @desc    Get logged in admin profile
+// @route   GET /api/admin/me
+// @access  Private/Admin
+const getAdminProfile = async (req, res) => {
+  res.json({
+    _id: req.admin._id,
+    name: req.admin.name,
+    email: req.admin.email,
+    role: "admin",
+  });
+};
+
+// @desc    Change admin password in Admin collection
+// @route   PUT /api/admin/change-password
 // @access  Private/Admin
 const changeAdminPassword = async (req, res) => {
   try {
@@ -369,20 +429,19 @@ const changeAdminPassword = async (req, res) => {
       });
     }
 
-    const adminUser = await User.findById(req.user._id);
-    if (!adminUser) {
-      return res.status(404).json({ message: "Admin user not found" });
+    const admin = await Admin.findById(req.admin._id);
+    if (!admin) {
+      return res.status(404).json({ message: "Administrator account not found" });
     }
 
-    const bcrypt = require("bcryptjs");
-    const isMatch = await bcrypt.compare(currentPassword, adminUser.password);
+    const isMatch = await bcrypt.compare(currentPassword, admin.password);
     if (!isMatch) {
       return res.status(400).json({ message: "Current password is incorrect" });
     }
 
     const salt = await bcrypt.genSalt(10);
-    adminUser.password = await bcrypt.hash(newPassword, salt);
-    await adminUser.save();
+    admin.password = await bcrypt.hash(newPassword, salt);
+    await admin.save();
 
     res.json({ message: "Admin password successfully updated" });
   } catch (error) {
@@ -392,6 +451,8 @@ const changeAdminPassword = async (req, res) => {
 };
 
 module.exports = {
+  adminLogin,
+  getAdminProfile,
   getDashboardMetrics,
   getAllUsers,
   updateUserStatus,

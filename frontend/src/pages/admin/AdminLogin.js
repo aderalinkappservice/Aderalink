@@ -2,12 +2,10 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { LuShieldCheck, LuLock, LuMail, LuEye, LuEyeOff, LuArrowRight } from 'react-icons/lu';
 import { API_BASE_URL } from '../../api';
-import { useAuth } from '../../context/AuthContext';
 import { useI18n } from '../../i18n';
 import './AdminLogin.css';
 
 export default function AdminLogin() {
-  const { login } = useAuth();
   const { t } = useI18n();
   const navigate = useNavigate();
 
@@ -29,7 +27,7 @@ export default function AdminLogin() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE_URL}/auth/login`, {
+      const response = await fetch(`${API_BASE_URL}/admin/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim(), password }),
@@ -38,19 +36,22 @@ export default function AdminLogin() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || t('Invalid email or password'));
+        throw new Error(data.message || t('Invalid administrator credentials'));
       }
 
-      // Check if user has admin privileges
-      const roles = Array.isArray(data.role) ? data.role : [data.role];
-      if (!roles.includes('admin')) {
-        throw new Error(
-          t('Access Denied: This account does not possess administrator privileges.')
-        );
-      }
+      // Store in dedicated admin storage
+      localStorage.setItem('adminToken', data.token);
+      localStorage.setItem(
+        'adminUser',
+        JSON.stringify({
+          _id: data._id,
+          name: data.name,
+          email: data.email,
+          role: 'admin',
+        })
+      );
 
-      // Log in and store token/user
-      login(data);
+      window.dispatchEvent(new Event('admin:login'));
 
       // Navigate to admin portal
       navigate('/admin-portal', { replace: true });

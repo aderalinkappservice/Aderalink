@@ -21,7 +21,6 @@ import {
   LuKey,
 } from 'react-icons/lu';
 import { apiFetch } from '../../api';
-import { useAuth } from '../../context/AuthContext';
 import { useI18n } from '../../i18n';
 import Modal from '../../components/Modal';
 import normalizeImageUrl from '../../utils/normalizeImageUrl';
@@ -31,8 +30,14 @@ const PLACEHOLDER_IMAGE =
   'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80';
 
 export default function AdminDashboard() {
-  const { user } = useAuth();
   const { t } = useI18n();
+  const [adminUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('adminUser') || '{}');
+    } catch {
+      return {};
+    }
+  });
 
   const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'users' | 'properties' | 'reports'
   const [metrics, setMetrics] = useState(null);
@@ -219,27 +224,27 @@ export default function AdminDashboard() {
     });
   };
 
-  // Handle User Admin Role Toggle (Promote / Demote)
-  const handleToggleAdminRole = (targetUser) => {
+  // Handle User Landlord Role Toggle (Promote / Demote)
+  const handleToggleLandlordRole = (targetUser) => {
     const roles = Array.isArray(targetUser.role)
       ? targetUser.role
       : [targetUser.role || 'tenant'];
-    const isTargetAdmin = roles.includes('admin');
-    const newRoles = isTargetAdmin
-      ? roles.filter((r) => r !== 'admin')
-      : [...roles, 'admin'];
+    const isLandlord = roles.includes('landlord');
+    const newRoles = isLandlord
+      ? roles.filter((r) => r !== 'landlord')
+      : [...roles, 'landlord'];
 
     if (newRoles.length === 0) newRoles.push('tenant');
 
-    const actionLabel = isTargetAdmin ? 'Revoke Admin Role' : 'Grant Admin Privileges';
+    const actionLabel = isLandlord ? 'Revoke Landlord Role' : 'Grant Landlord Role';
 
     setConfirmModal({
       isOpen: true,
       title: `${actionLabel}`,
       message: `Are you sure you want to ${
-        isTargetAdmin
-          ? `remove administrator privileges from ${targetUser.name}?`
-          : `make ${targetUser.name} an administrator? They will have full access to this dashboard.`
+        isLandlord
+          ? `revoke landlord privileges from ${targetUser.name}?`
+          : `grant ${targetUser.name} landlord privileges? They will be able to post listings.`
       }`,
       onConfirm: async () => {
         try {
@@ -330,7 +335,7 @@ export default function AdminDashboard() {
         <div className="admin-header-actions">
           <span className="admin-user-pill">
             <span className="admin-pulse-dot" />
-            {t('Logged in as')}: <strong>{user?.name || user?.email}</strong>
+            {t('Logged in as')}: <strong>{adminUser?.name || adminUser?.email || 'System Administrator'}</strong>
           </span>
           <button
             type="button"
@@ -610,7 +615,6 @@ export default function AdminDashboard() {
                 <option value="all">{t('All Roles')}</option>
                 <option value="tenant">{t('Tenants')}</option>
                 <option value="landlord">{t('Landlords')}</option>
-                <option value="admin">{t('Admins')}</option>
               </select>
 
               <select
@@ -644,9 +648,9 @@ export default function AdminDashboard() {
                     const roles = Array.isArray(u.role)
                       ? u.role
                       : [u.role || 'tenant'];
-                    const isTargetAdmin = roles.includes('admin');
+                    const isTargetLandlord = roles.includes('landlord');
                     const isActive = u.isActive !== false;
-                    const isSelf = String(u._id) === String(user?._id);
+                    const isSelf = String(u._id) === String(adminUser?._id);
 
                     return (
                       <tr key={u._id}>
@@ -742,23 +746,23 @@ export default function AdminDashboard() {
                               </button>
                             )}
 
-                            {/* Toggle Admin role */}
+                            {/* Toggle Landlord role */}
                             {!isSelf && (
                               <button
                                 type="button"
                                 className="admin-action-btn btn-subtle"
-                                onClick={() => handleToggleAdminRole(u)}
+                                onClick={() => handleToggleLandlordRole(u)}
                                 title={
-                                  isTargetAdmin
-                                    ? t('Revoke Admin Privileges')
-                                    : t('Promote to Admin')
+                                  isTargetLandlord
+                                    ? t('Revoke Landlord Privileges')
+                                    : t('Promote to Landlord')
                                 }
                               >
                                 <LuShieldCheck size={15} />
                                 <span>
-                                  {isTargetAdmin
-                                    ? t('Revoke Admin')
-                                    : t('Make Admin')}
+                                  {isTargetLandlord
+                                    ? t('Revoke Landlord')
+                                    : t('Make Landlord')}
                                 </span>
                               </button>
                             )}

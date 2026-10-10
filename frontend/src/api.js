@@ -34,7 +34,9 @@ async function apiFetch(path, options = {}) {
   const language = localStorage.getItem('lang') === 'am' ? 'am' : 'en';
   headers.set('x-lang', language);
 
-  const token = localStorage.getItem('token');
+  const adminToken = localStorage.getItem('adminToken');
+  const userToken = localStorage.getItem('token');
+  const token = path.startsWith('/admin') ? (adminToken || userToken) : (userToken || adminToken);
   if (token && !headers.has('Authorization')) {
     headers.set('Authorization', `Bearer ${token}`);
   }
@@ -45,7 +47,11 @@ async function apiFetch(path, options = {}) {
   });
 
   if (response.status === 401) {
-    window.dispatchEvent(new Event('auth:expired'));
+    if (path.startsWith('/admin')) {
+      window.dispatchEvent(new Event('admin:expired'));
+    } else {
+      window.dispatchEvent(new Event('auth:expired'));
+    }
   }
 
   const data = await response.json().catch(() => null);
