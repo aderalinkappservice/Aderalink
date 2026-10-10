@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useI18n } from '../i18n';
 import './Modal.css';
@@ -8,6 +8,7 @@ let activeModals = [];
 function Modal({ open, onClose, title, children, hideClose = false, size }) {
   const { t } = useI18n();
   const modalIdRef = useRef(null);
+  const [stackIndex, setStackIndex] = useState(() => activeModals.length);
 
   if (!modalIdRef.current) {
     modalIdRef.current = Symbol('modal');
@@ -16,7 +17,10 @@ function Modal({ open, onClose, title, children, hideClose = false, size }) {
   useEffect(() => {
     if (!open) return;
     const id = modalIdRef.current;
-    activeModals.push(id);
+    if (!activeModals.includes(id)) {
+      activeModals.push(id);
+    }
+    setStackIndex(activeModals.indexOf(id));
 
     const prevOverflow = document.body.style.overflow;
     if (activeModals.length === 1) {
@@ -45,8 +49,7 @@ function Modal({ open, onClose, title, children, hideClose = false, size }) {
 
   if (!open || typeof document === 'undefined') return null;
 
-  const stackIndex = Math.max(0, activeModals.indexOf(modalIdRef.current));
-  const zIndex = 1001 + stackIndex * 20;
+  const zIndex = 1100 + Math.max(0, stackIndex) * 20;
 
   const modalContent = (
     <div

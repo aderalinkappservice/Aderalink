@@ -5,6 +5,9 @@
   background: var(--bg-surface-subtle);
   display: grid;
   gap: 10px;
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
 }
 
 .map-picker.is-readonly {
@@ -13,6 +16,88 @@
 
 .map-canvas {
   width: 100%;
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Properly scope and index Leaflet layers and controls */
+.map-canvas .leaflet-pane {
+  z-index: 100;
+}
+
+.map-canvas .leaflet-tile-pane {
+  z-index: 50;
+}
+
+.map-canvas .leaflet-overlay-pane {
+  z-index: 150;
+}
+
+.map-canvas .leaflet-marker-pane {
+  z-index: 200;
+}
+
+.map-canvas .leaflet-tooltip-pane {
+  z-index: 250;
+}
+
+.map-canvas .leaflet-popup-pane {
+  z-index: 300;
+}
+
+.map-canvas .leaflet-top,
+.map-canvas .leaflet-bottom {
+  z-index: 400;
+}
+
+.map-canvas .leaflet-control {
+  z-index: 400;
+}
+
+/* Themed Zoom Control (+ and -) buttons */
+.map-canvas .leaflet-bar {
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-soft);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.map-canvas .leaflet-bar a {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  font-size: 18px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.map-canvas .leaflet-bar a:hover {
+  background-color: var(--bg-surface-accent);
+  color: var(--accent-primary);
+}
+
+.map-canvas .leaflet-bar a:last-child {
+  border-bottom: none;
+}
+
+.map-canvas .leaflet-control-attribution {
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  border-top-left-radius: 6px;
+  padding: 2px 6px;
+}
+
+.map-canvas .leaflet-control-attribution a {
+  color: var(--accent-primary);
 }
 
 .map-search {
