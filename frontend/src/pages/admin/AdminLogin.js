@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { LuShieldCheck, LuLock, LuMail, LuEye, LuEyeOff, LuArrowRight, LuKey } from 'react-icons/lu';
+import { LuShieldCheck, LuLock, LuMail, LuEye, LuEyeOff, LuArrowRight } from 'react-icons/lu';
 import { API_BASE_URL } from '../../api';
 import { useAuth } from '../../context/AuthContext';
 import { useI18n } from '../../i18n';
@@ -16,12 +16,6 @@ export default function AdminLogin() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-
-  const fillMockCredentials = () => {
-    setEmail('admin@home.et');
-    setPassword('adminpassword123');
-    setError('');
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -76,27 +70,6 @@ export default function AdminLogin() {
           </div>
           <h2>{t('Admin Security Portal')}</h2>
           <p>{t('Authorized personnel authentication only')}</p>
-        </div>
-
-        {/* Mock Credentials Quick-Fill Banner */}
-        <div className="admin-mock-banner">
-          <div className="mock-banner-info">
-            <div className="mock-badge">
-              <LuKey size={14} /> {t('Default Mock Credentials')}
-            </div>
-            <p>
-              Email: <code>admin@home.et</code>
-              <br />
-              Password: <code>adminpassword123</code>
-            </p>
-          </div>
-          <button
-            type="button"
-            className="fill-mock-btn"
-            onClick={fillMockCredentials}
-          >
-            {t('Auto-Fill')}
-          </button>
         </div>
 
         {error && <div className="admin-login-error">{error}</div>}
