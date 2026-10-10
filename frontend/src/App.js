@@ -10,6 +10,8 @@ import PropertyDetails from './pages/PropertyDetails';
 import Contact from './pages/Contact';
 import Settings from './pages/Settings';
 import Bookmarks from './pages/Bookmarks';
+import AdminRoute from './components/AdminRoute';
+import AdminDashboard from './pages/admin/AdminDashboard';
 import Footer from './components/Footer';
 import './App.css';
 
@@ -95,6 +97,22 @@ function AppContent() {
                 ) : (
                   <Navigate to="/login" />
                 )
+              }
+            />
+            <Route
+              path="/admin/*"
+              element={
+                <AdminRoute>
+                  <AdminDashboard />
+                </AdminRoute>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <AdminRoute>
+                  <AdminDashboard />
+                </AdminRoute>
               }
             />
           </Routes>

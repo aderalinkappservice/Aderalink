@@ -11,6 +11,11 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const profileRef = useRef(null);
   const { language, setLanguage, t } = useI18n();
+  const isAdmin = Boolean(
+    user &&
+      ((Array.isArray(user.role) && user.role.includes('admin')) ||
+        user.role === 'admin')
+  );
 
   useEffect(() => {
     if (!isProfileOpen) return undefined;
@@ -66,6 +71,11 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode }) {
               <NavLink to="/bookmarks" className={navLinkClass}>
                 {t('Bookmarks')}
               </NavLink>
+              {isAdmin && (
+                <NavLink to="/admin" className={navLinkClass}>
+                  {t('Admin')}
+                </NavLink>
+              )}
             </>
           )}
 
@@ -101,6 +111,15 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode }) {
               </button>
               {isProfileOpen && (
                 <div className="nav-profile-dropdown" role="menu">
+                  {isAdmin && (
+                    <NavLink
+                      to="/admin"
+                      className="nav-dropdown-item"
+                      onClick={() => setIsProfileOpen(false)}
+                    >
+                      {t('Admin Dashboard')}
+                    </NavLink>
+                  )}
                   <NavLink
                     to="/bookmarks"
                     className="nav-dropdown-item"
@@ -171,6 +190,11 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode }) {
           </NavLink>
           {user && (
             <>
+              {isAdmin && (
+                <NavLink to="/admin" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                  {t('Admin Dashboard')}
+                </NavLink>
+              )}
               <NavLink to="/dashboard" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
                 {t('My Properties')}
               </NavLink>

@@ -16,9 +16,16 @@ const userSchema = new mongoose.Schema(
       required: [true, "Please add a password"],
     },
     role: {
-    type: [String],
-    enum: ["tenant", "landlord"],
-    default: ["tenant"]
+      type: [String],
+      enum: ["tenant", "landlord", "admin"],
+      default: ["tenant"],
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
+    },
+    lastLogin: {
+      type: Date,
     },
     phone: {
       type: String,

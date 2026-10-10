@@ -62,9 +62,16 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener('auth:expired', handleAuthExpired);
   }, [logout]);
 
+  const isAdmin = Boolean(
+    user &&
+      ((Array.isArray(user.role) && user.role.includes('admin')) ||
+        user.role === 'admin')
+  );
+
   const value = {
     user,
     token,
+    isAdmin,
     isAuthenticated: Boolean(token),
     login,
     logout,

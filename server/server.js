@@ -10,6 +10,7 @@ const cors = require("cors");
 const app = express();
 const userRoutes = require("./routes/userRoutes");
 const propertyRoutes = require("./routes/propertyRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 
 
 // Middleware
@@ -36,6 +37,7 @@ app.use(express.json({ limit: "1mb" })); // allows us to receive JSON
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/properties", propertyRoutes);
+app.use("/api/admin", adminRoutes);
 
 // Health check & keep-alive route (pings MongoDB to prevent Atlas idle pause)
 app.get("/api/health", async (req, res) => {

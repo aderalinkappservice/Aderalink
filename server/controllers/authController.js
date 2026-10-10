@@ -97,6 +97,15 @@ const loginUser = async (req, res) => {
       return res.status(400).json({ message: "Invalid email or password" });
     }
 
+    if (user.isActive === false) {
+      return res.status(403).json({
+        message: "Your account has been suspended. Please contact support.",
+      });
+    }
+
+    user.lastLogin = new Date();
+    await user.save();
+
     // Create JWT token
     const token = jwt.sign(
       { id: user._id },
@@ -111,6 +120,8 @@ const loginUser = async (req, res) => {
       role: user.role,
       phone: user.phone,
       avatar: user.avatar,
+      isActive: user.isActive !== false,
+      lastLogin: user.lastLogin,
       bookmarks: (user.bookmarks || []).map((id) => id.toString()),
       token,
     });
