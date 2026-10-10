@@ -64,7 +64,7 @@ function AppContent() {
               path="/login"
               element={<Login loginUser={login} />}
             />
-            <Route path="/register" element={<Register />} />
+            <Route path="/register" element={<Register loginUser={login} />} />
             <Route
               path="/dashboard"
               element={

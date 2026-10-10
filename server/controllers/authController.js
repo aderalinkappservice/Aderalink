@@ -1,6 +1,13 @@
 const User = require("../models/User");
+const Otp = require("../models/Otp");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const { sendOtpEmail } = require("../config/mailer");
+
+// Helper to validate email format
+const isValidEmail = (email) => {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").toLowerCase().trim());
+};
 
 // @desc    Register new user
 // @route   POST /api/auth/register
@@ -131,4 +138,171 @@ const loginUser = async (req, res) => {
 };
 
 
-module.exports = { registerUser, loginUser };
+// @desc    Send 6-digit OTP to user's email for registration
+// @route   POST /api/auth/send-otp
+// @access  Public
+const sendOtp = async (req, res) => {
+  try {
+    const { email } = req.body || {};
+
+    if (!email || !isValidEmail(email)) {
+      return res.status(400).json({ message: "Please provide a valid email address" });
+    }
+
+    const normalizedEmail = String(email).toLowerCase().trim();
+
+    // Ensure the email is not already registered
+    const existingUser = await User.findOne({ email: normalizedEmail });
+    if (existingUser) {
+      return res.status(400).json({ message: "An account with this email already exists. Please log in." });
+    }
+
+    // Generate random 6-digit numeric OTP
+    const rawOtp = String(Math.floor(100000 + Math.random() * 900000));
+
+    // Hash the OTP before storing for database security
+    const salt = await bcrypt.genSalt(10);
+    const hashedOtp = await bcrypt.hash(rawOtp, salt);
+
+    // Delete any existing OTP for this email
+    await Otp.deleteMany({ email: normalizedEmail });
+
+    // Store new OTP (automatically expires in 10 mins via MongoDB TTL index)
+    await Otp.create({
+      email: normalizedEmail,
+      otp: hashedOtp,
+      attempts: 0,
+    });
+
+    // Send email via nodemailer (or logs to console in dev mode)
+    await sendOtpEmail(normalizedEmail, rawOtp);
+
+    res.status(200).json({
+      success: true,
+      message: `A 6-digit verification code has been sent to ${normalizedEmail}`,
+    });
+  } catch (error) {
+    console.error("Error in sendOtp:", error);
+    res.status(500).json({ message: "Failed to send verification code. Please try again." });
+  }
+};
+
+// @desc    Verify OTP and register new user
+// @route   POST /api/auth/verify-otp
+// @access  Public
+const verifyOtpAndRegister = async (req, res) => {
+  try {
+    const { name, email, password, role, phone, avatar, otp } = req.body || {};
+
+    if (!email || !otp) {
+      return res.status(400).json({ message: "Email and verification code are required" });
+    }
+
+    const normalizedEmail = String(email).toLowerCase().trim();
+    const cleanOtp = String(otp).trim();
+
+    if (cleanOtp.length !== 6) {
+      return res.status(400).json({ message: "Verification code must be 6 digits" });
+    }
+
+    if (!name || !password) {
+      return res.status(400).json({ message: "Please provide name and password" });
+    }
+
+    if (typeof password !== "string" || password.length < 6) {
+      return res.status(400).json({ message: "Password must be at least 6 characters long" });
+    }
+
+    // Double-check if user already exists
+    const existingUser = await User.findOne({ email: normalizedEmail });
+    if (existingUser) {
+      return res.status(400).json({ message: "An account with this email already exists" });
+    }
+
+    // Find active OTP record
+    const otpDoc = await Otp.findOne({ email: normalizedEmail });
+
+    if (!otpDoc) {
+      return res.status(400).json({
+        message: "Verification code has expired or was not requested. Please request a new code.",
+      });
+    }
+
+    // Brute-force protection: block after 5 failed attempts
+    if (otpDoc.attempts >= 5) {
+      await Otp.deleteMany({ email: normalizedEmail });
+      return res.status(400).json({
+        message: "Too many failed attempts. For your security, this code was invalidated. Please request a new one.",
+      });
+    }
+
+    // Verify OTP match
+    const isOtpValid = await bcrypt.compare(cleanOtp, otpDoc.otp);
+
+    if (!isOtpValid) {
+      otpDoc.attempts += 1;
+      await otpDoc.save();
+      const remaining = 5 - otpDoc.attempts;
+      return res.status(400).json({
+        message: `Incorrect verification code. ${remaining > 0 ? `${remaining} attempts remaining.` : "Please request a new code."}`,
+      });
+    }
+
+    // OTP is valid! Delete it so it cannot be reused
+    await Otp.deleteMany({ email: normalizedEmail });
+
+    // Sanitize role
+    let validatedRole = ["tenant"];
+    if (Array.isArray(role)) {
+      const allowed = role.filter((r) => ["tenant", "landlord"].includes(r));
+      if (allowed.length > 0) validatedRole = allowed;
+    } else if (typeof role === "string" && ["tenant", "landlord"].includes(role)) {
+      validatedRole = [role];
+    }
+
+    // Hash password
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(password, salt);
+
+    // Create user with isEmailVerified = true
+    const user = await User.create({
+      name: String(name).trim(),
+      email: normalizedEmail,
+      password: hashedPassword,
+      role: validatedRole,
+      phone: phone ? String(phone).trim() : undefined,
+      avatar: avatar || undefined,
+      isEmailVerified: true,
+      lastLogin: new Date(),
+    });
+
+    // Generate JWT token
+    const token = jwt.sign(
+      { id: user._id },
+      process.env.JWT_SECRET,
+      { expiresIn: "7d" }
+    );
+
+    res.status(201).json({
+      _id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      phone: user.phone,
+      avatar: user.avatar,
+      isEmailVerified: true,
+      bookmarks: (user.bookmarks || []).map((id) => id.toString()),
+      token,
+    });
+  } catch (error) {
+    console.error("Error in verifyOtpAndRegister:", error);
+    res.status(500).json({ message: error.message || "Failed to complete registration" });
+  }
+};
+
+module.exports = {
+  registerUser,
+  loginUser,
+  sendOtp,
+  verifyOtpAndRegister,
+};

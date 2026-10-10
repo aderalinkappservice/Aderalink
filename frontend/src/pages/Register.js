@@ -1,22 +1,42 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { LuEye, LuEyeOff } from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
 import './Auth.css';
 
-function Register() {
+function Register({ loginUser }) {
+  const [step, setStep] = useState('form'); // 'form' | 'otp'
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [otp, setOtp] = useState('');
+  const [timer, setTimer] = useState(0);
+
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isResending, setIsResending] = useState(false);
+
   const navigate = useNavigate();
   const { t } = useI18n();
 
-  const handleSubmit = async (e) => {
+  // 60-second countdown timer for Resend button
+  useEffect(() => {
+    let interval = null;
+    if (step === 'otp' && timer > 0) {
+      interval = setInterval(() => {
+        setTimer((prev) => prev - 1);
+      }, 1000);
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [step, timer]);
+
+  // Step 1: Send OTP to email
+  const handleInitiateRegistration = async (e) => {
     e.preventDefault();
     setError('');
     setSuccess('');
@@ -33,19 +53,14 @@ function Register() {
 
     setIsSubmitting(true);
     try {
-      await apiFetch('/auth/register', {
+      await apiFetch('/auth/send-otp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          password,
-        }),
+        body: JSON.stringify({ email: email.trim() }),
       });
-      setSuccess(t('Registration successful! Redirecting to login...'));
-      setTimeout(() => {
-        navigate('/login');
-      }, 1500);
+      setStep('otp');
+      setTimer(60);
+      setSuccess(t('A 6-digit verification code has been sent to your email.'));
     } catch (err) {
       setError(err.message);
     } finally {
@@ -53,58 +68,196 @@ function Register() {
     }
   };
 
+  // Step 2: Verify OTP and complete account creation
+  const handleVerifyOtp = async (e) => {
+    e.preventDefault();
+    setError('');
+    setSuccess('');
+
+    const cleanOtp = otp.trim();
+    if (cleanOtp.length !== 6) {
+      setError(t('Please enter a valid 6-digit code'));
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const data = await apiFetch('/auth/verify-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          password,
+          otp: cleanOtp,
+        }),
+      });
+
+      setSuccess(t('Email verified successfully! Welcome to Adera.'));
+
+      if (loginUser) {
+        loginUser(data);
+      }
+
+      setTimeout(() => {
+        navigate('/');
+      }, 1200);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  // Resend OTP handler
+  const handleResendOtp = async () => {
+    if (timer > 0 || isResending) return;
+    setError('');
+    setSuccess('');
+    setIsResending(true);
+
+    try {
+      await apiFetch('/auth/resend-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      setTimer(60);
+      setSuccess(t('A new verification code has been sent to your email.'));
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setIsResending(false);
+    }
+  };
+
   return (
     <section className="auth-page">
-      <h2>{t('Register')}</h2>
+      <h2>{step === 'form' ? t('Register') : t('Verify Email')}</h2>
 
       {error && <div className="auth-error">{error}</div>}
-      {success && <div className="auth-error" style={{ color: '#16a34a', borderColor: 'rgba(22, 163, 74, 0.3)', background: 'rgba(22, 163, 74, 0.1)' }}>{success}</div>}
+      {success && (
+        <div
+          className="auth-error"
+          style={{
+            color: '#16a34a',
+            borderColor: 'rgba(22, 163, 74, 0.3)',
+            background: 'rgba(22, 163, 74, 0.1)',
+          }}
+        >
+          {success}
+        </div>
+      )}
 
-      <form className="auth-form" onSubmit={handleSubmit}>
-        <label>{t('Full Name')}</label>
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-        />
-
-        <label>{t('Email')}</label>
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-
-        <label>{t('Password')}</label>
-        <div className="password-input-wrapper">
+      {step === 'form' ? (
+        /* STEP 1: Registration form */
+        <form className="auth-form" onSubmit={handleInitiateRegistration}>
+          <label>{t('Full Name')}</label>
           <input
-            type={showPassword ? 'text' : 'password'}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            minLength={6}
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="John Doe"
             required
           />
-          <button
-            type="button"
-            className="password-toggle-btn"
-            onClick={() => setShowPassword((prev) => !prev)}
-            aria-label={showPassword ? t('Hide password') : t('Show password')}
-            title={showPassword ? t('Hide password') : t('Show password')}
-          >
-            {showPassword ? <LuEyeOff size={18} /> : <LuEye size={18} />}
+
+          <label>{t('Email')}</label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@example.com"
+            required
+          />
+
+          <label>{t('Password')}</label>
+          <div className="password-input-wrapper">
+            <input
+              type={showPassword ? 'text' : 'password'}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              minLength={6}
+              required
+            />
+            <button
+              type="button"
+              className="password-toggle-btn"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? t('Hide password') : t('Show password')}
+              title={showPassword ? t('Hide password') : t('Show password')}
+            >
+              {showPassword ? <LuEyeOff size={18} /> : <LuEye size={18} />}
+            </button>
+          </div>
+
+          <button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? t('Sending Code...') : t('Continue')}
           </button>
-        </div>
+        </form>
+      ) : (
+        /* STEP 2: 6-Digit OTP Verification screen */
+        <form className="auth-form" onSubmit={handleVerifyOtp}>
+          <div className="otp-header-info">
+            <p className="otp-subtitle">
+              {t('We sent a 6-digit verification code to')}:<br />
+              <span className="otp-email-highlight">{email}</span>
+            </p>
+          </div>
 
-        <button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? t('Creating Account...') : t('Create Account')}
-        </button>
-      </form>
+          <label>{t('Enter 6-Digit Code')}</label>
+          <input
+            type="text"
+            className="otp-input-field"
+            value={otp}
+            onChange={(e) => {
+              const val = e.target.value.replace(/\D/g, '').slice(0, 6);
+              setOtp(val);
+            }}
+            placeholder="······"
+            maxLength={6}
+            autoFocus
+            required
+          />
 
-      <p className="auth-switch">
-        {t('Already have an account?')} <Link to="/login">{t('Sign in')}</Link>
-      </p>
+          <button type="submit" disabled={isSubmitting || otp.trim().length !== 6}>
+            {isSubmitting ? t('Verifying...') : t('Verify & Create Account')}
+          </button>
+
+          <div className="otp-footer-actions">
+            <button
+              type="button"
+              className="otp-resend-btn"
+              onClick={handleResendOtp}
+              disabled={timer > 0 || isResending}
+            >
+              {timer > 0
+                ? `${t('Resend code in')} ${timer}s`
+                : isResending
+                ? t('Resending...')
+                : t('Resend Code')}
+            </button>
+
+            <button
+              type="button"
+              className="otp-change-email-btn"
+              onClick={() => {
+                setStep('form');
+                setError('');
+                setSuccess('');
+                setOtp('');
+              }}
+            >
+              {t('Change email')}
+            </button>
+          </div>
+        </form>
+      )}
+
+      {step === 'form' && (
+        <p className="auth-switch">
+          {t('Already have an account?')} <Link to="/login">{t('Sign in')}</Link>
+        </p>
+      )}
     </section>
   );
 }

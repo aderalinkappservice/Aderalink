@@ -63,6 +63,9 @@ app.use(express.json({ limit: "1mb" })); // allows us to receive JSON
 // Routes with auth rate limiters applied
 app.use("/api/auth/login", authLimiter);
 app.use("/api/auth/register", authLimiter);
+app.use("/api/auth/send-otp", authLimiter);
+app.use("/api/auth/verify-otp", authLimiter);
+app.use("/api/auth/resend-otp", authLimiter);
 app.use("/api/admin/login", authLimiter);
 
 // Routes
