@@ -5,7 +5,7 @@ import './Modal.css';
 
 let activeModals = [];
 
-function Modal({ open, onClose, title, children, hideClose = false, size }) {
+function Modal({ open, onClose, title, children, hideClose = false, size, className = '' }) {
   const { t } = useI18n();
   const modalIdRef = useRef(null);
   const [stackIndex, setStackIndex] = useState(() => activeModals.length);
@@ -61,7 +61,7 @@ function Modal({ open, onClose, title, children, hideClose = false, size }) {
       }}
     >
       <div
-        className={`modal-card${size === 'compact' ? ' is-compact' : ''}`}
+        className={`modal-card${size ? ` is-${size}` : ''}${className ? ` ${className}` : ''}`}
         role="dialog"
         aria-modal="true"
         aria-label={title || t('Dialog')}

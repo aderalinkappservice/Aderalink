@@ -203,38 +203,6 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
           </select>
         </label>
 
-        <label className="property-full-width">
-          {t('Description')}
-          <textarea
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            rows={3}
-            placeholder={t('Add description...')}
-          />
-        </label>
-
-        <label className="property-map-field">
-          {t('Map Location')}
-          <div className="map-action-row">
-            <button
-              type="button"
-              className="secondary-btn map-modal-trigger"
-              onClick={() => setIsMapOpen(true)}
-            >
-              {coordinates ? t('Edit Map Location') : t('Pick Location on Map')}
-            </button>
-          </div>
-        </label>
-
-        <MapLocationModal
-          open={isMapOpen}
-          onClose={() => setIsMapOpen(false)}
-          title="Select Property Location"
-          value={coordinates}
-          onSave={setCoordinates}
-          onError={setError}
-        />
-
         <label>
           {t('Monthly Price')}
           <input
@@ -259,8 +227,30 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
           />
         </label>
 
-        <label className="property-full-width">
-          {t('Property Image (optional)')}
+        <label className="property-map-field">
+          <span>{t('Map Location')}</span>
+          <div className="map-action-row">
+            <button
+              type="button"
+              className="secondary-btn map-modal-trigger"
+              onClick={() => setIsMapOpen(true)}
+            >
+              {coordinates ? t('Edit Map Location') : t('Pick Location on Map')}
+            </button>
+          </div>
+        </label>
+
+        <MapLocationModal
+          open={isMapOpen}
+          onClose={() => setIsMapOpen(false)}
+          title="Select Property Location"
+          value={coordinates}
+          onSave={setCoordinates}
+          onError={setError}
+        />
+
+        <label className="property-image-field">
+          <span>{t('Property Image (optional)')}</span>
           <div
             className={`image-dropzone ${isDragging ? 'is-dragging' : ''}`}
             onDragOver={(event) => {
@@ -304,6 +294,16 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
             )}
           </div>
         </label>
+
+        <label className="property-full-width">
+          {t('Description')}
+          <textarea
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            rows={2}
+            placeholder={t('Add description...')}
+          />
+        </label>
       </div>
 
       {error && <p className="property-edit-error">{error}</p>}
@@ -312,7 +312,7 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
         <button type="button" className="secondary-btn" onClick={onCancel}>
           {t('Cancel')}
         </button>
-        <button type="submit" className="primary-btn" disabled={isSaving}>
+        <button type="submit" className="primary-btn save-changes-btn" disabled={isSaving}>
           {isSaving ? t('Saving...') : t('Save Changes')}
         </button>
       </div>
@@ -418,6 +418,7 @@ function Dashboard({ token }) {
         open={Boolean(editingProperty)}
         onClose={() => setEditingProperty(null)}
         title={t('Edit Listing')}
+        size="edit"
       >
         {editingProperty && (
           <PropertyEditor

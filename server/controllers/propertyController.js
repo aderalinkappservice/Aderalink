@@ -1,8 +1,21 @@
 const Property = require("../models/Property");
+const User = require("../models/User");
 const cloudinary = require("../config/cloudinary");
 
 const escapeRegex = (string) =>
   String(string).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const normalizePhone = (value) => {
+  if (!value) return "";
+  const digits = String(value).replace(/\D/g, "");
+  if (digits.startsWith("251") && digits.length === 12) {
+    return `+${digits}`;
+  }
+  if (digits.length === 9) {
+    return `+251${digits}`;
+  }
+  return null;
+};
 
 const isValidPhone = (phone) => /^\+251\d{9}$/.test(phone || "");
 
@@ -18,6 +31,7 @@ const createProperty = async (req, res) => {
       location,
       images,
       coordinates,
+      phone,
     } = req.body;
 
     if (!title || !description || !location) {
@@ -36,10 +50,26 @@ const createProperty = async (req, res) => {
     ) {
       return res.status(400).json({ message: "Invalid map coordinates" });
     }
-    if (!isValidPhone(req.user.phone)) {
+
+    let ownerPhone = req.user.phone;
+    if (phone) {
+      const normalized = normalizePhone(phone);
+      if (!normalized) {
+        return res.status(400).json({
+          message: "Please enter a valid 9-digit Ethiopian phone number",
+        });
+      }
+      ownerPhone = normalized;
+      const user = await User.findById(req.user._id);
+      if (user && user.phone !== normalized) {
+        user.phone = normalized;
+        await user.save();
+      }
+    }
+
+    if (!isValidPhone(ownerPhone)) {
       return res.status(400).json({
-        message:
-          "Please add your phone number (+251XXXXXXXXX) in profile settings before creating a listing",
+        message: "Please provide a valid 9-digit phone number for this listing",
       });
     }
 

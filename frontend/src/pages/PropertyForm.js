@@ -1,29 +1,47 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { apiFetch, API_BASE_URL } from '../api';
+import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 import locationOptions, { getLocationLabel } from '../constants/locationOptions';
 import MapLocationModal from '../components/MapLocationModal';
-import Modal from '../components/Modal';
 import './PropertyForm.css';
 
+const extractLocalPhone = (phoneValue) => {
+  if (!phoneValue) return '';
+  const digits = String(phoneValue).replace(/\D/g, '');
+  if (digits.startsWith('251')) {
+    return digits.slice(3, 12);
+  }
+  if (digits.length > 9) {
+    return digits.slice(-9);
+  }
+  return digits;
+};
+
 function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property' }) {
+  const { updateUser } = useAuth();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [location, setLocation] = useState('');
   const [coordinates, setCoordinates] = useState(null);
   const [isMapOpen, setIsMapOpen] = useState(false);
   const [price, setPrice] = useState('');
+  const [phone, setPhone] = useState(() => extractLocalPhone(user?.phone || ''));
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState('');
   const [uploadedImageUrl, setUploadedImageUrl] = useState('');
   const [isUploading, setIsUploading] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [error, setError] = useState('');
-  const [isPhoneModalOpen, setIsPhoneModalOpen] = useState(false);
   const fileInputRef = useRef(null);
   const draftKey = user?._id ? `propertyFormDraft:${user._id}` : 'propertyFormDraft';
   const { t, language } = useI18n();
+
+  useEffect(() => {
+    if (user?.phone) {
+      setPhone(extractLocalPhone(user.phone));
+    }
+  }, [user?.phone]);
 
   useEffect(() => {
     return () => {
@@ -43,6 +61,7 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
       if (draft.location !== undefined) setLocation(draft.location);
       if (draft.coordinates !== undefined) setCoordinates(draft.coordinates);
       if (draft.price !== undefined) setPrice(draft.price);
+      if (draft.phone !== undefined && !user?.phone) setPhone(draft.phone);
       if (draft.uploadedImageUrl !== undefined) {
         setUploadedImageUrl(draft.uploadedImageUrl);
         setImagePreview(draft.uploadedImageUrl);
@@ -50,7 +69,7 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
     } catch {
       localStorage.removeItem(draftKey);
     }
-  }, [draftKey]);
+  }, [draftKey, user?.phone]);
 
   useEffect(() => {
     const draft = {
@@ -59,10 +78,11 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
       location,
       coordinates,
       price,
+      phone,
       uploadedImageUrl,
     };
     localStorage.setItem(draftKey, JSON.stringify(draft));
-  }, [title, description, location, coordinates, price, uploadedImageUrl, draftKey]);
+  }, [title, description, location, coordinates, price, phone, uploadedImageUrl, draftKey]);
 
   const uploadImage = async (file) => {
     setIsUploading(true);
@@ -143,10 +163,13 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
       setError(t('Please add a price.'));
       return;
     }
-    if (!user?.phone) {
-      setIsPhoneModalOpen(true);
+
+    const cleanedPhone = phone.trim().replace(/\D/g, '');
+    if (cleanedPhone.length !== 9) {
+      setError(t('Phone number must be 9 digits.'));
       return;
     }
+    const fullPhone = `+251${cleanedPhone}`;
 
     try {
       setError('');
@@ -156,6 +179,7 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
         location,
         coordinates,
         price: Number(price),
+        phone: fullPhone,
         images: uploadedImageUrl ? [uploadedImageUrl] : [],
       };
 
@@ -168,11 +192,16 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
         body: JSON.stringify(payload),
       });
 
+      if (updateUser && user) {
+        updateUser({ ...user, phone: fullPhone });
+      }
+
       setTitle('');
       setDescription('');
       setLocation('');
       setCoordinates(null);
       setPrice('');
+      if (!user?.phone) setPhone('');
       handleRemoveImage();
       localStorage.removeItem(draftKey);
       if (onPropertyCreated) onPropertyCreated();
@@ -186,21 +215,6 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
       <h3>{t(heading)}</h3>
 
       <form className="property-form" onSubmit={handleSubmit}>
-        <Modal
-          open={isPhoneModalOpen}
-          onClose={() => setIsPhoneModalOpen(false)}
-          title={t('Add your phone number')}
-          size="compact"
-        >
-          <p>
-            {t('Please add your phone number in profile settings before creating a listing.')}
-          </p>
-          <div className="map-action-row">
-            <Link className="primary-btn" to="/settings">
-              {t('Go to Settings')}
-            </Link>
-          </div>
-        </Modal>
         <label>
           {t('Title')} <span className="required-star">*</span>
         </label>
@@ -210,6 +224,23 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
           onChange={(e) => setTitle(e.target.value)}
           required
         />
+
+        <label>
+          {t('Phone')} <span className="required-star">*</span>
+        </label>
+        <div className="phone-input">
+          <span className="phone-prefix">+251</span>
+          <input
+            type="tel"
+            inputMode="numeric"
+            value={phone}
+            onChange={(e) =>
+              setPhone(e.target.value.replace(/\D/g, '').slice(0, 9))
+            }
+            placeholder={t('9-digit number')}
+            required
+          />
+        </div>
 
         <label>
           {t('Location')} <span className="required-star">*</span>
