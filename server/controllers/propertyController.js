@@ -5,6 +5,9 @@ const cloudinary = require("../config/cloudinary");
 const escapeRegex = (string) =>
   String(string).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+const sanitizeString = (str) =>
+  typeof str === "string" ? str.replace(/[<>]/g, "").trim() : str;
+
 const normalizePhone = (value) => {
   if (!value) return "";
   const digits = String(value).replace(/\D/g, "");
@@ -74,10 +77,10 @@ const createProperty = async (req, res) => {
     }
 
     const property = await Property.create({
-      title,
-      description,
+      title: sanitizeString(title),
+      description: sanitizeString(description),
       price: parsedPrice,
-      location,
+      location: sanitizeString(location),
       coordinates: coordinates || undefined,
       images,
       owner: req.user._id, // owner is logged-in user
@@ -188,8 +191,8 @@ const updateProperty = async (req, res) => {
       coordinates,
     } = req.body;
 
-    if (title !== undefined) property.title = title;
-    if (description !== undefined) property.description = description;
+    if (title !== undefined) property.title = sanitizeString(title);
+    if (description !== undefined) property.description = sanitizeString(description);
     if (price !== undefined) {
       const parsedPrice = Number(price);
       if (!Number.isFinite(parsedPrice) || parsedPrice <= 0) {
@@ -197,7 +200,7 @@ const updateProperty = async (req, res) => {
       }
       property.price = parsedPrice;
     }
-    if (location !== undefined) property.location = location;
+    if (location !== undefined) property.location = sanitizeString(location);
     if (images !== undefined) property.images = images;
     if (coordinates) {
       if (

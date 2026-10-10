@@ -121,6 +121,10 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
       setError(t('Please select an image file.'));
       return;
     }
+    if (file.size > 5 * 1024 * 1024) {
+      setError(t('Image size must be less than 5MB.'));
+      return;
+    }
 
     setError('');
     setImageFile(file);

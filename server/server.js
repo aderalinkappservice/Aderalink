@@ -7,11 +7,38 @@ dotenv.config({ path: path.join(__dirname, ".env") });
 connectDB();
 const express = require("express");
 const cors = require("cors");
+const helmet = require("helmet");
+const rateLimit = require("express-rate-limit");
 const app = express();
 const userRoutes = require("./routes/userRoutes");
 const propertyRoutes = require("./routes/propertyRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 
+// Security Headers
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+  })
+);
+
+// General API rate limiter (protects against high-volume flood attacks)
+const generalLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 300, // max 300 requests per window
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Too many requests from this IP, please try again later." },
+});
+app.use("/api", generalLimiter);
+
+// Strict rate limiters for authentication (brute-force defense)
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 15, // max 15 login/register attempts per 15 mins
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Too many authentication attempts. Please try again after 15 minutes." },
+});
 
 // Middleware
 const allowedOrigins = process.env.CLIENT_URL
@@ -32,6 +59,11 @@ app.use(
 );
 
 app.use(express.json({ limit: "1mb" })); // allows us to receive JSON
+
+// Routes with auth rate limiters applied
+app.use("/api/auth/login", authLimiter);
+app.use("/api/auth/register", authLimiter);
+app.use("/api/admin/login", authLimiter);
 
 // Routes
 app.use("/api/auth", authRoutes);

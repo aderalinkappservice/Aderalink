@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   LuUsers,
   LuHouse,
@@ -31,6 +31,7 @@ const PLACEHOLDER_IMAGE =
 
 export default function AdminDashboard() {
   const { t } = useI18n();
+  const navigate = useNavigate();
   const [adminUser] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('adminUser') || '{}');
@@ -190,6 +191,17 @@ export default function AdminDashboard() {
   useEffect(() => {
     refreshAllData();
   }, [refreshAllData]);
+
+  // Listen for admin session expiration
+  useEffect(() => {
+    const handleAdminExpired = () => {
+      localStorage.removeItem('adminToken');
+      localStorage.removeItem('adminUser');
+      navigate('/admin-portal/login', { replace: true });
+    };
+    window.addEventListener('admin:expired', handleAdminExpired);
+    return () => window.removeEventListener('admin:expired', handleAdminExpired);
+  }, [navigate]);
 
   // Handle User Status Toggle (Suspend / Reactivate)
   const handleToggleUserStatus = (targetUser) => {

@@ -151,6 +151,7 @@ const amharic = {
   'Please add a price.': 'እባክዎ ዋጋ ያስገቡ።',
   'Please add a valid price.': 'እባክዎ ትክክለኛ ዋጋ ያስገቡ።',
   'Image upload failed. Please try again.': 'ምስል መጫን አልተሳካም። እባክዎ እንደገና ይሞክሩ።',
+  'Image size must be less than 5MB.': 'የምስሉ መጠን ከ 5MB በታች መሆን አለበት።',
   'Please wait for the image upload to finish.': 'እባክዎ ምስሉ ተጭኖ እስኪያልቅ ይጠብቁ።',
   'Delete this property? This action cannot be undone.': 'ይህን ንብረት ይሰርዙ? ይህ ድርጊት ሊመለስ አይችልም።',
   'Unable to access your location. Please allow location access.': 'ቦታዎን ማግኘት አልተቻለም። እባክዎ የቦታ ፍቃድ ይስጡ።',
