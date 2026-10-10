@@ -146,6 +146,14 @@ const amharic = {
   'Toggle navigation': 'መምሪያን አሳይ/ደብቅ',
   English: 'እንግሊዝኛ',
   Amharic: 'አማርኛ',
+  'Search & Filters': 'ፍለጋ እና ማጣሪያዎች',
+  'Where to?': 'የት ይፈልጋሉ?',
+  'Any price • Any type': 'ማንኛውም ዋጋ • ማንኛውም አይነት',
+  Filters: 'ማጣሪያዎች',
+  'Search location or price': 'ቦታ ወይም ዋጋ ፈልግ',
+  'Show Properties': 'ንብረቶችን አሳይ',
+  'Clear Filters': 'ማጣሪያዎችን አጽዳ',
+  'Open search filters': 'የፍለጋ ማጣሪያዎችን ክፈት',
 };
 
 const dictionaries = {

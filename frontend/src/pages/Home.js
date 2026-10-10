@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
+import { LuSearch, LuSlidersHorizontal } from 'react-icons/lu';
 import PropertyCard from '../components/PropertyCard';
+import Modal from '../components/Modal';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
 import locationOptions, { getLocationLabel } from '../constants/locationOptions';
@@ -10,6 +12,7 @@ function Home() {
   const [featuredProperty, setFeaturedProperty] = useState(null);
   const [error, setError] = useState('');
   const [isSearching, setIsSearching] = useState(false);
+  const [isSearchPopupOpen, setIsSearchPopupOpen] = useState(false);
   const [filters, setFilters] = useState({
     location: '',
     minPrice: '',
@@ -74,6 +77,7 @@ function Home() {
         : '/properties';
       const data = await apiFetch(path);
       setProperties(data);
+      setIsSearchPopupOpen(false);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -92,6 +96,107 @@ function Home() {
     loadProperties();
   };
 
+  const hasActiveFilters = Boolean(
+    filters.location ||
+      filters.minPrice ||
+      filters.maxPrice ||
+      filters.availability !== 'any'
+  );
+
+  const getActiveFilterCount = () => {
+    let count = 0;
+    if (filters.location) count += 1;
+    if (filters.minPrice) count += 1;
+    if (filters.maxPrice) count += 1;
+    if (filters.availability !== 'any') count += 1;
+    return count;
+  };
+
+  const getMobileFilterTitle = () => {
+    if (filters.location) {
+      return getLocationLabel(filters.location, language);
+    }
+    return t('Where to?');
+  };
+
+  const getMobileFilterSummary = () => {
+    const parts = [];
+    if (filters.minPrice && filters.maxPrice) {
+      parts.push(
+        `${Number(filters.minPrice).toLocaleString()} - ${Number(
+          filters.maxPrice
+        ).toLocaleString()} ETB`
+      );
+    } else if (filters.minPrice) {
+      parts.push(`≥ ${Number(filters.minPrice).toLocaleString()} ETB`);
+    } else if (filters.maxPrice) {
+      parts.push(`≤ ${Number(filters.maxPrice).toLocaleString()} ETB`);
+    }
+    if (filters.availability === 'available') {
+      parts.push(t('Available'));
+    } else if (filters.availability === 'unavailable') {
+      parts.push(t('Unavailable'));
+    }
+    return parts.length > 0 ? parts.join(' • ') : t('Any price • Any type');
+  };
+
+  const renderFilterFields = () => (
+    <div className="search-row">
+      <label>
+        {t('Location')}
+        <select
+          name="location"
+          value={filters.location}
+          onChange={handleFilterChange}
+        >
+          <option value="">{t('Any')}</option>
+          {locationOptions.map((locationOption) => (
+            <option key={locationOption} value={locationOption}>
+              {getLocationLabel(locationOption, language)}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label>
+        {t('Min Price')}
+        <input
+          type="number"
+          name="minPrice"
+          value={filters.minPrice}
+          onChange={handleFilterChange}
+          placeholder="0 ETB"
+          min="0"
+        />
+      </label>
+
+      <label>
+        {t('Max Price')}
+        <input
+          type="number"
+          name="maxPrice"
+          value={filters.maxPrice}
+          onChange={handleFilterChange}
+          placeholder="e.g. 20000 ETB"
+          min="0"
+        />
+      </label>
+
+      <label>
+        {t('Availability')}
+        <select
+          name="availability"
+          value={filters.availability}
+          onChange={handleFilterChange}
+        >
+          <option value="any">{t('Any')}</option>
+          <option value="available">{t('Available')}</option>
+          <option value="unavailable">{t('Unavailable')}</option>
+        </select>
+      </label>
+    </div>
+  );
+
   return (
     <section>
       <section className="hero">
@@ -107,11 +212,15 @@ function Home() {
             <button
               type="button"
               className="primary-btn"
-              onClick={() =>
-                document
-                  .querySelector('.search-panel')
-                  ?.scrollIntoView({ behavior: 'smooth' })
-              }
+              onClick={() => {
+                if (window.innerWidth <= 768) {
+                  setIsSearchPopupOpen(true);
+                } else {
+                  document
+                    .querySelector('.desktop-search-panel')
+                    ?.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
             >
               {t('Start Searching')}
             </button>
@@ -163,71 +272,90 @@ function Home() {
         <h2>{t('Available Properties')}</h2>
       </header>
 
-      <form className="search-panel" onSubmit={handleSearch}>
-        <div className="search-row">
-          <label>
-            {t('Location')}
-            <select
-              name="location"
-              value={filters.location}
-              onChange={handleFilterChange}
-            >
-              <option value="">{t('Any')}</option>
-              {locationOptions.map((locationOption) => (
-                <option key={locationOption} value={locationOption}>
-                  {getLocationLabel(locationOption, language)}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label>
-            {t('Min Price')}
-            <input
-              type="number"
-              name="minPrice"
-              value={filters.minPrice}
-              onChange={handleFilterChange}
-              placeholder="0 ETB"
-              min="0"
-            />
-          </label>
-
-          <label>
-            {t('Max Price')}
-            <input
-              type="number"
-              name="maxPrice"
-              value={filters.maxPrice}
-              onChange={handleFilterChange}
-              placeholder="e.g. 20000 ETB"
-              min="0"
-            />
-          </label>
-
-          <label>
-            {t('Availability')}
-            <select
-              name="availability"
-              value={filters.availability}
-              onChange={handleFilterChange}
-            >
-              <option value="any">{t('Any')}</option>
-              <option value="available">{t('Available')}</option>
-              <option value="unavailable">{t('Unavailable')}</option>
-            </select>
-          </label>
-        </div>
-
+      {/* Desktop Search Panel */}
+      <form
+        className="search-panel desktop-search-panel"
+        onSubmit={handleSearch}
+      >
+        {renderFilterFields()}
         <div className="search-actions">
           <button type="submit" className="primary-btn" disabled={isSearching}>
             {isSearching ? t('Searching...') : t('Search')}
           </button>
-          <button type="button" className="secondary-btn" onClick={handleClear}>
+          <button
+            type="button"
+            className="secondary-btn"
+            onClick={handleClear}
+          >
             {t('Clear')}
           </button>
         </div>
       </form>
+
+      {/* Mobile One-Line Search Bar Trigger */}
+      <div
+        className="mobile-search-bar"
+        onClick={() => setIsSearchPopupOpen(true)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setIsSearchPopupOpen(true);
+          }
+        }}
+        aria-label={t('Open search filters')}
+      >
+        <div className="mobile-search-icon">
+          <LuSearch size={18} />
+        </div>
+        <div className="mobile-search-text">
+          <span className="mobile-search-main">{getMobileFilterTitle()}</span>
+          <span className="mobile-search-sub">{getMobileFilterSummary()}</span>
+        </div>
+        <div
+          className={`mobile-search-pill ${
+            hasActiveFilters ? 'is-active' : ''
+          }`}
+          title={t('Filters')}
+        >
+          <LuSlidersHorizontal size={16} />
+          {hasActiveFilters && (
+            <span className="filter-badge-count">{getActiveFilterCount()}</span>
+          )}
+        </div>
+      </div>
+
+      {/* Mobile Search Modal Popup */}
+      <Modal
+        open={isSearchPopupOpen}
+        onClose={() => setIsSearchPopupOpen(false)}
+        title={t('Search & Filters')}
+        size="compact"
+      >
+        <form className="search-modal-form" onSubmit={handleSearch}>
+          {renderFilterFields()}
+          <div className="search-modal-actions">
+            <button
+              type="submit"
+              className="primary-btn"
+              disabled={isSearching}
+            >
+              {isSearching ? t('Searching...') : t('Show Properties')}
+            </button>
+            <button
+              type="button"
+              className="secondary-btn"
+              onClick={() => {
+                handleClear();
+                setIsSearchPopupOpen(false);
+              }}
+            >
+              {t('Clear Filters')}
+            </button>
+          </div>
+        </form>
+      </Modal>
 
       <div className="properties-grid" id="listings">
         {error ? (

@@ -233,23 +233,163 @@ body.dark .hero-card {
   margin-top: 20px;
 }
 
+/* ===============================
+   MOBILE SEARCH BAR & POPUP MODAL
+================================= */
+
+.mobile-search-bar {
+  display: none;
+}
+
+.search-modal-form {
+  display: grid;
+  gap: 16px;
+  padding: 4px 0;
+}
+
+.search-modal-form .search-row {
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.search-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.search-modal-actions .primary-btn,
+.search-modal-actions .secondary-btn {
+  width: 100%;
+}
+
 .properties-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 24px;
 }
 
-@media (max-width: 720px) {
-  .hero {
-    padding: 24px 20px;
-  }
-
-  .hero-media {
-    min-height: auto;
-  }
-
+@media (max-width: 768px) {
+  /* On mobile mode, remove featured listing from the first div */
+  .hero-media,
   .hero-card {
-    max-width: 100%;
+    display: none !important;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+    margin-bottom: 24px;
+  }
+
+  /* Hide desktop search panel */
+  .desktop-search-panel {
+    display: none !important;
+  }
+
+  /* Show one-line mobile search bar */
+  .mobile-search-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 14px 8px 10px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 16px rgba(28, 30, 23, 0.08);
+    margin-bottom: 24px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-search-bar:active {
+    transform: scale(0.985);
+  }
+
+  .mobile-search-bar:hover {
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .mobile-search-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--bg-surface-subtle);
+    color: var(--accent-primary);
+    flex-shrink: 0;
+  }
+
+  .mobile-search-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .mobile-search-main {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-search-sub {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 1px;
+  }
+
+  .mobile-search-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface-subtle);
+    color: var(--text-secondary);
+    flex-shrink: 0;
+    position: relative;
+    transition: all 0.2s ease;
+  }
+
+  .mobile-search-pill.is-active {
+    background: var(--accent-primary);
+    color: #FFFFFF;
+    border-color: var(--accent-primary);
+  }
+
+  .filter-badge-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--accent-secondary);
+    color: #12140F;
+    font-size: 0.7rem;
+    font-weight: 700;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .search-actions {
