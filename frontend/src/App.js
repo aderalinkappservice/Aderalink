@@ -29,6 +29,11 @@ function ProtectedPropertyDetails({ token }) {
 
 function AppContent() {
   const { user, token, login, logout, updateUser } = useAuth();
+  const location = useLocation();
+  const isAdminPortal =
+    location.pathname.startsWith('/admin-portal') ||
+    location.pathname.startsWith('/admin');
+
   const [darkMode, setDarkMode] = useState(
     localStorage.getItem('theme') === 'dark'
   );
@@ -39,15 +44,15 @@ function AppContent() {
   }, [darkMode]);
 
   return (
-    <BrowserRouter>
-      <div className="app-shell">
-        <Navbar
-          user={user}
-          logoutUser={logout}
-          darkMode={darkMode}
-          setDarkMode={setDarkMode}
-        />
-        <main className="app-content">
+    <div className="app-shell">
+      <Navbar
+        user={user}
+        logoutUser={logout}
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+        isAdminPortal={isAdminPortal}
+      />
+      <main className="app-content">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/contact" element={<Contact />} />
@@ -122,19 +127,20 @@ function AppContent() {
             <Route path="/admin" element={<Navigate to="/admin-portal" replace />} />
           </Routes>
         </main>
-        <Footer />
+        {!isAdminPortal && <Footer />}
       </div>
-    </BrowserRouter>
   );
 }
 
 function App() {
   return (
-    <AuthProvider>
-      <BookmarkProvider>
-        <AppContent />
-      </BookmarkProvider>
-    </AuthProvider>
+    <BrowserRouter>
+      <AuthProvider>
+        <BookmarkProvider>
+          <AppContent />
+        </BookmarkProvider>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
 

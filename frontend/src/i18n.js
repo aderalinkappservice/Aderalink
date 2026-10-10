@@ -29,6 +29,8 @@ const amharic = {
   Logout: 'ውጣ',
   Admin: 'አድሚን',
   'Admin Dashboard': 'የአድሚን ዳሽቦርድ',
+  'Admin Portal': 'የአድሚን ፖርታል',
+  Dashboard: 'ዳሽቦርድ',
   'Admin Console & Activity Monitor': 'የአድሚን ቁጥጥር እና የተጠቃሚዎች እንቅስቃሴ',
   'Manage user activity, platform listings, and security moderation': 'የተጠቃሚዎችን እንቅስቃሴ፣ የቤቶች ዝርዝር እና ደህንነትን ይቆጣጠሩ',
   'Total Registered Users': 'ጠቅላላ የተመዘገቡ ተጠቃሚዎች',

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import './Navbar.css';
 
-function Navbar({ user, logoutUser, darkMode, setDarkMode }) {
+function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false }) {
   const navLinkClass = ({ isActive }) =>
     `nav-link${isActive ? ' active' : ''}`;
   const [isProfileOpen, setIsProfileOpen] = useState(false);
@@ -51,83 +51,105 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode }) {
           <span />
         </button>
 
-        <h1 className="navbar-brand">{t('Home Renting App')}</h1>
+        <h1 className="navbar-brand">
+          {isAdminPortal ? t('Admin Portal') : t('Home Renting App')}
+        </h1>
 
         <div className="navbar-links">
-          <NavLink to="/" end className={navLinkClass}>
-            {t('Home')}
-          </NavLink>
-
-          {user && (
+          {isAdminPortal ? (
             <>
-              <NavLink to="/dashboard" className={navLinkClass}>
-                {t('My Properties')}
+              <NavLink to="/admin-portal" className={navLinkClass}>
+                {t('Dashboard')}
               </NavLink>
-              <NavLink to="/bookmarks" className={navLinkClass}>
-                {t('Bookmarks')}
-              </NavLink>
+              {user && (
+                <button
+                  type="button"
+                  className="nav-link"
+                  onClick={logoutUser}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+                >
+                  {t('Logout')}
+                </button>
+              )}
             </>
-          )}
+          ) : (
+            <>
+              <NavLink to="/" end className={navLinkClass}>
+                {t('Home')}
+              </NavLink>
 
-          <NavLink to="/contact" className={navLinkClass}>
-            {t('Contact')}
-          </NavLink>
-
-          {!user && (
-            <NavLink to="/login" className={navLinkClass}>
-              {t('Login')}
-            </NavLink>
-          )}
-
-          {user && (
-            <div className="nav-profile-menu" ref={profileRef}>
-              <button
-                type="button"
-                className="nav-profile"
-                onClick={() => setIsProfileOpen((open) => !open)}
-                aria-haspopup="menu"
-                aria-expanded={isProfileOpen}
-              >
-                {user.avatar ? (
-                  <img
-                    src={user.avatar}
-                    alt=""
-                    className="nav-profile-avatar"
-                  />
-                ) : (
-                  <LuUser size={20} />
-                )}
-                <span>{user.name || t('Profile')}</span>
-              </button>
-              {isProfileOpen && (
-                <div className="nav-profile-dropdown" role="menu">
-                  <NavLink
-                    to="/bookmarks"
-                    className="nav-dropdown-item"
-                    onClick={() => setIsProfileOpen(false)}
-                  >
+              {user && (
+                <>
+                  <NavLink to="/dashboard" className={navLinkClass}>
+                    {t('My Properties')}
+                  </NavLink>
+                  <NavLink to="/bookmarks" className={navLinkClass}>
                     {t('Bookmarks')}
                   </NavLink>
-                  <NavLink
-                    to="/settings"
-                    className="nav-dropdown-item"
-                    onClick={() => setIsProfileOpen(false)}
-                  >
-                    {t('Edit Profile')}
-                  </NavLink>
+                </>
+              )}
+
+              <NavLink to="/contact" className={navLinkClass}>
+                {t('Contact')}
+              </NavLink>
+
+              {!user && (
+                <NavLink to="/login" className={navLinkClass}>
+                  {t('Login')}
+                </NavLink>
+              )}
+
+              {user && (
+                <div className="nav-profile-menu" ref={profileRef}>
                   <button
                     type="button"
-                    className="nav-dropdown-item"
-                    onClick={() => {
-                      setIsProfileOpen(false);
-                      logoutUser();
-                    }}
+                    className="nav-profile"
+                    onClick={() => setIsProfileOpen((open) => !open)}
+                    aria-haspopup="menu"
+                    aria-expanded={isProfileOpen}
                   >
-                    {t('Logout')}
+                    {user.avatar ? (
+                      <img
+                        src={user.avatar}
+                        alt=""
+                        className="nav-profile-avatar"
+                      />
+                    ) : (
+                      <LuUser size={20} />
+                    )}
+                    <span>{user.name || t('Profile')}</span>
                   </button>
+                  {isProfileOpen && (
+                    <div className="nav-profile-dropdown" role="menu">
+                      <NavLink
+                        to="/bookmarks"
+                        className="nav-dropdown-item"
+                        onClick={() => setIsProfileOpen(false)}
+                      >
+                        {t('Bookmarks')}
+                      </NavLink>
+                      <NavLink
+                        to="/settings"
+                        className="nav-dropdown-item"
+                        onClick={() => setIsProfileOpen(false)}
+                      >
+                        {t('Edit Profile')}
+                      </NavLink>
+                      <button
+                        type="button"
+                        className="nav-dropdown-item"
+                        onClick={() => {
+                          setIsProfileOpen(false);
+                          logoutUser();
+                        }}
+                      >
+                        {t('Logout')}
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
-            </div>
+            </>
           )}
 
           <button
@@ -166,39 +188,64 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode }) {
               <span>{user.name || t('Profile')}</span>
             </div>
           )}
-          <NavLink to="/" end className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-            {t('Home')}
-          </NavLink>
-          {user && (
+          {isAdminPortal ? (
             <>
-              <NavLink to="/dashboard" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-                {t('My Properties')}
-              </NavLink>
-              <NavLink to="/bookmarks" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-                {t('Bookmarks')}
-              </NavLink>
-              <NavLink to="/settings" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-                {t('Settings')}
-              </NavLink>
-              <button
-                onClick={() => {
-                  setIsMenuOpen(false);
-                  logoutUser();
-                }}
-                className="nav-link"
+              <NavLink
+                to="/admin-portal"
+                className={navLinkClass}
+                onClick={() => setIsMenuOpen(false)}
               >
-                {t('Logout')}
-              </button>
+                {t('Dashboard')}
+              </NavLink>
+              {user && (
+                <button
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                    logoutUser();
+                  }}
+                  className="nav-link"
+                >
+                  {t('Logout')}
+                </button>
+              )}
+            </>
+          ) : (
+            <>
+              <NavLink to="/" end className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                {t('Home')}
+              </NavLink>
+              {user && (
+                <>
+                  <NavLink to="/dashboard" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                    {t('My Properties')}
+                  </NavLink>
+                  <NavLink to="/bookmarks" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                    {t('Bookmarks')}
+                  </NavLink>
+                  <NavLink to="/settings" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                    {t('Settings')}
+                  </NavLink>
+                  <button
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      logoutUser();
+                    }}
+                    className="nav-link"
+                  >
+                    {t('Logout')}
+                  </button>
+                </>
+              )}
+              {!user && (
+                <NavLink to="/login" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                  {t('Login')}
+                </NavLink>
+              )}
+              <NavLink to="/contact" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                {t('Contact')}
+              </NavLink>
             </>
           )}
-          {!user && (
-            <NavLink to="/login" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-              {t('Login')}
-            </NavLink>
-          )}
-          <NavLink to="/contact" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-            {t('Contact')}
-          </NavLink>
           <button
             onClick={() => setDarkMode(!darkMode)}
             className="theme-toggle"
