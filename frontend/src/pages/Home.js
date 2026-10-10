@@ -1,18 +1,24 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { LuSearch, LuSlidersHorizontal } from 'react-icons/lu';
 import PropertyCard from '../components/PropertyCard';
 import Modal from '../components/Modal';
 import { apiFetch } from '../api';
+import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 import locationOptions, { getLocationLabel } from '../constants/locationOptions';
 import './Home.css';
 
 function Home() {
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
   const [properties, setProperties] = useState([]);
   const [featuredProperty, setFeaturedProperty] = useState(null);
   const [error, setError] = useState('');
   const [isSearching, setIsSearching] = useState(false);
   const [isSearchPopupOpen, setIsSearchPopupOpen] = useState(false);
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+  const [selectedPropertyId, setSelectedPropertyId] = useState(null);
   const [filters, setFilters] = useState({
     location: '',
     minPrice: '',
@@ -197,8 +203,18 @@ function Home() {
     </div>
   );
 
+  const handleViewDetails = (property) => {
+    if (!isAuthenticated) {
+      setSelectedPropertyId(property._id);
+      setIsLoginModalOpen(true);
+      return;
+    }
+    navigate(`/property/${property._id}`);
+  };
+
   return (
     <section>
+
       <section className="hero">
         <div className="hero-content">
           <p className="hero-kicker">{t('Find your next home')}</p>
@@ -362,12 +378,55 @@ function Home() {
           <p>{error}</p>
         ) : properties.length > 0 ? (
           properties.map((property) => (
-            <PropertyCard key={property._id} property={property} />
+            <PropertyCard
+              key={property._id}
+              property={property}
+              onViewDetails={handleViewDetails}
+            />
           ))
         ) : (
           <p>{t('No properties found.')}</p>
         )}
       </div>
+
+      {/* Sign In Required Modal Popup */}
+      <Modal
+        open={isLoginModalOpen}
+        onClose={() => setIsLoginModalOpen(false)}
+        title={t('Sign In Required')}
+        size="compact"
+      >
+        <div className="login-modal-content">
+          <p className="login-modal-message">
+            {t('You must sign in to view details')}
+          </p>
+          <div className="login-modal-actions">
+            <button
+              type="button"
+              className="secondary-btn"
+              onClick={() => setIsLoginModalOpen(false)}
+            >
+              {t('Cancel')}
+            </button>
+            <button
+              type="button"
+              className="primary-btn"
+              onClick={() => {
+                setIsLoginModalOpen(false);
+                navigate('/login', {
+                  state: {
+                    from: selectedPropertyId
+                      ? `/property/${selectedPropertyId}`
+                      : '/',
+                  },
+                });
+              }}
+            >
+              {t('Login')}
+            </button>
+          </div>
+        </div>
+      </Modal>
     </section>
   );
 }

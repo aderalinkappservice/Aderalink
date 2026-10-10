@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes, Navigate } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
@@ -13,6 +13,14 @@ import Footer from './components/Footer';
 import './App.css';
 
 import { AuthProvider, useAuth } from './context/AuthContext';
+
+function ProtectedPropertyDetails({ token }) {
+  const location = useLocation();
+  if (!token) {
+    return <Navigate to="/login" state={{ from: location.pathname }} replace />;
+  }
+  return <PropertyDetails />;
+}
 
 function AppContent() {
   const { user, token, login, logout, updateUser } = useAuth();
@@ -38,7 +46,10 @@ function AppContent() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/property/:id" element={<PropertyDetails />} />
+            <Route
+              path="/property/:id"
+              element={<ProtectedPropertyDetails token={token} />}
+            />
             <Route
               path="/login"
               element={<Login loginUser={login} />}

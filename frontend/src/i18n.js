@@ -154,6 +154,8 @@ const amharic = {
   'Show Properties': 'ንብረቶችን አሳይ',
   'Clear Filters': 'ማጣሪያዎችን አጽዳ',
   'Open search filters': 'የፍለጋ ማጣሪያዎችን ክፈት',
+  'Sign In Required': 'መግባት ያስፈልጋል',
+  'You must sign in to view details': 'የንብረቱን ዝርዝር መረጃ ለማየት እባክዎ መጀመሪያ ይግቡ',
 };
 
 const dictionaries = {

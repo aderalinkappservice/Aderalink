@@ -403,3 +403,43 @@ body.dark .hero-card {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===============================
+   LOGIN REQUIRED MODAL
+================================= */
+
+.login-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 6px 2px 2px;
+}
+
+.login-modal-message {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.login-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+@media (max-width: 600px) {
+  .login-modal-actions {
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .login-modal-actions button {
+    width: 100%;
+  }
+}
+
