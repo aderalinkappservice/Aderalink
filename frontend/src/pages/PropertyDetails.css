@@ -16,17 +16,29 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--accent-primary);
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
   text-decoration: none;
   font-family: var(--font-body);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  margin-bottom: 2px;
-  transition: transform 0.2s ease;
+  margin-bottom: 12px;
+  transition: all 0.2s ease;
 }
 
 .back-link:hover {
-  transform: translateX(-3px);
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border-color: var(--accent-primary);
+  transform: translateX(-2px);
+}
+
+body.dark .back-link:hover {
+  background: var(--accent-primary);
+  color: #12140F;
 }
 
 .property-details-header h2 {

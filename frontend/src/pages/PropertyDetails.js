@@ -57,8 +57,8 @@ function PropertyDetails() {
     return (
       <section className="property-details">
         <p className="property-details-error">{error}</p>
-        <Link className="secondary-btn" to="/">
-          {t('Back to listings')}
+        <Link className="back-link" to="/">
+          ← {t('Back to listings')}
         </Link>
       </section>
     );
@@ -68,8 +68,8 @@ function PropertyDetails() {
     return (
       <section className="property-details">
         <p>{t('Property not found.')}</p>
-        <Link className="secondary-btn" to="/">
-          {t('Back to listings')}
+        <Link className="back-link" to="/">
+          ← {t('Back to listings')}
         </Link>
       </section>
     );
@@ -83,7 +83,7 @@ function PropertyDetails() {
       <div className="property-details-header">
         <div>
           <Link className="back-link" to="/">
-            {t('Back to listings')}
+            ← {t('Back to listings')}
           </Link>
           <h2>{property.title}</h2>
           <p className="property-location">{property.location}</p>
