@@ -66,14 +66,14 @@ body.dark {
   --bg-card: #1E211A;              /* Elevated olive-slate charcoal */
   --bg-surface-subtle: #262920;    /* Dark stone sub-surface */
   --bg-surface-accent: #30352A;    /* Slate accent */
-  --bg-navbar: #0F110D;            /* Obsidian charcoal */
-  --bg-footer: #0F110D;
+  --bg-navbar: #1C1E17;            /* Identical across both themes */
+  --bg-footer: #1C1E17;
 
   /* High-Contrast Typography */
   --text-primary: #F7F5EE;         /* Cream alabaster white (>16.5:1 AAA contrast) */
   --text-secondary: #B3B7A8;       /* Soft sage taupe (>7.4:1 AAA contrast) */
   --text-muted: #808577;           /* Muted slate text */
-  --text-inverse: #141611;         /* Deep dark text for light overlays */
+  --text-inverse: #F7F5EE;         /* Consistent warm cream text */
 
   /* Structural Borders */
   --border-color: #32362A;         /* Slate stone border */
