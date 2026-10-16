@@ -10,9 +10,15 @@ const {
   toggleBookmark,
   removeBookmark,
   deleteUserAccount,
+  getPublicUserProfile,
+  submitIdentityVerification,
+  getVerificationStatus,
 } = require("../controllers/userController");
 
-// User routes
+// Public profile route
+router.get("/:id/public", getPublicUserProfile);
+
+// User authenticated routes
 router.get("/me", protect, (req, res) => {
   res.json(req.user);
 });
@@ -20,6 +26,15 @@ router.get("/me", protect, (req, res) => {
 router.put("/me", protect, updateUserProfile);
 router.delete("/profile", protect, deleteUserAccount);
 router.post("/avatar", protect, upload.single("avatar"), uploadUserAvatar);
+
+// Verification routes
+router.post(
+  "/verification",
+  protect,
+  upload.single("document"),
+  submitIdentityVerification
+);
+router.get("/verification/status", protect, getVerificationStatus);
 
 // Bookmark routes
 router.get("/bookmarks", protect, getUserBookmarks);

@@ -126,14 +126,45 @@ function PropertyDetails() {
           {property.owner && (
             <div className="host-card">
               <div className="host-header">
-                <div className="host-avatar">
-                  {property.owner.name ? property.owner.name[0].toUpperCase() : 'H'}
-                </div>
+                <Link to={`/user/${property.owner._id}`} className="host-link">
+                  <div className="host-avatar">
+                    {property.owner.avatar ? (
+                      <img
+                        src={property.owner.avatar}
+                        alt={property.owner.name}
+                        style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }}
+                      />
+                    ) : (
+                      property.owner.name ? property.owner.name[0].toUpperCase() : 'H'
+                    )}
+                  </div>
+                </Link>
                 <div className="host-info">
-                  <h4>{property.owner.name}</h4>
-                  <span className="host-badge">{t('Verified Landlord')}</span>
+                  <Link to={`/user/${property.owner._id}`} className="host-name-link" style={{ textDecoration: 'none', color: 'inherit' }}>
+                    <h4 style={{ margin: '0 0 4px' }}>{property.owner.name}</h4>
+                  </Link>
+                  {property.owner.isIdentityVerified ? (
+                    <span className="host-badge" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      🛡️ {t('Verified Host')}
+                    </span>
+                  ) : (
+                    <span className="host-badge" style={{ background: 'var(--bg-surface-subtle)', color: 'var(--text-secondary)' }}>
+                      {t('Landlord / Host')}
+                    </span>
+                  )}
                 </div>
               </div>
+
+              <div className="host-profile-link-wrap" style={{ marginTop: '12px' }}>
+                <Link
+                  to={`/user/${property.owner._id}`}
+                  className="secondary-btn"
+                  style={{ width: '100%', padding: '8px 12px', fontSize: '0.85rem', textAlign: 'center', display: 'flex', justifyContent: 'center' }}
+                >
+                  {t('View Host Profile & Listings')} →
+                </Link>
+              </div>
+
               <div className="host-actions">
                 {property.owner.phone && (
                   <a

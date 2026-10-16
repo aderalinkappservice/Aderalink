@@ -67,7 +67,7 @@ const updateUserProfile = async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
-    const { name, email, phone, avatar } = req.body || {};
+    const { name, email, phone, avatar, bio } = req.body || {};
 
     if (email && email !== user.email) {
       const normalizedEmail = String(email).toLowerCase().trim();
@@ -79,6 +79,7 @@ const updateUserProfile = async (req, res) => {
     }
 
     if (name !== undefined) user.name = String(name).trim();
+    if (bio !== undefined) user.bio = String(bio).trim();
     if (phone !== undefined) {
       const normalizedPhone = normalizePhone(phone);
       if (phone && !normalizedPhone) {
@@ -106,6 +107,9 @@ const updateUserProfile = async (req, res) => {
       role: updatedUser.role,
       phone: updatedUser.phone,
       avatar: updatedUser.avatar,
+      bio: updatedUser.bio,
+      isIdentityVerified: updatedUser.isIdentityVerified,
+      verification: updatedUser.verification,
     });
   } catch (error) {
     res.status(500).json({ message: "Failed to update user", error: error.message });
@@ -285,6 +289,100 @@ const deleteUserAccount = async (req, res) => {
   }
 };
 
+// @desc    Get public profile of a user/landlord and their listings
+// @route   GET /api/users/:id/public
+// @access  Public
+const getPublicUserProfile = async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id).select(
+      "name email phone avatar bio role isIdentityVerified createdAt"
+    );
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    const properties = await Property.find({ owner: user._id })
+      .sort({ createdAt: -1 })
+      .populate("owner", "name email phone avatar isIdentityVerified");
+
+    res.json({
+      user,
+      properties,
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Failed to load public profile", error: error.message });
+  }
+};
+
+// @desc    Upload ID document for landlord verification
+// @route   POST /api/users/verification
+// @access  Private
+const submitIdentityVerification = async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ message: "No verification document uploaded" });
+    }
+
+    const result = await new Promise((resolve, reject) => {
+      const stream = cloudinary.uploader.upload_stream(
+        {
+          folder: "home-renting-app/verifications",
+        },
+        (error, uploaded) => {
+          if (error) {
+            reject(error);
+            return;
+          }
+          resolve(uploaded);
+        }
+      );
+
+      stream.end(req.file.buffer);
+    });
+
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    user.verification = {
+      status: "pending",
+      documentUrl: result.secure_url,
+      documentType: req.body.documentType || "kebele_id",
+      submittedAt: new Date(),
+      adminFeedback: "",
+    };
+    user.isIdentityVerified = false;
+    await user.save();
+
+    res.json({
+      message: "Identity verification submitted successfully. An administrator will review your document.",
+      verification: user.verification,
+      isIdentityVerified: false,
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Failed to submit verification", error: error.message });
+  }
+};
+
+// @desc    Get current user verification status
+// @route   GET /api/users/verification/status
+// @access  Private
+const getVerificationStatus = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id).select("verification isIdentityVerified");
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    res.json({
+      verification: user.verification || { status: "unverified" },
+      isIdentityVerified: user.isIdentityVerified || false,
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Failed to retrieve status", error: error.message });
+  }
+};
+
 module.exports = {
   updateUserProfile,
   uploadUserAvatar,
@@ -293,4 +391,7 @@ module.exports = {
   toggleBookmark,
   removeBookmark,
   deleteUserAccount,
+  getPublicUserProfile,
+  submitIdentityVerification,
+  getVerificationStatus,
 };

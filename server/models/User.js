@@ -43,6 +43,38 @@ const userSchema = new mongoose.Schema(
         ref: "Property",
       },
     ],
+    bio: {
+      type: String,
+      default: "",
+    },
+    isIdentityVerified: {
+      type: Boolean,
+      default: false,
+    },
+    verification: {
+      status: {
+        type: String,
+        enum: ["unverified", "pending", "approved", "rejected"],
+        default: "unverified",
+      },
+      documentUrl: {
+        type: String,
+      },
+      documentType: {
+        type: String,
+        default: "kebele_id",
+      },
+      submittedAt: {
+        type: Date,
+      },
+      reviewedAt: {
+        type: Date,
+      },
+      adminFeedback: {
+        type: String,
+        default: "",
+      },
+    },
   },
   { timestamps: true }
 );

@@ -140,6 +140,13 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                         {t('Bookmarks')}
                       </NavLink>
                       <NavLink
+                        to={`/user/${user._id || user.id}`}
+                        className="nav-dropdown-item"
+                        onClick={() => setIsProfileOpen(false)}
+                      >
+                        {t('Public Profile')}
+                      </NavLink>
+                      <NavLink
                         to="/settings"
                         className="nav-dropdown-item"
                         onClick={() => setIsProfileOpen(false)}
@@ -234,6 +241,9 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                   </NavLink>
                   <NavLink to="/bookmarks" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
                     {t('Bookmarks')}
+                  </NavLink>
+                  <NavLink to={`/user/${user._id || user.id}`} className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                    {t('Public Profile')}
                   </NavLink>
                   <NavLink to="/settings" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
                     {t('Settings')}

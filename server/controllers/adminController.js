@@ -18,6 +18,7 @@ const getDashboardMetrics = async (req, res) => {
       availableProperties,
       totalReports,
       pendingReports,
+      pendingVerifications,
       recentUsers,
       recentProperties,
     ] = await Promise.all([
@@ -28,6 +29,7 @@ const getDashboardMetrics = async (req, res) => {
       Property.countDocuments({ isAvailable: true }),
       Report.countDocuments(),
       Report.countDocuments({ status: "pending" }),
+      User.countDocuments({ "verification.status": "pending" }),
       User.find()
         .sort({ createdAt: -1 })
         .limit(5)
@@ -58,6 +60,9 @@ const getDashboardMetrics = async (req, res) => {
       reports: {
         total: totalReports,
         pending: pendingReports,
+      },
+      verifications: {
+        pending: pendingVerifications,
       },
       recentUsers,
       recentProperties,
@@ -450,6 +455,77 @@ const changeAdminPassword = async (req, res) => {
   }
 };
 
+// @desc    Get all landlord identity verification requests
+// @route   GET /api/admin/verifications
+// @access  Private/Admin
+const getVerificationRequests = async (req, res) => {
+  try {
+    const { status } = req.query;
+    const filter = { "verification.documentUrl": { $exists: true, $ne: null } };
+    if (status && status !== "all") {
+      filter["verification.status"] = status;
+    }
+
+    const users = await User.find(filter)
+      .sort({ "verification.submittedAt": -1 })
+      .select("name email phone avatar role isIdentityVerified verification createdAt");
+
+    res.json(users);
+  } catch (error) {
+    console.error("Error in getVerificationRequests:", error);
+    res.status(500).json({ message: "Failed to load verifications", error: error.message });
+  }
+};
+
+// @desc    Review and approve/reject verification request
+// @route   PATCH /api/admin/verifications/:userId
+// @access  Private/Admin
+const reviewVerificationRequest = async (req, res) => {
+  try {
+    const { status, adminFeedback } = req.body;
+    if (!["approved", "rejected"].includes(status)) {
+      return res.status(400).json({ message: "Status must be either 'approved' or 'rejected'" });
+    }
+
+    const user = await User.findById(req.params.userId);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    user.verification = {
+      ...(user.verification ? user.verification.toObject() : {}),
+      status,
+      adminFeedback: adminFeedback || "",
+      reviewedAt: new Date(),
+    };
+
+    if (status === "approved") {
+      user.isIdentityVerified = true;
+      if (!user.role.includes("landlord")) {
+        user.role.push("landlord");
+      }
+    } else {
+      user.isIdentityVerified = false;
+    }
+
+    await user.save();
+
+    res.json({
+      message: `Verification ${status} successfully`,
+      user: {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        isIdentityVerified: user.isIdentityVerified,
+        verification: user.verification,
+      },
+    });
+  } catch (error) {
+    console.error("Error in reviewVerificationRequest:", error);
+    res.status(500).json({ message: "Failed to update verification", error: error.message });
+  }
+};
+
 module.exports = {
   adminLogin,
   getAdminProfile,
@@ -463,5 +539,7 @@ module.exports = {
   getAllReports,
   updateReportStatus,
   changeAdminPassword,
+  getVerificationRequests,
+  reviewVerificationRequest,
 };
 

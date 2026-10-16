@@ -280,3 +280,186 @@ body.dark .settings-danger-card {
     width: 100%;
   }
 }
+
+/* Bio Textarea */
+.settings-bio-textarea {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  box-sizing: border-box;
+  resize: vertical;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.settings-bio-textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Verification Card */
+.verification-card {
+  margin-top: 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.verification-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.verification-badge-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--bg-main);
+  color: var(--text-secondary);
+}
+
+.verification-badge-icon.verified {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.verification-badge-icon.pending {
+  background: rgba(245, 158, 11, 0.12);
+  color: #d97706;
+}
+
+.verification-badge-icon.rejected {
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+}
+
+.verification-card-header h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--text-primary);
+}
+
+.verification-card-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.verification-status-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 6px;
+  margin-bottom: 18px;
+  border-left: 4px solid transparent;
+}
+
+.verification-status-banner.verified {
+  background: rgba(16, 185, 129, 0.08);
+  border-left-color: #059669;
+  color: #065f46;
+}
+
+.verification-status-banner.pending {
+  background: rgba(245, 158, 11, 0.08);
+  border-left-color: #d97706;
+  color: #92400e;
+}
+
+.verification-status-banner.rejected {
+  background: rgba(239, 68, 68, 0.08);
+  border-left-color: #dc2626;
+  color: #991b1b;
+}
+
+.verification-status-banner strong {
+  display: block;
+  font-size: 0.96rem;
+  margin-bottom: 4px;
+}
+
+.verification-status-banner p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.view-doc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: underline;
+}
+
+.verification-upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.verification-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.verification-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.verification-form-grid select,
+.verification-form-grid input[type="file"] {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 8px 12px;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.verification-success {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #059669;
+}
+
+.verification-error {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #dc2626;
+}
+
+.submit-verification-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 10px 20px;
+}

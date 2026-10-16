@@ -1,0 +1,191 @@
+import { useEffect, useState, useCallback } from 'react';
+import { useParams, Link, useNavigate } from 'react-router-dom';
+import {
+  LuShieldCheck,
+  LuPhone,
+  LuMail,
+  LuCalendar,
+  LuHouse,
+  LuUser,
+  LuArrowLeft,
+} from 'react-icons/lu';
+import { apiFetch } from '../api';
+import { useI18n } from '../i18n';
+import PropertyCard from '../components/PropertyCard';
+import './UserProfile.css';
+
+export default function UserProfile() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { t } = useI18n();
+
+  const [profileData, setProfileData] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  const loadProfile = useCallback(async () => {
+    setIsLoading(true);
+    setError('');
+    try {
+      const data = await apiFetch(`/users/${id}/public`);
+      setProfileData(data);
+    } catch (err) {
+      setError(err.message || t('Failed to load profile'));
+    } finally {
+      setIsLoading(false);
+    }
+  }, [id, t]);
+
+  useEffect(() => {
+    loadProfile();
+  }, [loadProfile]);
+
+  if (isLoading) {
+    return (
+      <div className="user-profile-page">
+        <div className="user-profile-loading">
+          <p>{t('Loading profile...')}</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !profileData?.user) {
+    return (
+      <div className="user-profile-page">
+        <div className="user-profile-error">
+          <p>{error || t('User not found.')}</p>
+          <Link to="/" className="secondary-btn">
+            ← {t('Back to Home')}
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const { user, properties } = profileData;
+  const isLandlord = (user.role || []).includes('landlord');
+  const joinedDate = user.createdAt
+    ? new Date(user.createdAt).toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'short',
+      })
+    : '';
+
+  return (
+    <div className="user-profile-page">
+      <div className="user-profile-nav">
+        <button
+          type="button"
+          className="back-btn"
+          onClick={() => navigate(-1)}
+        >
+          <LuArrowLeft size={18} />
+          <span>{t('Back')}</span>
+        </button>
+      </div>
+
+      <header className="user-profile-hero">
+        <div className="user-profile-avatar-wrapper">
+          {user.avatar ? (
+            <img
+              src={user.avatar}
+              alt={user.name}
+              className="user-profile-avatar-img"
+            />
+          ) : (
+            <div className="user-profile-avatar-fallback">
+              {user.name ? user.name[0].toUpperCase() : 'U'}
+            </div>
+          )}
+        </div>
+
+        <div className="user-profile-info">
+          <div className="user-profile-title-row">
+            <h2>{user.name}</h2>
+            {user.isIdentityVerified && (
+              <span className="verified-badge-pill" title={t('Identity Verified Landlord')}>
+                <LuShieldCheck size={16} />
+                <span>{t('Verified Host')}</span>
+              </span>
+            )}
+          </div>
+
+          <div className="user-profile-meta-tags">
+            <span className="user-role-tag">
+              <LuUser size={14} />
+              <span>{isLandlord ? t('Landlord / Host') : t('Tenant')}</span>
+            </span>
+
+            {joinedDate && (
+              <span className="user-joined-tag">
+                <LuCalendar size={14} />
+                <span>
+                  {t('Joined')} {joinedDate}
+                </span>
+              </span>
+            )}
+          </div>
+
+          {user.bio ? (
+            <p className="user-profile-bio">{user.bio}</p>
+          ) : (
+            <p className="user-profile-bio muted">
+              {t('No bio provided yet.')}
+            </p>
+          )}
+
+          <div className="user-profile-contact-actions">
+            {user.phone && (
+              <a href={`tel:${user.phone}`} className="primary-btn contact-action-btn">
+                <LuPhone size={16} />
+                <span>{t('Call')} ({user.phone})</span>
+              </a>
+            )}
+
+            {user.email && (
+              <a href={`mailto:${user.email}`} className="secondary-btn contact-action-btn">
+                <LuMail size={16} />
+                <span>{t('Email')}</span>
+              </a>
+            )}
+          </div>
+        </div>
+      </header>
+
+      {/* User's Properties Section */}
+      <section className="user-profile-listings-section">
+        <div className="user-profile-listings-header">
+          <div className="section-title-wrap">
+            <LuHouse size={22} />
+            <h3>
+              {isLandlord
+                ? `${t('Listings by')} ${user.name}`
+                : t('Active Listings')}
+            </h3>
+          </div>
+          <span className="listings-count-badge">
+            {properties.length} {t('properties')}
+          </span>
+        </div>
+
+        {properties.length > 0 ? (
+          <div className="properties-grid">
+            {properties.map((property) => (
+              <PropertyCard
+                key={property._id}
+                property={property}
+                onViewDetails={(prop) => navigate(`/property/${prop._id}`)}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="user-empty-listings">
+            <p>{t('This host currently has no active property listings.')}</p>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}
+

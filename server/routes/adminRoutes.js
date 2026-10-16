@@ -14,6 +14,8 @@ const {
   getAllReports,
   updateReportStatus,
   changeAdminPassword,
+  getVerificationRequests,
+  reviewVerificationRequest,
 } = require("../controllers/adminController");
 
 // Public admin authentication endpoint
@@ -42,5 +44,9 @@ router.patch("/properties/:id/availability", togglePropertyAvailabilityAdmin);
 // Reports moderation
 router.get("/reports", getAllReports);
 router.patch("/reports/:id", updateReportStatus);
+
+// Landlord ID verification reviews
+router.get("/verifications", getVerificationRequests);
+router.patch("/verifications/:userId", reviewVerificationRequest);
 
 module.exports = router;

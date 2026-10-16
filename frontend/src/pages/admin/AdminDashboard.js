@@ -41,11 +41,13 @@ export default function AdminDashboard() {
     }
   });
 
-  const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'users' | 'properties' | 'reports'
+  const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'users' | 'properties' | 'reports' | 'verifications'
   const [metrics, setMetrics] = useState(null);
   const [usersList, setUsersList] = useState([]);
   const [propertiesList, setPropertiesList] = useState([]);
   const [reportsList, setReportsList] = useState([]);
+  const [verificationsList, setVerificationsList] = useState([]);
+  const [verificationFilter, setVerificationFilter] = useState('pending');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [actionMessage, setActionMessage] = useState('');
@@ -59,6 +61,15 @@ export default function AdminDashboard() {
   const [propAvailabilityFilter, setPropAvailabilityFilter] = useState('all');
 
   const [reportStatusFilter, setReportStatusFilter] = useState('all');
+
+  // Verification Review Modal State
+  const [verifyModal, setVerifyModal] = useState({
+    isOpen: false,
+    user: null,
+    action: 'approved',
+    feedback: '',
+  });
+  const [previewDocUrl, setPreviewDocUrl] = useState(null);
 
   // Confirmation Modals
   const [confirmModal, setConfirmModal] = useState({
@@ -172,6 +183,17 @@ export default function AdminDashboard() {
     }
   }, [reportStatusFilter]);
 
+  const fetchVerifications = useCallback(async () => {
+    try {
+      const query =
+        verificationFilter !== 'all' ? `?status=${verificationFilter}` : '';
+      const data = await apiFetch(`/admin/verifications${query}`);
+      setVerificationsList(data || []);
+    } catch (err) {
+      console.error('Failed to load verifications:', err);
+    }
+  }, [verificationFilter]);
+
   const refreshAllData = useCallback(async () => {
     setLoading(true);
     setError('');
@@ -181,17 +203,48 @@ export default function AdminDashboard() {
         fetchUsers(),
         fetchProperties(),
         fetchReports(),
+        fetchVerifications(),
       ]);
     } catch (err) {
       setError(err.message || 'Failed to refresh data');
     } finally {
       setLoading(false);
     }
-  }, [fetchMetrics, fetchUsers, fetchProperties, fetchReports]);
+  }, [fetchMetrics, fetchUsers, fetchProperties, fetchReports, fetchVerifications]);
 
   useEffect(() => {
     refreshAllData();
   }, [refreshAllData]);
+
+  useEffect(() => {
+    fetchVerifications();
+  }, [fetchVerifications]);
+
+  const handleReviewVerification = async (targetUserId, status, feedback = '') => {
+    try {
+      await apiFetch(`/admin/verifications/${targetUserId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status, adminFeedback: feedback }),
+      });
+      showNotification(
+        status === 'approved'
+          ? t('Landlord identity verified and approved!')
+          : t('Verification request updated.')
+      );
+      setVerifyModal({
+        isOpen: false,
+        user: null,
+        action: 'approved',
+        feedback: '',
+      });
+      fetchVerifications();
+      fetchMetrics();
+      fetchUsers();
+    } catch (err) {
+      alert(err.message || 'Failed to update verification request');
+    }
+  };
 
   // Listen for admin session expiration
   useEffect(() => {
@@ -439,6 +492,25 @@ export default function AdminDashboard() {
         </div>
 
         <div className="admin-metric-card">
+          <div className="metric-icon-wrap verification-icon">
+            <LuShieldCheck size={24} />
+          </div>
+          <div className="metric-details">
+            <span className="metric-label">{t('ID Verifications')}</span>
+            <span className="metric-value">{metrics?.verifications?.pending ?? 0}</span>
+            <span className="metric-subtext">
+              {metrics?.verifications?.pending > 0 ? (
+                <span className="text-danger font-medium">
+                  {metrics.verifications.pending} {t('Pending review')}
+                </span>
+              ) : (
+                <span>{t('All caught up')}</span>
+              )}
+            </span>
+          </div>
+        </div>
+
+        <div className="admin-metric-card">
           <div className="metric-icon-wrap report-icon">
             <LuShieldAlert size={24} />
           </div>
@@ -471,6 +543,20 @@ export default function AdminDashboard() {
           <LuUsers size={18} />
           <span>{t('User Activity & Accounts')}</span>
           <span className="tab-pill">{usersList.length}</span>
+        </button>
+
+        <button
+          type="button"
+          className={`admin-tab ${activeTab === 'verifications' ? 'active' : ''}`}
+          onClick={() => setActiveTab('verifications')}
+        >
+          <LuShieldCheck size={18} />
+          <span>{t('ID Verifications')}</span>
+          {metrics?.verifications?.pending > 0 && (
+            <span className="tab-pill alert-pill">
+              {metrics.verifications.pending}
+            </span>
+          )}
         </button>
 
         <button
@@ -1044,6 +1130,339 @@ export default function AdminDashboard() {
             </div>
           )}
         </div>
+      )}
+
+      {/* Tab 5: ID Verifications Moderation */}
+      {activeTab === 'verifications' && (
+        <div className="admin-tab-content">
+          <div className="admin-filter-bar">
+            <div className="admin-filter-group">
+              <label className="admin-filter-label">{t('Verification Status')}:</label>
+              <select
+                value={verificationFilter}
+                onChange={(e) => setVerificationFilter(e.target.value)}
+                className="admin-select"
+              >
+                <option value="pending">{t('Pending Review')} ({metrics?.verifications?.pending ?? 0})</option>
+                <option value="approved">{t('Approved Verifications')}</option>
+                <option value="rejected">{t('Declined Requests')}</option>
+                <option value="all">{t('All Submissions')}</option>
+              </select>
+            </div>
+          </div>
+
+          {verificationsList.length > 0 ? (
+            <div className="admin-table-container">
+              <table className="admin-table">
+                <thead>
+                  <tr>
+                    <th>{t('Applicant')}</th>
+                    <th>{t('Contact')}</th>
+                    <th>{t('Document Type')}</th>
+                    <th>{t('Document File')}</th>
+                    <th>{t('Submitted')}</th>
+                    <th>{t('Status')}</th>
+                    <th className="text-right">{t('Actions')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {verificationsList.map((item) => {
+                    const v = item.verification || {};
+                    const isPending = v.status === 'pending';
+                    const isApproved = v.status === 'approved' || item.isIdentityVerified;
+                    const isRejected = v.status === 'rejected';
+
+                    const docLabel =
+                      v.documentType === 'kebele_id'
+                        ? t('Kebele ID')
+                        : v.documentType === 'passport'
+                        ? t('Passport / National ID')
+                        : v.documentType === 'ownership_deed'
+                        ? t('Title Deed / Agreement')
+                        : v.documentType || t('Document');
+
+                    return (
+                      <tr key={item._id}>
+                        <td>
+                          <div className="user-cell">
+                            <div className="user-avatar-sm">
+                              {item.avatar ? (
+                                <img src={item.avatar} alt={item.name} />
+                              ) : (
+                                <span>{item.name?.charAt(0)?.toUpperCase()}</span>
+                              )}
+                            </div>
+                            <div>
+                              <strong className="user-name">
+                                <Link
+                                  to={`/user/${item._id}`}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="admin-table-link"
+                                  title={t('View Public Profile')}
+                                >
+                                  {item.name}
+                                </Link>
+                              </strong>
+                              {item.isIdentityVerified && (
+                                <span className="verified-badge-pill" title={t('Identity Verified')}>
+                                  🛡️ {t('Verified')}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </td>
+                        <td>
+                          <div className="contact-cell">
+                            <span className="contact-line">
+                              <LuMail size={14} /> {item.email}
+                            </span>
+                            <span className="contact-line">
+                              <LuPhone size={14} />{' '}
+                              {item.phone || <em className="muted">{t('No phone')}</em>}
+                            </span>
+                          </div>
+                        </td>
+                        <td>
+                          <span className="doc-type-pill">{docLabel}</span>
+                        </td>
+                        <td>
+                          {v.documentUrl ? (
+                            <button
+                              type="button"
+                              className="admin-btn admin-btn-sm admin-btn-secondary"
+                              onClick={() => setPreviewDocUrl(v.documentUrl)}
+                              title={t('Inspect Document')}
+                            >
+                              <LuExternalLink size={14} />
+                              <span>{t('View File')}</span>
+                            </button>
+                          ) : (
+                            <span className="muted">{t('No file uploaded')}</span>
+                          )}
+                        </td>
+                        <td>
+                          <span className="date-cell">
+                            {v.submittedAt
+                              ? new Date(v.submittedAt).toLocaleDateString()
+                              : '—'}
+                          </span>
+                        </td>
+                        <td>
+                          <span
+                            className={`status-pill ${
+                              isApproved
+                                ? 'status-active'
+                                : isPending
+                                ? 'status-pending'
+                                : 'status-suspended'
+                            }`}
+                          >
+                            {isApproved
+                              ? `🛡️ ${t('Approved')}`
+                              : isPending
+                              ? `⏳ ${t('Pending')}`
+                              : `❌ ${t('Declined')}`}
+                          </span>
+                          {v.adminFeedback && (
+                            <div className="admin-verification-feedback" title={v.adminFeedback}>
+                              <em>{v.adminFeedback}</em>
+                            </div>
+                          )}
+                        </td>
+                        <td className="text-right">
+                          <div className="table-actions">
+                            {isPending && (
+                              <>
+                                <button
+                                  type="button"
+                                  className="admin-btn admin-btn-sm btn-success"
+                                  onClick={() => handleReviewVerification(item._id, 'approved')}
+                                  title={t('Approve document and verify host')}
+                                >
+                                  <LuShieldCheck size={14} />
+                                  <span>{t('Approve')}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  className="admin-btn admin-btn-sm btn-danger"
+                                  onClick={() =>
+                                    setVerifyModal({
+                                      isOpen: true,
+                                      user: item,
+                                      action: 'rejected',
+                                      feedback: '',
+                                    })
+                                  }
+                                  title={t('Decline document with feedback')}
+                                >
+                                  <LuBan size={14} />
+                                  <span>{t('Decline')}</span>
+                                </button>
+                              </>
+                            )}
+                            {isApproved && (
+                              <button
+                                type="button"
+                                className="admin-btn admin-btn-sm btn-danger"
+                                onClick={() =>
+                                  setVerifyModal({
+                                    isOpen: true,
+                                    user: item,
+                                    action: 'rejected',
+                                    feedback: '',
+                                  })
+                                }
+                                title={t('Revoke verified status')}
+                              >
+                                {t('Revoke')}
+                              </button>
+                            )}
+                            {isRejected && (
+                              <button
+                                type="button"
+                                className="admin-btn admin-btn-sm btn-success"
+                                onClick={() => handleReviewVerification(item._id, 'approved')}
+                                title={t('Re-approve document')}
+                              >
+                                {t('Re-approve')}
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div className="admin-empty-card">
+              <div className="empty-icon-shield">
+                <LuShieldCheck size={48} />
+              </div>
+              <h3>{t('No verification submissions found')}</h3>
+              <p>
+                {verificationFilter === 'pending'
+                  ? t('Great job! All landlord verification applications have been reviewed.')
+                  : t('No verification requests match the selected status filter.')}
+              </p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Verification Review / Reject Feedback Modal */}
+      {verifyModal.isOpen && (
+        <Modal
+          isOpen={verifyModal.isOpen}
+          onClose={() =>
+            setVerifyModal({
+              isOpen: false,
+              user: null,
+              action: 'approved',
+              feedback: '',
+            })
+          }
+          title={
+            verifyModal.action === 'approved'
+              ? t('Approve Verification')
+              : t('Decline Verification Request')
+          }
+        >
+          <div className="admin-confirm-content">
+            <p>
+              {t('You are declining the verification request for')}{' '}
+              <strong>{verifyModal.user?.name}</strong> ({verifyModal.user?.email}).
+            </p>
+            <div className="admin-form-group" style={{ marginTop: '14px' }}>
+              <label>{t('Feedback / Reason for User (Optional)')}:</label>
+              <textarea
+                rows={3}
+                className="admin-textarea"
+                placeholder={t(
+                  'e.g. Photo of Kebele ID is blurry, document expired, please re-upload a clear copy...'
+                )}
+                value={verifyModal.feedback}
+                onChange={(e) =>
+                  setVerifyModal({ ...verifyModal, feedback: e.target.value })
+                }
+              />
+            </div>
+            <div className="admin-confirm-actions">
+              <button
+                type="button"
+                className="admin-btn admin-btn-secondary"
+                onClick={() =>
+                  setVerifyModal({
+                    isOpen: false,
+                    user: null,
+                    action: 'approved',
+                    feedback: '',
+                  })
+                }
+              >
+                {t('Cancel')}
+              </button>
+              <button
+                type="button"
+                className="admin-btn btn-danger"
+                onClick={() =>
+                  handleReviewVerification(
+                    verifyModal.user?._id,
+                    verifyModal.action,
+                    verifyModal.feedback
+                  )
+                }
+              >
+                {t('Confirm Decline')}
+              </button>
+            </div>
+          </div>
+        </Modal>
+      )}
+
+      {/* Document File Preview Modal */}
+      {previewDocUrl && (
+        <Modal
+          isOpen={Boolean(previewDocUrl)}
+          onClose={() => setPreviewDocUrl(null)}
+          title={t('Verification Document Preview')}
+        >
+          <div className="admin-doc-preview-wrap">
+            {previewDocUrl.toLowerCase().endsWith('.pdf') ? (
+              <iframe
+                src={previewDocUrl}
+                title="Document PDF"
+                className="admin-doc-iframe"
+              />
+            ) : (
+              <img
+                src={previewDocUrl}
+                alt="Document Preview"
+                className="admin-doc-preview-img"
+              />
+            )}
+            <div className="admin-doc-preview-actions">
+              <a
+                href={previewDocUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="admin-btn admin-btn-secondary"
+              >
+                <LuExternalLink size={15} />
+                <span>{t('Open Full Size in New Tab')}</span>
+              </a>
+              <button
+                type="button"
+                className="admin-btn admin-btn-primary"
+                onClick={() => setPreviewDocUrl(null)}
+              >
+                {t('Close')}
+              </button>
+            </div>
+          </div>
+        </Modal>
       )}
 
       {/* Confirmation Modal */}

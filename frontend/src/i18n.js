@@ -232,6 +232,43 @@ const amharic = {
     'ለመመዝገብ በአገልግሎት ውሉ እና በግላዊነት ፖሊሲው መስማማት አለብዎት።',
   'Please agree to the Terms of Service and Privacy Policy before continuing with Google.':
     'በGoogle ከመቀጠልዎ በፊት እባክዎ በአገልግሎት ውሉ እና በግላዊነት ፖሊሲው ይስማሙ።',
+  'Public Profile': 'የህዝብ መገለጫ',
+  'Verified Host': 'የተረጋገጠ አስተናጋጅ',
+  'Verified Landlord': 'የተረጋገጠ አከራይ',
+  Verified: 'የተረጋገጠ',
+  'Identity & Landlord Verification': 'የማንነት እና የአከራይ ማረጋገጫ',
+  'Get a green Verified Host badge on your listings and build trust with renters by submitting your identification.':
+    'መታወቂያዎን በማስገባት በዝርዝሮችዎ ላይ አረንጓዴ የተረጋገጠ ባጅ ያግኙ እና ከተከራዮች ጋር መተማመንን ይገንቡ።',
+  'Verification Under Review': 'ማረጋገጫ በግምገማ ላይ ነው',
+  'Verification Declined': 'ማረጋገጫው ውድቅ ተደርጓል',
+  'Document Type': 'የሰነድ አይነት',
+  'Kebele ID': 'የቀበሌ መታወቂያ',
+  'Passport / National ID': 'ፓስፖርት / ብሔራዊ መታወቂያ',
+  'Property Title Deed / Agreement': 'የባለቤትነት ማረጋገጫ / ውል',
+  'Upload ID Photo or Scan': 'የመታወቂያ ፎቶ ወይም ስካን ይጫኑ',
+  'Submit for Verification': 'ለማረጋገጫ አስገባ',
+  'Submitting...': 'በማስገባት ላይ...',
+  'ID Verifications': 'የመታወቂያ ማረጋገጫዎች',
+  'Pending Review': 'ግምገማ በመጠባበቅ ላይ',
+  'Approved Verifications': 'የተፈቀዱ ማረጋገጫዎች',
+  'Declined Requests': 'ውድቅ የተደረጉ ጥያቄዎች',
+  'All Submissions': 'ሁሉም ማመልከቻዎች',
+  Applicant: 'አመልካች',
+  'Document File': 'የሰነድ ፋይል',
+  Submitted: 'የገባበት ቀን',
+  'View File': 'ፋይሉን ተመልከት',
+  Approve: 'አጽድቅ',
+  Decline: 'ውድቅ አድርግ',
+  Revoke: 'ሰርዝ',
+  'Re-approve': 'እንደገና አጽድቅ',
+  About: 'ስለ እኔ',
+  'Contact Landlord': 'አከራዩን ያነጋግሩ',
+  'Active Listings': 'ንቁ የቤት ዝርዝሮች',
+  'No active listings from this host at the moment.':
+    'በአሁኑ ጊዜ ከዚህ አስተናጋጅ ምንም ንቁ የቤት ዝርዝሮች የሉም።',
+  'Bio / About You': 'ስለ እርስዎ አጭር መረጃ',
+  'Tell renters or hosts a bit about yourself...':
+    'ስለራስዎ ለአከራዮች ወይም ተከራዮች ጥቂት ይንገሩ...',
 };
 
 const dictionaries = {

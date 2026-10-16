@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LuTrash2 } from 'react-icons/lu';
+import {
+  LuTrash2,
+  LuShieldCheck,
+  LuShieldAlert,
+  LuUpload,
+  LuExternalLink,
+} from 'react-icons/lu';
 import { apiFetch, API_BASE_URL } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
@@ -27,10 +33,26 @@ function Settings({ user, token, onUpdateUser }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [bio, setBio] = useState('');
   const [avatar, setAvatar] = useState('');
   const [avatarPreview, setAvatarPreview] = useState('');
   const [status, setStatus] = useState('');
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
+
+  // Verification state
+  const [verification, setVerification] = useState(
+    user?.verification || { status: 'unverified' }
+  );
+  const [isIdentityVerified, setIsIdentityVerified] = useState(
+    Boolean(user?.isIdentityVerified)
+  );
+  const [docFile, setDocFile] = useState(null);
+  const [docType, setDocType] = useState('kebele_id');
+  const [isUploadingDoc, setIsUploadingDoc] = useState(false);
+  const [docMessage, setDocMessage] = useState('');
+  const [docError, setDocError] = useState('');
+
+  // Delete modal state
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
@@ -41,8 +63,11 @@ function Settings({ user, token, onUpdateUser }) {
     setName(user?.name || '');
     setEmail(user?.email || '');
     setPhone(extractLocalPhone(user?.phone || ''));
+    setBio(user?.bio || '');
     setAvatar(user?.avatar || '');
     setAvatarPreview(user?.avatar || '');
+    setVerification(user?.verification || { status: 'unverified' });
+    setIsIdentityVerified(Boolean(user?.isIdentityVerified));
   }, [user]);
 
   const handleSelectAvatar = async (file) => {
@@ -114,6 +139,7 @@ function Settings({ user, token, onUpdateUser }) {
       name: name.trim(),
       email: email.trim(),
       phone: phone ? `${COUNTRY_CODE}${phone}` : '',
+      bio: bio.trim(),
       avatar: avatar || '',
     };
     try {
@@ -129,6 +155,48 @@ function Settings({ user, token, onUpdateUser }) {
       setStatus(t('Profile settings saved.'));
     } catch (err) {
       setStatus(err.message);
+    }
+  };
+
+  const handleUploadVerification = async (e) => {
+    e.preventDefault();
+    if (!docFile) {
+      setDocError(t('Please select an ID document file to upload.'));
+      return;
+    }
+    setIsUploadingDoc(true);
+    setDocError('');
+    setDocMessage('');
+
+    try {
+      const formData = new FormData();
+      formData.append('document', docFile);
+      formData.append('documentType', docType);
+
+      const response = await fetch(`${API_BASE_URL}/users/verification`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        body: formData,
+      });
+
+      const data = await response.json().catch(() => null);
+      if (!response.ok) {
+        throw new Error(data?.message || t('Failed to submit verification'));
+      }
+
+      setVerification(data.verification);
+      setIsIdentityVerified(false);
+      setDocFile(null);
+      setDocMessage(t('ID document submitted successfully! Our admin team will review it.'));
+      if (onUpdateUser && user) {
+        onUpdateUser({ ...user, verification: data.verification, isIdentityVerified: false });
+      }
+    } catch (err) {
+      setDocError(err.message);
+    } finally {
+      setIsUploadingDoc(false);
     }
   };
 
@@ -212,12 +280,158 @@ function Settings({ user, token, onUpdateUser }) {
           </div>
         </label>
 
+        <label>
+          {t('About You / Bio')}
+          <textarea
+            rows={3}
+            value={bio}
+            onChange={(event) => setBio(event.target.value)}
+            placeholder={t('Tell renters or landlords a little bit about yourself...')}
+            className="settings-bio-textarea"
+          />
+        </label>
+
         {status && <p className="settings-status">{status}</p>}
 
         <button type="submit" className="primary-btn" disabled={isUploadingAvatar}>
           {isUploadingAvatar ? t('Uploading...') : t('Save Changes')}
         </button>
       </form>
+
+      {/* Identity & Landlord Verification Card */}
+      <div className="settings-card verification-card">
+        <div className="verification-card-header">
+          <div
+            className={`verification-badge-icon ${
+              isIdentityVerified
+                ? 'verified'
+                : verification?.status === 'pending'
+                ? 'pending'
+                : verification?.status === 'rejected'
+                ? 'rejected'
+                : 'unverified'
+            }`}
+          >
+            {isIdentityVerified ? (
+              <LuShieldCheck size={26} />
+            ) : (
+              <LuShieldAlert size={26} />
+            )}
+          </div>
+          <div>
+            <h3>{t('Identity & Landlord Verification')}</h3>
+            <p className="verification-card-desc">
+              {t(
+                'Get a green Verified Host badge on your listings and build trust with renters by submitting your identification.'
+              )}
+            </p>
+          </div>
+        </div>
+
+        {isIdentityVerified ? (
+          <div className="verification-status-banner verified">
+            <LuShieldCheck size={22} />
+            <div>
+              <strong>{t('Verified Landlord')} 🛡️</strong>
+              <p>
+                {t(
+                  'Your identity document has been approved by the AderaLink team. The verified badge is displayed on your listings and profile.'
+                )}
+              </p>
+            </div>
+          </div>
+        ) : verification?.status === 'pending' ? (
+          <div className="verification-status-banner pending">
+            <span style={{ fontSize: '22px' }}>⏳</span>
+            <div>
+              <strong>{t('Verification Under Review')}</strong>
+              <p>
+                {t('Your document was submitted on')}{' '}
+                {verification.submittedAt
+                  ? new Date(verification.submittedAt).toLocaleDateString()
+                  : ''}
+                . {t('An administrator will review your application shortly.')}
+              </p>
+              {verification.documentUrl && (
+                <a
+                  href={verification.documentUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="view-doc-link"
+                >
+                  <LuExternalLink size={14} />
+                  <span>{t('View Submitted Document')}</span>
+                </a>
+              )}
+            </div>
+          </div>
+        ) : (
+          <form
+            className="verification-upload-form"
+            onSubmit={handleUploadVerification}
+          >
+            {verification?.status === 'rejected' && (
+              <div className="verification-status-banner rejected">
+                <span style={{ fontSize: '22px' }}>❌</span>
+                <div>
+                  <strong>{t('Verification Declined')}</strong>
+                  <p>
+                    {verification.adminFeedback
+                      ? `${t('Reason:')} ${verification.adminFeedback}`
+                      : t(
+                          'Your previous document could not be verified. Please upload a clearer copy.'
+                        )}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            <div className="verification-form-grid">
+              <label>
+                {t('Document Type')}
+                <select
+                  value={docType}
+                  onChange={(e) => setDocType(e.target.value)}
+                  disabled={isUploadingDoc}
+                >
+                  <option value="kebele_id">{t('Kebele ID')}</option>
+                  <option value="passport">{t('Passport / National ID')}</option>
+                  <option value="ownership_deed">
+                    {t('Property Title Deed / Agreement')}
+                  </option>
+                </select>
+              </label>
+
+              <label>
+                {t('Upload ID Photo or Scan')}
+                <input
+                  type="file"
+                  accept="image/*,.pdf"
+                  onChange={(e) => setDocFile(e.target.files?.[0])}
+                  disabled={isUploadingDoc}
+                  required
+                />
+              </label>
+            </div>
+
+            {docMessage && <p className="verification-success">{docMessage}</p>}
+            {docError && <p className="verification-error">{docError}</p>}
+
+            <button
+              type="submit"
+              className="primary-btn submit-verification-btn"
+              disabled={isUploadingDoc || !docFile}
+            >
+              <LuUpload size={16} />
+              <span>
+                {isUploadingDoc
+                  ? t('Submitting...')
+                  : t('Submit for Verification')}
+              </span>
+            </button>
+          </form>
+        )}
+      </div>
 
       {/* Danger Zone: Account Deletion */}
       <div className="settings-danger-card">

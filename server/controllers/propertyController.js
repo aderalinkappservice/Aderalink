@@ -129,7 +129,7 @@ const getProperties = async (req, res) => {
   try {
     const properties = await Property.find()
       .sort({ createdAt: -1 })
-      .populate("owner", "name email phone");
+      .populate("owner", "name email phone avatar isIdentityVerified bio role");
     res.json(properties);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -143,7 +143,7 @@ const getMyProperties = async (req, res) => {
   try {
     const properties = await Property.find({ owner: req.user._id })
       .sort({ createdAt: -1 })
-      .populate("owner", "name email phone");
+      .populate("owner", "name email phone avatar isIdentityVerified bio role");
     res.json(properties);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -155,7 +155,10 @@ const getMyProperties = async (req, res) => {
 // @access  Public
 const getPropertyById = async (req, res) => {
   try {
-    const property = await Property.findById(req.params.id).populate("owner", "name email phone");
+    const property = await Property.findById(req.params.id).populate(
+      "owner",
+      "name email phone avatar isIdentityVerified bio role"
+    );
     if (!property) {
       return res.status(404).json({ message: "Property not found" });
     }
@@ -316,7 +319,7 @@ const searchProperties = async (req, res) => {
 
     const properties = await Property.find(query)
       .sort({ createdAt: -1 })
-      .populate("owner", "name email phone");
+      .populate("owner", "name email phone avatar isIdentityVerified bio role");
     res.json(properties);
   } catch (error) {
     res.status(500).json({ message: error.message });

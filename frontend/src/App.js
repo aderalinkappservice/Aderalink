@@ -10,6 +10,7 @@ import PropertyDetails from './pages/PropertyDetails';
 import Contact from './pages/Contact';
 import Settings from './pages/Settings';
 import Bookmarks from './pages/Bookmarks';
+import UserProfile from './pages/UserProfile';
 import AdminRoute from './components/AdminRoute';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminLogin from './pages/admin/AdminLogin';
@@ -60,6 +61,7 @@ function AppContent() {
               path="/property/:id"
               element={<ProtectedPropertyDetails token={token} />}
             />
+            <Route path="/user/:id" element={<UserProfile />} />
             <Route
               path="/login"
               element={<Login loginUser={login} />}
