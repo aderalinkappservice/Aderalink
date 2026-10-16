@@ -314,7 +314,7 @@ const googleLogin = async (req, res) => {
       return res.status(400).json({ message: "Google credential is required" });
     }
 
-    const clientId = process.env.GOOGLE_CLIENT_ID;
+    const clientId = process.env.GOOGLE_CLIENT_ID || process.env.REACT_APP_GOOGLE_CLIENT_ID;
 
     let payload;
     try {
