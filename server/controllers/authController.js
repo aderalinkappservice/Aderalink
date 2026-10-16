@@ -3,7 +3,7 @@ const Otp = require("../models/Otp");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { OAuth2Client } = require("google-auth-library");
-const { sendOtpEmail } = require("../config/mailer");
+const { sendOtpEmail, sendWelcomeEmail } = require("../config/mailer");
 
 const googleClient = new OAuth2Client();
 
@@ -58,6 +58,11 @@ const registerUser = async (req, res) => {
       phone: phone ? String(phone).trim() : undefined,
       avatar: avatar || undefined,
     });
+
+    // Send welcome email in background
+    sendWelcomeEmail(user.email, user.name).catch((err) =>
+      console.error("Failed to send welcome email:", err)
+    );
 
     const token = jwt.sign(
       { id: user._id },
@@ -279,6 +284,11 @@ const verifyOtpAndRegister = async (req, res) => {
       lastLogin: new Date(),
     });
 
+    // Send welcome email in background
+    sendWelcomeEmail(user.email, user.name).catch((err) =>
+      console.error("Failed to send welcome email:", err)
+    );
+
     // Generate JWT token
     const token = jwt.sign(
       { id: user._id },
@@ -374,6 +384,11 @@ const googleLogin = async (req, res) => {
         isEmailVerified: true,
         lastLogin: new Date(),
       });
+
+      // Send welcome email in background
+      sendWelcomeEmail(user.email, user.name).catch((err) =>
+        console.error("Failed to send welcome email for Google user:", err)
+      );
     }
 
     // Sign JWT token
