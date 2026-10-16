@@ -302,7 +302,7 @@ body.dark .hero-card {
 
 .properties-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(290px, 360px));
   gap: 24px;
 }
 
@@ -434,9 +434,10 @@ body.dark .hero-card {
   }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 640px) {
   .properties-grid {
     grid-template-columns: 1fr;
+    gap: 18px;
   }
 }
 

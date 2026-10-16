@@ -9,6 +9,11 @@
   padding: 16px;
   box-shadow: var(--shadow-soft);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 360px;
+  box-sizing: border-box;
 }
 
 .property-card:hover {
@@ -127,6 +132,9 @@ body.dark .property-bookmark-btn.is-bookmarked {
 
 .property-content {
   margin-top: 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .property-title {
@@ -155,6 +163,7 @@ body.dark .property-bookmark-btn.is-bookmarked {
   gap: 10px;
   padding-top: 12px;
   border-top: 1px solid var(--border-color);
+  margin-top: auto;
 }
 
 .property-price {
@@ -201,12 +210,13 @@ body.dark .view-btn:hover {
   color: #12140F;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .property-card {
+    max-width: 100%;
     padding: 14px;
   }
 
   .property-image {
-    height: 180px;
+    height: 190px;
   }
 }

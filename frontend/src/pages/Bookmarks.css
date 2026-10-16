@@ -116,8 +116,15 @@
 
 .bookmarks-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(290px, 360px));
   gap: 24px;
+}
+
+@media (max-width: 640px) {
+  .bookmarks-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
 }
 
 @media (max-width: 720px) {
