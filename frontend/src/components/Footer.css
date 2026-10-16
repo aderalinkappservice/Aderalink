@@ -18,6 +18,24 @@
   gap: 32px;
 }
 
+.footer-brand-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  text-decoration: none;
+}
+
+.footer-logo {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.footer-brand-link:hover .footer-logo {
+  transform: scale(1.05);
+}
+
 .footer-brand h2 {
   margin: 0 0 10px;
   font-family: var(--font-display);

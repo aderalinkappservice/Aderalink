@@ -10,7 +10,13 @@ function Footer() {
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <h2>{t('Home Renting App')}</h2>
+          <NavLink to="/" className="footer-brand-link" aria-label="AderaLink">
+            <img
+              src="/aderalink.png"
+              alt="AderaLink"
+              className="footer-logo"
+            />
+          </NavLink>
           <p>
             {t(
               'Verified listings, transparent pricing, and a team ready to help you move with confidence.'

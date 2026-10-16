@@ -51,9 +51,20 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
           <span />
         </button>
 
-        <h1 className="navbar-brand">
-          {isAdminPortal ? t('Admin Portal') : t('Home Renting App')}
-        </h1>
+        <NavLink
+          to={isAdminPortal ? '/admin-portal' : '/'}
+          className="navbar-brand"
+          aria-label="AderaLink"
+        >
+          <img
+            src="/aderalink.png"
+            alt="AderaLink"
+            className="navbar-logo"
+          />
+          {isAdminPortal && (
+            <span className="navbar-admin-badge">{t('Admin Portal')}</span>
+          )}
+        </NavLink>
 
         <div className="navbar-links">
           {isAdminPortal ? (
