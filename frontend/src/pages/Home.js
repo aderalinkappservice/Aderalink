@@ -294,7 +294,7 @@ function Home() {
             {featuredProperty ? (
               <>
                 <p>
-                  {featuredProperty.title} • {featuredProperty.location}
+                  {featuredProperty.title} • {getLocationLabel(featuredProperty.location, language)}
                 </p>
                 <div className="hero-card-price">
                   {featuredProperty.price

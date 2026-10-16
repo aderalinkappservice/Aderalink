@@ -269,8 +269,40 @@ const searchProperties = async (req, res) => {
 
     const query = {};
 
+    const locationTranslations = {
+      "ጻምባ ጻላ": "Tsamba Tsala",
+      "ሳዝጋ": "Sazga",
+      "ያላ": "Yala",
+      "ቦትሬ": "Botre",
+      "ቁፄ": "Kutse",
+      "ቄራ": "Kera",
+      "መገናኛ": "Megenagna",
+      "ዚርቆ": "Zirko",
+      "ቦላ": "Bola",
+      "ኩስቲ": "Kusti",
+      "ጻላ": "Tsala",
+      "ጉራዴ": "Gurade",
+      "ሱካ": "Suka",
+      "ቱርጋ": "Turga",
+    };
+
     if (location && typeof location === "string" && location.trim()) {
-      query.location = { $regex: escapeRegex(location.trim()), $options: "i" };
+      const loc = location.trim();
+      const variants = [loc];
+      for (const [am, en] of Object.entries(locationTranslations)) {
+        if (am === loc || en.toLowerCase() === loc.toLowerCase()) {
+          variants.push(am, en);
+          break;
+        }
+      }
+      const uniqueVariants = [...new Set(variants)];
+      if (uniqueVariants.length > 1) {
+        query.location = {
+          $in: uniqueVariants.map((v) => new RegExp(escapeRegex(v), "i")),
+        };
+      } else {
+        query.location = { $regex: escapeRegex(loc), $options: "i" };
+      }
     }
     if (isAvailable !== undefined && isAvailable !== "any") {
       query.isAvailable = isAvailable === "true";

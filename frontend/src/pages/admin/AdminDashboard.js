@@ -22,6 +22,7 @@ import {
 } from 'react-icons/lu';
 import { apiFetch } from '../../api';
 import { useI18n } from '../../i18n';
+import { getLocationLabel } from '../../constants/locationOptions';
 import Modal from '../../components/Modal';
 import normalizeImageUrl from '../../utils/normalizeImageUrl';
 import './AdminDashboard.css';
@@ -579,7 +580,7 @@ export default function AdminDashboard() {
                         <div className="activity-info">
                           <strong>{p.title}</strong>
                           <span className="activity-meta">
-                            {p.location} • {Number(p.price).toLocaleString()} ETB/mo
+                            {getLocationLabel(p.location, 'en')} • {Number(p.price).toLocaleString()} ETB/mo
                           </span>
                           <span className="activity-owner">
                             Owner: {p.owner?.name || 'Unknown'} ({p.owner?.email})
@@ -867,7 +868,7 @@ export default function AdminDashboard() {
                         </td>
                         <td>
                           <div className="price-location-cell">
-                            <span className="prop-loc">{p.location}</span>
+                            <span className="prop-loc">{getLocationLabel(p.location, 'en')}</span>
                             <strong className="prop-price">
                               {Number(p.price).toLocaleString()} ETB
                               <small>/mo</small>
@@ -1000,7 +1001,7 @@ export default function AdminDashboard() {
                           >
                             {rep.property.title}
                           </Link>{' '}
-                          ({rep.property.location})
+                          ({getLocationLabel(rep.property.location, 'en')})
                         </div>
                       )}
                     </div>

@@ -5,6 +5,7 @@ import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
 import { useAuth } from '../context/AuthContext';
 import { useBookmarks } from '../context/BookmarkContext';
+import { getLocationLabel } from '../constants/locationOptions';
 import MapPicker from '../components/MapPicker';
 import './PropertyDetails.css';
 
@@ -14,7 +15,7 @@ function PropertyDetails() {
   const [property, setProperty] = useState(null);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(true);
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const { isBookmarked, toggleBookmark } = useBookmarks();
 
   const isOwner = Boolean(
@@ -86,7 +87,9 @@ function PropertyDetails() {
             ← {t('Back to listings')}
           </Link>
           <h2>{property.title}</h2>
-          <p className="property-location">{property.location}</p>
+          <p className="property-location">
+            {getLocationLabel(property.location, language)}
+          </p>
         </div>
         <div className="property-header-actions">
           {!isOwner && (

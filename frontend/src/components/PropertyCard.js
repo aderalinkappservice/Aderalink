@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { LuBookmark, LuBookmarkCheck } from 'react-icons/lu';
 import { useI18n } from '../i18n';
 import { useBookmarks } from '../context/BookmarkContext';
+import { getLocationLabel } from '../constants/locationOptions';
 import normalizeImageUrl from '../utils/normalizeImageUrl';
 import './PropertyCard.css';
 
@@ -14,7 +15,7 @@ function PropertyCard({
   onRequireLogin,
   showBookmark = true,
 }) {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const { isBookmarked, toggleBookmark } = useBookmarks();
   if (!property) return null;
 
@@ -73,7 +74,9 @@ function PropertyCard({
 
       <div className="property-content">
         <h3 className="property-title">{property.title}</h3>
-        <p className="property-location">{property.location}</p>
+        <p className="property-location">
+          {getLocationLabel(property.location, language)}
+        </p>
 
         <div className="property-footer">
           <p className="property-price">

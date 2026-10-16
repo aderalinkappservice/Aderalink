@@ -33,10 +33,26 @@ export const locationTranslations = {
 };
 
 export const getLocationLabel = (loc, lang = 'am') => {
-  if (lang === 'en' && locationTranslations[loc]) {
-    return locationTranslations[loc];
+  if (!loc) return '';
+  const trimmed = String(loc).trim();
+
+  // If language is English, return English translation if available
+  if (lang === 'en') {
+    if (locationTranslations[trimmed]) {
+      return locationTranslations[trimmed];
+    }
+    return trimmed;
   }
-  return loc;
+
+  // If language is Amharic, convert from English if stored in English
+  const reverseEntry = Object.entries(locationTranslations).find(
+    ([, en]) => en.toLowerCase() === trimmed.toLowerCase()
+  );
+  if (reverseEntry) {
+    return reverseEntry[0];
+  }
+
+  return trimmed;
 };
 
 export default locationOptions;
