@@ -12,7 +12,7 @@ function Footer() {
         <div className="footer-brand">
           <NavLink to="/" className="footer-brand-link" aria-label="AderaLink">
             <img
-              src="/aderalink.png"
+              src="/aderalink_long.png"
               alt="AderaLink"
               className="footer-logo"
             />

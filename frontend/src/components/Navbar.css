@@ -16,7 +16,7 @@
 .navbar-inner {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 16px 24px;
+  padding: 12px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -35,8 +35,9 @@
 }
 
 .navbar-logo {
-  height: 40px;
+  height: 52px;
   width: auto;
+  max-width: 220px;
   object-fit: contain;
   display: block;
   transition: transform 0.2s ease, opacity 0.2s ease;
@@ -287,6 +288,10 @@
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
+  }
+
+  .navbar-logo {
+    height: 42px;
   }
 
   .navbar-links {

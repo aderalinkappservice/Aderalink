@@ -57,7 +57,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
           aria-label="AderaLink"
         >
           <img
-            src="/aderalink.png"
+            src="/aderalink_long.png"
             alt="AderaLink"
             className="navbar-logo"
           />
