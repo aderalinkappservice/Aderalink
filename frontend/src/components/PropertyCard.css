@@ -168,10 +168,41 @@ body.dark .property-bookmark-btn.is-bookmarked {
   text-overflow: ellipsis;
 }
 
+.property-card-subrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
 .property-location {
-  margin: 0 0 14px;
+  margin: 0;
   font-family: var(--font-body);
   font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.property-card-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: rgba(245, 158, 11, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.property-card-star {
+  color: #f59e0b;
+  fill: #f59e0b;
+}
+
+.property-card-reviews-count {
+  font-size: 0.74rem;
+  font-weight: 500;
   color: var(--text-secondary);
 }
 

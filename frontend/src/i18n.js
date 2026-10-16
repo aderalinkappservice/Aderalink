@@ -287,6 +287,30 @@ const amharic = {
   'Please select valid image files.': 'እባክዎ ትክክለኛ የምስል ፋይሎችን ይምረጡ።',
   'Each image must be under 5MB.': 'እያንዳንዱ ምስል ከ 5 ሜጋ ባይት በታች መሆን አለበት።',
   'You can only upload a maximum of 5 photos.': 'ከፍተኛው 5 ፎቶዎችን ብቻ መጫን ይችላሉ።',
+  'Ratings & Reviews': 'ደረጃዎች እና አስተያየቶች',
+  Review: 'አስተያየት',
+  Reviews: 'አስተያየቶች',
+  'verified reviews': 'የተረጋገጡ አስተያየቶች',
+  'No reviews yet': 'እስካሁን ምንም አስተያየት የለም',
+  'Update Your Review': 'አስተያየትዎን ያድሱ',
+  'Leave a Rating & Review': 'ደረጃ ይስጡ እና አስተያየት ይጻፉ',
+  'Log in': 'ይግቡ',
+  'to share your experience with this property and host.':
+    'ስለዚህ ቤት እና አከራይ ያለዎትን ልምድ ለማጋራት።',
+  'Your Rating': 'የእርስዎ ደረጃ',
+  'Your Review': 'የእርስዎ አስተያየት',
+  'What did you like or dislike? How was the neighborhood, amenities, and communication with the host?':
+    'ምን ወደዱ ወይም አልወደዱም? አካባቢው፣ አገልግሎቶች እና ከአከራዩ ጋር የነበረው ግንኙነት እንዴት ነበር?',
+  'Thank you! Your review has been published.': 'እናመሰግናለን! አስተያየትዎ ታትሟል።',
+  'Post Review': 'አስተያየትን ለጥፍ',
+  'Update Review': 'አስተያየትን አድስ',
+  'No reviews yet. Be the first to leave a review!':
+    'እስካሁን ምንም አስተያየቶች የሉም። የመጀመሪያው አስተያየት ሰጪ ይሁኑ!',
+  'Delete your review': 'አስተያየትዎን ይሰርዙ',
+  'Are you sure you want to delete this review?':
+    'ይህን አስተያየት መሰረዝ እንደሚፈልጉ እርግጠኛ ነዎት?',
+  'Anonymous Renter': 'ስም-አልባ ተከራይ',
+  'Please write a comment for your review.': 'እባክዎ ለአስተያየትዎ ማብራሪያ ይጻፉ።',
 };
 
 const dictionaries = {

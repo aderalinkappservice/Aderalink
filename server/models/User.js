@@ -75,6 +75,14 @@ const userSchema = new mongoose.Schema(
         default: "",
       },
     },
+    averageRating: {
+      type: Number,
+      default: 0,
+    },
+    totalReviews: {
+      type: Number,
+      default: 0,
+    },
   },
   { timestamps: true }
 );

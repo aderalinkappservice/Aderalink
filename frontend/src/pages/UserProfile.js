@@ -10,13 +10,17 @@ import {
   LuArrowLeft,
 } from 'react-icons/lu';
 import { apiFetch } from '../api';
+import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 import PropertyCard from '../components/PropertyCard';
+import StarRating from '../components/StarRating';
+import ReviewsSection from '../components/ReviewsSection';
 import './UserProfile.css';
 
 export default function UserProfile() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { user: currentUser } = useAuth();
   const { t } = useI18n();
 
   const [profileData, setProfileData] = useState(null);
@@ -125,6 +129,17 @@ export default function UserProfile() {
                 </span>
               </span>
             )}
+
+            {user.averageRating > 0 && (
+              <span className="user-rating-tag">
+                <StarRating
+                  value={user.averageRating}
+                  size={14}
+                  showValue
+                  totalReviews={user.totalReviews}
+                />
+              </span>
+            )}
           </div>
 
           {user.bio ? (
@@ -184,6 +199,14 @@ export default function UserProfile() {
             <p>{t('This host currently has no active property listings.')}</p>
           </div>
         )}
+      </section>
+
+      {/* Landlord / User Reviews Section */}
+      <section className="user-profile-reviews-section">
+        <ReviewsSection
+          targetUserId={user._id}
+          isOwner={currentUser && String(currentUser._id) === String(user._id)}
+        />
       </section>
     </div>
   );

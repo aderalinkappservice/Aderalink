@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { LuBookmark, LuBookmarkCheck, LuCamera } from 'react-icons/lu';
+import { LuBookmark, LuBookmarkCheck, LuCamera, LuStar } from 'react-icons/lu';
 import { useI18n } from '../i18n';
 import { useBookmarks } from '../context/BookmarkContext';
 import { getLocationLabel } from '../constants/locationOptions';
@@ -79,9 +79,18 @@ function PropertyCard({
 
       <div className="property-content">
         <h3 className="property-title">{property.title}</h3>
-        <p className="property-location">
-          {getLocationLabel(property.location, language)}
-        </p>
+        <div className="property-card-subrow">
+          <p className="property-location">
+            {getLocationLabel(property.location, language)}
+          </p>
+          {property.averageRating > 0 && (
+            <span className="property-card-rating" title={`${property.averageRating} average rating`}>
+              <LuStar size={13} className="property-card-star" />
+              <span>{property.averageRating.toFixed(1)}</span>
+              <span className="property-card-reviews-count">({property.totalReviews || 0})</span>
+            </span>
+          )}
+        </div>
 
         <div className="property-footer">
           <p className="property-price">

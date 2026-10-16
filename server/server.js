@@ -13,6 +13,7 @@ const app = express();
 const userRoutes = require("./routes/userRoutes");
 const propertyRoutes = require("./routes/propertyRoutes");
 const adminRoutes = require("./routes/adminRoutes");
+const reviewRoutes = require("./routes/reviewRoutes");
 
 // Security Headers
 app.use(
@@ -74,6 +75,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/properties", propertyRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/reviews", reviewRoutes);
 
 // Health check & keep-alive route (pings MongoDB to prevent Atlas idle pause)
 app.get("/api/health", async (req, res) => {

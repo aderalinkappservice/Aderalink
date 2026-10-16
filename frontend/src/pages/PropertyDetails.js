@@ -8,6 +8,7 @@ import { useBookmarks } from '../context/BookmarkContext';
 import { getLocationLabel } from '../constants/locationOptions';
 import MapPicker from '../components/MapPicker';
 import PropertyGallery from '../components/PropertyGallery';
+import ReviewsSection from '../components/ReviewsSection';
 import './PropertyDetails.css';
 
 function PropertyDetails() {
@@ -209,6 +210,8 @@ function PropertyDetails() {
           </div>
         </div>
       </div>
+
+      <ReviewsSection propertyId={property._id} isOwner={isOwner} />
     </section>
   );
 }
