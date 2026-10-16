@@ -227,6 +227,64 @@ const removeBookmark = async (req, res) => {
   }
 };
 
+// @desc    Delete logged-in user profile & clean up associated listings/assets
+// @route   DELETE /api/users/profile
+// @access  Private
+const deleteUserAccount = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    // 1. Find user's listings and clean up any Cloudinary images
+    const userProperties = await Property.find({ owner: user._id });
+    for (const prop of userProperties) {
+      if (Array.isArray(prop.images)) {
+        for (const imgUrl of prop.images) {
+          try {
+            const match = String(imgUrl).match(/home-renting-app\/properties\/[^.]+/);
+            if (match) {
+              await cloudinary.uploader.destroy(match[0]);
+            }
+          } catch (cleanupErr) {
+            console.warn("Property image cleanup error:", cleanupErr.message);
+          }
+        }
+      }
+    }
+
+    // 2. Delete all listings owned by user
+    await Property.deleteMany({ owner: user._id });
+
+    // 3. Clean up user's avatar from Cloudinary if stored there
+    if (user.avatar) {
+      try {
+        const match = String(user.avatar).match(/home-renting-app\/avatars\/[^.]+/);
+        if (match) {
+          await cloudinary.uploader.destroy(match[0]);
+        }
+      } catch (cleanupErr) {
+        console.warn("User avatar cleanup error:", cleanupErr.message);
+      }
+    }
+
+    // 4. Delete OTP records for this email
+    try {
+      const Otp = require("../models/Otp");
+      await Otp.deleteMany({ email: user.email });
+    } catch (_) {}
+
+    // 5. Permanently remove the user record
+    await user.deleteOne();
+
+    res.json({ message: "User account and associated data have been permanently deleted" });
+  } catch (error) {
+    console.error("Error deleting user account:", error);
+    res.status(500).json({ message: "Failed to delete account", error: error.message });
+  }
+};
+
 module.exports = {
   updateUserProfile,
   uploadUserAvatar,
@@ -234,4 +292,5 @@ module.exports = {
   getUserBookmarkIds,
   toggleBookmark,
   removeBookmark,
+  deleteUserAccount,
 };

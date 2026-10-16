@@ -212,6 +212,26 @@ const amharic = {
   'You must sign in to view details': 'የንብረቱን ዝርዝር መረጃ ለማየት እባክዎ መጀመሪያ ይግቡ',
   'Show password': 'የይለፍ ቃል አሳይ',
   'Hide password': 'የይለፍ ቃል ደብቅ',
+  'Terms of Service': 'የአገልግሎት ውል',
+  'Privacy Policy': 'የግላዊነት ፖሊሲ',
+  'I agree to the': 'በዚህ እስማማለሁ',
+  and: 'እና',
+  'By continuing, you agree to AderaLink’s': 'በመቀጠል በአደራ ሊንክ ይስማማሉ',
+  'I Understand': 'ተረድቻለሁ',
+  'Delete Account': 'መለያን ሰርዝ',
+  'Delete My Account': 'መለያዬን ሰርዝ',
+  'Delete Account Permanently?': 'መለያዎ እስከመጨረሻው ይሰረዝ?',
+  'Are you sure you want to delete your account?': 'እርግጠኛ ነዎት መለያዎ እንዲሰረዝ ይፈልጋሉ?',
+  'All your listings, bookmarks, and uploaded images will be permanently erased. Please type "DELETE" below to confirm.':
+    'የለጠፏቸው ቤቶች፣ የተቀመጡ ዝርዝሮች እና ምስሎች በሙሉ እስከመጨረሻው ይሰረዛሉ። ለማረጋገጥ ከታች "DELETE" ብለው ይተይቡ።',
+  'Permanently Delete': 'እስከመጨረሻው ሰርዝ',
+  'Failed to delete account': 'መለያን መሰረዝ አልተሳካም',
+  'Permanently delete your profile, active property listings, saved bookmarks, and all personal data. This action is irreversible.':
+    'መገለጫዎን፣ ንቁ የቤት ዝርዝሮችዎን፣ የተቀመጡ ቤቶችን እና የግል መረጃዎን በሙሉ እስከመጨረሻው ይሰርዙ። ይህ ተግባር ወደኋላ አይመለስም።',
+  'You must agree to the Terms of Service and Privacy Policy to register.':
+    'ለመመዝገብ በአገልግሎት ውሉ እና በግላዊነት ፖሊሲው መስማማት አለብዎት።',
+  'Please agree to the Terms of Service and Privacy Policy before continuing with Google.':
+    'በGoogle ከመቀጠልዎ በፊት እባክዎ በአገልግሎት ውሉ እና በግላዊነት ፖሊሲው ይስማሙ።',
 };
 
 const dictionaries = {

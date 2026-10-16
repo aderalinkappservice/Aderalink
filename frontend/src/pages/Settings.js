@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { LuTrash2 } from 'react-icons/lu';
 import { apiFetch, API_BASE_URL } from '../api';
+import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
+import Modal from '../components/Modal';
 import './Settings.css';
 
 const COUNTRY_CODE = '+251';
@@ -18,6 +22,8 @@ function extractLocalPhone(phoneValue) {
 }
 
 function Settings({ user, token, onUpdateUser }) {
+  const { logout } = useAuth();
+  const navigate = useNavigate();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -25,6 +31,10 @@ function Settings({ user, token, onUpdateUser }) {
   const [avatarPreview, setAvatarPreview] = useState('');
   const [status, setStatus] = useState('');
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
   const { t } = useI18n();
 
   useEffect(() => {
@@ -208,6 +218,102 @@ function Settings({ user, token, onUpdateUser }) {
           {isUploadingAvatar ? t('Uploading...') : t('Save Changes')}
         </button>
       </form>
+
+      {/* Danger Zone: Account Deletion */}
+      <div className="settings-danger-card">
+        <div className="settings-danger-header">
+          <div className="settings-danger-icon">
+            <LuTrash2 size={22} />
+          </div>
+          <div>
+            <h3>{t('Delete Account')}</h3>
+            <p className="settings-danger-desc">
+              {t(
+                'Permanently delete your profile, active property listings, saved bookmarks, and all personal data. This action is irreversible.'
+              )}
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          className="danger-btn delete-account-btn"
+          onClick={() => {
+            setDeleteConfirmText('');
+            setDeleteError('');
+            setIsDeleteModalOpen(true);
+          }}
+        >
+          {t('Delete My Account')}
+        </button>
+      </div>
+
+      {/* Confirmation Modal */}
+      <Modal
+        open={isDeleteModalOpen}
+        onClose={() => {
+          if (!isDeleting) setIsDeleteModalOpen(false);
+        }}
+        title={t('Delete Account Permanently?')}
+        size="compact"
+      >
+        <div className="delete-modal-content">
+          <p className="delete-modal-warning">
+            ⚠️ {t('Are you sure you want to delete your account?')}{' '}
+            <strong>{user.email}</strong>
+          </p>
+          <p className="delete-modal-subtext">
+            {t(
+              'All your listings, bookmarks, and uploaded images will be permanently erased. Please type "DELETE" below to confirm.'
+            )}
+          </p>
+          <input
+            type="text"
+            className="delete-confirm-input"
+            value={deleteConfirmText}
+            onChange={(e) => setDeleteConfirmText(e.target.value)}
+            placeholder="DELETE"
+            disabled={isDeleting}
+            autoFocus
+          />
+          {deleteError && <p className="delete-error-text">{deleteError}</p>}
+          <div className="delete-modal-actions">
+            <button
+              type="button"
+              className="secondary-btn"
+              onClick={() => setIsDeleteModalOpen(false)}
+              disabled={isDeleting}
+            >
+              {t('Cancel')}
+            </button>
+            <button
+              type="button"
+              className="danger-btn"
+              onClick={async () => {
+                if (deleteConfirmText.trim().toUpperCase() !== 'DELETE') return;
+                setIsDeleting(true);
+                setDeleteError('');
+                try {
+                  await apiFetch('/users/profile', {
+                    method: 'DELETE',
+                    headers: {
+                      Authorization: `Bearer ${token}`,
+                    },
+                  });
+                  setIsDeleteModalOpen(false);
+                  logout();
+                  navigate('/');
+                } catch (err) {
+                  setDeleteError(err.message || t('Failed to delete account'));
+                  setIsDeleting(false);
+                }
+              }}
+              disabled={isDeleting || deleteConfirmText.trim().toUpperCase() !== 'DELETE'}
+            >
+              {isDeleting ? t('Deleting...') : t('Permanently Delete')}
+            </button>
+          </div>
+        </div>
+      </Modal>
     </section>
   );
 }

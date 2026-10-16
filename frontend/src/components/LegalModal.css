@@ -1,0 +1,79 @@
+/* ===============================
+   LEGAL MODAL (Terms & Privacy)
+================================= */
+
+.legal-modal-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 70vh;
+}
+
+.legal-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.legal-tab-btn {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.legal-tab-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-surface-subtle);
+}
+
+.legal-tab-btn.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border-color: var(--btn-primary-bg);
+}
+
+.legal-content-scrollable {
+  overflow-y: auto;
+  max-height: 48vh;
+  padding-right: 8px;
+  line-height: 1.6;
+}
+
+.legal-text-body h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  margin: 14px 0 6px;
+}
+
+.legal-text-body h4:first-child {
+  margin-top: 0;
+}
+
+.legal-text-body p {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 0 0 12px;
+}
+
+.legal-text-body a {
+  color: var(--accent-primary);
+  text-decoration: underline;
+}
+
+.legal-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color);
+}
+

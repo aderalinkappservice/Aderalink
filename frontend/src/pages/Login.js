@@ -4,6 +4,7 @@ import { LuEye, LuEyeOff } from 'react-icons/lu';
 import { GoogleLogin } from '@react-oauth/google';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
+import LegalModal from '../components/LegalModal';
 import './Auth.css';
 
 function Login({ loginUser }) {
@@ -12,6 +13,8 @@ function Login({ loginUser }) {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [legalModalOpen, setLegalModalOpen] = useState(false);
+  const [legalModalTab, setLegalModalTab] = useState('terms');
   const location = useLocation();
   const navigate = useNavigate();
   const { t } = useI18n();
@@ -114,11 +117,42 @@ function Login({ loginUser }) {
             size="large"
           />
         </div>
+        <p className="login-terms-note">
+          {t('By continuing, you agree to AderaLink’s')}{' '}
+          <button
+            type="button"
+            className="legal-link-btn"
+            onClick={() => {
+              setLegalModalTab('terms');
+              setLegalModalOpen(true);
+            }}
+          >
+            {t('Terms of Service')}
+          </button>{' '}
+          {t('and')}{' '}
+          <button
+            type="button"
+            className="legal-link-btn"
+            onClick={() => {
+              setLegalModalTab('privacy');
+              setLegalModalOpen(true);
+            }}
+          >
+            {t('Privacy Policy')}
+          </button>
+          .
+        </p>
       </div>
 
       <p className="auth-switch">
         {t('New here?')} <Link to="/register">{t('Create an account')}</Link>
       </p>
+
+      <LegalModal
+        isOpen={legalModalOpen}
+        onClose={() => setLegalModalOpen(false)}
+        initialTab={legalModalTab}
+      />
     </section>
   );
 }

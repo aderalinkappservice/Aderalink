@@ -9,6 +9,7 @@ const {
   getUserBookmarkIds,
   toggleBookmark,
   removeBookmark,
+  deleteUserAccount,
 } = require("../controllers/userController");
 
 // User routes
@@ -17,6 +18,7 @@ router.get("/me", protect, (req, res) => {
 });
 
 router.put("/me", protect, updateUserProfile);
+router.delete("/profile", protect, deleteUserAccount);
 router.post("/avatar", protect, upload.single("avatar"), uploadUserAvatar);
 
 // Bookmark routes

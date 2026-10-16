@@ -146,3 +146,137 @@
     padding: 18px;
   }
 }
+
+/* ===============================
+   DANGER ZONE (Account Deletion)
+================================= */
+
+.settings-danger-card {
+  margin-top: 12px;
+  background: var(--bg-card);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 6px;
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+body.dark .settings-danger-card {
+  border-color: rgba(239, 68, 68, 0.3);
+  background: #1e1919;
+}
+
+.settings-danger-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.settings-danger-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  background: rgba(239, 68, 68, 0.1);
+  color: #c0392b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.settings-danger-header h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: #c0392b;
+}
+
+.settings-danger-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  max-width: 600px;
+}
+
+.delete-account-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.delete-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+.delete-modal-warning {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #c0392b;
+}
+
+.delete-modal-subtext {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.delete-confirm-input {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-family: monospace;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  box-sizing: border-box;
+}
+
+.delete-confirm-input:focus {
+  outline: none;
+  border-color: #c0392b;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+.delete-error-text {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #c0392b;
+}
+
+.delete-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+@media (max-width: 720px) {
+  .settings-danger-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+  }
+
+  .delete-account-btn {
+    width: 100%;
+  }
+
+  .delete-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .delete-modal-actions button {
+    width: 100%;
+  }
+}

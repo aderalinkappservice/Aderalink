@@ -4,6 +4,7 @@ import { LuEye, LuEyeOff } from 'react-icons/lu';
 import { GoogleLogin } from '@react-oauth/google';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
+import LegalModal from '../components/LegalModal';
 import './Auth.css';
 
 function Register({ loginUser }) {
@@ -12,6 +13,9 @@ function Register({ loginUser }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [legalModalOpen, setLegalModalOpen] = useState(false);
+  const [legalModalTab, setLegalModalTab] = useState('terms');
   const [otp, setOtp] = useState('');
   const [timer, setTimer] = useState(0);
 
@@ -49,6 +53,11 @@ function Register({ loginUser }) {
 
     if (password.length < 6) {
       setError(t('Password must be at least 6 characters long'));
+      return;
+    }
+
+    if (!agreedToTerms) {
+      setError(t('You must agree to the Terms of Service and Privacy Policy to register.'));
       return;
     }
 
@@ -135,6 +144,16 @@ function Register({ loginUser }) {
   const handleGoogleSuccess = async (credentialResponse) => {
     setError('');
     setSuccess('');
+
+    if (!agreedToTerms) {
+      setError(
+        t(
+          'Please agree to the Terms of Service and Privacy Policy before continuing with Google.'
+        )
+      );
+      return;
+    }
+
     setIsSubmitting(true);
     try {
       const data = await apiFetch('/auth/google', {
@@ -211,6 +230,43 @@ function Register({ loginUser }) {
             >
               {showPassword ? <LuEyeOff size={18} /> : <LuEye size={18} />}
             </button>
+          </div>
+
+          <div className="terms-checkbox-wrapper">
+            <label className="terms-checkbox-label">
+              <input
+                type="checkbox"
+                checked={agreedToTerms}
+                onChange={(e) => setAgreedToTerms(e.target.checked)}
+                required
+              />
+              <span>
+                {t('I agree to the')}{' '}
+                <button
+                  type="button"
+                  className="legal-link-btn"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setLegalModalTab('terms');
+                    setLegalModalOpen(true);
+                  }}
+                >
+                  {t('Terms of Service')}
+                </button>{' '}
+                {t('and')}{' '}
+                <button
+                  type="button"
+                  className="legal-link-btn"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setLegalModalTab('privacy');
+                    setLegalModalOpen(true);
+                  }}
+                >
+                  {t('Privacy Policy')}
+                </button>
+              </span>
+            </label>
           </div>
 
           <button type="submit" disabled={isSubmitting}>
@@ -297,6 +353,12 @@ function Register({ loginUser }) {
           {t('Already have an account?')} <Link to="/login">{t('Sign in')}</Link>
         </p>
       )}
+
+      <LegalModal
+        isOpen={legalModalOpen}
+        onClose={() => setLegalModalOpen(false)}
+        initialTab={legalModalTab}
+      />
     </section>
   );
 }
