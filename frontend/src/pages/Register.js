@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { LuEye, LuEyeOff } from 'react-icons/lu';
+import { GoogleLogin } from '@react-oauth/google';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
 import './Auth.css';
@@ -131,6 +132,28 @@ function Register({ loginUser }) {
     }
   };
 
+  const handleGoogleSuccess = async (credentialResponse) => {
+    setError('');
+    setSuccess('');
+    setIsSubmitting(true);
+    try {
+      const data = await apiFetch('/auth/google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ credential: credentialResponse.credential }),
+      });
+      setSuccess(t('Google sign-in successful! Welcome to Adera.'));
+      if (loginUser) loginUser(data);
+      setTimeout(() => {
+        navigate('/');
+      }, 1000);
+    } catch (err) {
+      setError(err.message || t('Google sign-up failed. Please try again.'));
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <section className="auth-page">
       <h2>{step === 'form' ? t('Register') : t('Verify Email')}</h2>
@@ -193,6 +216,22 @@ function Register({ loginUser }) {
           <button type="submit" disabled={isSubmitting}>
             {isSubmitting ? t('Sending Code...') : t('Continue')}
           </button>
+
+          <div className="google-auth-container">
+            <div className="auth-divider">
+              <span>{t('OR')}</span>
+            </div>
+            <div className="google-btn-wrapper">
+              <GoogleLogin
+                onSuccess={handleGoogleSuccess}
+                onError={() => setError(t('Google sign-in was unsuccessful'))}
+                shape="rectangular"
+                theme="filled_black"
+                text="signup_with"
+                size="large"
+              />
+            </div>
+          </div>
         </form>
       ) : (
         /* STEP 2: 6-Digit OTP Verification screen */

@@ -2,7 +2,10 @@ const User = require("../models/User");
 const Otp = require("../models/Otp");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const { OAuth2Client } = require("google-auth-library");
 const { sendOtpEmail } = require("../config/mailer");
+
+const googleClient = new OAuth2Client();
 
 // Helper to validate email format
 const isValidEmail = (email) => {
@@ -300,9 +303,104 @@ const verifyOtpAndRegister = async (req, res) => {
   }
 };
 
+// @desc    Authenticate user with Google OAuth credential token
+// @route   POST /api/auth/google
+// @access  Public
+const googleLogin = async (req, res) => {
+  try {
+    const { credential } = req.body || {};
+
+    if (!credential) {
+      return res.status(400).json({ message: "Google credential is required" });
+    }
+
+    const clientId = process.env.GOOGLE_CLIENT_ID;
+
+    let payload;
+    try {
+      const ticket = await googleClient.verifyIdToken({
+        idToken: credential,
+        audience: clientId || undefined,
+      });
+      payload = ticket.getPayload();
+    } catch (verifyErr) {
+      console.error("Google token verification error:", verifyErr);
+      return res.status(401).json({ message: "Invalid or expired Google token" });
+    }
+
+    const { email, name, picture } = payload || {};
+
+    if (!email) {
+      return res.status(400).json({ message: "Unable to retrieve email from Google" });
+    }
+
+    const normalizedEmail = String(email).toLowerCase().trim();
+
+    // Check if user already exists
+    let user = await User.findOne({ email: normalizedEmail });
+
+    if (user) {
+      if (user.isActive === false) {
+        return res.status(403).json({
+          message: "Your account has been suspended. Please contact support.",
+        });
+      }
+
+      // Ensure verified and update avatar if missing
+      if (!user.isEmailVerified) {
+        user.isEmailVerified = true;
+      }
+      if (!user.avatar && picture) {
+        user.avatar = picture;
+      }
+      user.lastLogin = new Date();
+      await user.save();
+    } else {
+      // New user registering with Google: automatically verified!
+      const crypto = require("crypto");
+      const randomPassword = crypto.randomBytes(32).toString("hex");
+      const salt = await bcrypt.genSalt(10);
+      const hashedPassword = await bcrypt.hash(randomPassword, salt);
+
+      user = await User.create({
+        name: name || normalizedEmail.split("@")[0],
+        email: normalizedEmail,
+        password: hashedPassword,
+        avatar: picture || undefined,
+        role: ["tenant"],
+        isEmailVerified: true,
+        lastLogin: new Date(),
+      });
+    }
+
+    // Sign JWT token
+    const token = jwt.sign(
+      { id: user._id },
+      process.env.JWT_SECRET,
+      { expiresIn: "7d" }
+    );
+
+    res.status(200).json({
+      _id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      phone: user.phone,
+      avatar: user.avatar,
+      isEmailVerified: true,
+      bookmarks: (user.bookmarks || []).map((id) => id.toString()),
+      token,
+    });
+  } catch (error) {
+    console.error("Error in googleLogin:", error);
+    res.status(500).json({ message: error.message || "Failed to log in with Google" });
+  }
+};
+
 module.exports = {
   registerUser,
   loginUser,
   sendOtp,
   verifyOtpAndRegister,
+  googleLogin,
 };

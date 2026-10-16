@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { LuEye, LuEyeOff } from 'react-icons/lu';
+import { GoogleLogin } from '@react-oauth/google';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
 import './Auth.css';
@@ -37,6 +38,24 @@ function Login({ loginUser }) {
       navigate(from, { replace: true });
     } catch (err) {
       setError(err.message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleGoogleSuccess = async (credentialResponse) => {
+    setError('');
+    setIsSubmitting(true);
+    try {
+      const data = await apiFetch('/auth/google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ credential: credentialResponse.credential }),
+      });
+      if (loginUser) loginUser(data);
+      navigate(from, { replace: true });
+    } catch (err) {
+      setError(err.message || t('Google sign-in failed. Please try again.'));
     } finally {
       setIsSubmitting(false);
     }
@@ -80,6 +99,22 @@ function Login({ loginUser }) {
           {isSubmitting ? t('Signing in...') : t('Sign In')}
         </button>
       </form>
+
+      <div className="google-auth-container">
+        <div className="auth-divider">
+          <span>{t('OR')}</span>
+        </div>
+        <div className="google-btn-wrapper">
+          <GoogleLogin
+            onSuccess={handleGoogleSuccess}
+            onError={() => setError(t('Google sign-in was unsuccessful'))}
+            shape="rectangular"
+            theme="filled_black"
+            text="signin_with"
+            size="large"
+          />
+        </div>
+      </div>
 
       <p className="auth-switch">
         {t('New here?')} <Link to="/register">{t('Create an account')}</Link>
