@@ -2,6 +2,9 @@ import { NavLink } from 'react-router-dom';
 import { LuLanguages, LuMoonStar, LuSun, LuUser } from 'react-icons/lu';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
+import { useAuth } from '../context/AuthContext';
+import { apiFetch } from '../api';
+import NotificationDropdown from './NotificationDropdown';
 import './Navbar.css';
 
 function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false }) {
@@ -9,8 +12,36 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
     `nav-link${isActive ? ' active' : ''}`;
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [unreadChatCount, setUnreadChatCount] = useState(0);
   const profileRef = useRef(null);
   const { language, setLanguage, t } = useI18n();
+  const { token } = useAuth();
+
+  useEffect(() => {
+    if (!token || !user || isAdminPortal) {
+      setUnreadChatCount(0);
+      return undefined;
+    }
+    let isMounted = true;
+    const fetchUnreadCount = async () => {
+      try {
+        const data = await apiFetch('/chat/unread-count', {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (isMounted) {
+          setUnreadChatCount(data.unreadCount || 0);
+        }
+      } catch {
+        // ignore
+      }
+    };
+    fetchUnreadCount();
+    const timer = setInterval(fetchUnreadCount, 12000);
+    return () => {
+      isMounted = false;
+      clearInterval(timer);
+    };
+  }, [token, user, isAdminPortal]);
 
   useEffect(() => {
     if (!isProfileOpen) return undefined;
@@ -101,6 +132,14 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                   <NavLink to="/bookmarks" className={navLinkClass}>
                     {t('Bookmarks')}
                   </NavLink>
+                  <NavLink to="/messages" className={navLinkClass}>
+                    <span>{t('Messages')}</span>
+                    {unreadChatCount > 0 && (
+                      <span className="navbar-chat-badge">
+                        {unreadChatCount > 99 ? '99+' : unreadChatCount}
+                      </span>
+                    )}
+                  </NavLink>
                 </>
               )}
 
@@ -109,6 +148,8 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                   {t('Login')}
                 </NavLink>
               )}
+
+              {user && <NotificationDropdown />}
 
               {user && (
                 <div className="nav-profile-menu" ref={profileRef}>
@@ -191,6 +232,10 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
           </button>
         </div>
 
+        <div className="navbar-mobile-actions">
+          {user && !isAdminPortal && <NotificationDropdown />}
+        </div>
+
         <div className={`navbar-menu ${isMenuOpen ? 'is-open' : ''}`}>
           {user && (
             <div className="nav-menu-profile">
@@ -241,6 +286,14 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                   </NavLink>
                   <NavLink to="/bookmarks" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
                     {t('Bookmarks')}
+                  </NavLink>
+                  <NavLink to="/messages" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                    <span>{t('Messages')}</span>
+                    {unreadChatCount > 0 && (
+                      <span className="navbar-chat-badge">
+                        {unreadChatCount > 99 ? '99+' : unreadChatCount}
+                      </span>
+                    )}
                   </NavLink>
                   <NavLink to={`/user/${user._id || user.id}`} className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
                     {t('Public Profile')}

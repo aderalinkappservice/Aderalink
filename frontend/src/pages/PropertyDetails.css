@@ -253,6 +253,7 @@ body.dark .host-badge {
   gap: 6px;
 }
 
+.chat-host-btn,
 .call-host-btn,
 .email-host-btn {
   text-align: center;
@@ -262,8 +263,22 @@ body.dark .host-badge {
   font-weight: 600;
   padding: 8px 14px;
   border-radius: 4px;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   transition: all 0.2s ease;
+}
+
+.chat-host-btn {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  box-shadow: 0 2px 8px rgba(28, 30, 23, 0.12);
+}
+
+.chat-host-btn:hover {
+  background: var(--btn-primary-hover);
+  transform: translateY(-1px);
 }
 
 .call-host-btn {

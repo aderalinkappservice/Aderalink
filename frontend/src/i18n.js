@@ -311,6 +311,30 @@ const amharic = {
     'ይህን አስተያየት መሰረዝ እንደሚፈልጉ እርግጠኛ ነዎት?',
   'Anonymous Renter': 'ስም-አልባ ተከራይ',
   'Please write a comment for your review.': 'እባክዎ ለአስተያየትዎ ማብራሪያ ይጻፉ።',
+  Notifications: 'ማሳወቂያዎች',
+  'Mark all read': 'ሁሉንም እንደተነበቡ አድርግ',
+  'Loading...': 'በመጫን ላይ...',
+  'No notifications yet': 'እስካሁን ምንም ማሳወቂያ የለም',
+  'You are all caught up!': 'ሁሉም ማሳወቂያዎች ተነበዋል!',
+  Messages: 'መልዕክቶች',
+  'Search conversations...': 'ውይይቶችን ይፈልጉ...',
+  'No conversations yet': 'እስካሁን ምንም ውይይት የለም',
+  'Contact a landlord from any listing to start chatting!':
+    'ውይይት ለመጀመር ከማንኛውም የቤት ዝርዝር አከራይ ጋር ይገናኙ!',
+  'Select a Conversation': 'ውይይት ይምረጡ',
+  'Choose a chat from the left sidebar to start messaging.':
+    'መልዕክት መላክ ለመጀመር ከግራ በኩል ውይይት ይምረጡ።',
+  'Type a message...': 'መልዕክት ይጻፉ...',
+  Send: 'ላክ',
+  'Chat with Host': 'ከአከራዩ ጋር ይወያዩ',
+  'Send Message': 'መልዕክት ላክ',
+  'New conversation': 'አዲስ ውይይት',
+  'Back to conversations': 'ወደ ውይይቶች ተመለስ',
+  'Host / Landlord': 'አስተናጋጅ / አከራይ',
+  'View Listing': 'ዝርዝሩን ተመልከት',
+  'Loading conversation...': 'ውይይቱ በመጫን ላይ...',
+  'No messages yet. Send a greeting to start chatting!':
+    'እስካሁን ምንም መልዕክት የለም። ሰላምታ በመላክ ውይይት ይጀምሩ!',
 };
 
 const dictionaries = {

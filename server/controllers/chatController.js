@@ -1,0 +1,247 @@
+const mongoose = require("mongoose");
+const Conversation = require("../models/Conversation");
+const Message = require("../models/Message");
+const Notification = require("../models/Notification");
+const User = require("../models/User");
+
+const sanitizeString = (str) =>
+  typeof str === "string" ? str.replace(/[<>]/g, "").trim() : str;
+
+// @desc    Get or create a 1-on-1 conversation
+// @route   POST /api/chat/conversations
+// @access  Private
+const getOrCreateConversation = async (req, res) => {
+  try {
+    const { targetUserId, propertyId } = req.body;
+    const currentUserId = req.user._id;
+
+    if (!targetUserId) {
+      return res.status(400).json({ message: "Target user ID is required" });
+    }
+
+    if (String(targetUserId) === String(currentUserId)) {
+      return res.status(400).json({ message: "You cannot start a conversation with yourself" });
+    }
+
+    const targetUser = await User.findById(targetUserId);
+    if (!targetUser) {
+      return res.status(404).json({ message: "Target user not found" });
+    }
+
+    // Find conversation having exactly these two participants
+    let conversation = await Conversation.findOne({
+      participants: { $all: [currentUserId, targetUserId] },
+      ...(propertyId ? { property: propertyId } : {}),
+    })
+      .populate("participants", "name avatar isIdentityVerified role phone")
+      .populate("property", "title price images location isAvailable");
+
+    if (!conversation) {
+      // Check if any conversation exists between them regardless of property
+      conversation = await Conversation.findOne({
+        participants: { $all: [currentUserId, targetUserId] },
+      })
+        .populate("participants", "name avatar isIdentityVerified role phone")
+        .populate("property", "title price images location isAvailable");
+
+      if (!conversation) {
+        conversation = await Conversation.create({
+          participants: [currentUserId, targetUserId],
+          property: propertyId || undefined,
+          lastMessage: {
+            text: "",
+            sender: currentUserId,
+            createdAt: new Date(),
+          },
+          unreadCounts: {
+            [currentUserId.toString()]: 0,
+            [targetUserId.toString()]: 0,
+          },
+        });
+
+        conversation = await Conversation.findById(conversation._id)
+          .populate("participants", "name avatar isIdentityVerified role phone")
+          .populate("property", "title price images location isAvailable");
+      }
+    }
+
+    res.json(conversation);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Get user's conversations
+// @route   GET /api/chat/conversations
+// @access  Private
+const getConversations = async (req, res) => {
+  try {
+    const currentUserId = req.user._id;
+
+    const conversations = await Conversation.find({
+      participants: currentUserId,
+    })
+      .sort({ updatedAt: -1 })
+      .populate("participants", "name avatar isIdentityVerified role phone")
+      .populate("property", "title price images location isAvailable");
+
+    res.json(conversations);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Get messages for a conversation & mark as read
+// @route   GET /api/chat/conversations/:id/messages
+// @access  Private
+const getMessages = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const currentUserId = req.user._id;
+
+    const conversation = await Conversation.findById(id);
+    if (!conversation) {
+      return res.status(404).json({ message: "Conversation not found" });
+    }
+
+    const isParticipant = conversation.participants.some(
+      (p) => p.toString() === currentUserId.toString()
+    );
+    if (!isParticipant) {
+      return res.status(403).json({ message: "Not authorized to access this conversation" });
+    }
+
+    // Mark unread messages as read by current user
+    await Message.updateMany(
+      {
+        conversation: id,
+        sender: { $ne: currentUserId },
+        readBy: { $ne: currentUserId },
+      },
+      {
+        $addToSet: { readBy: currentUserId },
+      }
+    );
+
+    // Reset unread count for current user
+    if (conversation.unreadCounts) {
+      conversation.unreadCounts.set(currentUserId.toString(), 0);
+      await conversation.save();
+    }
+
+    const messages = await Message.find({ conversation: id })
+      .sort({ createdAt: 1 })
+      .populate("sender", "name avatar isIdentityVerified");
+
+    res.json(messages);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Send a message in a conversation
+// @route   POST /api/chat/conversations/:id/messages
+// @access  Private
+const sendMessage = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { text } = req.body;
+    const currentUserId = req.user._id;
+
+    const sanitizedText = sanitizeString(text);
+    if (!sanitizedText) {
+      return res.status(400).json({ message: "Message text cannot be empty" });
+    }
+
+    const conversation = await Conversation.findById(id);
+    if (!conversation) {
+      return res.status(404).json({ message: "Conversation not found" });
+    }
+
+    const isParticipant = conversation.participants.some(
+      (p) => p.toString() === currentUserId.toString()
+    );
+    if (!isParticipant) {
+      return res.status(403).json({ message: "Not authorized to send messages in this conversation" });
+    }
+
+    // Create message
+    const message = await Message.create({
+      conversation: id,
+      sender: currentUserId,
+      text: sanitizedText,
+      readBy: [currentUserId],
+    });
+
+    // Determine recipient
+    const recipientId = conversation.participants.find(
+      (p) => p.toString() !== currentUserId.toString()
+    );
+
+    // Update conversation metadata
+    conversation.lastMessage = {
+      text: sanitizedText,
+      sender: currentUserId,
+      createdAt: new Date(),
+    };
+
+    if (conversation.unreadCounts && recipientId) {
+      const prevCount = conversation.unreadCounts.get(recipientId.toString()) || 0;
+      conversation.unreadCounts.set(recipientId.toString(), prevCount + 1);
+    }
+
+    await conversation.save();
+
+    // Create Notification for recipient
+    if (recipientId) {
+      await Notification.create({
+        recipient: recipientId,
+        sender: currentUserId,
+        type: "new_message",
+        title: req.user.name || "New Message",
+        message: sanitizedText.length > 80 ? `${sanitizedText.slice(0, 80)}...` : sanitizedText,
+        link: `/messages?conversationId=${id}`,
+      });
+    }
+
+    const populatedMessage = await Message.findById(message._id).populate(
+      "sender",
+      "name avatar isIdentityVerified"
+    );
+
+    res.status(201).json(populatedMessage);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Get total unread messages count for logged-in user
+// @route   GET /api/chat/unread-count
+// @access  Private
+const getUnreadChatCount = async (req, res) => {
+  try {
+    const currentUserId = req.user._id;
+    const conversations = await Conversation.find({
+      participants: currentUserId,
+    });
+
+    let totalUnread = 0;
+    conversations.forEach((conv) => {
+      if (conv.unreadCounts) {
+        totalUnread += conv.unreadCounts.get(currentUserId.toString()) || 0;
+      }
+    });
+
+    res.json({ unreadCount: totalUnread });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+module.exports = {
+  getOrCreateConversation,
+  getConversations,
+  getMessages,
+  sendMessage,
+  getUnreadChatCount,
+};

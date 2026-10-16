@@ -11,6 +11,7 @@ import Contact from './pages/Contact';
 import Settings from './pages/Settings';
 import Bookmarks from './pages/Bookmarks';
 import UserProfile from './pages/UserProfile';
+import Messages from './pages/Messages';
 import AdminRoute from './components/AdminRoute';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminLogin from './pages/admin/AdminLogin';
@@ -102,6 +103,16 @@ function AppContent() {
               element={
                 token ? (
                   <Bookmarks />
+                ) : (
+                  <Navigate to="/login" />
+                )
+              }
+            />
+            <Route
+              path="/messages"
+              element={
+                token ? (
+                  <Messages />
                 ) : (
                   <Navigate to="/login" />
                 )

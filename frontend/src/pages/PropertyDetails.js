@@ -172,10 +172,18 @@ function PropertyDetails() {
               </div>
 
               <div className="host-actions">
+                {!isOwner && (
+                  <Link
+                    to={`/messages?user=${property.owner._id}&property=${property._id}`}
+                    className="primary-btn chat-host-btn"
+                  >
+                    💬 {t('Chat with Host')}
+                  </Link>
+                )}
                 {property.owner.phone && (
                   <a
                     href={`tel:${property.owner.phone}`}
-                    className="primary-btn call-host-btn"
+                    className="secondary-btn call-host-btn"
                   >
                     📞 {t('Call Owner')} ({property.owner.phone})
                   </a>

@@ -8,6 +8,7 @@ import {
   LuHouse,
   LuUser,
   LuArrowLeft,
+  LuMessageSquare,
 } from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
@@ -69,6 +70,10 @@ export default function UserProfile() {
 
   const { user, properties } = profileData;
   const isLandlord = (user.role || []).includes('landlord');
+  const isSelf = Boolean(
+    currentUser &&
+      (String(currentUser._id || currentUser.id) === String(user._id))
+  );
   const joinedDate = user.createdAt
     ? new Date(user.createdAt).toLocaleDateString(undefined, {
         year: 'numeric',
@@ -151,8 +156,19 @@ export default function UserProfile() {
           )}
 
           <div className="user-profile-contact-actions">
+            {!isSelf && (
+              <Link
+                to={`/messages?user=${user._id}`}
+                className="primary-btn contact-action-btn"
+                style={{ textDecoration: 'none' }}
+              >
+                <LuMessageSquare size={16} />
+                <span>{t('Send Message')}</span>
+              </Link>
+            )}
+
             {user.phone && (
-              <a href={`tel:${user.phone}`} className="primary-btn contact-action-btn">
+              <a href={`tel:${user.phone}`} className="secondary-btn contact-action-btn">
                 <LuPhone size={16} />
                 <span>{t('Call')} ({user.phone})</span>
               </a>
