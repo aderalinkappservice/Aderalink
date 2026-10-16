@@ -29,8 +29,11 @@ function Contact() {
         <div className="contact-card">
           <h2>{t('Email')}</h2>
           <p>
-            <a href="mailto:aderalink11@gmail.com" className="contact-link">
-              aderalink11@gmail.com
+            <a
+              href={`mailto:${process.env.REACT_APP_COMPANY_EMAIL || 'aderalink.app.service@gmail.com'}`}
+              className="contact-link"
+            >
+              {process.env.REACT_APP_COMPANY_EMAIL || 'aderalink.app.service@gmail.com'}
             </a>
           </p>
           <span>{t('We reply within 24 hours')}</span>
@@ -54,7 +57,10 @@ function Contact() {
           <h3>{t('Prefer a quick message?')}</h3>
           <p>{t('Share your request and our team will connect with you shortly.')}</p>
         </div>
-        <a className="contact-action" href="mailto:aderalink11@gmail.com">
+        <a
+          className="contact-action"
+          href={`mailto:${process.env.REACT_APP_COMPANY_EMAIL || 'aderalink.app.service@gmail.com'}`}
+        >
           {t('Email support')}
         </a>
       </div>
