@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PropertyCard from '../components/PropertyCard';
-import { apiFetch, API_BASE_URL } from '../api';
+import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
 import locationOptions, { getLocationLabel } from '../constants/locationOptions';
 import MapLocationModal from '../components/MapLocationModal';
 import Modal from '../components/Modal';
+import MultiImageUploader from '../components/MultiImageUploader';
 import './Dashboard.css';
 
 function PropertyEditor({ property, token, onCancel, onSaved }) {
@@ -19,20 +20,14 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
   const [price, setPrice] = useState(
     property?.price !== undefined ? String(property.price) : ''
   );
-  const [imageFile, setImageFile] = useState(null);
-  const [imagePreview, setImagePreview] = useState('');
-  const [uploadedImageUrl, setUploadedImageUrl] = useState(
-    property?.images?.[0] || ''
+  const [images, setImages] = useState(
+    Array.isArray(property?.images) ? property.images : property?.image ? [property.image] : []
   );
-  const [isUploading, setIsUploading] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
-  const [imageTouched, setImageTouched] = useState(false);
   const [isAvailable, setIsAvailable] = useState(
     property?.isAvailable ?? true
   );
   const [error, setError] = useState('');
   const [isSaving, setIsSaving] = useState(false);
-  const fileInputRef = useRef(null);
   const { t, language } = useI18n();
 
   useEffect(() => {
@@ -41,97 +36,17 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
     setLocation(property?.location || '');
     setCoordinates(property?.coordinates || null);
     setPrice(property?.price !== undefined ? String(property.price) : '');
-    setImageFile(null);
-    setImagePreview('');
-    setUploadedImageUrl(property?.images?.[0] || '');
-    setImageTouched(false);
+    const currentImages = Array.isArray(property?.images)
+      ? property.images
+      : property?.image
+      ? [property.image]
+      : [];
+    setImages(currentImages);
     setIsAvailable(property?.isAvailable ?? true);
   }, [property]);
 
-  useEffect(() => {
-    return () => {
-      if (imagePreview) {
-        URL.revokeObjectURL(imagePreview);
-      }
-    };
-  }, [imagePreview]);
-
-  const uploadImage = async (file) => {
-    setIsUploading(true);
-    setError('');
-
-    try {
-      const formData = new FormData();
-      formData.append('image', file);
-
-      const response = await fetch(`${API_BASE_URL}/properties/upload`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'x-lang': localStorage.getItem('lang') === 'am' ? 'am' : 'en',
-        },
-        body: formData,
-      });
-
-      const data = await response.json().catch(() => null);
-      if (!response.ok) {
-        throw new Error(data?.message || t('Image upload failed. Please try again.'));
-      }
-
-      setUploadedImageUrl(data.url);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setIsUploading(false);
-    }
-  };
-
-  const handleFileSelected = (file) => {
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      setError(t('Please select an image file.'));
-      return;
-    }
-
-    setError('');
-    setImageTouched(true);
-    setImageFile(file);
-    if (imagePreview) {
-      URL.revokeObjectURL(imagePreview);
-    }
-    const previewUrl = URL.createObjectURL(file);
-    setImagePreview(previewUrl);
-    uploadImage(file);
-  };
-
-  const handleDrop = (event) => {
-    event.preventDefault();
-    setIsDragging(false);
-    const file = event.dataTransfer.files?.[0];
-    handleFileSelected(file);
-  };
-
-  const handleRemoveImage = () => {
-    if (imagePreview) {
-      URL.revokeObjectURL(imagePreview);
-    }
-    setImageTouched(true);
-    setImageFile(null);
-    setImagePreview('');
-    setUploadedImageUrl('');
-    setError('');
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (isUploading) {
-      setError(t('Please wait for the image upload to finish.'));
-      return;
-    }
-    if (imageFile && !uploadedImageUrl) {
-      setError(t('Image upload failed. Please try again.'));
-      return;
-    }
     setIsSaving(true);
     setError('');
 
@@ -142,11 +57,7 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
         location: location.trim() || undefined,
         coordinates: coordinates || undefined,
         price: price !== '' ? Number(price) : undefined,
-        images: imageTouched
-          ? uploadedImageUrl
-            ? [uploadedImageUrl]
-            : []
-          : undefined,
+        images: images.slice(0, 5),
         isAvailable,
       };
 
@@ -249,51 +160,13 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
           onError={setError}
         />
 
-        <label className="property-image-field">
-          <span>{t('Property Image (optional)')}</span>
-          <div
-            className={`image-dropzone ${isDragging ? 'is-dragging' : ''}`}
-            onDragOver={(event) => {
-              event.preventDefault();
-              setIsDragging(true);
-            }}
-            onDragLeave={() => setIsDragging(false)}
-            onDrop={handleDrop}
-            onClick={() => fileInputRef.current?.click()}
-          >
-            <input
-              ref={fileInputRef}
-              className="image-input"
-              type="file"
-              accept="image/*"
-              onChange={(event) =>
-                handleFileSelected(event.target.files?.[0])
-              }
-            />
-            {imagePreview || uploadedImageUrl ? (
-              <div className="image-preview">
-                <img
-                  src={imagePreview || uploadedImageUrl}
-                  alt="Selected property"
-                />
-              </div>
-            ) : (
-              <div className="image-placeholder">
-                <p>{t('Drag & drop an image here, or click to browse.')}</p>
-                <span>{t('PNG, JPG up to 5MB')}</span>
-              </div>
-            )}
-          </div>
-          <div className="image-meta">
-            {isUploading && <span>{t('Uploading...')}</span>}
-            {!isUploading && uploadedImageUrl && <span>{t('Uploaded')}</span>}
-            {(imagePreview || uploadedImageUrl) && (
-              <button type="button" onClick={handleRemoveImage}>
-                {t('Remove image')}
-              </button>
-            )}
-          </div>
-        </label>
+        <div className="property-full-width">
+          <MultiImageUploader
+            images={images}
+            onChange={setImages}
+            token={token}
+          />
+        </div>
 
         <label className="property-full-width">
           {t('Description')}

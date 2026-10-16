@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { LuBookmark, LuBookmarkCheck } from 'react-icons/lu';
+import { LuBookmark, LuBookmarkCheck, LuCamera } from 'react-icons/lu';
 import { useI18n } from '../i18n';
 import { useBookmarks } from '../context/BookmarkContext';
 import { getLocationLabel } from '../constants/locationOptions';
@@ -59,6 +59,11 @@ function PropertyCard({
         >
           {property.isAvailable !== false ? t('Available') : t('Unavailable')}
         </span>
+        {Array.isArray(property.images) && property.images.length > 1 && (
+          <span className="property-photos-count" title={`${property.images.length} photos`}>
+            <LuCamera size={13} /> {property.images.length}
+          </span>
+        )}
         {canBookmark && (
           <button
             type="button"

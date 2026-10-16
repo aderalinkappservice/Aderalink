@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext';
 import { useBookmarks } from '../context/BookmarkContext';
 import { getLocationLabel } from '../constants/locationOptions';
 import MapPicker from '../components/MapPicker';
+import PropertyGallery from '../components/PropertyGallery';
 import './PropertyDetails.css';
 
 function PropertyDetails() {
@@ -76,9 +77,6 @@ function PropertyDetails() {
     );
   }
 
-  const imageUrl =
-    property.images?.[0] || property.image || property.imageUrl || '';
-
   return (
     <section className="property-details">
       <div className="property-details-header">
@@ -112,11 +110,18 @@ function PropertyDetails() {
 
       <div className="property-details-grid">
         <div className="property-image-panel">
-          {imageUrl ? (
-            <img src={imageUrl} alt={property.title} />
-          ) : (
-            <div className="property-image-placeholder">{t('No image')}</div>
-          )}
+          <PropertyGallery
+            images={
+              Array.isArray(property.images) && property.images.length > 0
+                ? property.images
+                : property.image
+                ? [property.image]
+                : property.imageUrl
+                ? [property.imageUrl]
+                : []
+            }
+            title={property.title}
+          />
           <div className="property-meta">
             <span className={`status-pill ${property.isAvailable !== false ? 'is-available' : 'is-unavailable'}`}>
               {property.isAvailable !== false ? `● ${t('Available')}` : `○ ${t('Unavailable')}`}

@@ -76,13 +76,23 @@ const createProperty = async (req, res) => {
       });
     }
 
+    let sanitizedImages = [];
+    if (Array.isArray(images)) {
+      sanitizedImages = images
+        .map((img) => (typeof img === "string" ? img.trim() : ""))
+        .filter(Boolean)
+        .slice(0, 5);
+    } else if (typeof images === "string" && images.trim()) {
+      sanitizedImages = [images.trim()];
+    }
+
     const property = await Property.create({
       title: sanitizeString(title),
       description: sanitizeString(description),
       price: parsedPrice,
       location: sanitizeString(location),
       coordinates: coordinates || undefined,
-      images,
+      images: sanitizedImages,
       owner: req.user._id, // owner is logged-in user
     });
 
@@ -92,7 +102,7 @@ const createProperty = async (req, res) => {
   }
 };
 
-// @desc    Upload property image (Cloudinary)
+// @desc    Upload single property image (Cloudinary)
 // @route   POST /api/properties/upload
 // @access  Private
 const uploadPropertyImage = async (req, res) => {
@@ -117,6 +127,36 @@ const uploadPropertyImage = async (req, res) => {
     });
 
     res.json({ url: result.secure_url, publicId: result.public_id });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Upload multiple property images (Cloudinary, max 5)
+// @route   POST /api/properties/upload-multiple
+// @access  Private
+const uploadPropertyImages = async (req, res) => {
+  try {
+    if (!req.files || req.files.length === 0) {
+      return res.status(400).json({ message: "No images uploaded" });
+    }
+
+    const filesToUpload = req.files.slice(0, 5);
+    const uploadPromises = filesToUpload.map((file) => {
+      return new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+          { folder: "home-renting-app/properties" },
+          (error, uploaded) => {
+            if (error) return reject(error);
+            resolve({ url: uploaded.secure_url, publicId: uploaded.public_id });
+          }
+        );
+        stream.end(file.buffer);
+      });
+    });
+
+    const results = await Promise.all(uploadPromises);
+    res.json({ urls: results.map((r) => r.url) });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -204,7 +244,18 @@ const updateProperty = async (req, res) => {
       property.price = parsedPrice;
     }
     if (location !== undefined) property.location = sanitizeString(location);
-    if (images !== undefined) property.images = images;
+    if (images !== undefined) {
+      if (Array.isArray(images)) {
+        property.images = images
+          .map((img) => (typeof img === "string" ? img.trim() : ""))
+          .filter(Boolean)
+          .slice(0, 5);
+      } else if (typeof images === "string" && images.trim()) {
+        property.images = [images.trim()];
+      } else {
+        property.images = [];
+      }
+    }
     if (coordinates) {
       if (
         typeof coordinates.lat !== "number" ||
@@ -330,6 +381,7 @@ const searchProperties = async (req, res) => {
 module.exports = {
   createProperty,
   uploadPropertyImage,
+  uploadPropertyImages,
   getProperties,
   getMyProperties,
   getPropertyById,

@@ -269,6 +269,24 @@ const amharic = {
   'Bio / About You': 'ስለ እርስዎ አጭር መረጃ',
   'Tell renters or hosts a bit about yourself...':
     'ስለራስዎ ለአከራዮች ወይም ተከራዮች ጥቂት ይንገሩ...',
+  'Property Photos': 'የንብረቱ ፎቶዎች',
+  'Upload up to 5 photos. First photo is used as the cover listing thumbnail.':
+    'እስከ 5 ፎቶዎችን ይጫኑ። የመጀመሪያው ፎቶ እንደ ዋና የዝርዝር ሽፋን ያገለግላል።',
+  Cover: 'ሽፋን',
+  'Make Cover': 'ሽፋን አድርግ',
+  'Set as Cover Photo': 'እንደ ዋና ሽፋን ፎቶ መድብ',
+  'Remove Image': 'ምስሉን አስወግድ',
+  'Add Photos': 'ፎቶዎችን ጨምር',
+  'Click or drag photos': 'ለመምረጥ ይጫኑ ወይም ይጎትቱ',
+  'Previous photo': 'ቀዳሚ ፎቶ',
+  'Next photo': 'ቀጣይ ፎቶ',
+  'View Fullscreen': 'በትልቅ እይታ ተመልከት',
+  'Close Fullscreen': 'የሙሉ ስክሪን እይታን ዝጋ',
+  'Click to enlarge': 'ለማሳደግ ይጫኑ',
+  'No photos uploaded for this listing': 'ለዚህ ዝርዝር የተጫኑ ፎቶዎች የሉም',
+  'Please select valid image files.': 'እባክዎ ትክክለኛ የምስል ፋይሎችን ይምረጡ።',
+  'Each image must be under 5MB.': 'እያንዳንዱ ምስል ከ 5 ሜጋ ባይት በታች መሆን አለበት።',
+  'You can only upload a maximum of 5 photos.': 'ከፍተኛው 5 ፎቶዎችን ብቻ መጫን ይችላሉ።',
 };
 
 const dictionaries = {

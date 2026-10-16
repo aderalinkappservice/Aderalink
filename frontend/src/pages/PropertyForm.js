@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import { apiFetch, API_BASE_URL } from '../api';
+import { useEffect, useState } from 'react';
+import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 import locationOptions, { getLocationLabel } from '../constants/locationOptions';
 import MapLocationModal from '../components/MapLocationModal';
+import MultiImageUploader from '../components/MultiImageUploader';
 import './PropertyForm.css';
 
 const extractLocalPhone = (phoneValue) => {
@@ -27,13 +28,8 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
   const [isMapOpen, setIsMapOpen] = useState(false);
   const [price, setPrice] = useState('');
   const [phone, setPhone] = useState(() => extractLocalPhone(user?.phone || ''));
-  const [imageFile, setImageFile] = useState(null);
-  const [imagePreview, setImagePreview] = useState('');
-  const [uploadedImageUrl, setUploadedImageUrl] = useState('');
-  const [isUploading, setIsUploading] = useState(false);
-  const [isDragging, setIsDragging] = useState(false);
+  const [images, setImages] = useState([]);
   const [error, setError] = useState('');
-  const fileInputRef = useRef(null);
   const draftKey = user?._id ? `propertyFormDraft:${user._id}` : 'propertyFormDraft';
   const { t, language } = useI18n();
 
@@ -42,14 +38,6 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
       setPhone(extractLocalPhone(user.phone));
     }
   }, [user?.phone]);
-
-  useEffect(() => {
-    return () => {
-      if (imagePreview) {
-        URL.revokeObjectURL(imagePreview);
-      }
-    };
-  }, [imagePreview]);
 
   useEffect(() => {
     const raw = localStorage.getItem(draftKey);
@@ -62,9 +50,10 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
       if (draft.coordinates !== undefined) setCoordinates(draft.coordinates);
       if (draft.price !== undefined) setPrice(draft.price);
       if (draft.phone !== undefined && !user?.phone) setPhone(draft.phone);
-      if (draft.uploadedImageUrl !== undefined) {
-        setUploadedImageUrl(draft.uploadedImageUrl);
-        setImagePreview(draft.uploadedImageUrl);
+      if (Array.isArray(draft.images)) {
+        setImages(draft.images);
+      } else if (draft.uploadedImageUrl) {
+        setImages([draft.uploadedImageUrl]);
       }
     } catch {
       localStorage.removeItem(draftKey);
@@ -79,90 +68,13 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
       coordinates,
       price,
       phone,
-      uploadedImageUrl,
+      images,
     };
     localStorage.setItem(draftKey, JSON.stringify(draft));
-  }, [title, description, location, coordinates, price, phone, uploadedImageUrl, draftKey]);
-
-  const uploadImage = async (file) => {
-    setIsUploading(true);
-    setError('');
-    setUploadedImageUrl('');
-
-    try {
-      const formData = new FormData();
-      formData.append('image', file);
-
-      const response = await fetch(`${API_BASE_URL}/properties/upload`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'x-lang': localStorage.getItem('lang') === 'am' ? 'am' : 'en',
-        },
-        body: formData,
-      });
-
-      const data = await response.json().catch(() => null);
-      if (!response.ok) {
-        throw new Error(data?.message || t('Image upload failed. Please try again.'));
-      }
-
-      setUploadedImageUrl(data.url);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setIsUploading(false);
-    }
-  };
-
-  const handleFileSelected = (file) => {
-    if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      setError(t('Please select an image file.'));
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      setError(t('Image size must be less than 5MB.'));
-      return;
-    }
-
-    setError('');
-    setImageFile(file);
-    if (imagePreview) {
-      URL.revokeObjectURL(imagePreview);
-    }
-    const previewUrl = URL.createObjectURL(file);
-    setImagePreview(previewUrl);
-    uploadImage(file);
-  };
-
-  const handleDrop = (event) => {
-    event.preventDefault();
-    setIsDragging(false);
-    const file = event.dataTransfer.files?.[0];
-    handleFileSelected(file);
-  };
-
-  const handleRemoveImage = () => {
-    if (imagePreview) {
-      URL.revokeObjectURL(imagePreview);
-    }
-    setImageFile(null);
-    setImagePreview('');
-    setUploadedImageUrl('');
-    setError('');
-  };
+  }, [title, description, location, coordinates, price, phone, images, draftKey]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (isUploading) {
-      setError(t('Please wait for the image upload to finish.'));
-      return;
-    }
-    if (imageFile && !uploadedImageUrl) {
-      setError(t('Image upload failed. Please try again.'));
-      return;
-    }
     if (price === '') {
       setError(t('Please add a price.'));
       return;
@@ -184,7 +96,7 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
         coordinates,
         price: Number(price),
         phone: fullPhone,
-        images: uploadedImageUrl ? [uploadedImageUrl] : [],
+        images: images.slice(0, 5),
       };
 
       await apiFetch('/properties', {
@@ -206,7 +118,7 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
       setCoordinates(null);
       setPrice('');
       if (!user?.phone) setPhone('');
-      handleRemoveImage();
+      setImages([]);
       localStorage.removeItem(draftKey);
       if (onPropertyCreated) onPropertyCreated();
     } catch (err) {
@@ -310,49 +222,16 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
           required
         />
 
-        <label>{t('Property Image (optional)')}</label>
-        <div
-          className={`image-dropzone ${isDragging ? 'is-dragging' : ''}`}
-          onDragOver={(event) => {
-            event.preventDefault();
-            setIsDragging(true);
-          }}
-          onDragLeave={() => setIsDragging(false)}
-          onDrop={handleDrop}
-          onClick={() => fileInputRef.current?.click()}
-        >
-          <input
-            ref={fileInputRef}
-            className="image-input"
-            type="file"
-            accept="image/*"
-            onChange={(event) => handleFileSelected(event.target.files?.[0])}
-          />
-          {imagePreview ? (
-            <div className="image-preview">
-              <img src={imagePreview} alt="Selected property" />
-            </div>
-          ) : (
-            <div className="image-placeholder">
-              <p>{t('Drag & drop an image here, or click to browse.')}</p>
-              <span>{t('PNG, JPG up to 5MB')}</span>
-            </div>
-          )}
-        </div>
-        <div className="image-meta">
-          {isUploading && <span>{t('Uploading...')}</span>}
-          {!isUploading && uploadedImageUrl && <span>{t('Uploaded')}</span>}
-          {imagePreview && (
-            <button type="button" onClick={handleRemoveImage}>
-              {t('Remove image')}
-            </button>
-          )}
-        </div>
+        <MultiImageUploader
+          images={images}
+          onChange={setImages}
+          token={token}
+        />
 
         {error && <p>{error}</p>}
 
-        <button type="submit" disabled={isUploading}>
-          {isUploading ? t('Uploading...') : t('Save Property')}
+        <button type="submit">
+          {t('Save Property')}
         </button>
       </form>
     </section>
