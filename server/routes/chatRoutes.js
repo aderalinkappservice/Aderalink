@@ -16,3 +16,4 @@ router.post("/conversations/:id/messages", protect, sendMessage);
 router.get("/unread-count", protect, getUnreadChatCount);
 
 module.exports = router;
+

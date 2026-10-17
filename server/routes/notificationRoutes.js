@@ -14,3 +14,4 @@ router.patch("/read-all", protect, markAllAsRead);
 router.get("/unread-count", protect, getUnreadNotificationCount);
 
 module.exports = router;
+

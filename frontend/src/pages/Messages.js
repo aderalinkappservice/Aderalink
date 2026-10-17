@@ -60,11 +60,16 @@ export default function Messages() {
     loadConversations();
   }, [loadConversations]);
 
+  const initChatRunningRef = useRef(false);
+
   // Handle URL params for initiating chat or opening direct conversation
   useEffect(() => {
     if (!token || !user) return;
 
     if (targetUserId) {
+      if (initChatRunningRef.current) return;
+      initChatRunningRef.current = true;
+
       // Initiate or fetch conversation with target user
       const initChat = async () => {
         try {
@@ -81,9 +86,13 @@ export default function Messages() {
           });
           setActiveConversation(conv);
           setShowMobileChat(true);
+          // Switch URL from ?user=... to ?conversationId=... to prevent duplicate triggering
+          setSearchParams({ conversationId: conv._id }, { replace: true });
           loadConversations();
         } catch (err) {
           console.error('Failed to initialize conversation:', err);
+        } finally {
+          initChatRunningRef.current = false;
         }
       };
       initChat();
@@ -94,7 +103,7 @@ export default function Messages() {
         setShowMobileChat(true);
       }
     }
-  }, [targetUserId, targetPropertyId, urlConversationId, conversations, token, user, loadConversations]);
+  }, [targetUserId, targetPropertyId, urlConversationId, conversations, token, user, loadConversations, setSearchParams]);
 
   // Load messages for active conversation
   const loadMessages = useCallback(
@@ -174,8 +183,17 @@ export default function Messages() {
     return conv.participants?.find((p) => String(p._id) !== String(user?._id)) || {};
   };
 
-  const filteredConversations = conversations.filter((c) => {
+  const filteredConversations = conversations.filter((c, index, self) => {
     const other = getRecipient(c);
+    if (!other?._id) return false;
+
+    // Ensure each participant account is only displayed once
+    const firstIndex = self.findIndex((item) => {
+      const itemOther = getRecipient(item);
+      return String(itemOther?._id) === String(other._id);
+    });
+    if (firstIndex !== index) return false;
+
     const nameMatch = (other.name || '').toLowerCase().includes(searchTerm.toLowerCase());
     const propMatch = (c.property?.title || '').toLowerCase().includes(searchTerm.toLowerCase());
     return nameMatch || propMatch;

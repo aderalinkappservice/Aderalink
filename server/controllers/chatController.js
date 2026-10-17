@@ -28,44 +28,61 @@ const getOrCreateConversation = async (req, res) => {
       return res.status(404).json({ message: "Target user not found" });
     }
 
-    // Find conversation having exactly these two participants
+    const currentId = new mongoose.Types.ObjectId(currentUserId);
+    const targetId = new mongoose.Types.ObjectId(targetUserId);
+
+    // Look for ANY existing 1-on-1 conversation between these two users
     let conversation = await Conversation.findOne({
-      participants: { $all: [currentUserId, targetUserId] },
-      ...(propertyId ? { property: propertyId } : {}),
+      participants: { $all: [currentId, targetId], $size: 2 },
     })
       .populate("participants", "name avatar isIdentityVerified role phone")
       .populate("property", "title price images location isAvailable");
 
-    if (!conversation) {
-      // Check if any conversation exists between them regardless of property
-      conversation = await Conversation.findOne({
-        participants: { $all: [currentUserId, targetUserId] },
-      })
-        .populate("participants", "name avatar isIdentityVerified role phone")
-        .populate("property", "title price images location isAvailable");
-
-      if (!conversation) {
-        conversation = await Conversation.create({
-          participants: [currentUserId, targetUserId],
-          property: propertyId || undefined,
-          lastMessage: {
-            text: "",
-            sender: currentUserId,
-            createdAt: new Date(),
-          },
-          unreadCounts: {
-            [currentUserId.toString()]: 0,
-            [targetUserId.toString()]: 0,
-          },
-        });
-
+    if (conversation) {
+      // If a propertyId was passed and the conversation doesn't have it or needs updating
+      if (propertyId && (!conversation.property || conversation.property._id.toString() !== propertyId.toString())) {
+        conversation.property = propertyId;
+        await conversation.save();
         conversation = await Conversation.findById(conversation._id)
           .populate("participants", "name avatar isIdentityVerified role phone")
           .populate("property", "title price images location isAvailable");
       }
+      return res.json(conversation);
     }
 
-    res.json(conversation);
+    try {
+      conversation = await Conversation.create({
+        participants: [currentId, targetId],
+        property: propertyId || undefined,
+        lastMessage: {
+          text: "",
+          sender: currentId,
+          createdAt: new Date(),
+        },
+        unreadCounts: {
+          [currentUserId.toString()]: 0,
+          [targetUserId.toString()]: 0,
+        },
+      });
+
+      conversation = await Conversation.findById(conversation._id)
+        .populate("participants", "name avatar isIdentityVerified role phone")
+        .populate("property", "title price images location isAvailable");
+
+      return res.json(conversation);
+    } catch (createErr) {
+      // Fallback in case of concurrent creation race condition
+      const existing = await Conversation.findOne({
+        participants: { $all: [currentId, targetId], $size: 2 },
+      })
+        .populate("participants", "name avatar isIdentityVerified role phone")
+        .populate("property", "title price images location isAvailable");
+
+      if (existing) {
+        return res.json(existing);
+      }
+      throw createErr;
+    }
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -85,7 +102,24 @@ const getConversations = async (req, res) => {
       .populate("participants", "name avatar isIdentityVerified role phone")
       .populate("property", "title price images location isAvailable");
 
-    res.json(conversations);
+    // Deduplicate by the other participant so each account only appears once
+    const seenUsers = new Set();
+    const uniqueConversations = [];
+
+    for (const conv of conversations) {
+      const otherParticipant = conv.participants?.find(
+        (p) => p._id.toString() !== currentUserId.toString()
+      );
+      if (!otherParticipant) continue;
+      const otherId = otherParticipant._id.toString();
+
+      if (!seenUsers.has(otherId)) {
+        seenUsers.add(otherId);
+        uniqueConversations.push(conv);
+      }
+    }
+
+    res.json(uniqueConversations);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -245,3 +279,4 @@ module.exports = {
   sendMessage,
   getUnreadChatCount,
 };
+
