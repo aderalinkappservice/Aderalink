@@ -47,12 +47,15 @@ const sendOtpEmail = async (toEmail, otp) => {
 
   // If email credentials aren't configured yet, log in console for seamless dev testing
   if (!transporter) {
-    console.log("=================================================");
-    console.log(`[DEV MODE - NO SMTP CONFIGURED]`);
-    console.log(`Verification OTP for: ${toEmail}`);
+    console.log("================================================================================");
+    console.log("[DEV MODE - SIMULATED EMAIL - NOT SENT OVER THE INTERNET]");
+    console.log(`Type: Email Verification OTP`);
+    console.log(`Intended Recipient: ${toEmail}`);
     console.log(`>>> OTP CODE: ${otp} <<<`);
-    console.log(`(Configure EMAIL_USER and EMAIL_PASS in server/.env to send real emails)`);
-    console.log("=================================================");
+    console.log(`Notice: This code was printed here locally and NOT delivered to the receiver's inbox.`);
+    console.log(`Reason: EMAIL_PASS in server/.env is still set to placeholder 'your_google_app_password_here'.`);
+    console.log(`To deliver real emails: Put your 16-character Google App Password in server/.env`);
+    console.log("================================================================================");
     return { success: true, mode: "dev_logged" };
   }
 
@@ -124,11 +127,14 @@ const sendWelcomeEmail = async (toEmail, userName) => {
 
   // If email credentials aren't configured yet, log in console for seamless dev testing
   if (!transporter) {
-    console.log("=================================================");
-    console.log(`[DEV MODE - NO SMTP CONFIGURED]`);
-    console.log(`Welcome Email for: ${toEmail} (${displayName})`);
-    console.log(`>>> "Welcome to AderaLink! Your account is active." <<<`);
-    console.log("=================================================");
+    console.log("================================================================================");
+    console.log("[DEV MODE - SIMULATED EMAIL - NOT SENT OVER THE INTERNET]");
+    console.log(`Type: Welcome Email`);
+    console.log(`Intended Recipient: ${toEmail} (${displayName})`);
+    console.log(`Notice: This email was printed here locally and NOT delivered to the receiver's inbox.`);
+    console.log(`Reason: EMAIL_PASS in server/.env is still set to placeholder 'your_google_app_password_here'.`);
+    console.log(`To deliver real emails: Put your 16-character Google App Password in server/.env`);
+    console.log("================================================================================");
     return { success: true, mode: "dev_logged" };
   }
 
@@ -230,11 +236,14 @@ const sendFarewellEmail = async (toEmail, userName) => {
 
   // If email credentials aren't configured yet, log in console for seamless dev testing
   if (!transporter) {
-    console.log("=================================================");
-    console.log(`[DEV MODE - NO SMTP CONFIGURED]`);
-    console.log(`Farewell / Account Deletion Email for: ${toEmail} (${displayName})`);
-    console.log(`>>> "We're sorry to see you go. Your AderaLink account has been deleted." <<<`);
-    console.log("=================================================");
+    console.log("================================================================================");
+    console.log("[DEV MODE - SIMULATED EMAIL - NOT SENT OVER THE INTERNET]");
+    console.log(`Type: Farewell / Account Deletion Email`);
+    console.log(`Intended Recipient: ${toEmail} (${displayName})`);
+    console.log(`Notice: This email was printed here locally and NOT delivered to the receiver's inbox.`);
+    console.log(`Reason: EMAIL_PASS in server/.env is still set to placeholder 'your_google_app_password_here'.`);
+    console.log(`To deliver real emails: Put your 16-character Google App Password in server/.env`);
+    console.log("================================================================================");
     return { success: true, mode: "dev_logged" };
   }
 
