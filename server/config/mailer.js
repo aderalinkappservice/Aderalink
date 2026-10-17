@@ -185,6 +185,87 @@ const sendWelcomeEmail = async (toEmail, userName) => {
   return { success: true, mode: "smtp_sent" };
 };
 
-module.exports = { sendOtpEmail, sendWelcomeEmail };
+/**
+ * Sends a farewell email confirming that the user's account has been permanently deleted.
+ * @param {string} toEmail - Recipient email
+ * @param {string} userName - User's name
+ */
+const sendFarewellEmail = async (toEmail, userName) => {
+  const transporter = getTransporter();
+  const displayName = userName ? String(userName).trim() : "there";
+  const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
+
+  // If email credentials aren't configured yet, log in console for seamless dev testing
+  if (!transporter) {
+    console.log("=================================================");
+    console.log(`[DEV MODE - NO SMTP CONFIGURED]`);
+    console.log(`Farewell / Account Deletion Email for: ${toEmail} (${displayName})`);
+    console.log(`>>> "We're sorry to see you go. Your AderaLink account has been deleted." <<<`);
+    console.log("=================================================");
+    return { success: true, mode: "dev_logged" };
+  }
+
+  const fromAddress = process.env.EMAIL_FROM || `"AderaLink" <${process.env.EMAIL_USER}>`;
+
+  const htmlContent = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f7f5ee; margin: 0; padding: 20px; }
+        .card { max-width: 520px; margin: 0 auto; background: #ffffff; border-radius: 8px; border: 1px solid #e5e7eb; padding: 36px 28px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+        .header { text-align: center; margin-bottom: 24px; }
+        .logo { font-size: 26px; font-weight: 700; color: #4A5D4E; margin: 0; }
+        .title { font-size: 22px; font-weight: 700; color: #111827; margin: 16px 0 8px; }
+        .greeting { font-size: 16px; color: #374151; font-weight: 600; margin: 0 0 16px; }
+        .text { font-size: 14.5px; color: #4b5563; line-height: 1.6; margin: 0 0 20px; }
+        .info-box { background: #fef2f2; border: 1px solid #fee2e2; border-radius: 6px; padding: 16px 18px; margin: 0 0 24px; color: #991b1b; font-size: 13.5px; line-height: 1.5; }
+        .footer { border-top: 1px solid #f3f4f6; padding-top: 20px; font-size: 12px; color: #9ca3af; text-align: center; line-height: 1.5; }
+        .footer a { color: #4A5D4E; text-decoration: none; }
+      </style>
+    </head>
+    <body>
+      <div class="card">
+        <div class="header">
+          <h1 class="logo">AderaLink</h1>
+          <h2 class="title">We're Sorry to See You Go 👋</h2>
+        </div>
+        <p class="greeting">Hello ${displayName},</p>
+        <p class="text">This email confirms that your AderaLink account and all associated personal data, property listings, and saved bookmarks have been permanently deleted as requested.</p>
+
+        <div class="info-box">
+          <strong>Account Deletion Complete:</strong> Your personal profile, uploaded documents, reviews, and messaging history have been purged from our active systems.
+        </div>
+
+        <p class="text">
+          Thank you for having been a part of AderaLink. We are always striving to improve our rental community. If you ever need to find or list verified homes in the future, you are always welcome to return and create a new account anytime at <a href="${clientUrl}" style="color: #4A5D4E; font-weight: 600;">${clientUrl}</a>.
+        </p>
+
+        <p class="text" style="font-size: 13px; color: #6b7280;">
+          If you did not request this deletion or believe it was done in error, please contact our support team immediately at <a href="mailto:aderalink.app.service@gmail.com" style="color: #4A5D4E;">aderalink.app.service@gmail.com</a>.
+        </p>
+
+        <div class="footer">
+          &copy; ${new Date().getFullYear()} AderaLink Home Renting. All rights reserved.<br>
+          Connecting renters with trusted landlords.
+        </div>
+      </div>
+    </body>
+    </html>
+  `;
+
+  await transporter.sendMail({
+    from: fromAddress,
+    to: toEmail,
+    subject: `Your AderaLink account has been deleted — We're sorry to see you go 👋`,
+    text: `Hello ${displayName},\n\nThis email confirms that your AderaLink account and associated data have been permanently deleted as requested.\n\nThank you for being part of our community. If you ever wish to return, you can create a new account at ${clientUrl}.\n\nIf you did not request this, please contact aderalink.app.service@gmail.com immediately.`,
+    html: htmlContent,
+  });
+
+  return { success: true, mode: "smtp_sent" };
+};
+
+module.exports = { sendOtpEmail, sendWelcomeEmail, sendFarewellEmail };
 
 

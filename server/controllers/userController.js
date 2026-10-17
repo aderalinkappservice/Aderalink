@@ -1,6 +1,7 @@
 const User = require("../models/User");
 const Property = require("../models/Property");
 const cloudinary = require("../config/cloudinary");
+const { sendFarewellEmail } = require("../config/mailer");
 
 const normalizePhone = (value) => {
   if (!value) return "";
@@ -279,8 +280,18 @@ const deleteUserAccount = async (req, res) => {
       await Otp.deleteMany({ email: user.email });
     } catch (_) {}
 
+    const userEmail = user.email;
+    const userName = user.name;
+
     // 5. Permanently remove the user record
     await user.deleteOne();
+
+    // 6. Send farewell email in background
+    if (userEmail) {
+      sendFarewellEmail(userEmail, userName).catch((err) =>
+        console.error("Failed to send farewell email:", err)
+      );
+    }
 
     res.json({ message: "User account and associated data have been permanently deleted" });
   } catch (error) {
