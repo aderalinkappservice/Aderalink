@@ -335,6 +335,58 @@ const amharic = {
   'Loading conversation...': 'ውይይቱ በመጫን ላይ...',
   'No messages yet. Send a greeting to start chatting!':
     'እስካሁን ምንም መልዕክት የለም። ሰላምታ በመላክ ውይይት ይጀምሩ!',
+  'Clear History': 'የውይይት ታሪክን አጽዳ',
+  'Clear Chat History': 'የውይይት ታሪክን አጽዳ',
+  'Delete Chat': 'ውይይቱን ሰርዝ',
+  'Delete Conversation': 'ውይይቱን ሰርዝ',
+  'Report Account': 'መለያውን ሪፖርት አድርግ',
+  'Report User': 'ተጠቃሚውን ሪፖርት አድርግ',
+  'Edit Message': 'መልዕክቱን አድስ',
+  'Delete Message': 'መልዕክቱን ሰርዝ',
+  edited: 'የተስተካከለ',
+  'Clear All': 'ሁሉንም አጽዳ',
+  'Submit Report': 'ሪፖርቱን አስገባ',
+  'Reason for Reporting': 'የሪፖርት ምክንያት',
+  'Additional details (optional)...': 'ተጨማሪ ማብራሪያ (አማራጭ)...',
+  'Select a reason': 'ምክንያት ይምረጡ',
+  'Fraud or Financial Scam': 'ማጭበርበር ወይም የገንዘብ ማታለል',
+  'Harassment or Abusive Behavior': 'ትንኮሳ ወይም አስጸያፊ ባህሪ',
+  'Inappropriate or Offensive Content': 'ተገቢ ያልሆነ ወይም አፀያፊ ይዘት',
+  'Fake Listing or Impersonation': 'የሀሰት ዝርዝር ወይም ሌላ ሰውን መምሰል',
+  'Misleading Information': 'አሳሳች መረጃ',
+  'Spam or Unsolicited Promotion': 'ስፓም ወይም ያልተጠየቀ ማስታወቂያ',
+  'Other Reason': 'ሌላ ምክንያት',
+  'Report submitted successfully': 'ሪፖርቱ በተሳካ ሁኔታ ቀርቧል',
+  'Message updated successfully': 'መልዕክቱ በተሳካ ሁኔታ ተሻሽሏል',
+  'Message deleted successfully': 'መልዕክቱ በተሳካ ሁኔታ ተሰርዟል',
+  'Chat history cleared': 'የውይይት ታሪክ ተጠርጓል',
+  'Conversation deleted': 'ውይይቱ ተሰርዟል',
+  'Conversation Options': 'የውይይት አማራጮች',
+  'Are you sure you want to delete this message?': 'ይህን መልዕክት መሰረዝ እንደሚፈልጉ እርግጠኛ ነዎት?',
+  'Clear all messages in this conversation? This action cannot be undone.': 'በዚህ ውይይት ውስጥ ያሉ ሁሉም መልዕክቶች ይደመሰሳሉ? ይህ እርምጃ ሊቀለበስ አይችልም።',
+  'Delete this conversation permanently? All message history will be removed.': 'ይህንን ውይይት እስከመጨረሻው ይሰርዙ? ሁሉም የውይይት ታሪክ ይወገዳል።',
+  'Asking for unverified wire transfers, deposits before seeing property, or suspicious payments.':
+    'የተቀማጭ ገንዘብ ወይም አጠራጣሪ ክፍያዎችን መጠየቅ።',
+  'Threatening, offensive language, unwanted contact, or aggressive conduct.':
+    'አስጊ ወይም ተገቢ ያልሆነ አነጋገር እና ጠበኛ ባህሪ።',
+  'Vulgar text, inappropriate requests, or violating community respect standards.':
+    'የማህበረሰብ አከባበር ደረጃዎችን የሚጥሱ ፅሁፎች ወይም ተገቢ ያልሆኑ ጥያቄዎች።',
+  'The property does not exist or user is pretending to be someone they are not.':
+    'ቤቱ የሌለ ወይም ተጠቃሚው ሌላ ሰው መስሎ የቀረበ።',
+  'Rental price, terms, or conditions drastically differ from what is shown.':
+    'የኪራይ ዋጋው ወይም ሁኔታዎች ከቀረቡት ጋር የማይጣጣሙ።',
+  'Repetitive messages, commercial ads, or irrelevant promotional links.':
+    'ተደጋጋሚ መልዕክቶች ወይም ያልተጠየቁ የንግድ ማስታወቂያዎች።',
+  'Any other safety or trust issue not covered above.':
+    'ከላይ ያልተጠቀሱ ሌሎች የደህንነት ጉዳዮች።',
+  'Describe what happened or why this account is violating guidelines...':
+    'ምን እንደተፈጠረ ወይም ይህ መለያ መመሪያዎችን እንዴት እንደጣሰ ይግለጹ...',
+  'Clearing...': 'በማጽዳት ላይ...',
+  'Failed to update message': 'መልዕክቱን ማሻሻል አልተሳካም',
+  'Failed to delete message': 'መልዕክቱን መሰረዝ አልተሳካም',
+  'Failed to clear history': 'የውይይት ታሪክን ማጽዳት አልተሳካም',
+  'Failed to delete conversation': 'ውይይቱን መሰረዝ አልተሳካም',
+  'Failed to submit report': 'ሪፖርቱን ማስገባት አልተሳካም',
 };
 
 const dictionaries = {

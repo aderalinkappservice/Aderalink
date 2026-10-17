@@ -9,12 +9,57 @@ import {
   LuMessageSquare,
   LuCheck,
   LuCheckCheck,
+  LuEllipsisVertical,
+  LuPencil,
+  LuTrash2,
+  LuEraser,
+  LuFlag,
+  LuTriangleAlert,
+  LuX,
 } from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 import normalizeImageUrl from '../utils/normalizeImageUrl';
 import './Messages.css';
+
+const REPORT_REASONS = [
+  {
+    id: 'fraud_scam',
+    label: 'Fraud or Financial Scam',
+    desc: 'Asking for unverified wire transfers, deposits before seeing property, or suspicious payments.',
+  },
+  {
+    id: 'harassment',
+    label: 'Harassment or Abusive Behavior',
+    desc: 'Threatening, offensive language, unwanted contact, or aggressive conduct.',
+  },
+  {
+    id: 'offensive_behavior',
+    label: 'Inappropriate or Offensive Content',
+    desc: 'Vulgar text, inappropriate requests, or violating community respect standards.',
+  },
+  {
+    id: 'fake_listing',
+    label: 'Fake Listing or Impersonation',
+    desc: 'The property does not exist or user is pretending to be someone they are not.',
+  },
+  {
+    id: 'misleading_photos',
+    label: 'Misleading Information',
+    desc: 'Rental price, terms, or conditions drastically differ from what is shown.',
+  },
+  {
+    id: 'spam',
+    label: 'Spam or Unsolicited Promotion',
+    desc: 'Repetitive messages, commercial ads, or irrelevant promotional links.',
+  },
+  {
+    id: 'other',
+    label: 'Other Reason',
+    desc: 'Any other safety or trust issue not covered above.',
+  },
+];
 
 export default function Messages() {
   const { user, token } = useAuth();
@@ -31,7 +76,20 @@ export default function Messages() {
   const [isSending, setIsSending] = useState(false);
   const [showMobileChat, setShowMobileChat] = useState(false);
 
+  // Modal & Options State
+  const [optionsMenuOpen, setOptionsMenuOpen] = useState(false);
+  const [editModal, setEditModal] = useState({ open: false, message: null, text: '' });
+  const [deleteMsgModal, setDeleteMsgModal] = useState({ open: false, message: null });
+  const [clearHistoryModalOpen, setClearHistoryModalOpen] = useState(false);
+  const [deleteChatModalOpen, setDeleteChatModalOpen] = useState(false);
+  const [reportModalOpen, setReportModalOpen] = useState(false);
+  const [reportReason, setReportReason] = useState('fraud_scam');
+  const [reportDescription, setReportDescription] = useState('');
+  const [isSubmittingModal, setIsSubmittingModal] = useState(false);
+  const [toast, setToast] = useState({ show: false, message: '', type: 'success' });
+
   const messagesEndRef = useRef(null);
+  const optionsMenuRef = useRef(null);
 
   const targetUserId = searchParams.get('user');
   const targetPropertyId = searchParams.get('property');
@@ -142,6 +200,26 @@ export default function Messages() {
     }
   }, [activeConversation?._id, loadMessages]);
 
+  // Toast popup helper (replaces browser alerts)
+  const showToast = (message, type = 'success') => {
+    setToast({ show: true, message, type });
+    setTimeout(() => {
+      setToast({ show: false, message: '', type: 'success' });
+    }, 4000);
+  };
+
+  // Close options menu on outside click
+  useEffect(() => {
+    if (!optionsMenuOpen) return undefined;
+    const handleOutsideClick = (e) => {
+      if (optionsMenuRef.current && !optionsMenuRef.current.contains(e.target)) {
+        setOptionsMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [optionsMenuOpen]);
+
   const handleSelectConversation = (conv) => {
     setActiveConversation(conv);
     setShowMobileChat(true);
@@ -173,9 +251,147 @@ export default function Messages() {
       setTimeout(scrollToBottom, 50);
       loadConversations();
     } catch (err) {
-      alert(err.message || t('Failed to send message'));
+      showToast(err.message || t('Failed to send message'), 'error');
     } finally {
       setIsSending(false);
+    }
+  };
+
+  // Save edited message
+  const handleSaveEditMessage = async (e) => {
+    e.preventDefault();
+    if (!editModal.message || !editModal.text.trim() || isSubmittingModal) return;
+
+    setIsSubmittingModal(true);
+    try {
+      const updated = await apiFetch(`/chat/messages/${editModal.message._id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ text: editModal.text.trim() }),
+      });
+
+      setMessages((prev) =>
+        prev.map((m) => (m._id === updated._id ? { ...m, ...updated } : m))
+      );
+      setEditModal({ open: false, message: null, text: '' });
+      showToast(t('Message updated successfully'), 'success');
+      loadConversations();
+    } catch (err) {
+      showToast(err.message || t('Failed to update message'), 'error');
+    } finally {
+      setIsSubmittingModal(false);
+    }
+  };
+
+  // Confirm delete individual message
+  const handleConfirmDeleteMessage = async () => {
+    if (!deleteMsgModal.message || isSubmittingModal) return;
+
+    setIsSubmittingModal(true);
+    try {
+      await apiFetch(`/chat/messages/${deleteMsgModal.message._id}`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      setMessages((prev) => prev.filter((m) => m._id !== deleteMsgModal.message._id));
+      setDeleteMsgModal({ open: false, message: null });
+      showToast(t('Message deleted successfully'), 'success');
+      loadConversations();
+    } catch (err) {
+      showToast(err.message || t('Failed to delete message'), 'error');
+    } finally {
+      setIsSubmittingModal(false);
+    }
+  };
+
+  // Confirm clear history for active conversation
+  const handleConfirmClearHistory = async () => {
+    if (!activeConversation?._id || isSubmittingModal) return;
+
+    setIsSubmittingModal(true);
+    try {
+      await apiFetch(`/chat/conversations/${activeConversation._id}/clear`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      setMessages([]);
+      setClearHistoryModalOpen(false);
+      showToast(t('Chat history cleared'), 'success');
+      loadConversations();
+    } catch (err) {
+      showToast(err.message || t('Failed to clear history'), 'error');
+    } finally {
+      setIsSubmittingModal(false);
+    }
+  };
+
+  // Confirm delete active conversation in its entirety
+  const handleConfirmDeleteChat = async () => {
+    if (!activeConversation?._id || isSubmittingModal) return;
+
+    setIsSubmittingModal(true);
+    try {
+      const deletedConvId = activeConversation._id;
+      await apiFetch(`/chat/conversations/${deletedConvId}`, {
+        method: 'DELETE',
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      setConversations((prev) => prev.filter((c) => c._id !== deletedConvId));
+      setActiveConversation(null);
+      setMessages([]);
+      setShowMobileChat(false);
+      setSearchParams({}, { replace: true });
+      setDeleteChatModalOpen(false);
+      showToast(t('Conversation deleted'), 'success');
+    } catch (err) {
+      showToast(err.message || t('Failed to delete conversation'), 'error');
+    } finally {
+      setIsSubmittingModal(false);
+    }
+  };
+
+  // Confirm report user
+  const handleConfirmReportUser = async (e) => {
+    e.preventDefault();
+    if (!recipient?._id || isSubmittingModal) return;
+
+    setIsSubmittingModal(true);
+    try {
+      await apiFetch('/chat/report-user', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          reportedUserId: recipient._id,
+          reason: reportReason,
+          description: reportDescription.trim(),
+          conversationId: activeConversation?._id,
+          propertyId: propertyContext?._id,
+        }),
+      });
+
+      setReportModalOpen(false);
+      setReportReason('fraud_scam');
+      setReportDescription('');
+      showToast(t('Report submitted successfully'), 'success');
+    } catch (err) {
+      showToast(err.message || t('Failed to submit report'), 'error');
+    } finally {
+      setIsSubmittingModal(false);
     }
   };
 
@@ -346,32 +562,83 @@ export default function Messages() {
                 </div>
               </div>
 
-              {propertyContext && (
-                <div className="thread-property-card">
-                  {propertyContext.images?.[0] && (
-                    <img
-                      src={normalizeImageUrl(propertyContext.images[0])}
-                      alt={propertyContext.title}
-                      className="thread-property-img"
-                    />
-                  )}
-                  <div className="thread-property-details">
-                    <strong className="thread-property-title">{propertyContext.title}</strong>
-                    <span className="thread-property-price">
-                      {Number(propertyContext.price).toLocaleString()} ETB/mo
-                    </span>
+              <div className="thread-header-right">
+                {propertyContext && (
+                  <div className="thread-property-card">
+                    {propertyContext.images?.[0] && (
+                      <img
+                        src={normalizeImageUrl(propertyContext.images[0])}
+                        alt={propertyContext.title}
+                        className="thread-property-img"
+                      />
+                    )}
+                    <div className="thread-property-details">
+                      <strong className="thread-property-title">{propertyContext.title}</strong>
+                      <span className="thread-property-price">
+                        {Number(propertyContext.price).toLocaleString()} ETB/mo
+                      </span>
+                    </div>
+                    <Link
+                      to={`/property/${propertyContext._id}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="thread-property-view-btn"
+                      title={t('View Listing')}
+                    >
+                      <LuExternalLink size={14} />
+                    </Link>
                   </div>
-                  <Link
-                    to={`/property/${propertyContext._id}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="thread-property-view-btn"
-                    title={t('View Listing')}
+                )}
+
+                <div className="thread-options-wrap" ref={optionsMenuRef}>
+                  <button
+                    type="button"
+                    className="thread-options-btn"
+                    onClick={() => setOptionsMenuOpen((prev) => !prev)}
+                    title={t('Conversation Options')}
+                    aria-label={t('Conversation Options')}
                   >
-                    <LuExternalLink size={14} />
-                  </Link>
+                    <LuEllipsisVertical size={20} />
+                  </button>
+                  {optionsMenuOpen && (
+                    <div className="thread-options-menu">
+                      <button
+                        type="button"
+                        className="thread-options-item"
+                        onClick={() => {
+                          setOptionsMenuOpen(false);
+                          setClearHistoryModalOpen(true);
+                        }}
+                      >
+                        <LuEraser size={16} />
+                        <span>{t('Clear History')}</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="thread-options-item danger"
+                        onClick={() => {
+                          setOptionsMenuOpen(false);
+                          setDeleteChatModalOpen(true);
+                        }}
+                      >
+                        <LuTrash2 size={16} />
+                        <span>{t('Delete Chat')}</span>
+                      </button>
+                      <button
+                        type="button"
+                        className="thread-options-item warning"
+                        onClick={() => {
+                          setOptionsMenuOpen(false);
+                          setReportModalOpen(true);
+                        }}
+                      >
+                        <LuFlag size={16} />
+                        <span>{t('Report Account')}</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
-              )}
+              </div>
             </div>
 
             {/* Chat Message Stream */}
@@ -392,9 +659,36 @@ export default function Messages() {
                       key={msg._id || index}
                       className={`message-bubble-row ${isSentByMe ? 'sent' : 'received'}`}
                     >
+                      {isSentByMe && (
+                        <div className="message-actions-hover">
+                          <button
+                            type="button"
+                            className="msg-action-btn edit"
+                            onClick={() => setEditModal({ open: true, message: msg, text: msg.text })}
+                            title={t('Edit Message')}
+                            aria-label={t('Edit Message')}
+                          >
+                            <LuPencil size={13} />
+                          </button>
+                          <button
+                            type="button"
+                            className="msg-action-btn delete"
+                            onClick={() => setDeleteMsgModal({ open: true, message: msg })}
+                            title={t('Delete Message')}
+                            aria-label={t('Delete Message')}
+                          >
+                            <LuTrash2 size={13} />
+                          </button>
+                        </div>
+                      )}
                       <div className="message-bubble">
                         <p className="message-text">{msg.text}</p>
                         <div className="message-meta-row">
+                          {msg.isEdited && (
+                            <span className="message-edited-tag" title={msg.editedAt ? new Date(msg.editedAt).toLocaleString() : ''}>
+                              ({t('edited')})
+                            </span>
+                          )}
                           <span className="message-time">
                             {new Date(msg.createdAt).toLocaleTimeString([], {
                               hour: '2-digit',
@@ -459,6 +753,256 @@ export default function Messages() {
           </div>
         )}
       </main>
+
+      {/* ================= Custom Popups / Modals ================= */}
+
+      {/* Edit Message Modal */}
+      {editModal.open && (
+        <div className="chat-modal-backdrop" onClick={() => setEditModal({ open: false, message: null, text: '' })}>
+          <div className="chat-modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="chat-modal-header">
+              <div className="chat-modal-title-with-icon">
+                <LuPencil size={20} />
+                <h3>{t('Edit Message')}</h3>
+              </div>
+              <button
+                type="button"
+                className="chat-modal-close"
+                onClick={() => setEditModal({ open: false, message: null, text: '' })}
+              >
+                <LuX size={18} />
+              </button>
+            </div>
+            <form onSubmit={handleSaveEditMessage}>
+              <div className="chat-modal-body">
+                <textarea
+                  className="chat-modal-textarea"
+                  value={editModal.text}
+                  onChange={(e) => setEditModal((prev) => ({ ...prev, text: e.target.value }))}
+                  rows={4}
+                  required
+                  autoFocus
+                />
+              </div>
+              <div className="chat-modal-footer">
+                <button
+                  type="button"
+                  className="secondary-btn"
+                  onClick={() => setEditModal({ open: false, message: null, text: '' })}
+                >
+                  {t('Cancel')}
+                </button>
+                <button type="submit" className="primary-btn" disabled={isSubmittingModal}>
+                  {isSubmittingModal ? t('Saving...') : t('Save Changes')}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Message Confirmation Modal */}
+      {deleteMsgModal.open && (
+        <div className="chat-modal-backdrop" onClick={() => setDeleteMsgModal({ open: false, message: null })}>
+          <div className="chat-modal-content small" onClick={(e) => e.stopPropagation()}>
+            <div className="chat-modal-header">
+              <div className="chat-modal-title-with-icon danger">
+                <LuTrash2 size={20} />
+                <h3>{t('Delete Message')}</h3>
+              </div>
+              <button
+                type="button"
+                className="chat-modal-close"
+                onClick={() => setDeleteMsgModal({ open: false, message: null })}
+              >
+                <LuX size={18} />
+              </button>
+            </div>
+            <div className="chat-modal-body">
+              <p>{t('Are you sure you want to delete this message?')}</p>
+              <div className="delete-msg-preview">
+                "{deleteMsgModal.message?.text}"
+              </div>
+            </div>
+            <div className="chat-modal-footer">
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => setDeleteMsgModal({ open: false, message: null })}
+              >
+                {t('Cancel')}
+              </button>
+              <button
+                type="button"
+                className="danger-btn"
+                onClick={handleConfirmDeleteMessage}
+                disabled={isSubmittingModal}
+              >
+                {isSubmittingModal ? t('Deleting...') : t('Delete')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Clear Chat History Modal */}
+      {clearHistoryModalOpen && (
+        <div className="chat-modal-backdrop" onClick={() => setClearHistoryModalOpen(false)}>
+          <div className="chat-modal-content small" onClick={(e) => e.stopPropagation()}>
+            <div className="chat-modal-header">
+              <div className="chat-modal-title-with-icon warning">
+                <LuEraser size={20} />
+                <h3>{t('Clear Chat History')}</h3>
+              </div>
+              <button
+                type="button"
+                className="chat-modal-close"
+                onClick={() => setClearHistoryModalOpen(false)}
+              >
+                <LuX size={18} />
+              </button>
+            </div>
+            <div className="chat-modal-body">
+              <p>{t('Clear all messages in this conversation? This action cannot be undone.')}</p>
+            </div>
+            <div className="chat-modal-footer">
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => setClearHistoryModalOpen(false)}
+              >
+                {t('Cancel')}
+              </button>
+              <button
+                type="button"
+                className="danger-btn"
+                onClick={handleConfirmClearHistory}
+                disabled={isSubmittingModal}
+              >
+                {isSubmittingModal ? t('Clearing...') : t('Clear All')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Entire Conversation Modal */}
+      {deleteChatModalOpen && (
+        <div className="chat-modal-backdrop" onClick={() => setDeleteChatModalOpen(false)}>
+          <div className="chat-modal-content small" onClick={(e) => e.stopPropagation()}>
+            <div className="chat-modal-header">
+              <div className="chat-modal-title-with-icon danger">
+                <LuTrash2 size={20} />
+                <h3>{t('Delete Conversation')}</h3>
+              </div>
+              <button
+                type="button"
+                className="chat-modal-close"
+                onClick={() => setDeleteChatModalOpen(false)}
+              >
+                <LuX size={18} />
+              </button>
+            </div>
+            <div className="chat-modal-body">
+              <p>{t('Delete this conversation permanently? All message history will be removed.')}</p>
+            </div>
+            <div className="chat-modal-footer">
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => setDeleteChatModalOpen(false)}
+              >
+                {t('Cancel')}
+              </button>
+              <button
+                type="button"
+                className="danger-btn"
+                onClick={handleConfirmDeleteChat}
+                disabled={isSubmittingModal}
+              >
+                {isSubmittingModal ? t('Deleting...') : t('Delete Conversation')}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Report User Account Modal */}
+      {reportModalOpen && (
+        <div className="chat-modal-backdrop" onClick={() => setReportModalOpen(false)}>
+          <div className="chat-modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="chat-modal-header">
+              <div className="chat-modal-title-with-icon warning">
+                <LuFlag size={20} />
+                <h3>{t('Report Account')} — {recipient?.name}</h3>
+              </div>
+              <button
+                type="button"
+                className="chat-modal-close"
+                onClick={() => setReportModalOpen(false)}
+              >
+                <LuX size={18} />
+              </button>
+            </div>
+            <form onSubmit={handleConfirmReportUser}>
+              <div className="chat-modal-body">
+                <label className="chat-modal-field-label">{t('Reason for Reporting')}</label>
+                <div className="report-reasons-list">
+                  {REPORT_REASONS.map((item) => (
+                    <label
+                      key={item.id}
+                      className={`report-reason-option ${reportReason === item.id ? 'is-selected' : ''}`}
+                    >
+                      <input
+                        type="radio"
+                        name="reportReason"
+                        value={item.id}
+                        checked={reportReason === item.id}
+                        onChange={() => setReportReason(item.id)}
+                      />
+                      <div className="report-reason-details">
+                        <strong>{t(item.label)}</strong>
+                        <span>{t(item.desc)}</span>
+                      </div>
+                    </label>
+                  ))}
+                </div>
+
+                <label className="chat-modal-field-label" style={{ marginTop: '16px' }}>
+                  {t('Additional details (optional)...')}
+                </label>
+                <textarea
+                  className="chat-modal-textarea"
+                  placeholder={t('Describe what happened or why this account is violating guidelines...')}
+                  value={reportDescription}
+                  onChange={(e) => setReportDescription(e.target.value)}
+                  rows={3}
+                />
+              </div>
+              <div className="chat-modal-footer">
+                <button
+                  type="button"
+                  className="secondary-btn"
+                  onClick={() => setReportModalOpen(false)}
+                >
+                  {t('Cancel')}
+                </button>
+                <button type="submit" className="danger-btn" disabled={isSubmittingModal}>
+                  {isSubmittingModal ? t('Submitting...') : t('Submit Report')}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Toast Popup */}
+      {toast.show && (
+        <div className={`chat-toast-popup ${toast.type}`}>
+          {toast.type === 'error' ? <LuTriangleAlert size={18} /> : <LuCheck size={18} />}
+          <span>{toast.message}</span>
+        </div>
+      )}
     </div>
   );
 }

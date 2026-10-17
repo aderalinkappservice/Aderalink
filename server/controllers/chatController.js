@@ -3,6 +3,7 @@ const Conversation = require("../models/Conversation");
 const Message = require("../models/Message");
 const Notification = require("../models/Notification");
 const User = require("../models/User");
+const Report = require("../models/Report");
 
 const sanitizeString = (str) =>
   typeof str === "string" ? str.replace(/[<>]/g, "").trim() : str;
@@ -272,11 +273,240 @@ const getUnreadChatCount = async (req, res) => {
   }
 };
 
+// @desc    Edit a message
+// @route   PATCH /api/chat/messages/:id
+// @access  Private
+const editMessage = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { text } = req.body;
+    const currentUserId = req.user._id;
+
+    const sanitizedText = sanitizeString(text);
+    if (!sanitizedText) {
+      return res.status(400).json({ message: "Message text cannot be empty" });
+    }
+
+    const message = await Message.findById(id);
+    if (!message) {
+      return res.status(404).json({ message: "Message not found" });
+    }
+
+    if (message.sender.toString() !== currentUserId.toString()) {
+      return res.status(403).json({ message: "You can only edit your own messages" });
+    }
+
+    message.text = sanitizedText;
+    message.isEdited = true;
+    message.editedAt = new Date();
+    await message.save();
+
+    // If this was the last message in the conversation, update conversation.lastMessage.text
+    const conversation = await Conversation.findById(message.conversation);
+    if (conversation && conversation.lastMessage) {
+      const latestMessage = await Message.findOne({ conversation: conversation._id }).sort({ createdAt: -1 });
+      if (latestMessage && latestMessage._id.toString() === message._id.toString()) {
+        conversation.lastMessage.text = sanitizedText;
+        await conversation.save();
+      }
+    }
+
+    const populatedMessage = await Message.findById(message._id).populate(
+      "sender",
+      "name avatar isIdentityVerified"
+    );
+
+    res.json(populatedMessage);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Delete an individual message
+// @route   DELETE /api/chat/messages/:id
+// @access  Private
+const deleteMessage = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const currentUserId = req.user._id;
+
+    const message = await Message.findById(id);
+    if (!message) {
+      return res.status(404).json({ message: "Message not found" });
+    }
+
+    if (message.sender.toString() !== currentUserId.toString()) {
+      return res.status(403).json({ message: "You can only delete your own messages" });
+    }
+
+    const conversationId = message.conversation;
+    await message.deleteOne();
+
+    // Update conversation lastMessage
+    const latestMessage = await Message.findOne({ conversation: conversationId }).sort({ createdAt: -1 });
+    const conversation = await Conversation.findById(conversationId);
+    if (conversation) {
+      if (latestMessage) {
+        conversation.lastMessage = {
+          text: latestMessage.text,
+          sender: latestMessage.sender,
+          createdAt: latestMessage.createdAt,
+        };
+      } else {
+        conversation.lastMessage = {
+          text: "",
+          sender: currentUserId,
+          createdAt: new Date(),
+        };
+      }
+      await conversation.save();
+    }
+
+    res.json({ message: "Message deleted successfully", messageId: id });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Clear all messages in a conversation
+// @route   POST /api/chat/conversations/:id/clear
+// @access  Private
+const clearChatHistory = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const currentUserId = req.user._id;
+
+    const conversation = await Conversation.findById(id);
+    if (!conversation) {
+      return res.status(404).json({ message: "Conversation not found" });
+    }
+
+    const isParticipant = conversation.participants.some(
+      (p) => p.toString() === currentUserId.toString()
+    );
+    if (!isParticipant) {
+      return res.status(403).json({ message: "Not authorized to modify this conversation" });
+    }
+
+    // Delete all messages belonging to this conversation
+    await Message.deleteMany({ conversation: id });
+
+    // Reset last message
+    conversation.lastMessage = {
+      text: "",
+      sender: currentUserId,
+      createdAt: new Date(),
+    };
+    if (conversation.unreadCounts) {
+      conversation.participants.forEach((p) => {
+        conversation.unreadCounts.set(p.toString(), 0);
+      });
+    }
+    await conversation.save();
+
+    res.json({ message: "Chat history cleared successfully", conversationId: id });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Delete an entire conversation and all its messages
+// @route   DELETE /api/chat/conversations/:id
+// @access  Private
+const deleteConversation = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const currentUserId = req.user._id;
+
+    const conversation = await Conversation.findById(id);
+    if (!conversation) {
+      return res.status(404).json({ message: "Conversation not found" });
+    }
+
+    const isParticipant = conversation.participants.some(
+      (p) => p.toString() === currentUserId.toString()
+    );
+    if (!isParticipant) {
+      return res.status(403).json({ message: "Not authorized to delete this conversation" });
+    }
+
+    // Delete all messages in the conversation
+    await Message.deleteMany({ conversation: id });
+
+    // Delete conversation itself
+    await conversation.deleteOne();
+
+    res.json({ message: "Conversation deleted successfully", conversationId: id });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Report a user account with pickable reasons
+// @route   POST /api/chat/report-user
+// @access  Private
+const reportUser = async (req, res) => {
+  try {
+    const { reportedUserId, reason, description, conversationId, propertyId } = req.body;
+    const currentUserId = req.user._id;
+
+    if (!reportedUserId) {
+      return res.status(400).json({ message: "Reported user ID is required" });
+    }
+
+    if (String(reportedUserId) === String(currentUserId)) {
+      return res.status(400).json({ message: "You cannot report your own account" });
+    }
+
+    const targetUser = await User.findById(reportedUserId);
+    if (!targetUser) {
+      return res.status(404).json({ message: "Reported user not found" });
+    }
+
+    const validReasons = [
+      "fraud_scam",
+      "harassment",
+      "offensive_behavior",
+      "spam",
+      "fake_listing",
+      "scam_payment_request",
+      "misleading_photos",
+      "unreachable_landlord",
+      "extortion_or_threat",
+      "other",
+    ];
+
+    const selectedReason = validReasons.includes(reason) ? reason : "other";
+
+    const report = await Report.create({
+      reporter: currentUserId,
+      reportedUser: reportedUserId,
+      property: propertyId || undefined,
+      conversation: conversationId || undefined,
+      reason: selectedReason,
+      description: sanitizeString(description) || "Report submitted via direct chat.",
+      status: "pending",
+    });
+
+    res.status(201).json({
+      message: "Report submitted successfully. Our team will review this account promptly.",
+      reportId: report._id,
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 module.exports = {
   getOrCreateConversation,
   getConversations,
   getMessages,
   sendMessage,
   getUnreadChatCount,
+  editMessage,
+  deleteMessage,
+  clearChatHistory,
+  deleteConversation,
+  reportUser,
 };
 

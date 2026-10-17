@@ -10,16 +10,24 @@ const reportSchema = new mongoose.Schema(
     property: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Property",
-      required: true,
+      required: false,
     },
     reportedUser: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
     },
+    conversation: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Conversation",
+    },
     reason: {
       type: String,
       required: true,
       enum: [
+        "fraud_scam",
+        "harassment",
+        "offensive_behavior",
+        "spam",
         "fake_listing",
         "scam_payment_request",
         "misleading_photos",
@@ -27,11 +35,11 @@ const reportSchema = new mongoose.Schema(
         "extortion_or_threat",
         "other",
       ],
-      default: "fake_listing",
+      default: "other",
     },
     description: {
       type: String,
-      required: true,
+      default: "",
     },
     status: {
       type: String,
