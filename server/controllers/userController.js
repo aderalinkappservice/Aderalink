@@ -284,12 +284,12 @@ const deleteUserAccount = async (req, res) => {
     const userName = user.name;
 
     // 5. Permanently remove the user record
-    await user.deleteOne();
+    await User.findByIdAndDelete(user._id);
 
     // 6. Send farewell email in background
     if (userEmail) {
       sendFarewellEmail(userEmail, userName).catch((err) =>
-        console.error("Failed to send farewell email:", err)
+        console.error("Failed to send farewell email:", err.message || err)
       );
     }
 

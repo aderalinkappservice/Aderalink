@@ -1,23 +1,38 @@
 const nodemailer = require("nodemailer");
 
+const isPlaceholderPass = (pass) => {
+  if (!pass) return true;
+  const trimmed = String(pass).trim();
+  return (
+    trimmed === "" ||
+    trimmed === "your_google_app_password_here" ||
+    trimmed === "your_16_char_google_app_password" ||
+    trimmed.toLowerCase().includes("password_here") ||
+    trimmed.toLowerCase().includes("placeholder")
+  );
+};
+
 /**
  * Creates and returns a Nodemailer transporter.
- * If credentials are missing, falls back to a development console logger
- * so local development and testing never breaks for beginners.
+ * If credentials are missing or placeholder, falls back to a development console logger
+ * so local development and testing never breaks.
  */
 const getTransporter = () => {
   const user = process.env.EMAIL_USER;
   const pass = process.env.EMAIL_PASS;
 
-  if (!user || !pass) {
+  if (!user || isPlaceholderPass(pass)) {
     return null;
   }
+
+  // Automatically remove spaces if user pasted a 16-char Google App Password like "abcd efgh ijkl mnop"
+  const cleanedPass = String(pass).replace(/\s+/g, "");
 
   return nodemailer.createTransport({
     service: process.env.EMAIL_SERVICE || "gmail",
     auth: {
-      user,
-      pass,
+      user: String(user).trim(),
+      pass: cleanedPass,
     },
   });
 };
@@ -77,16 +92,25 @@ const sendOtpEmail = async (toEmail, otp) => {
     </html>
   `;
 
-  await transporter.sendMail({
-    from: fromAddress,
-    to: toEmail,
-    subject: `Your Adera Verification Code: ${otp}`,
-    text: `Your Adera verification code is: ${otp}. It will expire in 10 minutes.`,
-    html: htmlContent,
-  });
+    try {
+      const info = await transporter.sendMail({
+        from: fromAddress,
+        to: toEmail,
+        subject: `Your Adera Verification Code: ${otp}`,
+        text: `Your Adera verification code is: ${otp}. It will expire in 10 minutes.`,
+        html: htmlContent,
+      });
 
-  return { success: true, mode: "smtp_sent" };
-};
+      console.log(`[SMTP SUCCESS] Verification OTP sent to ${toEmail} (ID: ${info.messageId})`);
+      return { success: true, mode: "smtp_sent", messageId: info.messageId };
+    } catch (err) {
+      console.error(`[SMTP ERROR] Failed to send OTP to ${toEmail}:`, err.message);
+      if (err.message && (err.message.includes("535") || err.message.includes("Username and Password not accepted"))) {
+        console.error("[SMTP AUTH HINT] Google rejected email credentials. Ensure you are using a 16-character Google App Password (not your Gmail account password) in server/.env.");
+      }
+      throw err;
+    }
+  };
 
 /**
  * Sends a welcome email to a newly registered user.
@@ -174,16 +198,25 @@ const sendWelcomeEmail = async (toEmail, userName) => {
     </html>
   `;
 
-  await transporter.sendMail({
-    from: fromAddress,
-    to: toEmail,
-    subject: `Welcome to AderaLink, ${displayName}! 🏡`,
-    text: `Hello ${displayName},\n\nWelcome to AderaLink! Your account is active. Start exploring verified home rentals at ${clientUrl}.\n\nNeed help? Email aderalink.app.service@gmail.com`,
-    html: htmlContent,
-  });
+    try {
+      const info = await transporter.sendMail({
+        from: fromAddress,
+        to: toEmail,
+        subject: `Welcome to AderaLink, ${displayName}! 🏡`,
+        text: `Hello ${displayName},\n\nWelcome to AderaLink! Your account is active. Start exploring verified home rentals at ${clientUrl}.\n\nNeed help? Email aderalink.app.service@gmail.com`,
+        html: htmlContent,
+      });
 
-  return { success: true, mode: "smtp_sent" };
-};
+      console.log(`[SMTP SUCCESS] Welcome email sent to ${toEmail} (ID: ${info.messageId})`);
+      return { success: true, mode: "smtp_sent", messageId: info.messageId };
+    } catch (err) {
+      console.error(`[SMTP ERROR] Failed to send welcome email to ${toEmail}:`, err.message);
+      if (err.message && (err.message.includes("535") || err.message.includes("Username and Password not accepted"))) {
+        console.error("[SMTP AUTH HINT] Google rejected email credentials. Ensure you are using a 16-character Google App Password (not your Gmail account password) in server/.env.");
+      }
+      throw err;
+    }
+  };
 
 /**
  * Sends a farewell email confirming that the user's account has been permanently deleted.
@@ -255,16 +288,25 @@ const sendFarewellEmail = async (toEmail, userName) => {
     </html>
   `;
 
-  await transporter.sendMail({
-    from: fromAddress,
-    to: toEmail,
-    subject: `Your AderaLink account has been deleted — We're sorry to see you go 👋`,
-    text: `Hello ${displayName},\n\nThis email confirms that your AderaLink account and associated data have been permanently deleted as requested.\n\nThank you for being part of our community. If you ever wish to return, you can create a new account at ${clientUrl}.\n\nIf you did not request this, please contact aderalink.app.service@gmail.com immediately.`,
-    html: htmlContent,
-  });
+    try {
+      const info = await transporter.sendMail({
+        from: fromAddress,
+        to: toEmail,
+        subject: `Your AderaLink account has been deleted — We're sorry to see you go 👋`,
+        text: `Hello ${displayName},\n\nThis email confirms that your AderaLink account and associated data have been permanently deleted as requested.\n\nThank you for being part of our community. If you ever wish to return, you can create a new account at ${clientUrl}.\n\nIf you did not request this, please contact aderalink.app.service@gmail.com immediately.`,
+        html: htmlContent,
+      });
 
-  return { success: true, mode: "smtp_sent" };
-};
+      console.log(`[SMTP SUCCESS] Farewell email sent to ${toEmail} (ID: ${info.messageId})`);
+      return { success: true, mode: "smtp_sent", messageId: info.messageId };
+    } catch (err) {
+      console.error(`[SMTP ERROR] Failed to send farewell email to ${toEmail}:`, err.message);
+      if (err.message && (err.message.includes("535") || err.message.includes("Username and Password not accepted"))) {
+        console.error("[SMTP AUTH HINT] Google rejected email credentials. Ensure you are using a 16-character Google App Password (not your Gmail account password) in server/.env.");
+      }
+      throw err;
+    }
+  };
 
 module.exports = { sendOtpEmail, sendWelcomeEmail, sendFarewellEmail };
 
