@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { LuTrash2, LuStar, LuPlus } from 'react-icons/lu';
+import { LuX, LuStar, LuPlus } from 'react-icons/lu';
 import { API_BASE_URL } from '../api';
 import { useI18n } from '../i18n';
 import './MultiImageUploader.css';
@@ -142,9 +142,9 @@ export default function MultiImageUploader({
               type="button"
               className="uploader-action-btn remove-btn"
               onClick={() => handleRemove(idx)}
-              title={t('Remove Image')}
+              aria-label={t('Remove Image')}
             >
-              <LuTrash2 size={14} />
+              <LuX size={14} />
             </button>
           </div>
         ))}
