@@ -173,7 +173,21 @@ const getProperties = async (req, res) => {
     const properties = await Property.find()
       .sort({ createdAt: -1 })
       .populate("owner", "name email phone avatar isIdentityVerified bio role");
-    res.json(properties);
+
+    // Filter out any orphaned listings whose owner no longer exists
+    const validProperties = properties.filter((p) => p && p.owner);
+
+    // Auto-clean any orphaned listings from the database in background
+    const orphanedIds = properties
+      .filter((p) => !p.owner)
+      .map((p) => p._id);
+    if (orphanedIds.length > 0) {
+      Property.deleteMany({ _id: { $in: orphanedIds } }).catch((err) =>
+        console.error("Purged orphaned properties:", err)
+      );
+    }
+
+    res.json(validProperties);
   } catch (error) {
     console.error("Get properties error:", error);
     res.status(500).json({ message: "Failed to load properties. Please try again." });
@@ -204,7 +218,10 @@ const getPropertyById = async (req, res) => {
       "owner",
       "name email phone avatar isIdentityVerified bio role"
     );
-    if (!property) {
+    if (!property || !property.owner) {
+      if (property && !property.owner) {
+        Property.findByIdAndDelete(req.params.id).catch(() => {});
+      }
       return res.status(404).json({ message: "Property not found" });
     }
     res.json(property);
@@ -379,7 +396,21 @@ const searchProperties = async (req, res) => {
     const properties = await Property.find(query)
       .sort({ createdAt: -1 })
       .populate("owner", "name email phone avatar isIdentityVerified bio role");
-    res.json(properties);
+
+    // Filter out any orphaned listings whose owner no longer exists
+    const validProperties = properties.filter((p) => p && p.owner);
+
+    // Auto-clean any orphaned listings from the database in background
+    const orphanedIds = properties
+      .filter((p) => !p.owner)
+      .map((p) => p._id);
+    if (orphanedIds.length > 0) {
+      Property.deleteMany({ _id: { $in: orphanedIds } }).catch((err) =>
+        console.error("Purged orphaned properties:", err)
+      );
+    }
+
+    res.json(validProperties);
   } catch (error) {
     console.error("Search properties error:", error);
     res.status(500).json({ message: "Failed to search properties. Please try again." });

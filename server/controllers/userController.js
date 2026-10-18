@@ -247,8 +247,14 @@ const deleteUserAccount = async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
+    const userId = user._id;
+    const userEmail = user.email;
+    const userName = user.name;
+
     // 1. Find user's listings and clean up any Cloudinary images
-    const userProperties = await Property.find({ owner: user._id });
+    const userProperties = await Property.find({ owner: userId });
+    const userPropertyIds = userProperties.map((p) => p._id);
+
     for (const prop of userProperties) {
       if (Array.isArray(prop.images)) {
         for (const imgUrl of prop.images) {
@@ -264,10 +270,75 @@ const deleteUserAccount = async (req, res) => {
       }
     }
 
-    // 2. Delete all listings owned by user
-    await Property.deleteMany({ owner: user._id });
+    // 2. Permanently delete all listings owned by user
+    if (userPropertyIds.length > 0) {
+      await Property.deleteMany({ _id: { $in: userPropertyIds } });
+    }
+    await Property.deleteMany({ owner: userId });
 
-    // 3. Clean up user's avatar from Cloudinary if stored there
+    // 3. Remove deleted properties from all users' bookmarks
+    if (userPropertyIds.length > 0) {
+      try {
+        await User.updateMany(
+          { bookmarks: { $in: userPropertyIds } },
+          { $pull: { bookmarks: { $in: userPropertyIds } } }
+        );
+      } catch (bookmarkErr) {
+        console.warn("Bookmark cleanup error:", bookmarkErr.message);
+      }
+    }
+
+    // 4. Clean up reviews (written by user, on user, or on user's properties)
+    try {
+      const Review = require("../models/Review");
+      await Review.deleteMany({
+        $or: [
+          { reviewer: userId },
+          { targetUser: userId },
+          ...(userPropertyIds.length > 0 ? [{ property: { $in: userPropertyIds } }] : []),
+        ],
+      });
+    } catch (reviewErr) {
+      console.warn("Review cleanup error:", reviewErr.message);
+    }
+
+    // 5. Clean up conversations and messages involving this user
+    try {
+      const Conversation = require("../models/Conversation");
+      const Message = require("../models/Message");
+      const userConvs = await Conversation.find({ participants: userId });
+      const convIds = userConvs.map((c) => c._id);
+      if (convIds.length > 0) {
+        await Message.deleteMany({ conversation: { $in: convIds } });
+        await Conversation.deleteMany({ _id: { $in: convIds } });
+      }
+    } catch (chatErr) {
+      console.warn("Chat cleanup error:", chatErr.message);
+    }
+
+    // 6. Clean up reports involving this user or properties
+    try {
+      const Report = require("../models/Report");
+      await Report.deleteMany({
+        $or: [
+          { reporter: userId },
+          { reportedUser: userId },
+          ...(userPropertyIds.length > 0 ? [{ property: { $in: userPropertyIds } }] : []),
+        ],
+      });
+    } catch (reportErr) {
+      console.warn("Report cleanup error:", reportErr.message);
+    }
+
+    // 7. Clean up notifications for this user
+    try {
+      const Notification = require("../models/Notification");
+      await Notification.deleteMany({ recipient: userId });
+    } catch (notifErr) {
+      console.warn("Notification cleanup error:", notifErr.message);
+    }
+
+    // 8. Clean up user's avatar from Cloudinary if stored there
     if (user.avatar) {
       try {
         const match = String(user.avatar).match(/home-renting-app\/avatars\/[^.]+/);
@@ -279,19 +350,16 @@ const deleteUserAccount = async (req, res) => {
       }
     }
 
-    // 4. Delete OTP records for this email
+    // 9. Delete OTP records for this email
     try {
       const Otp = require("../models/Otp");
-      await Otp.deleteMany({ email: user.email });
+      await Otp.deleteMany({ email: userEmail });
     } catch (_) {}
 
-    const userEmail = user.email;
-    const userName = user.name;
+    // 10. Permanently remove the user record
+    await User.findByIdAndDelete(userId);
 
-    // 5. Permanently remove the user record
-    await User.findByIdAndDelete(user._id);
-
-    // 6. Send farewell email in background
+    // 11. Send farewell email in background
     if (userEmail) {
       sendFarewellEmail(userEmail, userName).catch((err) =>
         console.error("Failed to send farewell email:", err.message || err)

@@ -197,6 +197,7 @@ function Dashboard({ token }) {
   const [properties, setProperties] = useState([]);
   const [error, setError] = useState('');
   const [editingProperty, setEditingProperty] = useState(null);
+  const [propertyToDelete, setPropertyToDelete] = useState(null);
   const [deletingId, setDeletingId] = useState(null);
   const { t } = useI18n();
 
@@ -214,22 +215,20 @@ function Dashboard({ token }) {
     }
   }, [token]);
 
-  const handleDelete = async (propertyId) => {
-    const confirmed = window.confirm(
-      t('Delete this property? This action cannot be undone.')
-    );
-    if (!confirmed) return;
+  const confirmDelete = async () => {
+    if (!propertyToDelete) return;
 
-    setDeletingId(propertyId);
+    setDeletingId(propertyToDelete._id);
     setError('');
 
     try {
-      await apiFetch(`/properties/${propertyId}`, {
+      await apiFetch(`/properties/${propertyToDelete._id}`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${token}`,
         },
       });
+      setPropertyToDelete(null);
       await loadMyProperties();
     } catch (err) {
       setError(err.message);
@@ -281,7 +280,7 @@ function Dashboard({ token }) {
                   <button
                     type="button"
                     className="danger-btn"
-                    onClick={() => handleDelete(property._id)}
+                    onClick={() => setPropertyToDelete(property)}
                     disabled={deletingId === property._id}
                   >
                     {deletingId === property._id ? t('Deleting...') : t('Delete')}
@@ -313,6 +312,47 @@ function Dashboard({ token }) {
               setEditingProperty(null);
             }}
           />
+        )}
+      </Modal>
+
+      {/* Delete Listing Confirmation Modal Popup */}
+      <Modal
+        open={Boolean(propertyToDelete)}
+        onClose={() => {
+          if (!deletingId) setPropertyToDelete(null);
+        }}
+        title={t('Delete Property Listing')}
+        size="compact"
+      >
+        {propertyToDelete && (
+          <div className="delete-modal-content">
+            <p className="delete-modal-warning">
+              ⚠️ {t('Are you sure you want to delete')} <strong>"{propertyToDelete.title}"</strong>?
+            </p>
+            <p className="delete-modal-subtext">
+              {t(
+                'This listing, its photos, and saved bookmarks will be permanently removed. This action cannot be undone.'
+              )}
+            </p>
+            <div className="delete-modal-actions">
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => setPropertyToDelete(null)}
+                disabled={Boolean(deletingId)}
+              >
+                {t('Cancel')}
+              </button>
+              <button
+                type="button"
+                className="danger-btn"
+                onClick={confirmDelete}
+                disabled={Boolean(deletingId)}
+              >
+                {deletingId ? t('Deleting...') : t('Delete Listing')}
+              </button>
+            </div>
+          </div>
         )}
       </Modal>
     </section>

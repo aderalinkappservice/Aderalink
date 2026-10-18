@@ -235,7 +235,15 @@ const getAllPropertiesAdmin = async (req, res) => {
       .sort({ createdAt: -1 })
       .populate("owner", "name email phone avatar isActive");
 
-    res.json(properties);
+    const validProperties = properties.filter((p) => p && p.owner);
+    const orphanedIds = properties.filter((p) => !p.owner).map((p) => p._id);
+    if (orphanedIds.length > 0) {
+      Property.deleteMany({ _id: { $in: orphanedIds } }).catch((err) =>
+        console.error("Admin purged orphaned properties:", err)
+      );
+    }
+
+    res.json(validProperties);
   } catch (error) {
     console.error("Error in getAllPropertiesAdmin:", error);
     res.status(500).json({ message: "Failed to retrieve properties", error: error.message });

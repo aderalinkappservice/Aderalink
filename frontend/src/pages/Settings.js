@@ -503,7 +503,8 @@ function Settings({ user, token, onUpdateUser }) {
               type="button"
               className="danger-btn"
               onClick={async () => {
-                if (deleteConfirmText.trim().toUpperCase() !== 'DELETE') return;
+                const confirmed = ['DELETE', 'ሰርዝ'].includes(deleteConfirmText.trim().toUpperCase());
+                if (!confirmed) return;
                 setIsDeleting(true);
                 setDeleteError('');
                 try {
@@ -521,7 +522,7 @@ function Settings({ user, token, onUpdateUser }) {
                   setIsDeleting(false);
                 }
               }}
-              disabled={isDeleting || deleteConfirmText.trim().toUpperCase() !== 'DELETE'}
+              disabled={isDeleting || !['DELETE', 'ሰርዝ'].includes(deleteConfirmText.trim().toUpperCase())}
             >
               {isDeleting ? t('Deleting...') : t('Permanently Delete')}
             </button>

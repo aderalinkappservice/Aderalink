@@ -221,9 +221,13 @@ const amharic = {
   'Delete Account': 'መለያን ሰርዝ',
   'Delete My Account': 'መለያዬን ሰርዝ',
   'Delete Account Permanently?': 'መለያዎ እስከመጨረሻው ይሰረዝ?',
+  'Delete Property Listing': 'የቤት ዝርዝርን ሰርዝ',
+  'Are you sure you want to delete': 'እርግጠኛ ነዎት መሰረዝ ይፈልጋሉ',
+  'This listing, its photos, and saved bookmarks will be permanently removed. This action cannot be undone.':
+    'ይህ ዝርዝር፣ ፎቶዎቹ እና የተቀመጡ ምልክቶች እስከመጨረሻው ይወገዳሉ። ይህ እርምጃ ሊመለስ አይችልም።',
   'Are you sure you want to delete your account?': 'እርግጠኛ ነዎት መለያዎ እንዲሰረዝ ይፈልጋሉ?',
   'All your listings, bookmarks, and uploaded images will be permanently erased. Please type "DELETE" below to confirm.':
-    'የለጠፏቸው ቤቶች፣ የተቀመጡ ዝርዝሮች እና ምስሎች በሙሉ እስከመጨረሻው ይሰረዛሉ። ለማረጋገጥ ከታች "DELETE" ብለው ይተይቡ።',
+    'የለጠፏቸው ቤቶች፣ የተቀመጡ ዝርዝሮች እና ምስሎች በሙሉ እስከመጨረሻው ይሰረዛሉ። ለማረጋገጥ ከታች "DELETE" ወይም "ሰርዝ" ብለው ይተይቡ።',
   'Permanently Delete': 'እስከመጨረሻው ሰርዝ',
   'Failed to delete account': 'መለያን መሰረዝ አልተሳካም',
   'Permanently delete your profile, active property listings, saved bookmarks, and all personal data. This action is irreversible.':
