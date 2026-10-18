@@ -387,6 +387,38 @@ const amharic = {
   'Failed to clear history': 'የውይይት ታሪክን ማጽዳት አልተሳካም',
   'Failed to delete conversation': 'ውይይቱን መሰረዝ አልተሳካም',
   'Failed to submit report': 'ሪፖርቱን ማስገባት አልተሳካም',
+  'Why Choose AderaLink?': 'ለምን አደራሊንክን ይመርጣሉ?',
+  'Verified Landlords': 'የተረጋገጡ አከራዮች',
+  'Every landlord and listing undergoes verification to prevent fraud and scams.':
+    'ማጭበርበርን ለመከላከል እያንዳንዱ አከራይ እና ቤት ምርመራ ይደረግበታል።',
+  'Direct Chat': 'የቀጥታ ውይይት',
+  'Message property owners directly with zero broker commission or hidden fees.':
+    'ያለ ደላላ ኮሚሽን ወይም የተደበቀ ክፍያ በቀጥታ ከባለቤቶች ጋር ይወያዩ።',
+  'Accurate Neighborhood Maps': 'ትክክለኛ የካርታ መገኛ',
+  'Explore exact GPS locations in your desired neighborhood with interactive maps.':
+    'በሚፈልጉት ሰፈር ያሉ ቤቶችን ትክክለኛ የካርታ መገኛ በቀላሉ ይመልከቱ።',
+  'Transparent Pricing': 'ግልጽ የዋጋ ዝርዝር',
+  'Exact monthly rent, deposit requirements, and amenities clearly visible.':
+    'ትክክለኛው የወር ኪራይ፣ የቅድመ ክፍያ መጠን እና የቤት ውስጥ አገልግሎቶች በግልጽ ይታያሉ።',
+  'How It Works': 'እንዴት እንደሚሰራ',
+  'Step 1': 'ደረጃ 1',
+  'Step 2': 'ደረጃ 2',
+  'Step 3': 'ደረጃ 3',
+  'Create Free Account': 'ነፃ መለያ ይፍጠሩ',
+  'Sign up in seconds using your email or Google account.':
+    'በኢሜይልዎ ወይም በGoogle መለያዎ በሰከንዶች ውስጥ ይመዝገቡ።',
+  'Find Your Ideal Home': 'የሚፈልጉትን ቤት ያግኙ',
+  'Filter by location, price, and availability with ease.':
+    'በአካባቢ፣ በዋጋ እና በዝግጁነት በቀላሉ ያጣሩ።',
+  'Chat & Move In': 'ይወያዩ እና ይከራዩ',
+  'Connect directly with verified owners and schedule viewings.':
+    'ከተረጋገጡ ባለቤቶች ጋር በቀጥታ ይገናኙ እና ቤቱን ለመጎብኘት ቀጠሮ ይያዙ።',
+  'Ready to Find Your Next Home?': 'ቀጣዩን ቤትዎን ለማግኘት ዝግጁ ኖት?',
+  'Join thousands of renters and landlords finding their perfect match on AderaLink.':
+    'በአደራሊንክ በሺዎች ከሚቆጠሩ ተከራዮች እና አከራዮች ጋር ይቀላቀሉ።',
+  'Get Started Free': 'በነፃ ይጀምሩ',
+  'listings available for rent': 'የሚከራዩ ቤቶች ይገኛሉ',
+  'Search & filter available rentals': 'የሚከራዩ ቤቶችን ይፈልጉ እና ያጣሩ',
 };
 
 const dictionaries = {

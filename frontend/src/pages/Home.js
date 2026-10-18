@@ -1,18 +1,26 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LuSearch, LuSlidersHorizontal, LuBookmark, LuBookmarkCheck } from 'react-icons/lu';
+import {
+  LuSearch,
+  LuSlidersHorizontal,
+  LuShieldCheck,
+  LuBadgeCheck,
+  LuMessageSquare,
+  LuMapPin,
+  LuArrowRight,
+  LuSparkles,
+  LuHouse,
+} from 'react-icons/lu';
 import PropertyCard from '../components/PropertyCard';
 import Modal from '../components/Modal';
 import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
-import { useBookmarks } from '../context/BookmarkContext';
 import { useI18n } from '../i18n';
 import locationOptions, { getLocationLabel } from '../constants/locationOptions';
 import './Home.css';
 
 function Home() {
   const { isAuthenticated } = useAuth();
-  const { isBookmarked, toggleBookmark } = useBookmarks();
   const navigate = useNavigate();
   const [properties, setProperties] = useState([]);
   const [featuredProperty, setFeaturedProperty] = useState(null);
@@ -222,101 +230,226 @@ function Home() {
     setIsLoginModalOpen(true);
   };
 
-  return (
-    <section>
+  // Unauthenticated visitors: render the public Landing Page
+  if (!isAuthenticated) {
+    return (
+      <section className="landing-page">
+        {/* Landing Hero */}
+        <section className="landing-hero">
+          <div className="landing-hero-content">
+            <span className="landing-pill">
+              <LuSparkles size={14} /> {t('Verified Rental Community')}
+            </span>
+            <h1>{t('Rent smarter with verified listings.')}</h1>
+            <p className="landing-subtitle">
+              {t(
+                'Browse handpicked properties, compare prices, and connect directly with verified landlords across Ethiopia.'
+              )}
+            </p>
+            <div className="landing-hero-actions">
+              <button
+                type="button"
+                className="primary-btn landing-cta-btn"
+                onClick={() => navigate('/register')}
+              >
+                {t('Get Started Free')} <LuArrowRight size={18} />
+              </button>
+              <button
+                type="button"
+                className="secondary-btn landing-signin-btn"
+                onClick={() => navigate('/login')}
+              >
+                {t('Sign In')}
+              </button>
+            </div>
+            <div className="landing-trust-strip">
+              <span>
+                <LuShieldCheck size={16} /> {t('Curated listings')}
+              </span>
+              <span>
+                <LuBadgeCheck size={16} /> {t('Transparent pricing')}
+              </span>
+              <span>
+                <LuMessageSquare size={16} /> {t('Instant contact')}
+              </span>
+            </div>
+          </div>
 
-      <section className="hero">
-        <div className="hero-content">
-          <p className="hero-kicker">{t('Find your next home')}</p>
-          <h1>{t('Rent smarter with verified listings.')}</h1>
-          <p className="hero-subtitle">
-            {t(
-              'Browse handpicked properties, compare prices, and secure your next place in minutes.'
-            )}
-          </p>
-          <div className="hero-actions">
-            <button
-              type="button"
-              className="primary-btn"
-              onClick={() => {
-                if (window.innerWidth <= 768) {
-                  setIsSearchPopupOpen(true);
-                } else {
-                  document
-                    .querySelector('.desktop-search-panel')
-                    ?.scrollIntoView({ behavior: 'smooth' });
-                }
-              }}
-            >
-              {t('Start Searching')}
-            </button>
-            <button
-              type="button"
-              className="secondary-btn"
-              onClick={() =>
-                document
-                  .querySelector('.properties-grid')
-                  ?.scrollIntoView({ behavior: 'smooth' })
-              }
-            >
-              {t('View Listings')}
-            </button>
-          </div>
-          <div className="hero-stats">
-            <span>{t('Curated listings')}</span>
-            <span>{t('Transparent pricing')}</span>
-            <span>{t('Instant contact')}</span>
-          </div>
-        </div>
-        <div className="hero-media">
-          <div className="hero-card">
-            <div className="hero-card-header">
-              <h3>{t('Featured Today')}</h3>
-              {featuredProperty && (
-                <button
-                  type="button"
-                  className={`property-bookmark-btn hero-bookmark-btn ${isBookmarked(featuredProperty._id) ? 'is-bookmarked' : ''}`}
-                  onClick={async (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const result = await toggleBookmark(featuredProperty._id);
-                    if (result?.requireAuth) {
-                      handleRequireLogin(featuredProperty._id);
-                    }
-                  }}
-                  aria-label={isBookmarked(featuredProperty._id) ? t('Remove bookmark') : t('Bookmark property')}
-                  title={isBookmarked(featuredProperty._id) ? t('Remove bookmark') : t('Bookmark property')}
-                >
-                  {isBookmarked(featuredProperty._id) ? <LuBookmarkCheck size={18} /> : <LuBookmark size={18} />}
-                </button>
+          <div className="landing-hero-visual">
+            <div className="landing-preview-card">
+              <div className="landing-preview-tag">{t('Featured Today')}</div>
+              {featuredProperty ? (
+                <>
+                  <div
+                    className="landing-card-image"
+                    style={{
+                      backgroundImage: featuredProperty.images?.[0]
+                        ? `url(${featuredProperty.images[0]})`
+                        : 'none',
+                    }}
+                  />
+                  <div className="landing-card-info">
+                    <h4>{featuredProperty.title}</h4>
+                    <p className="landing-card-loc">
+                      <LuMapPin size={14} />{' '}
+                      {getLocationLabel(featuredProperty.location, language)}
+                    </p>
+                    <div className="landing-card-price">
+                      {featuredProperty.price?.toLocaleString()} ETB{' '}
+                      <span>/ month</span>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="landing-card-placeholder">
+                  <LuHouse size={48} />
+                  <h4>{t('Verified Ethiopian Homes')}</h4>
+                  <p>
+                    {t('Browse handpicked properties across top locations.')}
+                  </p>
+                </div>
               )}
             </div>
-            {featuredProperty ? (
-              <>
-                <p>
-                  {featuredProperty.title} • {getLocationLabel(featuredProperty.location, language)}
-                </p>
-                <div className="hero-card-price">
-                  {featuredProperty.price
-                    ? featuredProperty.price.toLocaleString()
-                    : '0'}{' '}
-                  ETB/ month
-                </div>
-              </>
-            ) : (
-              <>
-                <p>{t('Add your first property to highlight it here.')}</p>
-                <div className="hero-card-price">{t('No listings yet')}</div>
-              </>
-            )}
           </div>
-          <div className="hero-image" aria-hidden="true" />
-        </div>
-      </section>
+        </section>
 
-      <header className="page-header">
-        <h2>{t('Available Properties')}</h2>
-      </header>
+        {/* Features / Why Choose AderaLink */}
+        <section className="landing-section">
+          <div className="landing-section-header">
+            <h2>{t('Why Choose AderaLink?')}</h2>
+            <p className="landing-section-sub">
+              {t(
+                'A trusted, direct renting platform built specifically for modern living in Ethiopia.'
+              )}
+            </p>
+          </div>
+
+          <div className="landing-features-grid">
+            <div className="landing-feature-card">
+              <div className="landing-feature-icon">
+                <LuShieldCheck size={26} />
+              </div>
+              <h3>{t('Verified Landlords')}</h3>
+              <p>
+                {t(
+                  'Every landlord and listing undergoes verification to prevent fraud and scams.'
+                )}
+              </p>
+            </div>
+
+            <div className="landing-feature-card">
+              <div className="landing-feature-icon">
+                <LuMessageSquare size={26} />
+              </div>
+              <h3>{t('Direct Chat')}</h3>
+              <p>
+                {t(
+                  'Message property owners directly with zero broker commission or hidden fees.'
+                )}
+              </p>
+            </div>
+
+            <div className="landing-feature-card">
+              <div className="landing-feature-icon">
+                <LuMapPin size={26} />
+              </div>
+              <h3>{t('Accurate Neighborhood Maps')}</h3>
+              <p>
+                {t(
+                  'Explore exact GPS locations in your desired neighborhood with interactive maps.'
+                )}
+              </p>
+            </div>
+
+            <div className="landing-feature-card">
+              <div className="landing-feature-icon">
+                <LuBadgeCheck size={26} />
+              </div>
+              <h3>{t('Transparent Pricing')}</h3>
+              <p>
+                {t(
+                  'Exact monthly rent, deposit requirements, and amenities clearly visible.'
+                )}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* How It Works */}
+        <section className="landing-section landing-how-it-works">
+          <div className="landing-section-header">
+            <h2>{t('How It Works')}</h2>
+          </div>
+
+          <div className="landing-steps-grid">
+            <div className="landing-step-card">
+              <div className="landing-step-number">1</div>
+              <h3>{t('Create Free Account')}</h3>
+              <p>
+                {t('Sign up in seconds using your email or Google account.')}
+              </p>
+            </div>
+
+            <div className="landing-step-card">
+              <div className="landing-step-number">2</div>
+              <h3>{t('Find Your Ideal Home')}</h3>
+              <p>
+                {t('Filter by location, price, and availability with ease.')}
+              </p>
+            </div>
+
+            <div className="landing-step-card">
+              <div className="landing-step-number">3</div>
+              <h3>{t('Chat & Move In')}</h3>
+              <p>
+                {t(
+                  'Connect directly with verified owners and schedule viewings.'
+                )}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Bottom CTA Banner */}
+        <section className="landing-cta-banner">
+          <h2>{t('Ready to Find Your Next Home?')}</h2>
+          <p>
+            {t(
+              'Join thousands of renters and landlords finding their perfect match on AderaLink.'
+            )}
+          </p>
+          <div className="landing-cta-actions">
+            <button
+              type="button"
+              className="primary-btn landing-cta-btn"
+              onClick={() => navigate('/register')}
+            >
+              {t('Get Started Free')} <LuArrowRight size={18} />
+            </button>
+            <button
+              type="button"
+              className="secondary-btn landing-signin-btn"
+              onClick={() => navigate('/login')}
+            >
+              {t('Sign In')}
+            </button>
+          </div>
+        </section>
+      </section>
+    );
+  }
+
+  // Authenticated users: directly display search filters and properties grid
+  return (
+    <section className="authenticated-home-page">
+      <div className="authenticated-home-header">
+        <div>
+          <h2>{t('Available Properties')}</h2>
+          <p className="authenticated-home-sub">
+            {properties.length} {t('listings available for rent')}
+          </p>
+        </div>
+      </div>
 
       {/* Desktop Search Panel */}
       <form
