@@ -81,7 +81,8 @@ const registerUser = async (req, res) => {
       token,
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Register user error:", error);
+    res.status(500).json({ message: "Registration failed. Please try again." });
   }
 };
 
@@ -141,7 +142,8 @@ const loginUser = async (req, res) => {
       token,
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Login user error:", error);
+    res.status(500).json({ message: "Login failed. Please try again." });
   }
 };
 
@@ -309,7 +311,7 @@ const verifyOtpAndRegister = async (req, res) => {
     });
   } catch (error) {
     console.error("Error in verifyOtpAndRegister:", error);
-    res.status(500).json({ message: error.message || "Failed to complete registration" });
+    res.status(500).json({ message: "Failed to complete registration. Please try again." });
   }
 };
 
@@ -411,7 +413,7 @@ const googleLogin = async (req, res) => {
     });
   } catch (error) {
     console.error("Error in googleLogin:", error);
-    res.status(500).json({ message: error.message || "Failed to log in with Google" });
+    res.status(500).json({ message: "Failed to log in with Google. Please try again." });
   }
 };
 

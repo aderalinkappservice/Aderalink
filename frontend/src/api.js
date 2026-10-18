@@ -41,10 +41,19 @@ async function apiFetch(path, options = {}) {
     headers.set('Authorization', `Bearer ${token}`);
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...options,
-    headers,
-  });
+  let response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      ...options,
+      headers,
+    });
+  } catch (networkErr) {
+    console.error("Network / connection error:", networkErr);
+    if (language === 'am') {
+      throw new Error("ከአገልጋዩ ጋር መገናኘት አልተቻለም። እባክዎ የበይነመረብ ግንኙነትዎን ያረጋግጡ ወይም እንደገና ይሞክሩ።");
+    }
+    throw new Error("Unable to connect to the server. Please check your internet connection and try again.");
+  }
 
   if (response.status === 401) {
     if (path.startsWith('/admin')) {
@@ -57,9 +66,29 @@ async function apiFetch(path, options = {}) {
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
-    const message = data?.message || "Request failed";
+    let message = data?.message || "Request failed";
+
+    // Shield the user from raw database, code stack traces, or technical server leaks
+    const isTechnicalError =
+      response.status >= 500 ||
+      /mongo|e11000|cast to|econnrefused|enotfound|syntaxerror|typeerror|jwt|objectid|failed to fetch/i.test(
+        String(message)
+      );
+
+    if (isTechnicalError) {
+      console.error(`[API Server Error ${response.status}]`, message, data);
+      message =
+        language === 'am'
+          ? "የማይታወቅ ችግር ተፈጥሯል። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።"
+          : "An unexpected error occurred. Please try again later.";
+      throw new Error(message);
+    }
+
     if (language === 'am') {
-      throw new Error(apiErrorTranslations[message] || (message === 'Request failed' ? 'ጥያቄው አልተሳካም' : message));
+      throw new Error(
+        apiErrorTranslations[message] ||
+          (message === "Request failed" ? "ጥያቄው አልተሳካም" : message)
+      );
     }
     throw new Error(message);
   }

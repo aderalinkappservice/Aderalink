@@ -113,7 +113,8 @@ const updateUserProfile = async (req, res) => {
       verification: updatedUser.verification,
     });
   } catch (error) {
-    res.status(500).json({ message: "Failed to update user", error: error.message });
+    console.error("Update user error:", error);
+    res.status(500).json({ message: "Failed to update user. Please try again." });
   }
 };
 
@@ -142,7 +143,8 @@ const getUserBookmarks = async (req, res) => {
 
     res.json(validBookmarks);
   } catch (error) {
-    res.status(500).json({ message: "Failed to fetch bookmarks", error: error.message });
+    console.error("Get bookmarks error:", error);
+    res.status(500).json({ message: "Failed to fetch bookmarks. Please try again." });
   }
 };
 
@@ -158,7 +160,8 @@ const getUserBookmarkIds = async (req, res) => {
     const ids = (user.bookmarks || []).map((id) => id.toString());
     res.json(ids);
   } catch (error) {
-    res.status(500).json({ message: "Failed to fetch bookmark IDs", error: error.message });
+    console.error("Get bookmark IDs error:", error);
+    res.status(500).json({ message: "Failed to fetch bookmark IDs. Please try again." });
   }
 };
 
@@ -202,7 +205,8 @@ const toggleBookmark = async (req, res) => {
         : "Property removed from bookmarks",
     });
   } catch (error) {
-    res.status(500).json({ message: "Failed to update bookmark", error: error.message });
+    console.error("Update bookmark error:", error);
+    res.status(500).json({ message: "Failed to update bookmark. Please try again." });
   }
 };
 
@@ -228,7 +232,8 @@ const removeBookmark = async (req, res) => {
       message: "Property removed from bookmarks",
     });
   } catch (error) {
-    res.status(500).json({ message: "Failed to remove bookmark", error: error.message });
+    console.error("Remove bookmark error:", error);
+    res.status(500).json({ message: "Failed to remove bookmark. Please try again." });
   }
 };
 
@@ -296,7 +301,7 @@ const deleteUserAccount = async (req, res) => {
     res.json({ message: "User account and associated data have been permanently deleted" });
   } catch (error) {
     console.error("Error deleting user account:", error);
-    res.status(500).json({ message: "Failed to delete account", error: error.message });
+    res.status(500).json({ message: "Failed to delete account. Please try again." });
   }
 };
 
@@ -321,7 +326,8 @@ const getPublicUserProfile = async (req, res) => {
       properties,
     });
   } catch (error) {
-    res.status(500).json({ message: "Failed to load public profile", error: error.message });
+    console.error("Get public profile error:", error);
+    res.status(500).json({ message: "Failed to load public profile. Please try again." });
   }
 };
 
@@ -372,7 +378,8 @@ const submitIdentityVerification = async (req, res) => {
       isIdentityVerified: false,
     });
   } catch (error) {
-    res.status(500).json({ message: "Failed to submit verification", error: error.message });
+    console.error("Submit verification error:", error);
+    res.status(500).json({ message: "Failed to submit verification. Please try again." });
   }
 };
 
@@ -390,7 +397,8 @@ const getVerificationStatus = async (req, res) => {
       isIdentityVerified: user.isIdentityVerified || false,
     });
   } catch (error) {
-    res.status(500).json({ message: "Failed to retrieve status", error: error.message });
+    console.error("Get verification status error:", error);
+    res.status(500).json({ message: "Failed to retrieve status. Please try again." });
   }
 };
 

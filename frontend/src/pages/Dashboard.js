@@ -255,7 +255,16 @@ function Dashboard({ token }) {
         <h3>{t('Your Listings')}</h3>
 
         {error ? (
-          <p>{error}</p>
+          <div className="properties-error-state">
+            <p className="properties-error-msg">{error}</p>
+            <button
+              type="button"
+              className="primary-btn retry-btn"
+              onClick={loadMyProperties}
+            >
+              {t('Try Again')}
+            </button>
+          </div>
         ) : properties.length > 0 ? (
           <div className="dashboard-properties">
             {properties.map((property) => (

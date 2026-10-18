@@ -98,7 +98,8 @@ const createProperty = async (req, res) => {
 
     res.status(201).json(property);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Create property error:", error);
+    res.status(500).json({ message: "Failed to create property. Please try again." });
   }
 };
 
@@ -128,7 +129,8 @@ const uploadPropertyImage = async (req, res) => {
 
     res.json({ url: result.secure_url, publicId: result.public_id });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Upload property image error:", error);
+    res.status(500).json({ message: "Failed to upload image. Please try again." });
   }
 };
 
@@ -158,7 +160,8 @@ const uploadPropertyImages = async (req, res) => {
     const results = await Promise.all(uploadPromises);
     res.json({ urls: results.map((r) => r.url) });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Upload multiple images error:", error);
+    res.status(500).json({ message: "Failed to upload images. Please try again." });
   }
 };
 
@@ -172,7 +175,8 @@ const getProperties = async (req, res) => {
       .populate("owner", "name email phone avatar isIdentityVerified bio role");
     res.json(properties);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Get properties error:", error);
+    res.status(500).json({ message: "Failed to load properties. Please try again." });
   }
 };
 
@@ -186,7 +190,8 @@ const getMyProperties = async (req, res) => {
       .populate("owner", "name email phone avatar isIdentityVerified bio role");
     res.json(properties);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Get my properties error:", error);
+    res.status(500).json({ message: "Failed to load your properties. Please try again." });
   }
 };
 
@@ -204,7 +209,8 @@ const getPropertyById = async (req, res) => {
     }
     res.json(property);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Get property by ID error:", error);
+    res.status(500).json({ message: "Failed to load property details. Please try again." });
   }
 };
 
@@ -271,7 +277,8 @@ const updateProperty = async (req, res) => {
 
     res.json(updatedProperty);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Update property error:", error);
+    res.status(500).json({ message: "Failed to update property. Please try again." });
   }
 };
 
@@ -309,7 +316,8 @@ const deleteProperty = async (req, res) => {
 
     res.json({ message: "Property removed" });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Delete property error:", error);
+    res.status(500).json({ message: "Failed to delete property. Please try again." });
   }
 };
 
@@ -373,7 +381,8 @@ const searchProperties = async (req, res) => {
       .populate("owner", "name email phone avatar isIdentityVerified bio role");
     res.json(properties);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    console.error("Search properties error:", error);
+    res.status(500).json({ message: "Failed to search properties. Please try again." });
   }
 };
 

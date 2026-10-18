@@ -405,7 +405,16 @@ function Home() {
 
       <div className="properties-grid" id="listings">
         {error ? (
-          <p>{error}</p>
+          <div className="properties-error-state">
+            <p className="properties-error-msg">{error}</p>
+            <button
+              type="button"
+              className="primary-btn retry-btn"
+              onClick={loadProperties}
+            >
+              {t('Try Again')}
+            </button>
+          </div>
         ) : properties.length > 0 ? (
           properties.map((property) => (
             <PropertyCard
@@ -416,7 +425,7 @@ function Home() {
             />
           ))
         ) : (
-          <p>{t('No properties found.')}</p>
+          <p className="properties-empty-msg">{t('No properties found.')}</p>
         )}
       </div>
 

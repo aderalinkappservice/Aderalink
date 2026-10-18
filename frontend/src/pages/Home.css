@@ -480,3 +480,45 @@ body.dark .hero-card {
   }
 }
 
+/* ===============================
+   PROPERTIES ERROR & EMPTY STATES
+================================= */
+
+.properties-error-state,
+.properties-empty-msg {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg, 12px);
+  margin: 16px 0;
+}
+
+.properties-error-msg {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  margin: 0 0 16px 0;
+  max-width: 480px;
+  line-height: 1.5;
+}
+
+.properties-error-state .retry-btn {
+  padding: 10px 22px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.properties-empty-msg {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+

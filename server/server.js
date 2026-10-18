@@ -119,10 +119,13 @@ app.use((req, res) => {
 
 // Global error handler
 app.use((err, req, res, next) => {
-  console.error("Unhandled server error:", err.message);
-  res.status(err.status || 500).json({
-    message: err.message || "An unexpected server error occurred",
-  });
+  console.error("Unhandled server error:", err);
+  const status = err.status || 500;
+  const message =
+    status >= 500
+      ? "An unexpected server error occurred. Please try again later."
+      : err.message || "Request failed";
+  res.status(status).json({ message });
 });
 
 const PORT = process.env.PORT || 5000;
