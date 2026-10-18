@@ -195,6 +195,7 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
 
 function Dashboard({ token }) {
   const [properties, setProperties] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
   const [editingProperty, setEditingProperty] = useState(null);
   const [propertyToDelete, setPropertyToDelete] = useState(null);
@@ -202,6 +203,7 @@ function Dashboard({ token }) {
   const { t } = useI18n();
 
   const loadMyProperties = useCallback(async () => {
+    setIsLoading(true);
     try {
       setError('');
       const data = await apiFetch('/properties/my', {
@@ -212,6 +214,8 @@ function Dashboard({ token }) {
       setProperties(data);
     } catch (err) {
       setError(err.message);
+    } finally {
+      setIsLoading(false);
     }
   }, [token]);
 
@@ -263,6 +267,11 @@ function Dashboard({ token }) {
             >
               {t('Try Again')}
             </button>
+          </div>
+        ) : isLoading ? (
+          <div className="dashboard-loading-state">
+            <div className="dashboard-loading-spinner" />
+            <p>{t('Loading listings...')}</p>
           </div>
         ) : properties.length > 0 ? (
           <div className="dashboard-properties">

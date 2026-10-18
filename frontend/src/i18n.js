@@ -147,6 +147,8 @@ const amharic = {
   'New here? Create an account': 'አዲስ ነዎት? አካውንት ይፍጠሩ',
   'Request failed': 'ጥያቄው አልተሳካም',
   'Loading property...': 'ንብረቱ በመጫን ላይ...',
+  'Loading properties...': 'ንብረቶች በመጫን ላይ...',
+  'Loading listings...': 'ዝርዝሮች በመጫን ላይ...',
   'Property not found.': 'ንብረቱ አልተገኘም።',
   'Back to listings': 'ወደ ዝርዝሮች ተመለስ',
   'No listings yet.': 'እስካሁን ምንም ዝርዝር የለም።',

@@ -1021,6 +1021,12 @@ export default function AdminDashboard() {
                       </tr>
                     );
                   })
+                ) : loading ? (
+                  <tr>
+                    <td colSpan="6" className="admin-empty-cell">
+                      {t('Loading listings...')}
+                    </td>
+                  </tr>
                 ) : (
                   <tr>
                     <td colSpan="6" className="admin-empty-cell">

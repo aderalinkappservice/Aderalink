@@ -28,6 +28,7 @@ function Home() {
   const [properties, setProperties] = useState([]);
   const [featuredProperty, setFeaturedProperty] = useState(null);
   const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
   const [isSearching, setIsSearching] = useState(false);
   const [isSearchPopupOpen, setIsSearchPopupOpen] = useState(false);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
@@ -42,12 +43,15 @@ function Home() {
   const { t, language } = useI18n();
 
   const loadProperties = useCallback(async () => {
+    setIsLoading(true);
     try {
       setError('');
       const data = await apiFetch('/properties');
       setProperties(data);
     } catch (err) {
       setError(err.message);
+    } finally {
+      setIsLoading(false);
     }
   }, []);
 
@@ -635,7 +639,12 @@ function Home() {
       </Modal>
 
       <div className="properties-grid" id="listings">
-        {error ? (
+        {isLoading || isSearching ? (
+          <div className="properties-loading-state">
+            <div className="properties-loading-spinner" />
+            <p className="properties-loading-msg">{t('Loading properties...')}</p>
+          </div>
+        ) : error ? (
           <div className="properties-error-state">
             <p className="properties-error-msg">{error}</p>
             <button
@@ -656,7 +665,9 @@ function Home() {
             />
           ))
         ) : (
-          <p className="properties-empty-msg">{t('No properties found.')}</p>
+          <div className="properties-empty-state">
+            <p className="properties-empty-msg">{t('No properties found.')}</p>
+          </div>
         )}
       </div>
 
