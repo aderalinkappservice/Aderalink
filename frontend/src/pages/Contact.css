@@ -142,22 +142,31 @@ body.dark .contact-hero {
 }
 
 .contact-action {
-  padding: 12px 22px;
-  border-radius: 4px;
+  padding: 12px 24px;
+  border-radius: 999px;
   background: var(--btn-primary-bg);
   color: var(--btn-primary-text);
   text-decoration: none;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.92rem;
-  box-shadow: 0 4px 12px rgba(28, 30, 23, 0.12);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  box-shadow: 0 4px 14px rgba(28, 30, 23, 0.15);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .contact-action:hover {
   background: var(--btn-primary-hover);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(28, 30, 23, 0.18);
+  box-shadow: 0 6px 20px rgba(28, 30, 23, 0.22);
+}
+
+.contact-action:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(28, 30, 23, 0.12);
 }
 
 @media (max-width: 720px) {

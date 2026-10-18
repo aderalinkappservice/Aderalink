@@ -306,18 +306,19 @@
 .delete-review-btn {
   background: none;
   border: none;
-  padding: 4px;
+  padding: 6px;
   cursor: pointer;
   color: var(--text-secondary);
-  border-radius: 4px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.15s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .delete-review-btn:hover {
   color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
 }
 
 .review-comment-body {

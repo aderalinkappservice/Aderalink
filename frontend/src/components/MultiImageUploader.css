@@ -86,12 +86,11 @@
 
 .uploader-action-btn {
   border: none;
-  border-radius: 4px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.15s ease, opacity 0.15s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .uploader-action-btn.remove-btn {
@@ -100,12 +99,14 @@
   right: 6px;
   width: 26px;
   height: 26px;
+  border-radius: 50%;
   background: rgba(0, 0, 0, 0.65);
   color: #ffffff;
 }
 
 .uploader-action-btn.remove-btn:hover {
   background: #dc2626;
+  transform: scale(1.1);
 }
 
 .uploader-action-btn.set-cover-btn {
@@ -113,12 +114,13 @@
   bottom: 6px;
   left: 6px;
   right: 6px;
+  border-radius: 999px;
   background: rgba(0, 0, 0, 0.7);
   color: #ffffff;
   font-size: 0.72rem;
   font-weight: 500;
-  padding: 3px 6px;
-  opacity: 0.85;
+  padding: 4px 8px;
+  opacity: 0.9;
 }
 
 .uploader-action-btn.set-cover-btn:hover {

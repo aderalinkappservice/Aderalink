@@ -159,8 +159,8 @@ body.dark .admin-input-wrap input {
   justify-content: center;
   gap: 10px;
   width: 100%;
-  padding: 13px;
-  border-radius: 4px;
+  padding: 13px 26px;
+  border-radius: 999px;
   background: var(--accent-primary, #4A5D4E);
   color: #ffffff;
   border: none;
@@ -168,15 +168,18 @@ body.dark .admin-input-wrap input {
   font-weight: 600;
   cursor: pointer;
   margin-top: 6px;
-  transition: opacity 0.15s ease, transform 0.1s ease;
+  box-shadow: 0 4px 14px rgba(74, 93, 78, 0.22);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .admin-login-submit:hover:not(:disabled) {
-  opacity: 0.92;
+  opacity: 0.96;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(74, 93, 78, 0.3);
 }
 
 .admin-login-submit:active:not(:disabled) {
-  transform: scale(0.99);
+  transform: translateY(0);
 }
 
 .admin-login-submit:disabled {
