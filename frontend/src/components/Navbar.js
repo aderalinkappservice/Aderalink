@@ -1,5 +1,14 @@
 import { NavLink } from 'react-router-dom';
-import { LuLanguages, LuMoonStar, LuSun, LuUser } from 'react-icons/lu';
+import {
+  LuLanguages,
+  LuMoonStar,
+  LuSun,
+  LuUser,
+  LuChevronDown,
+  LuBookmark,
+  LuSettings,
+  LuLogOut,
+} from 'react-icons/lu';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { useAuth } from '../context/AuthContext';
@@ -129,9 +138,6 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                   <NavLink to="/dashboard" className={navLinkClass}>
                     {t('My Properties')}
                   </NavLink>
-                  <NavLink to="/bookmarks" className={navLinkClass}>
-                    {t('Bookmarks')}
-                  </NavLink>
                   <NavLink to="/messages" className={navLinkClass}>
                     <span>{t('Messages')}</span>
                     {unreadChatCount > 0 && (
@@ -149,16 +155,39 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                 </NavLink>
               )}
 
-              {user && <NotificationDropdown />}
+              <div className="navbar-utilities">
+                {user && <NotificationDropdown />}
+
+                <button
+                  onClick={() => setDarkMode(!darkMode)}
+                  className="theme-toggle"
+                  aria-label={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
+                  title={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
+                >
+                  {darkMode ? <LuSun size={19} /> : <LuMoonStar size={19} />}
+                </button>
+
+                <button
+                  type="button"
+                  className="theme-toggle language-toggle"
+                  onClick={() => setLanguage(language === 'am' ? 'en' : 'am')}
+                  aria-label={language === 'am' ? t('English') : t('Amharic')}
+                  title={language === 'am' ? t('English') : t('Amharic')}
+                >
+                  <LuLanguages size={15} />
+                  <span>{language === 'am' ? 'EN' : 'አማ'}</span>
+                </button>
+              </div>
 
               {user && (
                 <div className="nav-profile-menu" ref={profileRef}>
                   <button
                     type="button"
-                    className="nav-profile"
+                    className={`nav-profile${isProfileOpen ? ' is-active' : ''}`}
                     onClick={() => setIsProfileOpen((open) => !open)}
                     aria-haspopup="menu"
                     aria-expanded={isProfileOpen}
+                    title={user.name || t('Profile')}
                   >
                     {user.avatar ? (
                       <img
@@ -167,42 +196,62 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                         className="nav-profile-avatar"
                       />
                     ) : (
-                      <LuUser size={20} />
+                      <span className="nav-profile-avatar-fallback">
+                        <LuUser size={15} />
+                      </span>
                     )}
-                    <span>{user.name || t('Profile')}</span>
+                    <span className="nav-profile-name">
+                      {user.name ? user.name.split(' ')[0] : t('Profile')}
+                    </span>
+                    <LuChevronDown
+                      size={13}
+                      className={`nav-profile-chevron${isProfileOpen ? ' is-open' : ''}`}
+                    />
                   </button>
                   {isProfileOpen && (
                     <div className="nav-profile-dropdown" role="menu">
+                      <div className="nav-profile-dropdown-header">
+                        <strong className="nav-profile-dropdown-name">{user.name}</strong>
+                        {user.email && (
+                          <span className="nav-profile-dropdown-email">{user.email}</span>
+                        )}
+                      </div>
+                      <div className="nav-profile-dropdown-divider" />
                       <NavLink
                         to="/bookmarks"
                         className="nav-dropdown-item"
                         onClick={() => setIsProfileOpen(false)}
                       >
-                        {t('Bookmarks')}
+                        <LuBookmark size={15} />
+                        <span>{t('Bookmarks')}</span>
                       </NavLink>
                       <NavLink
                         to={`/user/${user._id || user.id}`}
                         className="nav-dropdown-item"
                         onClick={() => setIsProfileOpen(false)}
                       >
-                        {t('Public Profile')}
+                        <LuUser size={15} />
+                        <span>{t('Public Profile')}</span>
                       </NavLink>
                       <NavLink
                         to="/settings"
                         className="nav-dropdown-item"
                         onClick={() => setIsProfileOpen(false)}
                       >
-                        {t('Edit Profile')}
+                        <LuSettings size={15} />
+                        <span>{t('Edit Profile')}</span>
                       </NavLink>
+                      <div className="nav-profile-dropdown-divider" />
                       <button
                         type="button"
-                        className="nav-dropdown-item"
+                        className="nav-dropdown-item nav-dropdown-logout"
                         onClick={() => {
                           setIsProfileOpen(false);
                           logoutUser();
                         }}
                       >
-                        {t('Logout')}
+                        <LuLogOut size={15} />
+                        <span>{t('Logout')}</span>
                       </button>
                     </div>
                   )}
@@ -210,26 +259,6 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
               )}
             </>
           )}
-
-          <button
-            onClick={() => setDarkMode(!darkMode)}
-            className="theme-toggle"
-            aria-label={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
-            title={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
-          >
-            {darkMode ? <LuSun size={22.5} /> : <LuMoonStar size={22.5} />}
-          </button>
-
-          <button
-            type="button"
-            className="theme-toggle language-toggle"
-            onClick={() => setLanguage(language === 'am' ? 'en' : 'am')}
-            aria-label={language === 'am' ? t('English') : t('Amharic')}
-            title={language === 'am' ? t('English') : t('Amharic')}
-          >
-            <LuLanguages size={18} />
-            <span>{language === 'am' ? 'EN' : 'አማ'}</span>
-          </button>
         </div>
 
         <div className="navbar-mobile-actions">

@@ -16,7 +16,7 @@
 .navbar-inner {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 12px 24px;
+  padding: 10px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -35,16 +35,16 @@
 }
 
 .navbar-logo {
-  height: 52px;
+  height: 40px;
   width: auto;
-  max-width: 220px;
+  max-width: 190px;
   object-fit: contain;
   display: block;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .navbar-brand:hover .navbar-logo {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 .navbar-admin-badge {
@@ -61,8 +61,17 @@
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   font-family: var(--font-body);
+}
+
+.navbar-utilities {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 2px;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .navbar-toggle {
@@ -131,28 +140,58 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 10px 4px 5px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
   color: #F7F5EE;
   text-decoration: none;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.nav-profile:hover {
-  background: rgba(255, 255, 255, 0.18);
+.nav-profile:hover,
+.nav-profile.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.3);
   color: #FFFFFF;
-  transform: translateY(-1px);
 }
 
 .nav-profile-avatar {
-  width: 24px;
-  height: 24px;
-  border-radius: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
   object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+}
+
+.nav-profile-avatar-fallback {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #F7F5EE;
+}
+
+.nav-profile-name {
+  font-size: 0.86rem;
+  font-weight: 600;
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-profile-chevron {
+  color: rgba(255, 255, 255, 0.6);
+  transition: transform 0.2s ease;
+}
+
+.nav-profile-chevron.is-open {
+  transform: rotate(180deg);
 }
 
 .nav-profile-menu {
@@ -166,30 +205,71 @@
   top: calc(100% + 8px);
   background: #1C1E17;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
-  min-width: 170px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
-  display: grid;
+  border-radius: 10px;
+  min-width: 200px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
   padding: 6px;
   z-index: 10;
+}
+
+.nav-profile-dropdown-header {
+  padding: 8px 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-profile-dropdown-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.nav-profile-dropdown-email {
+  font-size: 0.74rem;
+  color: rgba(247, 245, 238, 0.55);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-profile-dropdown-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 4px 0;
 }
 
 .nav-dropdown-item {
   border: none;
   background: transparent;
-  padding: 9px 12px;
-  border-radius: 4px;
+  padding: 8px 10px;
+  border-radius: 6px;
   color: #F7F5EE;
   text-decoration: none;
   text-align: left;
   cursor: pointer;
-  font-size: 0.92rem;
-  transition: background 0.2s ease, color 0.2s ease;
+  font-size: 0.88rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: background 0.18s ease, color 0.18s ease;
 }
 
 .nav-dropdown-item:hover {
   background: rgba(255, 255, 255, 0.1);
   color: #C8BA9F;
+}
+
+.nav-dropdown-logout {
+  color: #f87171;
+}
+
+.nav-dropdown-logout:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
 }
 
 /* ---------- Links ---------- */
@@ -298,21 +378,10 @@
 
 /* ---------- Responsive ---------- */
 
-@media (max-width: 768px) {
-  .navbar-inner {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .navbar-links {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-}
-
-@media (max-width: 640px) {
+@media (max-width: 880px) {
   .navbar-inner {
     justify-content: flex-start;
+    padding: 10px 16px;
   }
 
   .navbar-brand {
@@ -322,7 +391,7 @@
   }
 
   .navbar-logo {
-    height: 42px;
+    height: 36px;
   }
 
   .navbar-links {
