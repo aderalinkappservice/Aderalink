@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { LuBookmark, LuBookmarkCheck } from 'react-icons/lu';
+import { LuBookmark, LuBookmarkCheck, LuMapPin, LuCalendar } from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
 import { useAuth } from '../context/AuthContext';
@@ -26,6 +26,13 @@ function PropertyDetails() {
       (property?.owner && String(property.owner) === String(user._id))
     )
   );
+
+  const formattedCreatedDate = property?.createdAt
+    ? new Date(property.createdAt).toLocaleDateString(
+        language === 'am' ? 'am-ET' : 'en-US',
+        { year: 'numeric', month: 'short', day: 'numeric' }
+      )
+    : '';
 
   useEffect(() => {
     let isMounted = true;
@@ -86,9 +93,18 @@ function PropertyDetails() {
             ← {t('Back to listings')}
           </Link>
           <h2>{property.title}</h2>
-          <p className="property-location">
-            {getLocationLabel(property.location, language)}
-          </p>
+          <div className="property-header-meta">
+            <span className="property-location">
+              <LuMapPin size={15} />
+              <span>{getLocationLabel(property.location, language)}</span>
+            </span>
+            {formattedCreatedDate && (
+              <span className="property-date-meta">
+                <LuCalendar size={14} />
+                <span>{t('Added on')} {formattedCreatedDate}</span>
+              </span>
+            )}
+          </div>
         </div>
         <div className="property-header-actions">
           {!isOwner && (
@@ -127,6 +143,12 @@ function PropertyDetails() {
             <span className={`status-pill ${property.isAvailable !== false ? 'is-available' : 'is-unavailable'}`}>
               {property.isAvailable !== false ? `● ${t('Available')}` : `○ ${t('Unavailable')}`}
             </span>
+            {formattedCreatedDate && (
+              <span className="property-date-tag">
+                <LuCalendar size={13} />
+                <span>{t('Listed on')} {formattedCreatedDate}</span>
+              </span>
+            )}
           </div>
 
           {property.owner && (

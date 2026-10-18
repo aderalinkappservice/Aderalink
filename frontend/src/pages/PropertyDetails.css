@@ -53,11 +53,42 @@ body.dark .back-link:hover {
   line-height: 1.15;
 }
 
-.property-details-header .property-location {
-  margin: 3px 0 0;
+.property-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 5px;
   font-family: var(--font-body);
   font-size: 0.92rem;
   color: var(--text-secondary);
+}
+
+.property-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.property-location svg {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.property-date-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.property-date-meta svg {
+  color: var(--text-secondary);
+  opacity: 0.85;
+  flex-shrink: 0;
 }
 
 .property-header-actions {
@@ -164,6 +195,7 @@ body.dark .price-pill {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-wrap: wrap;
   font-size: 0.85rem;
 }
 
@@ -171,8 +203,8 @@ body.dark .price-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
-  border-radius: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
   font-family: var(--font-body);
   font-size: 0.78rem;
   font-weight: 700;
@@ -190,6 +222,26 @@ body.dark .price-pill {
   background: var(--badge-unavail-bg);
   color: var(--badge-unavail-text);
   border: 1px solid rgba(138, 41, 28, 0.18);
+}
+
+.property-date-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.property-date-tag svg {
+  color: var(--accent-primary);
+  flex-shrink: 0;
 }
 
 .host-card {

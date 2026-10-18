@@ -199,6 +199,8 @@ const amharic = {
   Register: 'ይመዝገቡ',
   Status: 'ሁኔታ',
   'Listed by': 'የዝርዝሩ ባለቤት',
+  'Listed on': 'የተለጠፈበት ቀን',
+  'Added on': 'የተጨመረበት ቀን',
   'Switch to light mode': 'ወደ ብርሃን ገጽታ ቀይር',
   'Switch to dark mode': 'ወደ ጨለማ ገጽታ ቀይር',
   'Toggle navigation': 'መምሪያን አሳይ/ደብቅ',
