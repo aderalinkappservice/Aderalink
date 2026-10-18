@@ -78,6 +78,11 @@ export default function PropertyGallery({ images = [], title = 'Property' }) {
         tabIndex={0}
         title={t('Click to enlarge')}
       >
+        <div
+          className="gallery-ambient-backdrop"
+          style={{ backgroundImage: `url(${currentImage})` }}
+          aria-hidden="true"
+        />
         <img
           src={currentImage}
           alt={`${title} (${currentIndex + 1} / ${total})`}
