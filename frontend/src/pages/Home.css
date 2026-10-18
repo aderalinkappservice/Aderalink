@@ -220,15 +220,206 @@ body.dark .hero-card {
   font-size: 0.95rem;
 }
 
-.search-panel {
+/* ===============================
+   STREAMLINED DESKTOP SEARCH BAR
+================================= */
+
+.desktop-search-panel {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
-  padding: 24px;
-  margin-bottom: 32px;
-  box-shadow: var(--shadow-soft);
+  border-radius: 14px;
+  padding: 8px 10px 8px 18px;
+  margin-bottom: 28px;
+  box-shadow: 0 4px 20px rgba(28, 30, 23, 0.06);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
+.desktop-search-panel:focus-within,
+.desktop-search-panel:hover {
+  box-shadow: 0 8px 28px rgba(28, 30, 23, 0.1);
+  border-color: var(--accent-primary);
+}
+
+.search-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.search-segment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+
+.search-segment-location {
+  flex: 1.2;
+}
+
+.search-segment-price {
+  flex: 1.1;
+}
+
+.search-segment-status {
+  flex: 1;
+}
+
+.search-segment:hover {
+  background: rgba(75, 83, 65, 0.04);
+}
+
+body.dark .search-segment:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.search-segment-icon {
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.search-segment-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.search-segment-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.search-segment-select {
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-segment-select option {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+.search-price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.search-range-input {
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  width: 72px;
+  padding: 0;
+  outline: none;
+}
+
+.search-range-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.search-range-sep {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  user-select: none;
+}
+
+.search-bar-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--border-color);
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.search-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.search-submit-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(28, 30, 23, 0.15);
+  transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+}
+
+.search-submit-pill-btn:hover {
+  background: var(--btn-primary-hover);
+  transform: translateY(-1px);
+}
+
+.search-submit-pill-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.search-clear-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.search-clear-pill-btn:hover {
+  background: rgba(239, 68, 68, 0.08);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.25);
+}
+
+/* Modal Form Styles */
 .search-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -247,7 +438,7 @@ body.dark .hero-card {
 .search-row input,
 .search-row select {
   padding: 12px 14px;
-  border-radius: 4px;
+  border-radius: 6px;
   border: 1px solid var(--border-color);
   background: var(--bg-main);
   color: var(--text-primary);
@@ -261,12 +452,6 @@ body.dark .hero-card {
   outline: none;
   border-color: var(--accent-primary);
   box-shadow: 0 0 0 3px var(--focus-ring);
-}
-
-.search-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 20px;
 }
 
 /* ===============================
@@ -306,7 +491,7 @@ body.dark .hero-card {
   gap: 24px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 880px) {
   /* On mobile mode, remove featured listing from the first div */
   .hero-media,
   .hero-card {

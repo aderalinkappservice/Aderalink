@@ -10,6 +10,9 @@ import {
   LuArrowRight,
   LuSparkles,
   LuHouse,
+  LuBanknote,
+  LuTag,
+  LuX,
 } from 'react-icons/lu';
 import PropertyCard from '../components/PropertyCard';
 import Modal from '../components/Modal';
@@ -451,23 +454,118 @@ function Home() {
         </div>
       </div>
 
-      {/* Desktop Search Panel */}
+      {/* Desktop Streamlined Integrated Search Bar */}
       <form
         className="search-panel desktop-search-panel"
         onSubmit={handleSearch}
       >
-        {renderFilterFields()}
-        <div className="search-actions">
-          <button type="submit" className="primary-btn" disabled={isSearching}>
-            {isSearching ? t('Searching...') : t('Search')}
-          </button>
-          <button
-            type="button"
-            className="secondary-btn"
-            onClick={handleClear}
-          >
-            {t('Clear')}
-          </button>
+        <div className="search-bar-inner">
+          {/* Location Segment */}
+          <div className="search-segment search-segment-location">
+            <div className="search-segment-icon">
+              <LuMapPin size={18} />
+            </div>
+            <div className="search-segment-body">
+              <span className="search-segment-label">{t('Location')}</span>
+              <select
+                name="location"
+                value={filters.location}
+                onChange={handleFilterChange}
+                className="search-segment-select"
+                aria-label={t('Location')}
+              >
+                <option value="">{t('All Locations')}</option>
+                {locationOptions.map((locationOption) => (
+                  <option key={locationOption} value={locationOption}>
+                    {getLocationLabel(locationOption, language)}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="search-bar-divider" />
+
+          {/* Price Range Segment */}
+          <div className="search-segment search-segment-price">
+            <div className="search-segment-icon">
+              <LuBanknote size={18} />
+            </div>
+            <div className="search-segment-body">
+              <span className="search-segment-label">{t('Price (ETB)')}</span>
+              <div className="search-price-inputs">
+                <input
+                  type="number"
+                  name="minPrice"
+                  value={filters.minPrice}
+                  onChange={handleFilterChange}
+                  placeholder={t('Min')}
+                  min="0"
+                  className="search-range-input"
+                  aria-label={t('Min Price')}
+                />
+                <span className="search-range-sep">–</span>
+                <input
+                  type="number"
+                  name="maxPrice"
+                  value={filters.maxPrice}
+                  onChange={handleFilterChange}
+                  placeholder={t('Max')}
+                  min="0"
+                  className="search-range-input"
+                  aria-label={t('Max Price')}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="search-bar-divider" />
+
+          {/* Availability Segment */}
+          <div className="search-segment search-segment-status">
+            <div className="search-segment-icon">
+              <LuTag size={18} />
+            </div>
+            <div className="search-segment-body">
+              <span className="search-segment-label">{t('Availability')}</span>
+              <select
+                name="availability"
+                value={filters.availability}
+                onChange={handleFilterChange}
+                className="search-segment-select"
+                aria-label={t('Availability')}
+              >
+                <option value="any">{t('Any')}</option>
+                <option value="available">{t('Available Only')}</option>
+                <option value="unavailable">{t('Unavailable')}</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Integrated Actions */}
+          <div className="search-bar-actions">
+            {hasActiveFilters && (
+              <button
+                type="button"
+                className="search-clear-pill-btn"
+                onClick={handleClear}
+                title={t('Clear')}
+                aria-label={t('Clear')}
+              >
+                <LuX size={15} />
+                <span>{t('Clear')}</span>
+              </button>
+            )}
+            <button
+              type="submit"
+              className="search-submit-pill-btn"
+              disabled={isSearching}
+              aria-label={t('Search')}
+            >
+              <LuSearch size={16} />
+              <span>{isSearching ? t('Searching...') : t('Search')}</span>
+            </button>
+          </div>
         </div>
       </form>
 
