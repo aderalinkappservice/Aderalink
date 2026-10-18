@@ -164,6 +164,22 @@ const getMessages = async (req, res) => {
       await conversation.save();
     }
 
+    // Automatically mark all unread new_message notifications for this conversation as read
+    await Notification.updateMany(
+      {
+        recipient: currentUserId,
+        type: "new_message",
+        $or: [
+          { link: `/messages?conversationId=${id}` },
+          { link: { $regex: id } },
+        ],
+        isRead: false,
+      },
+      {
+        $set: { isRead: true },
+      }
+    );
+
     const messages = await Message.find({ conversation: id })
       .sort({ createdAt: 1 })
       .populate("sender", "name avatar isIdentityVerified");
@@ -263,11 +279,17 @@ const getUnreadChatCount = async (req, res) => {
     let totalUnread = 0;
     conversations.forEach((conv) => {
       if (conv.unreadCounts) {
-        totalUnread += conv.unreadCounts.get(currentUserId.toString()) || 0;
+        let count = 0;
+        if (typeof conv.unreadCounts.get === "function") {
+          count = conv.unreadCounts.get(currentUserId.toString());
+        } else if (typeof conv.unreadCounts === "object") {
+          count = conv.unreadCounts[currentUserId.toString()];
+        }
+        totalUnread += Number(count) || 0;
       }
     });
 
-    res.json({ unreadCount: totalUnread });
+    res.json({ unreadCount: Math.max(0, totalUnread) });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

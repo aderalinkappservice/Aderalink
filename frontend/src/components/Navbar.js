@@ -46,9 +46,18 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
     };
     fetchUnreadCount();
     const timer = setInterval(fetchUnreadCount, 12000);
+
+    const handleReadEvent = () => {
+      fetchUnreadCount();
+    };
+    window.addEventListener('chatMessagesRead', handleReadEvent);
+    window.addEventListener('notificationsUpdated', handleReadEvent);
+
     return () => {
       isMounted = false;
       clearInterval(timer);
+      window.removeEventListener('chatMessagesRead', handleReadEvent);
+      window.removeEventListener('notificationsUpdated', handleReadEvent);
     };
   }, [token, user, isAdminPortal]);
 

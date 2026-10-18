@@ -56,8 +56,22 @@ export default function NotificationDropdown() {
     fetchUnreadCount();
     // Poll unread count periodically
     const timer = setInterval(fetchUnreadCount, 15000);
-    return () => clearInterval(timer);
-  }, [fetchUnreadCount]);
+
+    const handleUpdate = () => {
+      fetchUnreadCount();
+      if (isOpen) {
+        fetchNotifications();
+      }
+    };
+    window.addEventListener('notificationsUpdated', handleUpdate);
+    window.addEventListener('chatMessagesRead', handleUpdate);
+
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener('notificationsUpdated', handleUpdate);
+      window.removeEventListener('chatMessagesRead', handleUpdate);
+    };
+  }, [fetchUnreadCount, fetchNotifications, isOpen]);
 
   useEffect(() => {
     if (isOpen) {

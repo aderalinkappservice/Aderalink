@@ -180,13 +180,39 @@ export default function Messages() {
         if (!isPolling) {
           setTimeout(scrollToBottom, 100);
         }
+
+        // Instantly clear unread count for this active conversation in local state
+        const currentUserId = user?._id || user?.id;
+        if (currentUserId) {
+          setConversations((prev) =>
+            prev.map((c) =>
+              c._id === activeConversation._id
+                ? {
+                    ...c,
+                    unreadCounts: {
+                      ...(c.unreadCounts || {}),
+                      [currentUserId]: 0,
+                    },
+                  }
+                : c
+            )
+          );
+        }
+
+        // Notify Navbar and NotificationDropdown so badges disappear immediately
+        window.dispatchEvent(
+          new CustomEvent('chatMessagesRead', {
+            detail: { conversationId: activeConversation._id },
+          })
+        );
+        window.dispatchEvent(new CustomEvent('notificationsUpdated'));
       } catch (err) {
         console.error('Failed to load messages:', err);
       } finally {
         if (!isPolling) setLoadingMessages(false);
       }
     },
-    [activeConversation?._id, token]
+    [activeConversation?._id, token, user]
   );
 
   useEffect(() => {
@@ -224,6 +250,32 @@ export default function Messages() {
     setActiveConversation(conv);
     setShowMobileChat(true);
     setSearchParams({ conversationId: conv._id });
+
+    // Instantly remove unread badge on click
+    const currentUserId = user?._id || user?.id;
+    if (currentUserId) {
+      setConversations((prev) =>
+        prev.map((c) =>
+          c._id === conv._id
+            ? {
+                ...c,
+                unreadCounts: {
+                  ...(c.unreadCounts || {}),
+                  [currentUserId]: 0,
+                },
+              }
+            : c
+        )
+      );
+    }
+
+    // Trigger instant navbar and notification clear
+    window.dispatchEvent(
+      new CustomEvent('chatMessagesRead', {
+        detail: { conversationId: conv._id },
+      })
+    );
+    window.dispatchEvent(new CustomEvent('notificationsUpdated'));
   };
 
   const handleSendMessage = async (e) => {
@@ -464,7 +516,13 @@ export default function Messages() {
             filteredConversations.map((conv) => {
               const other = getRecipient(conv);
               const isSelected = activeConversation?._id === conv._id;
-              const unread = conv.unreadCounts?.[user._id] || 0;
+              const currentUserId = user?._id || user?.id;
+              const unread =
+                (conv.unreadCounts &&
+                  currentUserId &&
+                  (conv.unreadCounts[currentUserId] ||
+                    conv.unreadCounts[String(currentUserId)])) ||
+                0;
 
               return (
                 <div
