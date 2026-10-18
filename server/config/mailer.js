@@ -156,7 +156,7 @@ const sendWelcomeEmail = async (toEmail, userName) => {
         .feature-box { background: #faf9f6; border: 1px solid #ede9e0; border-radius: 6px; padding: 18px 20px; margin: 0 0 28px; }
         .feature-item { font-size: 14px; color: #374151; margin-bottom: 12px; display: flex; align-items: flex-start; line-height: 1.5; }
         .feature-item:last-child { margin-bottom: 0; }
-        .feature-icon { margin-right: 10px; font-size: 16px; }
+        .feature-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background-color: #4A5D4E; margin-right: 12px; margin-top: 7px; flex-shrink: 0; }
         .btn-wrapper { text-align: center; margin: 28px 0; }
         .cta-btn { display: inline-block; background-color: #4A5D4E; color: #ffffff !important; text-decoration: none; padding: 13px 28px; font-size: 14px; font-weight: 600; border-radius: 6px; box-shadow: 0 4px 10px rgba(74, 93, 78, 0.25); }
         .footer { border-top: 1px solid #f3f4f6; padding-top: 20px; font-size: 12px; color: #9ca3af; text-align: center; line-height: 1.5; }
@@ -167,22 +167,22 @@ const sendWelcomeEmail = async (toEmail, userName) => {
       <div class="card">
         <div class="header">
           <h1 class="logo">AderaLink</h1>
-          <h2 class="title">Welcome to AderaLink! 🏡</h2>
+          <h2 class="title">Welcome to AderaLink</h2>
         </div>
         <p class="greeting">Hello ${displayName},</p>
-        <p class="text">We're thrilled to have you join our community! AderaLink makes finding and renting verified homes straightforward, transparent, and secure.</p>
+        <p class="text">We're thrilled to have you join our community. AderaLink makes finding and renting verified homes straightforward, transparent, and secure.</p>
         
         <div class="feature-box">
           <div class="feature-item">
-            <span class="feature-icon">🔍</span>
+            <span class="feature-dot"></span>
             <span><strong>Explore Verified Listings:</strong> High-resolution photos, exact pricing, and detailed amenities.</span>
           </div>
           <div class="feature-item">
-            <span class="feature-icon">📍</span>
+            <span class="feature-dot"></span>
             <span><strong>Interactive Map:</strong> Pinpoint properties in your favorite neighborhoods with accurate GPS coordinates.</span>
           </div>
           <div class="feature-item">
-            <span class="feature-icon">⭐</span>
+            <span class="feature-dot"></span>
             <span><strong>Save Bookmarks:</strong> Keep track of your favorite homes and review them anytime.</span>
           </div>
         </div>
@@ -208,7 +208,7 @@ const sendWelcomeEmail = async (toEmail, userName) => {
       const info = await transporter.sendMail({
         from: fromAddress,
         to: toEmail,
-        subject: `Welcome to AderaLink, ${displayName}! 🏡`,
+        subject: `Welcome to AderaLink, ${displayName}!`,
         text: `Hello ${displayName},\n\nWelcome to AderaLink! Your account is active. Start exploring verified home rentals at ${clientUrl}.\n\nNeed help? Email aderalink.app.service@gmail.com`,
         html: htmlContent,
       });
@@ -271,7 +271,7 @@ const sendFarewellEmail = async (toEmail, userName) => {
       <div class="card">
         <div class="header">
           <h1 class="logo">AderaLink</h1>
-          <h2 class="title">We're Sorry to See You Go 👋</h2>
+          <h2 class="title">We're Sorry to See You Go</h2>
         </div>
         <p class="greeting">Hello ${displayName},</p>
         <p class="text">This email confirms that your AderaLink account and all associated personal data, property listings, and saved bookmarks have been permanently deleted as requested.</p>
@@ -301,7 +301,7 @@ const sendFarewellEmail = async (toEmail, userName) => {
       const info = await transporter.sendMail({
         from: fromAddress,
         to: toEmail,
-        subject: `Your AderaLink account has been deleted — We're sorry to see you go 👋`,
+        subject: `Your AderaLink account has been deleted — We're sorry to see you go`,
         text: `Hello ${displayName},\n\nThis email confirms that your AderaLink account and associated data have been permanently deleted as requested.\n\nThank you for being part of our community. If you ever wish to return, you can create a new account at ${clientUrl}.\n\nIf you did not request this, please contact aderalink.app.service@gmail.com immediately.`,
         html: htmlContent,
       });
