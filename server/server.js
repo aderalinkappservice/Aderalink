@@ -10,6 +10,10 @@ const cors = require("cors");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const app = express();
+
+// Trust reverse proxy headers (required on Render, Heroku, Vercel for real client IPs and rate limiting)
+app.set("trust proxy", 1);
+
 const userRoutes = require("./routes/userRoutes");
 const propertyRoutes = require("./routes/propertyRoutes");
 const adminRoutes = require("./routes/adminRoutes");
@@ -44,9 +48,13 @@ const authLimiter = rateLimit({
 });
 
 // Middleware
-const allowedOrigins = process.env.CLIENT_URL
-  ? [process.env.CLIENT_URL]
-  : ["http://localhost:3000", "http://127.0.0.1:3000"];
+const allowedOrigins = [
+  "http://localhost:3000",
+  "http://127.0.0.1:3000",
+  "https://aderalink.vercel.app",
+  "https://adera-link.vercel.app",
+  ...(process.env.CLIENT_URL ? [process.env.CLIENT_URL] : []),
+];
 
 app.use(
   cors({

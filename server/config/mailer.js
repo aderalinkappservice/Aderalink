@@ -28,12 +28,32 @@ const getTransporter = () => {
   // Automatically remove spaces if user pasted a 16-char Google App Password like "abcd efgh ijkl mnop"
   const cleanedPass = String(pass).replace(/\s+/g, "");
 
+  const service = process.env.EMAIL_SERVICE || "gmail";
+
+  if (service.toLowerCase() === "gmail") {
+    return nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 465,
+      secure: true, // SSL on port 465 (works reliably on Render, avoids port 587 blocking)
+      auth: {
+        user: String(user).trim(),
+        pass: cleanedPass,
+      },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
+    });
+  }
+
   return nodemailer.createTransport({
-    service: process.env.EMAIL_SERVICE || "gmail",
+    service,
     auth: {
       user: String(user).trim(),
       pass: cleanedPass,
     },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
   });
 };
 
