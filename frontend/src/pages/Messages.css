@@ -1,10 +1,12 @@
 .messages-page {
   display: flex;
-  height: calc(100vh - 72px);
-  max-width: 1300px;
-  margin: 0 auto;
-  border-left: 1px solid var(--border-color);
-  border-right: 1px solid var(--border-color);
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border: none;
   background: var(--bg-card);
   overflow: hidden;
 }
@@ -27,12 +29,15 @@
 
 /* Sidebar Conversations */
 .conversations-sidebar {
-  width: 360px;
+  width: 380px;
+  min-width: 320px;
+  max-width: 420px;
   flex-shrink: 0;
   border-right: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
   background: var(--bg-main);
+  height: 100%;
 }
 
 .conversations-header {
@@ -225,6 +230,8 @@
   background: var(--bg-card);
   position: relative;
   overflow: hidden;
+  min-width: 0;
+  height: 100%;
 }
 
 .no-chat-selected {

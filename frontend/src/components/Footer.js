@@ -44,12 +44,12 @@ function Footer() {
             <span>+251969901111</span>
           </a>
           <a
-            href={`mailto:${process.env.REACT_APP_DEV_EMAIL || 'ashenafinatnael9@gmail.com'}`}
+            href={`mailto:${process.env.REACT_APP_DEV_EMAIL || 'ashenafinatnael985@gmail.com'}`}
             className="footer-contact-link"
             title={t('Developer')}
           >
             <LuCode size={15} />
-            <span>{process.env.REACT_APP_DEV_EMAIL || 'ashenafinatnael9@gmail.com'}</span>
+            <span>{process.env.REACT_APP_DEV_EMAIL || 'ashenafinatnael985@gmail.com'}</span>
           </a>
         </div>
       </div>

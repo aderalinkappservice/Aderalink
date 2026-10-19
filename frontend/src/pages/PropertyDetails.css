@@ -384,7 +384,44 @@ body.dark .host-badge {
 .property-map-block {
   display: flex;
   flex-direction: column;
+  gap: 8px;
+}
+
+.property-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.open-in-maps-btn {
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
+  padding: 5px 12px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.open-in-maps-btn:hover {
+  background: var(--accent-primary);
+  color: #ffffff;
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(74, 93, 78, 0.22);
+}
+
+.open-in-maps-btn svg {
+  flex-shrink: 0;
 }
 
 .property-details-muted {

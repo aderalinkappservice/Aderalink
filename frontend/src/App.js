@@ -35,6 +35,7 @@ function AppContent() {
   const isAdminPortal =
     location.pathname.startsWith('/admin-portal') ||
     location.pathname.startsWith('/admin');
+  const isMessagesPage = location.pathname.startsWith('/messages');
 
   const [darkMode, setDarkMode] = useState(
     localStorage.getItem('theme') === 'dark'
@@ -46,7 +47,7 @@ function AppContent() {
   }, [darkMode]);
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${isMessagesPage ? 'messages-shell' : ''}`}>
       <Navbar
         user={user}
         logoutUser={logout}
@@ -54,7 +55,7 @@ function AppContent() {
         setDarkMode={setDarkMode}
         isAdminPortal={isAdminPortal}
       />
-      <main className="app-content">
+      <main className={`app-content ${isMessagesPage ? 'messages-content' : ''}`}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/contact" element={<Contact />} />
@@ -140,7 +141,7 @@ function AppContent() {
             <Route path="/admin" element={<Navigate to="/admin-portal" replace />} />
           </Routes>
         </main>
-        {!isAdminPortal && <Footer />}
+        {!isAdminPortal && !isMessagesPage && <Footer />}
       </div>
   );
 }

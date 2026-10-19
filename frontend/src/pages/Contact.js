@@ -42,10 +42,10 @@ function Contact() {
           <h2>{t('Developer')}</h2>
           <p>
             <a
-              href={`mailto:${process.env.REACT_APP_DEV_EMAIL || 'ashenafinatnael9@gmail.com'}`}
+              href={`mailto:${process.env.REACT_APP_DEV_EMAIL || 'ashenafinatnael985@gmail.com'}`}
               className="contact-link"
             >
-              {process.env.REACT_APP_DEV_EMAIL || 'ashenafinatnael9@gmail.com'}
+              {process.env.REACT_APP_DEV_EMAIL || 'ashenafinatnael985@gmail.com'}
             </a>
           </p>
           <span>{t('For technical issues and feedback')}</span>

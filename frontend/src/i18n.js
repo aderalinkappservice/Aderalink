@@ -24,6 +24,8 @@ const amharic = {
   'Browse Properties': 'ቤቶችን ይመልከቱ',
   'Loading bookmarks...': 'የተቀመጡ ቤቶች በመጫን ላይ...',
   'Try Again': 'እንደገና ይሞክሩ',
+  'Open in Maps': 'በካርታ ክፈት',
+  'Open location in Google Maps': 'ቦታውን በጉግል ካርታ ክፈት',
   'You must sign in to bookmark listings': 'ዝርዝሮችን ለማስቀመጥ መግባት አለብዎት',
   'Edit Profile': 'መገለጫን አድስ',
   Logout: 'ውጣ',

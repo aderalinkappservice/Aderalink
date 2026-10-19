@@ -8,7 +8,6 @@ import {
   LuMessageSquare,
   LuMapPin,
   LuArrowRight,
-  LuSparkles,
   LuHouse,
   LuBanknote,
   LuTag,
@@ -244,9 +243,6 @@ function Home() {
         {/* Landing Hero */}
         <section className="landing-hero">
           <div className="landing-hero-content">
-            <span className="landing-pill">
-              <LuSparkles size={14} /> {t('Verified Rental Community')}
-            </span>
             <h1>{t('Rent smarter with verified listings.')}</h1>
             <p className="landing-subtitle">
               {t(
@@ -268,17 +264,6 @@ function Home() {
               >
                 {t('Sign In')}
               </button>
-            </div>
-            <div className="landing-trust-strip">
-              <span>
-                <LuShieldCheck size={16} /> {t('Curated listings')}
-              </span>
-              <span>
-                <LuBadgeCheck size={16} /> {t('Transparent pricing')}
-              </span>
-              <span>
-                <LuMessageSquare size={16} /> {t('Instant contact')}
-              </span>
             </div>
           </div>
 

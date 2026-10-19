@@ -152,12 +152,33 @@ h1, h2, h3, h4, h5, h6 {
   flex-direction: column;
 }
 
+/* Full-bleed responsive application mode for messaging */
+.app-shell.messages-shell {
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
 .app-content {
   flex: 1;
   max-width: 1280px;
   margin: 0 auto;
   padding: 28px 24px 56px;
   width: 100%;
+}
+
+.app-content.messages-content {
+  flex: 1;
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 
 @media (max-width: 720px) {

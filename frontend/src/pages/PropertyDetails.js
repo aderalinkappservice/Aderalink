@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { LuBookmark, LuBookmarkCheck, LuMapPin, LuCalendar } from 'react-icons/lu';
+import { LuBookmark, LuBookmarkCheck, LuMapPin, LuCalendar, LuExternalLink } from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
 import { useAuth } from '../context/AuthContext';
@@ -33,6 +33,18 @@ function PropertyDetails() {
         { year: 'numeric', month: 'short', day: 'numeric' }
       )
     : '';
+
+  const hasCoordinates = Boolean(
+    property?.coordinates &&
+    property.coordinates.lat != null &&
+    property.coordinates.lng != null &&
+    !isNaN(Number(property.coordinates.lat)) &&
+    !isNaN(Number(property.coordinates.lng))
+  );
+
+  const googleMapsUrl = hasCoordinates
+    ? `https://www.google.com/maps/search/?api=1&query=${property.coordinates.lat},${property.coordinates.lng}`
+    : null;
 
   useEffect(() => {
     let isMounted = true;
@@ -229,8 +241,23 @@ function PropertyDetails() {
             <p className="property-description-text">{property.description}</p>
           </div>
           <div className="property-map-block">
-            <h3>{t('Map Preview')}</h3>
-            {property.coordinates ? (
+            <div className="property-map-header">
+              <h3>{t('Map Preview')}</h3>
+              {googleMapsUrl && (
+                <a
+                  href={googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="open-in-maps-btn"
+                  title={t('Open location in Google Maps')}
+                >
+                  <LuMapPin size={14} />
+                  <span>{t('Open in Maps')}</span>
+                  <LuExternalLink size={13} />
+                </a>
+              )}
+            </div>
+            {hasCoordinates ? (
               <MapPicker value={property.coordinates} readOnly height={200} />
             ) : (
               <p className="property-details-muted">
