@@ -45,7 +45,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
       }
     };
     fetchUnreadCount();
-    const timer = setInterval(fetchUnreadCount, 12000);
+    const timer = setInterval(fetchUnreadCount, 30000);
 
     const handleReadEvent = () => {
       fetchUnreadCount();

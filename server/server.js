@@ -21,33 +21,7 @@ const reviewRoutes = require("./routes/reviewRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 
-// Security Headers
-app.use(
-  helmet({
-    crossOriginResourcePolicy: { policy: "cross-origin" },
-  })
-);
-
-// General API rate limiter (protects against high-volume flood attacks)
-const generalLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 300, // max 300 requests per window
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { message: "Too many requests from this IP, please try again later." },
-});
-app.use("/api", generalLimiter);
-
-// Strict rate limiters for authentication (brute-force defense)
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 15, // max 15 login/register attempts per 15 mins
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { message: "Too many authentication attempts. Please try again after 15 minutes." },
-});
-
-// Middleware
+// Middleware: CORS must be registered FIRST so all responses (including 429 errors and preflights) receive headers
 const allowedOrigins = [
   "http://localhost:3000",
   "http://127.0.0.1:3000",
@@ -68,6 +42,32 @@ app.use(
     credentials: true,
   })
 );
+
+// Security Headers
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" },
+  })
+);
+
+// General API rate limiter (protects against high-volume flood attacks)
+const generalLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 2000, // generous allowance for background notification polling across open tabs
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Too many requests from this IP, please try again later." },
+});
+app.use("/api", generalLimiter);
+
+// Strict rate limiters for authentication (brute-force defense)
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 30, // max 30 login/register attempts per 15 mins
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Too many authentication attempts. Please try again after 15 minutes." },
+});
 
 app.use(express.json({ limit: "1mb" })); // allows us to receive JSON
 

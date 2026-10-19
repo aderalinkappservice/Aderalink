@@ -55,7 +55,7 @@ export default function NotificationDropdown() {
   useEffect(() => {
     fetchUnreadCount();
     // Poll unread count periodically
-    const timer = setInterval(fetchUnreadCount, 15000);
+    const timer = setInterval(fetchUnreadCount, 30000);
 
     const handleUpdate = () => {
       fetchUnreadCount();
