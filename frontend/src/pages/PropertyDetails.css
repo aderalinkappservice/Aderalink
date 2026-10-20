@@ -435,20 +435,182 @@ body.dark .host-badge {
   color: #c0392b;
 }
 
+.host-profile-link-wrap {
+  margin-top: 8px;
+}
+
+.host-profile-btn {
+  width: 100%;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+}
+
 @media (max-width: 900px) {
   .property-details-grid {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
+  .property-details {
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .back-link {
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    margin-bottom: 8px;
+  }
+
   .property-details-header {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
+    width: 100%;
+  }
+
+  .property-details-header h2 {
+    font-size: 1.35rem;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+
+  .property-header-meta {
+    font-size: 0.8rem;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .property-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .details-bookmark-btn {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    gap: 5px;
   }
 
   .price-pill {
-    align-self: flex-start;
+    font-size: 0.88rem;
+    padding: 6px 14px;
+    align-self: auto;
+  }
+
+  .property-details-grid {
+    gap: 12px;
+  }
+
+  .property-image-panel {
+    padding: 10px;
+    border-radius: 10px;
+    gap: 10px;
+  }
+
+  .property-meta {
+    gap: 6px;
+  }
+
+  .status-pill,
+  .property-date-tag {
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    gap: 4px;
+  }
+
+  .host-card {
+    padding: 10px;
+    border-radius: 8px;
+    gap: 8px;
+  }
+
+  .host-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+  }
+
+  .host-info h4 {
+    font-size: 0.95rem;
+  }
+
+  .host-badge {
+    font-size: 0.7rem;
+    padding: 1px 6px;
+  }
+
+  .host-profile-btn {
+    padding: 7px 10px;
+    font-size: 0.78rem;
+  }
+
+  .host-actions {
+    gap: 6px;
+  }
+
+  .chat-host-btn,
+  .call-host-btn,
+  .email-host-btn {
+    font-size: 0.8rem;
+    padding: 8px 12px;
+    gap: 6px;
+    white-space: normal;
+    word-break: break-all;
+    max-width: 100%;
+  }
+
+  .property-info-panel {
+    padding: 10px;
+    border-radius: 8px;
+    gap: 10px;
+  }
+
+  .property-description-block h3,
+  .property-map-block h3 {
+    font-size: 1.05rem;
+  }
+
+  .property-description-text {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .open-in-maps-btn {
+    font-size: 0.74rem;
+    padding: 4px 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .property-header-actions {
+    flex-wrap: wrap;
+  }
+
+  .price-pill {
+    font-size: 0.82rem;
+    padding: 5px 10px;
+  }
+
+  .details-bookmark-btn {
+    font-size: 0.76rem;
+    padding: 5px 10px;
+  }
+
+  .chat-host-btn,
+  .call-host-btn,
+  .email-host-btn {
+    font-size: 0.76rem;
+    padding: 7px 10px;
   }
 }

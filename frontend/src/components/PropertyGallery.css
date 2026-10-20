@@ -297,13 +297,42 @@
 
 @media (max-width: 640px) {
   .gallery-main-view {
-    aspect-ratio: 4 / 3;
-    max-height: 320px;
+    aspect-ratio: 16 / 10;
+    min-height: 200px;
+    max-height: 270px;
+    border-radius: 8px;
   }
   
   .gallery-thumb-btn {
-    width: 64px;
-    height: 46px;
+    width: 58px;
+    height: 42px;
+  }
+
+  .gallery-nav-arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .gallery-nav-arrow.arrow-left {
+    left: 8px;
+  }
+
+  .gallery-nav-arrow.arrow-right {
+    right: 8px;
+  }
+
+  .gallery-counter-pill {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    bottom: 8px;
+    right: 8px;
+  }
+
+  .gallery-expand-btn {
+    width: 32px;
+    height: 32px;
+    top: 8px;
+    right: 8px;
   }
   
   .lightbox-arrow.arrow-prev {

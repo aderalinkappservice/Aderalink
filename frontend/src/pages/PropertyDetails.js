@@ -195,11 +195,10 @@ function PropertyDetails() {
                 </div>
               </div>
 
-              <div className="host-profile-link-wrap" style={{ marginTop: '12px' }}>
+              <div className="host-profile-link-wrap">
                 <Link
                   to={`/user/${property.owner._id}`}
-                  className="secondary-btn"
-                  style={{ width: '100%', padding: '8px 12px', fontSize: '0.85rem', textAlign: 'center', display: 'flex', justifyContent: 'center' }}
+                  className="secondary-btn host-profile-btn"
                 >
                   {t('View Host Profile & Listings')} →
                 </Link>
