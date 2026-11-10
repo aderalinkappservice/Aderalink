@@ -18,7 +18,7 @@ import Modal from '../components/Modal';
 import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
-import locationOptions, { getLocationLabel } from '../constants/locationOptions';
+import { regionalLocations, getLocationLabel } from '../constants/locationOptions';
 import './Home.css';
 
 function Home() {
@@ -173,10 +173,17 @@ function Home() {
           onChange={handleFilterChange}
         >
           <option value="">{t('Any')}</option>
-          {locationOptions.map((locationOption) => (
-            <option key={locationOption} value={locationOption}>
-              {getLocationLabel(locationOption, language)}
-            </option>
+          {regionalLocations.map((group) => (
+            <optgroup
+              key={group.regionAm}
+              label={language === 'en' ? group.regionEn : group.regionAm}
+            >
+              {group.cities.map((city) => (
+                <option key={city.am} value={city.am}>
+                  {language === 'en' ? city.en : city.am}
+                </option>
+              ))}
+            </optgroup>
           ))}
         </select>
       </label>
@@ -464,10 +471,17 @@ function Home() {
                 aria-label={t('Location')}
               >
                 <option value="">{t('All Locations')}</option>
-                {locationOptions.map((locationOption) => (
-                  <option key={locationOption} value={locationOption}>
-                    {getLocationLabel(locationOption, language)}
-                  </option>
+                {regionalLocations.map((group) => (
+                  <optgroup
+                    key={group.regionAm}
+                    label={language === 'en' ? group.regionEn : group.regionAm}
+                  >
+                    {group.cities.map((city) => (
+                      <option key={city.am} value={city.am}>
+                        {language === 'en' ? city.en : city.am}
+                      </option>
+                    ))}
+                  </optgroup>
                 ))}
               </select>
             </div>

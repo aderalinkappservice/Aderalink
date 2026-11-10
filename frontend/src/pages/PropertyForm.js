@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
-import locationOptions, { getLocationLabel } from '../constants/locationOptions';
+import locationOptions, { regionalLocations } from '../constants/locationOptions';
 import MapLocationModal from '../components/MapLocationModal';
 import MultiImageUploader from '../components/MultiImageUploader';
 import './PropertyForm.css';
@@ -24,6 +24,8 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [location, setLocation] = useState('');
+  const [isCustomLocation, setIsCustomLocation] = useState(false);
+  const [customLocationText, setCustomLocationText] = useState('');
   const [coordinates, setCoordinates] = useState(null);
   const [isMapOpen, setIsMapOpen] = useState(false);
   const [price, setPrice] = useState('');
@@ -46,7 +48,18 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
       const draft = JSON.parse(raw);
       if (draft.title !== undefined) setTitle(draft.title);
       if (draft.description !== undefined) setDescription(draft.description);
-      if (draft.location !== undefined) setLocation(draft.location);
+      if (draft.location !== undefined) {
+        const savedLoc = draft.location;
+        if (locationOptions.includes(savedLoc)) {
+          setLocation(savedLoc);
+          setIsCustomLocation(false);
+          setCustomLocationText('');
+        } else if (savedLoc) {
+          setLocation(savedLoc);
+          setIsCustomLocation(true);
+          setCustomLocationText(savedLoc);
+        }
+      }
       if (draft.coordinates !== undefined) setCoordinates(draft.coordinates);
       if (draft.price !== undefined) setPrice(draft.price);
       if (draft.phone !== undefined && !user?.phone) setPhone(draft.phone);
@@ -162,19 +175,53 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
           {t('Location')} <span className="required-star">*</span>
         </label>
         <select
-          value={location}
-          onChange={(e) => setLocation(e.target.value)}
-          required
+          value={isCustomLocation ? 'Other' : location}
+          onChange={(e) => {
+            const val = e.target.value;
+            if (val === 'Other') {
+              setIsCustomLocation(true);
+              setLocation(customLocationText.trim());
+            } else {
+              setIsCustomLocation(false);
+              setLocation(val);
+            }
+          }}
+          required={!isCustomLocation}
         >
           <option value="" disabled>
             {t('Select Location')}
           </option>
-          {locationOptions.map((locationOption) => (
-            <option key={locationOption} value={locationOption}>
-              {getLocationLabel(locationOption, language)}
-            </option>
+          {regionalLocations.map((group) => (
+            <optgroup
+              key={group.regionAm}
+              label={language === 'en' ? group.regionEn : group.regionAm}
+            >
+              {group.cities.map((city) => (
+                <option key={city.am} value={city.am}>
+                  {language === 'en' ? city.en : city.am}
+                </option>
+              ))}
+            </optgroup>
           ))}
+          <option value="Other">✨ {t('Other')}</option>
         </select>
+
+        {isCustomLocation && (
+          <div style={{ marginTop: '8px' }}>
+            <input
+              type="text"
+              value={customLocationText}
+              onChange={(e) => {
+                const val = e.target.value;
+                setCustomLocationText(val);
+                setLocation(val);
+              }}
+              placeholder={t('Enter city or town name')}
+              required
+              autoFocus
+            />
+          </div>
+        )}
 
         <label>
           {t('Description')} <span className="required-star">*</span>

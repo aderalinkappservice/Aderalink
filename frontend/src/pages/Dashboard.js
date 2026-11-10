@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import PropertyCard from '../components/PropertyCard';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
-import locationOptions, { getLocationLabel } from '../constants/locationOptions';
+import locationOptions, { regionalLocations } from '../constants/locationOptions';
 import MapLocationModal from '../components/MapLocationModal';
 import Modal from '../components/Modal';
 import MultiImageUploader from '../components/MultiImageUploader';
@@ -13,6 +13,8 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
   const [title, setTitle] = useState(property?.title || '');
   const [description, setDescription] = useState(property?.description || '');
   const [location, setLocation] = useState(property?.location || '');
+  const [isCustomLocation, setIsCustomLocation] = useState(false);
+  const [customLocationText, setCustomLocationText] = useState('');
   const [coordinates, setCoordinates] = useState(
     property?.coordinates || null
   );
@@ -33,7 +35,22 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
   useEffect(() => {
     setTitle(property?.title || '');
     setDescription(property?.description || '');
-    setLocation(property?.location || '');
+    const initialLoc = property?.location || '';
+    if (initialLoc) {
+      if (locationOptions.includes(initialLoc)) {
+        setLocation(initialLoc);
+        setIsCustomLocation(false);
+        setCustomLocationText('');
+      } else {
+        setLocation(initialLoc);
+        setIsCustomLocation(true);
+        setCustomLocationText(initialLoc);
+      }
+    } else {
+      setLocation('');
+      setIsCustomLocation(false);
+      setCustomLocationText('');
+    }
     setCoordinates(property?.coordinates || null);
     setPrice(property?.price !== undefined ? String(property.price) : '');
     const currentImages = Array.isArray(property?.images)
@@ -97,21 +114,50 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
         <label>
           {t('Location')}
           <select
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
+            value={isCustomLocation ? 'Other' : location}
+            onChange={(e) => {
+              const val = e.target.value;
+              if (val === 'Other') {
+                setIsCustomLocation(true);
+                setLocation(customLocationText.trim());
+              } else {
+                setIsCustomLocation(false);
+                setLocation(val);
+              }
+            }}
           >
             <option value="" disabled>
               {t('Select Location')}
             </option>
-            {!locationOptions.includes(location) && location ? (
-              <option value={location}>{getLocationLabel(location, language)}</option>
-            ) : null}
-            {locationOptions.map((locationOption) => (
-              <option key={locationOption} value={locationOption}>
-                {getLocationLabel(locationOption, language)}
-              </option>
+            {regionalLocations.map((group) => (
+              <optgroup
+                key={group.regionAm}
+                label={language === 'en' ? group.regionEn : group.regionAm}
+              >
+                {group.cities.map((city) => (
+                  <option key={city.am} value={city.am}>
+                    {language === 'en' ? city.en : city.am}
+                  </option>
+                ))}
+              </optgroup>
             ))}
+            <option value="Other">✨ {t('Other')}</option>
           </select>
+          {isCustomLocation && (
+            <input
+              type="text"
+              value={customLocationText}
+              onChange={(e) => {
+                const val = e.target.value;
+                setCustomLocationText(val);
+                setLocation(val);
+              }}
+              placeholder={t('Enter city or town name')}
+              required
+              style={{ marginTop: '8px' }}
+              autoFocus
+            />
+          )}
         </label>
 
         <label>

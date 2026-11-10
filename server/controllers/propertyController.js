@@ -348,22 +348,12 @@ const searchProperties = async (req, res) => {
 
     const query = {};
 
-    const locationTranslations = {
-      "ጻምባ ጻላ": "Tsamba Tsala",
-      "ሳዝጋ": "Sazga",
-      "ያላ": "Yala",
-      "ቦትሬ": "Botre",
-      "ቁፄ": "Kutse",
-      "ቄራ": "Kera",
-      "መገናኛ": "Megenagna",
-      "ዚርቆ": "Zirko",
-      "ቦላ": "Bola",
-      "ኩስቲ": "Kusti",
-      "ጻላ": "Tsala",
-      "ጉራዴ": "Gurade",
-      "ሱካ": "Suka",
-      "ቱርጋ": "Turga",
-    };
+    let locationTranslations = {};
+    try {
+      locationTranslations = require("../constants/locationTranslations.json");
+    } catch {
+      // fallback
+    }
 
     if (location && typeof location === "string" && location.trim()) {
       const loc = location.trim();
