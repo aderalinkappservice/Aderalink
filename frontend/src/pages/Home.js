@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   LuSearch,
@@ -40,6 +40,26 @@ function Home() {
     availability: 'any',
   });
   const { t, language } = useI18n();
+
+  const locationSuggestions = useMemo(() => {
+    const list = [];
+    const seen = new Set();
+    regionalLocations.forEach((group) => {
+      const regLabel = language === 'en' ? group.regionEn : group.regionAm;
+      if (regLabel && !seen.has(regLabel.toLowerCase())) {
+        seen.add(regLabel.toLowerCase());
+        list.push(regLabel);
+      }
+      group.cities.forEach((c) => {
+        const cityLabel = language === 'en' ? c.en : c.am;
+        if (cityLabel && !seen.has(cityLabel.toLowerCase())) {
+          seen.add(cityLabel.toLowerCase());
+          list.push(cityLabel);
+        }
+      });
+    });
+    return list;
+  }, [language]);
 
   const loadProperties = useCallback(async () => {
     setIsLoading(true);
@@ -167,25 +187,20 @@ function Home() {
     <div className="search-row">
       <label>
         {t('Location')}
-        <select
+        <input
+          type="text"
           name="location"
           value={filters.location}
           onChange={handleFilterChange}
-        >
-          <option value="">{t('Any')}</option>
-          {regionalLocations.map((group) => (
-            <optgroup
-              key={group.regionAm}
-              label={language === 'en' ? group.regionEn : group.regionAm}
-            >
-              {group.cities.map((city) => (
-                <option key={city.am} value={city.am}>
-                  {language === 'en' ? city.en : city.am}
-                </option>
-              ))}
-            </optgroup>
+          placeholder={t('Enter city or location')}
+          list="mobile-location-datalist"
+          autoComplete="off"
+        />
+        <datalist id="mobile-location-datalist">
+          {locationSuggestions.map((loc) => (
+            <option key={loc} value={loc} />
           ))}
-        </select>
+        </datalist>
       </label>
 
       <label>
@@ -463,28 +478,34 @@ function Home() {
             </div>
             <div className="search-segment-body">
               <span className="search-segment-label">{t('Location')}</span>
-              <select
+              <input
+                type="text"
                 name="location"
                 value={filters.location}
                 onChange={handleFilterChange}
-                className="search-segment-select"
+                placeholder={t('Enter city or location')}
+                className="search-segment-input"
+                list="desktop-location-datalist"
+                autoComplete="off"
                 aria-label={t('Location')}
-              >
-                <option value="">{t('All Locations')}</option>
-                {regionalLocations.map((group) => (
-                  <optgroup
-                    key={group.regionAm}
-                    label={language === 'en' ? group.regionEn : group.regionAm}
-                  >
-                    {group.cities.map((city) => (
-                      <option key={city.am} value={city.am}>
-                        {language === 'en' ? city.en : city.am}
-                      </option>
-                    ))}
-                  </optgroup>
+              />
+              <datalist id="desktop-location-datalist">
+                {locationSuggestions.map((loc) => (
+                  <option key={loc} value={loc} />
                 ))}
-              </select>
+              </datalist>
             </div>
+            {filters.location && (
+              <button
+                type="button"
+                className="search-segment-inline-clear"
+                onClick={() => setFilters((prev) => ({ ...prev, location: '' }))}
+                title={t('Clear')}
+                aria-label={t('Clear')}
+              >
+                <LuX size={14} />
+              </button>
+            )}
           </div>
 
           <div className="search-bar-divider" />

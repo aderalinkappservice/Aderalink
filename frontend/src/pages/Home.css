@@ -346,6 +346,46 @@ body.dark .search-segment-select {
   color: var(--text-primary);
 }
 
+.search-segment-input {
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding: 0;
+  height: 22px;
+  line-height: 22px;
+  outline: none;
+  width: 100%;
+  text-overflow: ellipsis;
+}
+
+.search-segment-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.search-segment-inline-clear {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.search-segment-inline-clear:hover {
+  color: var(--text-primary);
+  background-color: var(--link-hover-bg);
+}
+
 .search-price-inputs {
   display: flex;
   align-items: center;

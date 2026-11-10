@@ -254,6 +254,7 @@ const amharic = {
   'Completing...': 'በማጠናቀቅ ላይ...',
   Other: 'ሌላ',
   'Enter city or town name': 'የከተማውን ወይም የቦታውን ስም ያስገቡ',
+  'Enter city or location': 'ከተማ ወይም ቦታ ያስገቡ',
   'Custom City / Location': 'ብጁ ከተማ / ቦታ',
   'All Cities': 'ሁሉም ከተሞች',
   Region: 'ክልል',
