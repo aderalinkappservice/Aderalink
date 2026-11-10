@@ -158,6 +158,16 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
               {t('Homes')}
             </NavLink>
             <NavLink
+              to="/?category=warehouses"
+              className={`nav-category-tab ${
+                currentCategory === 'warehouses' || currentCategory === 'warehouse'
+                  ? 'active'
+                  : ''
+              }`}
+            >
+              {t('Warehouse')}
+            </NavLink>
+            <NavLink
               to="/?category=cars"
               className={`nav-category-tab ${currentCategory === 'cars' ? 'active' : ''}`}
             >
@@ -458,6 +468,17 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
               onClick={() => setIsMenuOpen(false)}
             >
               {t('Homes')}
+            </NavLink>
+            <NavLink
+              to="/?category=warehouses"
+              className={`nav-link ${
+                currentCategory === 'warehouses' || currentCategory === 'warehouse'
+                  ? 'active'
+                  : ''
+              }`}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {t('Warehouse')}
             </NavLink>
             <NavLink
               to="/?category=cars"

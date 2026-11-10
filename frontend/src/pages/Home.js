@@ -49,6 +49,11 @@ function Home() {
       return properties;
     }
     const q = activeCategory.toLowerCase();
+    if (q === 'warehouses' || q === 'warehouse') {
+      return properties.filter((p) =>
+        (p.title + ' ' + (p.description || '')).toLowerCase().match(/warehouse|መጋዘን|storage|store/)
+      );
+    }
     if (q === 'cars') {
       return properties.filter((p) =>
         (p.title + ' ' + (p.description || '')).toLowerCase().match(/car|መኪና|auto|vehicle|ride/)
@@ -458,7 +463,9 @@ function Home() {
       <div className="authenticated-home-header">
         <div>
           <h2>
-            {activeCategory === 'cars'
+            {activeCategory === 'warehouses' || activeCategory === 'warehouse'
+              ? t('Available Warehouses')
+              : activeCategory === 'cars'
               ? t('Available Cars')
               : activeCategory === 'land'
               ? t('Available Land & Plots')
@@ -674,7 +681,9 @@ function Home() {
         ) : (
           <div className="properties-empty-state">
             <p className="properties-empty-msg">
-              {activeCategory === 'cars'
+              {activeCategory === 'warehouses' || activeCategory === 'warehouse'
+                ? t('No warehouses listed yet.')
+                : activeCategory === 'cars'
                 ? t('No car rentals listed yet. Check back soon!')
                 : activeCategory === 'land'
                 ? t('No land or plots listed yet.')
