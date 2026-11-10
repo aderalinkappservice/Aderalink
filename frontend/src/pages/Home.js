@@ -45,16 +45,22 @@ function Home() {
   const activeCategory = searchParams.get('category') || 'all';
 
   const displayedProperties = useMemo(() => {
-    if (!activeCategory || activeCategory === 'all' || activeCategory === 'homes') {
+    if (!activeCategory || activeCategory === 'all') {
       return properties;
     }
     const q = activeCategory.toLowerCase();
+    if (q === 'homes' || q === 'home') {
+      return properties.filter((p) => {
+        const text = (p.title + ' ' + (p.description || '')).toLowerCase();
+        return !text.match(/warehouse|መጋዘን|storage|store|car|መኪና|auto|vehicle|ride|land|መሬት|ቦታ|commercial|shop|ሱቅ|ቢሮ|office/);
+      });
+    }
     if (q === 'warehouses' || q === 'warehouse') {
       return properties.filter((p) =>
         (p.title + ' ' + (p.description || '')).toLowerCase().match(/warehouse|መጋዘን|storage|store/)
       );
     }
-    if (q === 'cars') {
+    if (q === 'cars' || q === 'car') {
       return properties.filter((p) =>
         (p.title + ' ' + (p.description || '')).toLowerCase().match(/car|መኪና|auto|vehicle|ride/)
       );
