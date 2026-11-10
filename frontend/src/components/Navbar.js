@@ -67,15 +67,28 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
         : 'any',
   }));
 
-  // Detect scroll to toggle between category tabs and compact search bar
+  // Detect scroll: switch only once the first section / main search panel has scrolled up out of view
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 60);
+      const searchPanel = document.querySelector('.desktop-search-panel');
+      let scrolled = false;
+      if (searchPanel) {
+        const rect = searchPanel.getBoundingClientRect();
+        // The navbar is ~64px high; transition when the panel has completely scrolled under/past it
+        scrolled = rect.bottom <= 70;
+      } else {
+        scrolled = window.scrollY > 220;
+      }
+      setIsScrolled(scrolled);
+      if (!scrolled) {
+        setIsExpandedSearchOpen(false);
+      }
     };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [location.pathname]);
 
   // Listen for active filter changes from Home and ListingsPage
   useEffect(() => {
