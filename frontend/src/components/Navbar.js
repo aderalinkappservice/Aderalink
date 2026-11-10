@@ -8,12 +8,13 @@ import {
   LuBookmark,
   LuSettings,
   LuLogOut,
+  LuHouse,
+  LuMessageSquare,
 } from 'react-icons/lu';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { useAuth } from '../context/AuthContext';
 import { apiFetch } from '../api';
-import NotificationDropdown from './NotificationDropdown';
 import './Navbar.css';
 
 function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false }) {
@@ -142,22 +143,6 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                 {t('Home')}
               </NavLink>
 
-              {user && (
-                <>
-                  <NavLink to="/dashboard" className={navLinkClass}>
-                    {t('My Properties')}
-                  </NavLink>
-                  <NavLink to="/messages" className={navLinkClass}>
-                    <span>{t('Messages')}</span>
-                    {unreadChatCount > 0 && (
-                      <span className="navbar-chat-badge">
-                        {unreadChatCount > 99 ? '99+' : unreadChatCount}
-                      </span>
-                    )}
-                  </NavLink>
-                </>
-              )}
-
               {!user && (
                 <NavLink to="/login" className={navLinkClass}>
                   {t('Login')}
@@ -165,16 +150,16 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
               )}
 
               <div className="navbar-utilities">
-                {user && <NotificationDropdown />}
-
-                <button
-                  onClick={() => setDarkMode(!darkMode)}
-                  className="theme-toggle"
-                  aria-label={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
-                  title={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
-                >
-                  {darkMode ? <LuSun size={19} /> : <LuMoonStar size={19} />}
-                </button>
+                {!user && (
+                  <button
+                    onClick={() => setDarkMode(!darkMode)}
+                    className="theme-toggle"
+                    aria-label={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
+                    title={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
+                  >
+                    {darkMode ? <LuSun size={19} /> : <LuMoonStar size={19} />}
+                  </button>
+                )}
 
                 <button
                   type="button"
@@ -198,17 +183,25 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                     aria-expanded={isProfileOpen}
                     title={user.name || t('Profile')}
                   >
-                    {user.avatar ? (
-                      <img
-                        src={user.avatar}
-                        alt=""
-                        className="nav-profile-avatar"
-                      />
-                    ) : (
-                      <span className="nav-profile-avatar-fallback">
-                        <LuUser size={15} />
-                      </span>
-                    )}
+                    <div className="nav-profile-avatar-wrap">
+                      {user.avatar ? (
+                        <img
+                          src={user.avatar}
+                          alt=""
+                          className="nav-profile-avatar"
+                        />
+                      ) : (
+                        <span className="nav-profile-avatar-fallback">
+                          <LuUser size={15} />
+                        </span>
+                      )}
+                      {unreadChatCount > 0 && (
+                        <span
+                          className="nav-profile-unread-dot"
+                          title={`${unreadChatCount} ${t('Messages')}`}
+                        />
+                      )}
+                    </div>
                     <span className="nav-profile-name">
                       {user.name ? user.name.split(' ')[0] : t('Profile')}
                     </span>
@@ -225,32 +218,73 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                           <span className="nav-profile-dropdown-email">{user.email}</span>
                         )}
                       </div>
+
                       <div className="nav-profile-dropdown-divider" />
+
+                      <NavLink
+                        to="/dashboard"
+                        className="nav-dropdown-item"
+                        onClick={() => setIsProfileOpen(false)}
+                      >
+                        <LuHouse size={16} />
+                        <span>{t('My Properties')}</span>
+                      </NavLink>
+
+                      <NavLink
+                        to="/messages"
+                        className="nav-dropdown-item"
+                        onClick={() => setIsProfileOpen(false)}
+                      >
+                        <LuMessageSquare size={16} />
+                        <span>{t('Messages')}</span>
+                        {unreadChatCount > 0 && (
+                          <span className="navbar-dropdown-badge">
+                            {unreadChatCount > 99 ? '99+' : unreadChatCount}
+                          </span>
+                        )}
+                      </NavLink>
+
                       <NavLink
                         to="/bookmarks"
                         className="nav-dropdown-item"
                         onClick={() => setIsProfileOpen(false)}
                       >
-                        <LuBookmark size={15} />
+                        <LuBookmark size={16} />
                         <span>{t('Bookmarks')}</span>
                       </NavLink>
+
                       <NavLink
                         to={`/user/${user._id || user.id}`}
                         className="nav-dropdown-item"
                         onClick={() => setIsProfileOpen(false)}
                       >
-                        <LuUser size={15} />
+                        <LuUser size={16} />
                         <span>{t('Public Profile')}</span>
                       </NavLink>
+
                       <NavLink
                         to="/settings"
                         className="nav-dropdown-item"
                         onClick={() => setIsProfileOpen(false)}
                       >
-                        <LuSettings size={15} />
+                        <LuSettings size={16} />
                         <span>{t('Edit Profile')}</span>
                       </NavLink>
+
                       <div className="nav-profile-dropdown-divider" />
+
+                      <button
+                        type="button"
+                        className="nav-dropdown-item nav-dropdown-theme-btn"
+                        onClick={() => setDarkMode(!darkMode)}
+                        title={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
+                      >
+                        {darkMode ? <LuSun size={16} /> : <LuMoonStar size={16} />}
+                        <span>{darkMode ? t('Switch to light mode') : t('Switch to dark mode')}</span>
+                      </button>
+
+                      <div className="nav-profile-dropdown-divider" />
+
                       <button
                         type="button"
                         className="nav-dropdown-item nav-dropdown-logout"
@@ -259,7 +293,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                           logoutUser();
                         }}
                       >
-                        <LuLogOut size={15} />
+                        <LuLogOut size={16} />
                         <span>{t('Logout')}</span>
                       </button>
                     </div>
@@ -270,9 +304,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
           )}
         </div>
 
-        <div className="navbar-mobile-actions">
-          {user && !isAdminPortal && <NotificationDropdown />}
-        </div>
+        <div className="navbar-mobile-actions" />
 
         <div className={`navbar-menu ${isMenuOpen ? 'is-open' : ''}`}>
           {user && (
