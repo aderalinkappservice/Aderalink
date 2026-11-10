@@ -59,6 +59,11 @@ function PropertyCard({
         >
           {property.isAvailable !== false ? t('Available') : t('Unavailable')}
         </span>
+        {property.category && (
+          <span className="property-card-category-pill">
+            {t(property.category) || property.category}
+          </span>
+        )}
         {Array.isArray(property.images) && property.images.length > 1 && (
           <span className="property-photos-count" title={`${property.images.length} photos`}>
             <LuCamera size={13} /> {property.images.length}
@@ -83,11 +88,6 @@ function PropertyCard({
           <p className="property-location">
             {getLocationLabel(property.location, language)}
           </p>
-          {property.category && (
-            <span className="property-card-category-tag">
-              {t(property.category) || property.category}
-            </span>
-          )}
           {property.averageRating > 0 && (
             <span className="property-card-rating" title={`${property.averageRating} average rating`}>
               <LuStar size={13} className="property-card-star" />

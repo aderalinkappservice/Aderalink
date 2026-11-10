@@ -44,52 +44,49 @@ function Home() {
   const [searchParams] = useSearchParams();
   const activeCategory = searchParams.get('category') || 'all';
 
+  const getPropertyCategory = useCallback((p) => {
+    if (p.category) {
+      const c = p.category.toLowerCase().trim();
+      if (c === 'homes' || c === 'home') return 'homes';
+      if (c === 'warehouse' || c === 'warehouses') return 'warehouses';
+      if (c === 'cars' || c === 'car') return 'cars';
+      if (c === 'land') return 'land';
+      if (c === 'commercial') return 'commercial';
+      return c;
+    }
+    const title = (p.title || '').toLowerCase();
+    if (title.match(/መጋዘን|warehouse/)) return 'warehouses';
+    if (title.match(/መኪና|car|vitz|corolla|vehicle/)) return 'cars';
+    if (title.match(/መሬት|land|ቦታ/)) return 'land';
+    if (title.match(/ሱቅ|ንግድ|commercial/)) return 'commercial';
+    return 'homes';
+  }, []);
+
   const displayedProperties = useMemo(() => {
     if (!activeCategory || activeCategory === 'all') {
       return properties;
     }
-    const q = activeCategory.toLowerCase();
-    if (q === 'homes' || q === 'home') {
-      return properties.filter((p) => {
-        if (p.category) {
-          const cat = p.category.toLowerCase();
-          if (cat === 'homes' || cat === 'home' || cat.match(/ቤት|residential|house/)) return true;
-          if (cat !== 'homes' && cat !== 'home') return false;
-        }
-        const text = (p.title + ' ' + (p.description || '')).toLowerCase();
-        return !text.match(/warehouse|መጋዘን|storage|store|car|መኪና|auto|vehicle|ride|land|መሬት|ቦታ|commercial|shop|ሱቅ|ቢሮ|office/);
-      });
-    }
-    if (q === 'warehouses' || q === 'warehouse') {
-      return properties.filter((p) => {
-        if (p.category && (p.category.toLowerCase() === 'warehouse' || p.category.toLowerCase() === 'warehouses')) return true;
-        return (p.title + ' ' + (p.description || '')).toLowerCase().match(/warehouse|መጋዘን|storage|store/);
-      });
-    }
-    if (q === 'cars' || q === 'car') {
-      return properties.filter((p) => {
-        if (p.category && (p.category.toLowerCase() === 'cars' || p.category.toLowerCase() === 'car')) return true;
-        return (p.title + ' ' + (p.description || '')).toLowerCase().match(/car|መኪና|auto|vehicle|ride/);
-      });
-    }
-    if (q === 'land') {
-      return properties.filter((p) => {
-        if (p.category && p.category.toLowerCase() === 'land') return true;
-        return (p.title + ' ' + (p.description || '')).toLowerCase().match(/land|መሬት|ቦታ|plot/);
-      });
-    }
-    if (q === 'commercial') {
-      return properties.filter((p) => {
-        if (p.category && p.category.toLowerCase() === 'commercial') return true;
-        return (p.title + ' ' + (p.description || '')).toLowerCase().match(/commercial|shop|ሱቅ|ቢሮ|office/);
-      });
-    }
-    // Custom category filter (e.g. user-defined category)
+    const q = activeCategory.toLowerCase().trim();
     return properties.filter((p) => {
-      if (p.category && p.category.toLowerCase() === q) return true;
-      return (p.title + ' ' + (p.description || '')).toLowerCase().includes(q);
+      const propCat = getPropertyCategory(p);
+      if (q === 'homes' || q === 'home') {
+        return propCat === 'homes';
+      }
+      if (q === 'warehouses' || q === 'warehouse') {
+        return propCat === 'warehouses';
+      }
+      if (q === 'cars' || q === 'car') {
+        return propCat === 'cars';
+      }
+      if (q === 'land') {
+        return propCat === 'land';
+      }
+      if (q === 'commercial') {
+        return propCat === 'commercial';
+      }
+      return propCat === q || (p.title || '').toLowerCase().includes(q);
     });
-  }, [properties, activeCategory]);
+  }, [properties, activeCategory, getPropertyCategory]);
 
   const loadProperties = useCallback(async () => {
     setIsLoading(true);
@@ -482,9 +479,11 @@ function Home() {
       <div className="authenticated-home-header">
         <div>
           <h2>
-            {activeCategory === 'warehouses' || activeCategory === 'warehouse'
+            {activeCategory === 'homes' || activeCategory === 'home'
+              ? t('Available Homes')
+              : activeCategory === 'warehouses' || activeCategory === 'warehouse'
               ? t('Available Warehouses')
-              : activeCategory === 'cars'
+              : activeCategory === 'cars' || activeCategory === 'car'
               ? t('Available Cars')
               : activeCategory === 'land'
               ? t('Available Land & Plots')
@@ -700,9 +699,11 @@ function Home() {
         ) : (
           <div className="properties-empty-state">
             <p className="properties-empty-msg">
-              {activeCategory === 'warehouses' || activeCategory === 'warehouse'
+              {activeCategory === 'homes' || activeCategory === 'home'
+                ? t('No homes listed yet.')
+                : activeCategory === 'warehouses' || activeCategory === 'warehouse'
                 ? t('No warehouses listed yet.')
-                : activeCategory === 'cars'
+                : activeCategory === 'cars' || activeCategory === 'car'
                 ? t('No car rentals listed yet. Check back soon!')
                 : activeCategory === 'land'
                 ? t('No land or plots listed yet.')
