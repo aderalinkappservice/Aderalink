@@ -64,6 +64,13 @@ function ListingsPage() {
     });
   }, [locationParam, minPriceParam, maxPriceParam, availabilityParam]);
 
+  // Broadcast filter updates to Navbar compact search pill
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent('aderalink:filters-changed', { detail: filters })
+    );
+  }, [filters]);
+
   const loadProperties = useCallback(async () => {
     setIsLoading(true);
     try {

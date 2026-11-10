@@ -1,4 +1,4 @@
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   LuLanguages,
   LuMoonStar,
@@ -15,11 +15,13 @@ import {
   LuBuilding2,
   LuWrench,
   LuBriefcase,
+  LuSearch,
 } from 'react-icons/lu';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { useAuth } from '../context/AuthContext';
 import { apiFetch } from '../api';
+import { getLocationLabel } from '../constants/locationOptions';
 import './Navbar.css';
 
 function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false }) {
@@ -29,18 +31,84 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
   const [isOtherOpen, setIsOtherOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [unreadChatCount, setUnreadChatCount] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const profileRef = useRef(null);
   const otherMenuRef = useRef(null);
   const { language, setLanguage, t } = useI18n();
   const { token } = useAuth();
   const location = useLocation();
+  const navigate = useNavigate();
 
   const searchParams = new URLSearchParams(location.search);
   const categoryParam = searchParams.get('category');
   const currentCategory = categoryParam || (location.pathname === '/' ? 'all' : '');
   const isOtherActive = ['land', 'commercial', 'machinery', 'services'].includes(categoryParam);
-  const showCategoryTabs = !isAdminPortal && !!user && location.pathname === '/';
+  const showCategoryTabs =
+    !isAdminPortal &&
+    !!user &&
+    (location.pathname === '/' || location.pathname === '/listings');
+
+  const [navbarFilters, setNavbarFilters] = useState(() => ({
+    location: searchParams.get('location') || '',
+    minPrice: searchParams.get('minPrice') || '',
+    maxPrice: searchParams.get('maxPrice') || '',
+    availability:
+      searchParams.get('isAvailable') === 'true'
+        ? 'available'
+        : searchParams.get('isAvailable') === 'false'
+        ? 'unavailable'
+        : 'any',
+  }));
+
+  // Detect scroll to toggle between category tabs and compact search bar
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 60);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Listen for active filter changes from Home and ListingsPage
+  useEffect(() => {
+    const handleFiltersChanged = (e) => {
+      if (e.detail) {
+        setNavbarFilters(e.detail);
+      }
+    };
+    window.addEventListener('aderalink:filters-changed', handleFiltersChanged);
+    return () =>
+      window.removeEventListener('aderalink:filters-changed', handleFiltersChanged);
+  }, []);
+
+  // Smooth scroll and focus filter in main search panel
+  const handleFocusFilter = (field) => {
+    if (location.pathname !== '/' && location.pathname !== '/listings') {
+      navigate(`/?focusSearch=${field}`);
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+      if (field === 'location') {
+        const el = document.querySelector(
+          '.desktop-search-panel .location-search-input'
+        );
+        if (el) el.focus();
+      } else if (field === 'price') {
+        const el = document.querySelector(
+          '.desktop-search-panel input[name="minPrice"]'
+        );
+        if (el) el.focus();
+      } else if (field === 'availability') {
+        const el = document.querySelector(
+          '.desktop-search-panel select[name="availability"]'
+        );
+        if (el) el.focus();
+      }
+    }, 280);
+  };
 
   useEffect(() => {
     if (!token || !user || isAdminPortal) {
@@ -147,110 +215,187 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
           )}
         </NavLink>
 
-        {/* Center Category Tabs (Hand-drawn: All | Homes | Cars | Other v) */}
+        {/* Center Navigation Area: Category Tabs <-> Compact Search Bar */}
         {showCategoryTabs && (
-          <div className="navbar-category-tabs">
-            <Link
-              to="/"
-              className={`nav-category-tab ${currentCategory === 'all' ? 'active' : ''}`}
-            >
-              {t('All')}
-            </Link>
-            <Link
-              to="/?category=homes"
-              className={`nav-category-tab ${currentCategory === 'homes' ? 'active' : ''}`}
-            >
-              {t('Homes')}
-            </Link>
-            <Link
-              to="/?category=warehouses"
-              className={`nav-category-tab ${
-                currentCategory === 'warehouses' || currentCategory === 'warehouse'
-                  ? 'active'
-                  : ''
-              }`}
-            >
-              {t('Warehouse')}
-            </Link>
-            <Link
-              to="/?category=cars"
-              className={`nav-category-tab ${currentCategory === 'cars' ? 'active' : ''}`}
-            >
-              {t('Cars')}
-            </Link>
+          <div className="navbar-center-area">
+            {/* Category Tabs (visible when unscrolled) */}
+            <div className={`navbar-category-tabs ${isScrolled ? 'is-hidden' : ''}`}>
+              <Link
+                to="/"
+                className={`nav-category-tab ${currentCategory === 'all' ? 'active' : ''}`}
+              >
+                {t('All')}
+              </Link>
+              <Link
+                to="/?category=homes"
+                className={`nav-category-tab ${currentCategory === 'homes' ? 'active' : ''}`}
+              >
+                {t('Homes')}
+              </Link>
+              <Link
+                to="/?category=warehouses"
+                className={`nav-category-tab ${
+                  currentCategory === 'warehouses' || currentCategory === 'warehouse'
+                    ? 'active'
+                    : ''
+                }`}
+              >
+                {t('Warehouse')}
+              </Link>
+              <Link
+                to="/?category=cars"
+                className={`nav-category-tab ${currentCategory === 'cars' ? 'active' : ''}`}
+              >
+                {t('Cars')}
+              </Link>
 
-            <div className="nav-category-dropdown-wrap" ref={otherMenuRef}>
+              <div className="nav-category-dropdown-wrap" ref={otherMenuRef}>
+                <button
+                  type="button"
+                  className={`nav-category-tab nav-category-dropdown-btn ${
+                    isOtherActive ? 'active' : ''
+                  } ${isOtherOpen ? 'is-open' : ''}`}
+                  onClick={() => setIsOtherOpen((prev) => !prev)}
+                  aria-haspopup="menu"
+                  aria-expanded={isOtherOpen}
+                >
+                  <span>{t('Other')}</span>
+                  <LuChevronDown
+                    size={14}
+                    className={`nav-category-chevron ${isOtherOpen ? 'is-open' : ''}`}
+                  />
+                </button>
+
+                {isOtherOpen && (
+                  <div className="nav-profile-dropdown nav-category-dropdown-menu" role="menu">
+                    <div className="nav-profile-dropdown-header">
+                      <strong className="nav-profile-dropdown-name">
+                        {t('Other Categories')}
+                      </strong>
+                      <span className="nav-profile-dropdown-email">
+                        {t('Browse specialized listings')}
+                      </span>
+                    </div>
+
+                    <div className="nav-profile-dropdown-divider" />
+
+                    <Link
+                      to="/?category=land"
+                      className={`nav-dropdown-item ${
+                        categoryParam === 'land' ? 'active' : ''
+                      }`}
+                      onClick={() => setIsOtherOpen(false)}
+                    >
+                      <LuLandPlot size={16} />
+                      <span>{t('Land & Plots')}</span>
+                    </Link>
+                    <Link
+                      to="/?category=commercial"
+                      className={`nav-dropdown-item ${
+                        categoryParam === 'commercial' ? 'active' : ''
+                      }`}
+                      onClick={() => setIsOtherOpen(false)}
+                    >
+                      <LuBuilding2 size={16} />
+                      <span>{t('Commercial & Shops')}</span>
+                    </Link>
+                    <Link
+                      to="/?category=machinery"
+                      className={`nav-dropdown-item ${
+                        categoryParam === 'machinery' ? 'active' : ''
+                      }`}
+                      onClick={() => setIsOtherOpen(false)}
+                    >
+                      <LuWrench size={16} />
+                      <span>{t('Machinery & Equipment')}</span>
+                    </Link>
+                    <Link
+                      to="/?category=services"
+                      className={`nav-dropdown-item ${
+                        categoryParam === 'services' ? 'active' : ''
+                      }`}
+                      onClick={() => setIsOtherOpen(false)}
+                    >
+                      <LuBriefcase size={16} />
+                      <span>{t('Services & Others')}</span>
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Compact Search Bar Pill (visible when scrolled) */}
+            <div
+              className={`navbar-compact-search ${isScrolled ? 'is-visible' : ''}`}
+              onClick={() => handleFocusFilter('location')}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  handleFocusFilter('location');
+                }
+              }}
+              aria-label={t('Search')}
+            >
               <button
                 type="button"
-                className={`nav-category-tab nav-category-dropdown-btn ${
-                  isOtherActive ? 'active' : ''
-                } ${isOtherOpen ? 'is-open' : ''}`}
-                onClick={() => setIsOtherOpen((prev) => !prev)}
-                aria-haspopup="menu"
-                aria-expanded={isOtherOpen}
+                className="compact-search-segment"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleFocusFilter('location');
+                }}
               >
-                <span>{t('Other')}</span>
-                <LuChevronDown
-                  size={14}
-                  className={`nav-category-chevron ${isOtherOpen ? 'is-open' : ''}`}
-                />
+                <span className="compact-search-text">
+                  {navbarFilters.location
+                    ? getLocationLabel(navbarFilters.location, language)
+                    : t('Location')}
+                </span>
               </button>
 
-              {isOtherOpen && (
-                <div className="nav-profile-dropdown nav-category-dropdown-menu" role="menu">
-                  <div className="nav-profile-dropdown-header">
-                    <strong className="nav-profile-dropdown-name">
-                      {t('Other Categories')}
-                    </strong>
-                    <span className="nav-profile-dropdown-email">
-                      {t('Browse specialized listings')}
-                    </span>
-                  </div>
+              <span className="compact-search-divider" />
 
-                  <div className="nav-profile-dropdown-divider" />
+              <button
+                type="button"
+                className="compact-search-segment"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleFocusFilter('price');
+                }}
+              >
+                <span className="compact-search-text">
+                  {navbarFilters.minPrice && navbarFilters.maxPrice
+                    ? `${Number(navbarFilters.minPrice).toLocaleString()} - ${Number(navbarFilters.maxPrice).toLocaleString()}`
+                    : navbarFilters.minPrice
+                    ? `≥ ${Number(navbarFilters.minPrice).toLocaleString()}`
+                    : navbarFilters.maxPrice
+                    ? `≤ ${Number(navbarFilters.maxPrice).toLocaleString()}`
+                    : t('Price')}
+                </span>
+              </button>
 
-                  <Link
-                    to="/?category=land"
-                    className={`nav-dropdown-item ${
-                      categoryParam === 'land' ? 'active' : ''
-                    }`}
-                    onClick={() => setIsOtherOpen(false)}
-                  >
-                    <LuLandPlot size={16} />
-                    <span>{t('Land & Plots')}</span>
-                  </Link>
-                  <Link
-                    to="/?category=commercial"
-                    className={`nav-dropdown-item ${
-                      categoryParam === 'commercial' ? 'active' : ''
-                    }`}
-                    onClick={() => setIsOtherOpen(false)}
-                  >
-                    <LuBuilding2 size={16} />
-                    <span>{t('Commercial & Shops')}</span>
-                  </Link>
-                  <Link
-                    to="/?category=machinery"
-                    className={`nav-dropdown-item ${
-                      categoryParam === 'machinery' ? 'active' : ''
-                    }`}
-                    onClick={() => setIsOtherOpen(false)}
-                  >
-                    <LuWrench size={16} />
-                    <span>{t('Machinery & Equipment')}</span>
-                  </Link>
-                  <Link
-                    to="/?category=services"
-                    className={`nav-dropdown-item ${
-                      categoryParam === 'services' ? 'active' : ''
-                    }`}
-                    onClick={() => setIsOtherOpen(false)}
-                  >
-                    <LuBriefcase size={16} />
-                    <span>{t('Services & Others')}</span>
-                  </Link>
-                </div>
-              )}
+              <span className="compact-search-divider" />
+
+              <button
+                type="button"
+                className="compact-search-segment"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleFocusFilter('availability');
+                }}
+              >
+                <span className="compact-search-text">
+                  {navbarFilters.availability === 'available'
+                    ? t('Available')
+                    : navbarFilters.availability === 'unavailable'
+                    ? t('Unavailable')
+                    : t('Availability')}
+                </span>
+              </button>
+
+              <div className="compact-search-btn-icon" aria-hidden="true">
+                <LuSearch size={14} />
+              </div>
             </div>
           </div>
         )}

@@ -124,6 +124,7 @@ const amharic = {
   'Min Price': 'ዝቅተኛ ዋጋ',
   'Max Price': 'ከፍተኛ ዋጋ',
   'Price (ETB)': 'ዋጋ (ብር)',
+  Price: 'ዋጋ',
   'All Locations': 'ሁሉም ቦታዎች',
   Min: 'ዝቅተኛ',
   Max: 'ከፍተኛ',

@@ -50,6 +50,13 @@ function Home() {
   const [searchParams] = useSearchParams();
   const activeCategory = searchParams.get('category') || 'all';
 
+  // Broadcast filter updates to Navbar compact search pill
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent('aderalink:filters-changed', { detail: filters })
+    );
+  }, [filters]);
+
   const getPropertyCategory = useCallback((p) => {
     if (p.category) {
       const c = p.category.toLowerCase().trim();
