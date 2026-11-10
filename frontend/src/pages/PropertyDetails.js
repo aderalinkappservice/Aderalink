@@ -177,6 +177,8 @@ function PropertyDetails() {
                       <img
                         src={property.owner.avatar}
                         alt={property.owner.name}
+                        loading="lazy"
+                        decoding="async"
                         style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }}
                       />
                     ) : (

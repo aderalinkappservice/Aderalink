@@ -47,6 +47,8 @@ function PropertyCard({
         <img
           src={imageUrl}
           alt={property.title}
+          loading="lazy"
+          decoding="async"
           onError={(e) => {
             if (e.currentTarget.src === PLACEHOLDER_IMAGE) return;
             e.currentTarget.src = PLACEHOLDER_IMAGE;

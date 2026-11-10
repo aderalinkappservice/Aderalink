@@ -87,6 +87,8 @@ export default function PropertyGallery({ images = [], title = 'Property' }) {
           src={currentImage}
           alt={`${title} (${currentIndex + 1} / ${total})`}
           className="gallery-main-img"
+          fetchPriority="high"
+          decoding="async"
           onError={(e) => {
             if (e.currentTarget.src !== PLACEHOLDER_IMAGE) {
               e.currentTarget.src = PLACEHOLDER_IMAGE;
@@ -149,6 +151,8 @@ export default function PropertyGallery({ images = [], title = 'Property' }) {
               <img
                 src={img}
                 alt={`${title} (${idx + 1} / ${total})`}
+                loading="lazy"
+                decoding="async"
                 onError={(e) => {
                   if (e.currentTarget.src !== PLACEHOLDER_IMAGE) {
                     e.currentTarget.src = PLACEHOLDER_IMAGE;
@@ -183,6 +187,8 @@ export default function PropertyGallery({ images = [], title = 'Property' }) {
               src={currentImage}
               alt={`${title} (${currentIndex + 1} / ${total}) full view`}
               className="lightbox-active-img"
+              loading="lazy"
+              decoding="async"
             />
 
             {total > 1 && (

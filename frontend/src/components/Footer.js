@@ -15,6 +15,8 @@ function Footer() {
               src="/aderalink_long.png"
               alt="AderaLink"
               className="footer-logo"
+              loading="lazy"
+              decoding="async"
             />
           </NavLink>
           <p>

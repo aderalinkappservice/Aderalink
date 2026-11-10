@@ -661,7 +661,7 @@ export default function AdminDashboard() {
                     return (
                       <div key={p._id} className="activity-item">
                         <div className="activity-thumb">
-                          <img src={imgUrl} alt={p.title} />
+                          <img src={imgUrl} alt={p.title} loading="lazy" decoding="async" />
                         </div>
                         <div className="activity-info">
                           <strong>{p.title}</strong>
@@ -938,6 +938,8 @@ export default function AdminDashboard() {
                               src={imgUrl}
                               alt={p.title}
                               className="property-thumb"
+                              loading="lazy"
+                              decoding="async"
                             />
                             <div>
                               <strong className="prop-title">{p.title}</strong>

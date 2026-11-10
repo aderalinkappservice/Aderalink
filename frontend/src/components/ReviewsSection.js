@@ -268,7 +268,7 @@ export default function ReviewsSection({
                   <div className="reviewer-info">
                     <div className="reviewer-avatar">
                       {reviewerAvatar ? (
-                        <img src={reviewerAvatar} alt={reviewerName} />
+                        <img src={reviewerAvatar} alt={reviewerName} loading="lazy" decoding="async" />
                       ) : (
                         <span>{reviewerName.charAt(0).toUpperCase()}</span>
                       )}
