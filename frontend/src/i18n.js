@@ -246,6 +246,12 @@ const amharic = {
     'ለመመዝገብ በአገልግሎት ውሉ እና በግላዊነት ፖሊሲው መስማማት አለብዎት።',
   'Please agree to the Terms of Service and Privacy Policy before continuing with Google.':
     'በGoogle ከመቀጠልዎ በፊት እባክዎ በአገልግሎት ውሉ እና በግላዊነት ፖሊሲው ይስማሙ።',
+  'Please agree to the Terms of Service and Privacy Policy to complete your registration.':
+    'ምዝገባዎን ለማጠናቀቅ እባክዎ በአገልግሎት ውሉ እና በግላዊነት ፖሊሲው ይስማሙ።',
+  'Google verified. Check the box below to complete registration:':
+    'Google ተረጋግጧል። ምዝገባውን ለማጠናቀቅ ከታች ያለውን ሳጥን ምልክት ያድርጉ:',
+  'Agree & Complete Registration': 'ተስማምተህ ምዝገባውን አጠናቅቅ',
+  'Completing...': 'በማጠናቀቅ ላይ...',
   'Public Profile': 'የህዝብ መገለጫ',
   'Verified Host': 'የተረጋገጠ አስተናጋጅ',
   'Verified Landlord': 'የተረጋገጠ አከራይ',

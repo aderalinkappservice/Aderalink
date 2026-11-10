@@ -371,7 +371,18 @@ const googleLogin = async (req, res) => {
       user.lastLogin = new Date();
       await user.save();
     } else {
-      // New user registering with Google: automatically verified!
+      // New user registering with Google: requires Terms acceptance
+      const { agreedToTerms } = req.body || {};
+      if (agreedToTerms !== true && agreedToTerms !== "true") {
+        return res.status(200).json({
+          requiresTerms: true,
+          name: name || normalizedEmail.split("@")[0],
+          email: normalizedEmail,
+          picture,
+          message: "Please agree to the Terms of Service to complete registration.",
+        });
+      }
+
       const crypto = require("crypto");
       const randomPassword = crypto.randomBytes(32).toString("hex");
       const salt = await bcrypt.genSalt(10);

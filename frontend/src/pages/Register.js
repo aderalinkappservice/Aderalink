@@ -14,6 +14,8 @@ function Register({ loginUser }) {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [pendingGoogleCredential, setPendingGoogleCredential] = useState(null);
+  const [pendingGoogleUser, setPendingGoogleUser] = useState(null);
   const [legalModalOpen, setLegalModalOpen] = useState(false);
   const [legalModalTab, setLegalModalTab] = useState('terms');
   const [otp, setOtp] = useState('');
@@ -141,36 +143,52 @@ function Register({ loginUser }) {
     }
   };
 
-  const handleGoogleSuccess = async (credentialResponse) => {
+  const executeGoogleAuth = async (credential, termsAccepted) => {
     setError('');
     setSuccess('');
-
-    if (!agreedToTerms) {
-      setError(
-        t(
-          'Please agree to the Terms of Service and Privacy Policy before continuing with Google.'
-        )
-      );
-      return;
-    }
-
     setIsSubmitting(true);
     try {
       const data = await apiFetch('/auth/google', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ credential: credentialResponse.credential }),
+        body: JSON.stringify({
+          credential,
+          agreedToTerms: termsAccepted,
+        }),
       });
+
+      if (data?.requiresTerms) {
+        // User authenticated with Google but is new and has not accepted terms yet
+        setPendingGoogleCredential(credential);
+        setPendingGoogleUser({
+          name: data.name,
+          email: data.email,
+          picture: data.picture,
+        });
+        setError(
+          t(
+            'Please agree to the Terms of Service and Privacy Policy to complete your registration.'
+          )
+        );
+        return;
+      }
+
+      setPendingGoogleCredential(null);
+      setPendingGoogleUser(null);
       setSuccess(t('Google sign-in successful! Welcome to Adera.'));
       if (loginUser) loginUser(data);
       setTimeout(() => {
         navigate('/');
-      }, 1000);
+      }, 900);
     } catch (err) {
       setError(err.message || t('Google sign-up failed. Please try again.'));
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleGoogleSuccess = async (credentialResponse) => {
+    await executeGoogleAuth(credentialResponse.credential, agreedToTerms);
   };
 
   return (
@@ -232,12 +250,51 @@ function Register({ loginUser }) {
             </button>
           </div>
 
-          <div className="terms-checkbox-wrapper">
+          {pendingGoogleCredential && (
+            <div className="google-pending-prompt">
+              <div className="google-pending-user">
+                {pendingGoogleUser?.picture && (
+                  <img
+                    src={pendingGoogleUser.picture}
+                    alt=""
+                    className="google-pending-avatar"
+                  />
+                )}
+                <div>
+                  <p className="google-pending-name">
+                    {pendingGoogleUser?.name || pendingGoogleUser?.email}
+                  </p>
+                  <p className="google-pending-note">
+                    {t('Google verified. Check the box below to complete registration:')}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                className="primary-btn complete-google-btn"
+                disabled={isSubmitting}
+                onClick={() => {
+                  setAgreedToTerms(true);
+                  executeGoogleAuth(pendingGoogleCredential, true);
+                }}
+              >
+                {isSubmitting ? t('Completing...') : t('Agree & Complete Registration')}
+              </button>
+            </div>
+          )}
+
+          <div className={`terms-checkbox-wrapper ${pendingGoogleCredential ? 'highlighted' : ''}`}>
             <label className="terms-checkbox-label">
               <input
                 type="checkbox"
                 checked={agreedToTerms}
-                onChange={(e) => setAgreedToTerms(e.target.checked)}
+                onChange={(e) => {
+                  const checked = e.target.checked;
+                  setAgreedToTerms(checked);
+                  if (checked && pendingGoogleCredential) {
+                    executeGoogleAuth(pendingGoogleCredential, true);
+                  }
+                }}
                 required
               />
               <span>

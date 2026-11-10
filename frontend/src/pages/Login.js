@@ -53,7 +53,10 @@ function Login({ loginUser }) {
       const data = await apiFetch('/auth/google', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ credential: credentialResponse.credential }),
+        body: JSON.stringify({
+          credential: credentialResponse.credential,
+          agreedToTerms: true,
+        }),
       });
       if (loginUser) loginUser(data);
       navigate(from, { replace: true });
