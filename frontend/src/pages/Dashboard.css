@@ -74,8 +74,24 @@
 
 .dashboard-properties {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 360px));
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
   gap: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1440px) {
+  .dashboard-properties {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .dashboard-properties {
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 32px;
+  }
 }
 
 .property-manage-item {
@@ -88,7 +104,7 @@
   flex-direction: column;
   justify-content: space-between;
   width: 100%;
-  max-width: 360px;
+  max-width: 100%;
   box-sizing: border-box;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }

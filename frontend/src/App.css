@@ -56,6 +56,36 @@
   --focus-ring: rgba(75, 83, 65, 0.25);
   --shadow-soft: 0 10px 30px rgba(28, 30, 23, 0.06);
   --shadow-hover: 0 16px 36px rgba(28, 30, 23, 0.12);
+
+  /* Fluid Responsive Container Max-Width */
+  --container-max-width: 1400px;
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --container-max-width: 1560px;
+  }
+}
+
+@media (min-width: 1680px) {
+  :root {
+    --container-max-width: 1780px;
+    font-size: 16.5px;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --container-max-width: 1960px;
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 2400px) {
+  :root {
+    --container-max-width: 2360px;
+    font-size: 18px;
+  }
 }
 
 body.dark {
@@ -163,10 +193,23 @@ h1, h2, h3, h4, h5, h6 {
 
 .app-content {
   flex: 1;
-  max-width: 1280px;
+  max-width: var(--container-max-width, 1400px);
   margin: 0 auto;
   padding: 28px 24px 56px;
   width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1440px) {
+  .app-content {
+    padding: 32px 36px 64px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .app-content {
+    padding: 36px 48px 72px;
+  }
 }
 
 .app-content.messages-content {
@@ -184,6 +227,39 @@ h1, h2, h3, h4, h5, h6 {
 @media (max-width: 720px) {
   .app-content {
     padding: 20px 16px 40px;
+  }
+}
+
+/* ===============================
+   SHARED RESPONSIVE PROPERTIES GRID
+================================= */
+
+.properties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1440px) {
+  .properties-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .properties-grid {
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .properties-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
   }
 }
 

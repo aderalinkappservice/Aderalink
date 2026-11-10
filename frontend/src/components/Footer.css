@@ -10,12 +10,25 @@
 }
 
 .footer-inner {
-  max-width: 1280px;
+  max-width: var(--container-max-width, 1400px);
   margin: 0 auto;
   padding: 48px 24px 32px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 32px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1440px) {
+  .footer-inner {
+    padding: 56px 36px 36px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .footer-inner {
+    padding: 64px 48px 40px;
+  }
 }
 
 .footer-brand-link {
@@ -109,8 +122,21 @@
   padding: 20px 24px;
   font-size: 0.85rem;
   color: rgba(247, 245, 238, 0.62);
-  max-width: 1280px;
+  max-width: var(--container-max-width, 1400px);
   margin: 0 auto;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1440px) {
+  .footer-bottom {
+    padding: 22px 36px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .footer-bottom {
+    padding: 24px 48px;
+  }
 }
 
 @media (max-width: 720px) {

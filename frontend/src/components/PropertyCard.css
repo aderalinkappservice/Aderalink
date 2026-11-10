@@ -12,8 +12,14 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 360px;
+  max-width: 100%;
   box-sizing: border-box;
+}
+
+@media (min-width: 1440px) {
+  .property-card {
+    padding: 18px;
+  }
 }
 
 .property-card:hover {
@@ -25,7 +31,10 @@
 .property-image {
   position: relative;
   width: 100%;
-  height: 200px;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  min-height: 195px;
+  max-height: 250px;
   border-radius: 4px;
   overflow: hidden;
   background: var(--bg-surface-subtle);
