@@ -15,6 +15,9 @@ import {
   LuBuilding2,
   LuWrench,
   LuBriefcase,
+  LuWarehouse,
+  LuCar,
+  LuLayoutGrid,
 } from 'react-icons/lu';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
@@ -455,141 +458,239 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
           )}
         </div>
 
-        {/* Mobile Navigation Drawer */}
-        <div className={`navbar-menu ${isMenuOpen ? 'is-open' : ''}`}>
+        {/* Mobile Navigation Drawer / Popup (Matching Desktop Profile Popup) */}
+        <div className={`navbar-menu ${isMenuOpen ? 'is-open' : ''}`} role="menu">
           {user && (
-            <div className="nav-menu-profile">
-              {user.avatar ? (
-                <img
-                  src={user.avatar}
-                  alt=""
-                  className="nav-menu-avatar"
-                />
-              ) : (
-                <LuUser size={20} />
-              )}
-              <span>{user.name || t('Profile')}</span>
+            <div className="nav-profile-dropdown-header nav-menu-profile-header">
+              <div className="nav-menu-user-row">
+                <div className="nav-profile-avatar-wrap">
+                  {user.avatar ? (
+                    <img
+                      src={user.avatar}
+                      alt=""
+                      className="nav-profile-avatar"
+                    />
+                  ) : (
+                    <span className="nav-profile-avatar-fallback">
+                      <LuUser size={16} />
+                    </span>
+                  )}
+                  {unreadChatCount > 0 && (
+                    <span
+                      className="nav-profile-unread-dot"
+                      title={`${unreadChatCount} ${t('Messages')}`}
+                    />
+                  )}
+                </div>
+                <div className="nav-menu-user-meta">
+                  <strong className="nav-profile-dropdown-name">{user.name}</strong>
+                  {user.email && (
+                    <span className="nav-profile-dropdown-email">{user.email}</span>
+                  )}
+                </div>
+              </div>
             </div>
           )}
 
           {/* Category Tabs in Mobile Drawer */}
           {showCategoryTabs && (
             <div className="nav-menu-categories">
-              <span className="nav-menu-section-title">{t('Browse Categories')}</span>
+              <div className="nav-profile-dropdown-divider" />
+              <div className="nav-menu-section-header">
+                <span className="nav-menu-section-title">{t('Browse Categories')}</span>
+              </div>
               <Link
                 to="/"
-                className={`nav-link ${currentCategory === 'all' ? 'active' : ''}`}
+                className={`nav-dropdown-item ${currentCategory === 'all' ? 'active' : ''}`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                {t('All')}
+                <LuLayoutGrid size={16} />
+                <span>{t('All')}</span>
               </Link>
               <Link
                 to="/?category=homes"
-                className={`nav-link ${currentCategory === 'homes' ? 'active' : ''}`}
+                className={`nav-dropdown-item ${currentCategory === 'homes' ? 'active' : ''}`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                {t('Homes')}
+                <LuHouse size={16} />
+                <span>{t('Homes')}</span>
               </Link>
               <Link
                 to="/?category=warehouses"
-                className={`nav-link ${
+                className={`nav-dropdown-item ${
                   currentCategory === 'warehouses' || currentCategory === 'warehouse'
                     ? 'active'
                     : ''
                 }`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                {t('Warehouse')}
+                <LuWarehouse size={16} />
+                <span>{t('Warehouse')}</span>
               </Link>
               <Link
                 to="/?category=cars"
-                className={`nav-link ${currentCategory === 'cars' ? 'active' : ''}`}
+                className={`nav-dropdown-item ${currentCategory === 'cars' ? 'active' : ''}`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                {t('Cars')}
+                <LuCar size={16} />
+                <span>{t('Cars')}</span>
               </Link>
               <Link
                 to="/?category=land"
-                className={`nav-link ${categoryParam === 'land' ? 'active' : ''}`}
+                className={`nav-dropdown-item ${categoryParam === 'land' ? 'active' : ''}`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                {t('Land & Plots')}
+                <LuLandPlot size={16} />
+                <span>{t('Land & Plots')}</span>
               </Link>
               <Link
                 to="/?category=commercial"
-                className={`nav-link ${categoryParam === 'commercial' ? 'active' : ''}`}
+                className={`nav-dropdown-item ${categoryParam === 'commercial' ? 'active' : ''}`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                {t('Commercial & Shops')}
+                <LuBuilding2 size={16} />
+                <span>{t('Commercial & Shops')}</span>
               </Link>
             </div>
           )}
 
-          <div className="nav-menu-divider" />
+          <div className="nav-profile-dropdown-divider" />
 
-          {user && (
+          {user ? (
             <>
-              <NavLink to="/dashboard" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-                {t('My Properties')}
+              <NavLink
+                to="/dashboard"
+                className="nav-dropdown-item"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <LuHouse size={16} />
+                <span>{t('My Properties')}</span>
               </NavLink>
-              <NavLink to="/properties/new" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-                {t('Add Property')}
-              </NavLink>
-              <NavLink to="/bookmarks" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-                {t('Bookmarks')}
-              </NavLink>
-              <NavLink to="/messages" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+
+              <NavLink
+                to="/messages"
+                className="nav-dropdown-item"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <LuMessageSquare size={16} />
                 <span>{t('Messages')}</span>
                 {unreadChatCount > 0 && (
-                  <span className="navbar-chat-badge">
+                  <span className="nav-dropdown-badge">
                     {unreadChatCount > 99 ? '99+' : unreadChatCount}
                   </span>
                 )}
               </NavLink>
-              <NavLink to={`/user/${user._id || user.id}`} className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-                {t('Public Profile')}
+
+              <NavLink
+                to="/properties/new"
+                className="nav-dropdown-item"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <LuPlus size={16} />
+                <span>{t('Add Property')}</span>
               </NavLink>
-              <NavLink to="/settings" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-                {t('Settings')}
+
+              <NavLink
+                to="/bookmarks"
+                className="nav-dropdown-item"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <LuBookmark size={16} />
+                <span>{t('Bookmarks')}</span>
               </NavLink>
+
+              <NavLink
+                to={`/user/${user._id || user.id}`}
+                className="nav-dropdown-item"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <LuUser size={16} />
+                <span>{t('Public Profile')}</span>
+              </NavLink>
+
+              <NavLink
+                to="/settings"
+                className="nav-dropdown-item"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <LuSettings size={16} />
+                <span>{t('Settings')}</span>
+              </NavLink>
+
+              <div className="nav-profile-dropdown-divider" />
+
               <button
+                type="button"
+                className="nav-dropdown-item nav-dropdown-theme"
+                onClick={() => setDarkMode(!darkMode)}
+              >
+                {darkMode ? <LuSun size={16} /> : <LuMoonStar size={16} />}
+                <span>
+                  {darkMode
+                    ? t('Switch to Light Mode')
+                    : t('Switch to Dark Mode')}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                className="nav-dropdown-item nav-dropdown-language"
+                onClick={() => setLanguage(language === 'am' ? 'en' : 'am')}
+              >
+                <LuLanguages size={16} />
+                <span>{language === 'am' ? 'English (EN)' : 'አማርኛ (Amharic)'}</span>
+              </button>
+
+              <div className="nav-profile-dropdown-divider" />
+
+              <button
+                type="button"
+                className="nav-dropdown-item nav-dropdown-logout"
                 onClick={() => {
                   setIsMenuOpen(false);
                   logoutUser();
                 }}
-                className="nav-link"
               >
-                {t('Logout')}
+                <LuLogOut size={16} />
+                <span>{t('Logout')}</span>
+              </button>
+            </>
+          ) : (
+            <>
+              <NavLink
+                to="/login"
+                className="nav-dropdown-item"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <LuUser size={16} />
+                <span>{t('Login')}</span>
+              </NavLink>
+
+              <div className="nav-profile-dropdown-divider" />
+
+              <button
+                type="button"
+                className="nav-dropdown-item nav-dropdown-theme"
+                onClick={() => setDarkMode(!darkMode)}
+              >
+                {darkMode ? <LuSun size={16} /> : <LuMoonStar size={16} />}
+                <span>
+                  {darkMode
+                    ? t('Switch to Light Mode')
+                    : t('Switch to Dark Mode')}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                className="nav-dropdown-item nav-dropdown-language"
+                onClick={() => setLanguage(language === 'am' ? 'en' : 'am')}
+              >
+                <LuLanguages size={16} />
+                <span>{language === 'am' ? 'English (EN)' : 'አማርኛ (Amharic)'}</span>
               </button>
             </>
           )}
-
-          {!user && (
-            <NavLink to="/login" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-              {t('Login')}
-            </NavLink>
-          )}
-
-          <div className="nav-menu-utilities">
-            <button
-              onClick={() => setDarkMode(!darkMode)}
-              className="theme-toggle"
-              aria-label={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
-              title={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
-            >
-              {darkMode ? <LuSun size={20} /> : <LuMoonStar size={20} />}
-            </button>
-            <button
-              type="button"
-              className="theme-toggle language-toggle"
-              onClick={() => setLanguage(language === 'am' ? 'en' : 'am')}
-              aria-label={language === 'am' ? t('English') : t('Amharic')}
-              title={language === 'am' ? t('English') : t('Amharic')}
-            >
-              <LuLanguages size={18} />
-              <span>{language === 'am' ? 'EN' : 'አማ'}</span>
-            </button>
-          </div>
         </div>
       </div>
     </nav>

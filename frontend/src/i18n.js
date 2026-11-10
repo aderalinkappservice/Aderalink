@@ -207,6 +207,8 @@ const amharic = {
   'Added on': 'የተጨመረበት ቀን',
   'Switch to light mode': 'ወደ ብርሃን ገጽታ ቀይር',
   'Switch to dark mode': 'ወደ ጨለማ ገጽታ ቀይር',
+  'Switch to Light Mode': 'ወደ ብርሃን ገጽታ ቀይር',
+  'Switch to Dark Mode': 'ወደ ጨለማ ገጽታ ቀይር',
   'Toggle navigation': 'መምሪያን አሳይ/ደብቅ',
   English: 'እንግሊዝኛ',
   Amharic: 'አማርኛ',

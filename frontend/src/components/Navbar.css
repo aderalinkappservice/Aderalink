@@ -260,45 +260,60 @@
 
 .navbar-menu {
   position: absolute;
-  top: calc(100% + 10px);
+  top: calc(100% + 8px);
   left: 16px;
   background: #1C1E17;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
-  padding: 12px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
   display: none;
   flex-direction: column;
-  gap: 8px;
-  min-width: 220px;
-  z-index: 10;
-}
-
-.nav-menu-profile {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 8px 10px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  color: #F7F5EE;
-  font-weight: 600;
-}
-
-.nav-menu-avatar {
-  width: 28px;
-  height: 28px;
-  border-radius: 4px;
-  object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.navbar-menu .nav-link,
-.navbar-menu .theme-toggle {
-  color: #F7F5EE;
+  gap: 2px;
+  min-width: 230px;
+  max-width: min(280px, calc(100vw - 32px));
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  z-index: 1000;
+  box-sizing: border-box;
 }
 
 .navbar-menu.is-open {
   display: flex;
+}
+
+.nav-menu-profile-header {
+  padding: 8px 10px 8px;
+}
+
+.nav-menu-user-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-menu-user-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.nav-menu-user-meta .nav-profile-dropdown-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-menu-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-menu-section-header {
+  padding: 6px 10px 2px;
 }
 
 .nav-profile {
@@ -471,10 +486,13 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
   transition: background 0.18s ease, color 0.18s ease;
 }
 
-.nav-dropdown-item:hover {
+.nav-dropdown-item:hover,
+.nav-dropdown-item.active {
   background: rgba(255, 255, 255, 0.1);
   color: #C8BA9F;
 }
@@ -618,27 +636,10 @@
   .navbar-links,
   .navbar-category-tabs,
   .navbar-vertical-divider,
-  .navbar-right-utilities .language-toggle,
-  .nav-profile-name,
-  .nav-profile-chevron,
-  .nav-guest-actions .theme-toggle {
-    display: none !important;
-  }
-
+  .navbar-right-utilities,
+  .nav-profile-menu,
   .nav-profile {
-    padding: 2px !important;
-    gap: 0 !important;
-    border-radius: 999px !important;
-    background: transparent !important;
-    border: none !important;
-  }
-
-  .nav-profile-avatar,
-  .nav-profile-avatar-fallback {
-    width: 34px !important;
-    height: 34px !important;
-    border-radius: 50% !important;
-    border: 1.5px solid rgba(255, 255, 255, 0.25) !important;
+    display: none !important;
   }
 
   .navbar-toggle {
