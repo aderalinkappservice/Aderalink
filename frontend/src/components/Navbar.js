@@ -20,6 +20,7 @@ import {
   LuBanknote,
   LuTag,
   LuX,
+  LuSlidersHorizontal,
 } from 'react-icons/lu';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
@@ -166,6 +167,48 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
     );
   };
 
+  const getMobileFilterTitle = () => {
+    if (navbarFilters.location) {
+      return getLocationLabel(navbarFilters.location, language);
+    }
+    return t('Where to?');
+  };
+
+  const getMobileFilterSummary = () => {
+    const parts = [];
+    if (navbarFilters.minPrice && navbarFilters.maxPrice) {
+      parts.push(
+        `${Number(navbarFilters.minPrice).toLocaleString()} - ${Number(
+          navbarFilters.maxPrice
+        ).toLocaleString()} ETB`
+      );
+    } else if (navbarFilters.minPrice) {
+      parts.push(`≥ ${Number(navbarFilters.minPrice).toLocaleString()} ETB`);
+    } else if (navbarFilters.maxPrice) {
+      parts.push(`≤ ${Number(navbarFilters.maxPrice).toLocaleString()} ETB`);
+    } else {
+      parts.push(t('Any price'));
+    }
+
+    if (navbarFilters.availability === 'available') {
+      parts.push(t('Available'));
+    } else if (navbarFilters.availability === 'unavailable') {
+      parts.push(t('Unavailable'));
+    } else {
+      parts.push(t('Any type'));
+    }
+
+    return parts.join(' • ');
+  };
+
+  const handleMobileSearchClick = () => {
+    if (location.pathname !== '/' && location.pathname !== '/listings') {
+      navigate('/?openSearch=true');
+      return;
+    }
+    window.dispatchEvent(new CustomEvent('aderalink:open-mobile-search'));
+  };
+
   useEffect(() => {
     if (!token || !user || isAdminPortal) {
       setUnreadChatCount(0);
@@ -242,7 +285,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
 
   return (
     <nav className="navbar">
-      <div className="navbar-inner">
+      <div className={`navbar-inner ${showCategoryTabs ? 'has-mobile-search' : ''}`}>
         <button
           type="button"
           className="navbar-toggle"
@@ -270,6 +313,38 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
             <span className="navbar-admin-badge">{t('Admin Portal')}</span>
           )}
         </NavLink>
+
+        {/* Mobile In-Navbar Search Bar Trigger */}
+        {showCategoryTabs && (
+          <div
+            className="navbar-mobile-search-trigger"
+            onClick={handleMobileSearchClick}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                handleMobileSearchClick();
+              }
+            }}
+            aria-label={t('Open search filters')}
+          >
+            <div className="navbar-mobile-search-icon">
+              <LuSearch size={16} />
+            </div>
+            <div className="navbar-mobile-search-text">
+              <span className="navbar-mobile-search-title">
+                {getMobileFilterTitle()}
+              </span>
+              <span className="navbar-mobile-search-sub">
+                {getMobileFilterSummary()}
+              </span>
+            </div>
+            <div className="navbar-mobile-filter-badge" aria-hidden="true">
+              <LuSlidersHorizontal size={14} />
+            </div>
+          </div>
+        )}
 
         {/* Center Navigation Area: Category Tabs <-> Compact Search Bar */}
         {showCategoryTabs && (

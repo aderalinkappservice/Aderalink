@@ -786,6 +786,10 @@ body.dark .navbar-expanded-search-panel {
   color: #FFFFFF;
 }
 
+.navbar-mobile-search-trigger {
+  display: none;
+}
+
 .navbar-mobile-actions {
   display: none;
 }
@@ -795,7 +799,107 @@ body.dark .navbar-expanded-search-panel {
 @media (max-width: 880px) {
   .navbar-inner {
     justify-content: flex-start;
-    padding: 10px 16px;
+    padding: 8px 16px;
+    gap: 12px;
+    min-height: 58px;
+    box-sizing: border-box;
+  }
+
+  .navbar-inner.has-mobile-search .navbar-brand {
+    display: none !important;
+  }
+
+  .navbar-mobile-search-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    background: #FFFFFF;
+    border: 1px solid rgba(28, 30, 23, 0.12);
+    border-radius: 999px;
+    padding: 0 10px 0 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  body.dark .navbar-mobile-search-trigger {
+    background: #25281e;
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+
+  .navbar-mobile-search-trigger:active {
+    transform: scale(0.98);
+  }
+
+  .navbar-mobile-search-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1C1E17;
+    flex-shrink: 0;
+  }
+
+  body.dark .navbar-mobile-search-icon {
+    color: #F7F5EE;
+  }
+
+  .navbar-mobile-search-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    line-height: 1.15;
+  }
+
+  .navbar-mobile-search-title {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: #1C1E17;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  body.dark .navbar-mobile-search-title {
+    color: #F7F5EE;
+  }
+
+  .navbar-mobile-search-sub {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    color: rgba(28, 30, 23, 0.65);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 1px;
+  }
+
+  body.dark .navbar-mobile-search-sub {
+    color: rgba(247, 245, 238, 0.65);
+  }
+
+  .navbar-mobile-filter-badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(28, 30, 23, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1C1E17;
+    flex-shrink: 0;
+  }
+
+  body.dark .navbar-mobile-filter-badge {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #F7F5EE;
   }
 
   .navbar-brand {

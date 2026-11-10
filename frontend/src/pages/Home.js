@@ -57,6 +57,22 @@ function Home() {
     );
   }, [filters]);
 
+  // Listen for mobile search bar clicked on Navbar
+  useEffect(() => {
+    const handleOpenMobileSearch = () => {
+      setIsSearchPopupOpen(true);
+    };
+    window.addEventListener('aderalink:open-mobile-search', handleOpenMobileSearch);
+    return () =>
+      window.removeEventListener('aderalink:open-mobile-search', handleOpenMobileSearch);
+  }, []);
+
+  useEffect(() => {
+    if (searchParams.get('openSearch') === 'true') {
+      setIsSearchPopupOpen(true);
+    }
+  }, [searchParams]);
+
   const getPropertyCategory = useCallback((p) => {
     if (p.category) {
       const c = p.category.toLowerCase().trim();

@@ -71,6 +71,22 @@ function ListingsPage() {
     );
   }, [filters]);
 
+  // Listen for mobile search bar clicked on Navbar
+  useEffect(() => {
+    const handleOpenMobileSearch = () => {
+      setIsSearchPopupOpen(true);
+    };
+    window.addEventListener('aderalink:open-mobile-search', handleOpenMobileSearch);
+    return () =>
+      window.removeEventListener('aderalink:open-mobile-search', handleOpenMobileSearch);
+  }, []);
+
+  useEffect(() => {
+    if (searchParams.get('openSearch') === 'true') {
+      setIsSearchPopupOpen(true);
+    }
+  }, [searchParams]);
+
   const loadProperties = useCallback(async () => {
     setIsLoading(true);
     try {
