@@ -269,6 +269,8 @@ const amharic = {
   'Commercial & Shops': 'የንግድ ቤቶችና ሱቆች',
   'Machinery & Equipment': 'ማሽነሪዎች',
   'Services & Others': 'አገልግሎቶችና ሌሎች',
+  'Other Categories': 'ተጨማሪ ምድቦች',
+  'Browse specialized listings': 'ልዩ ልዩ ዝርዝሮችን ያስሱ',
   'Browse Categories': 'ምድቦችን ያስሱ',
   Other: 'ሌላ',
   'Enter city or town name': 'የከተማውን ወይም የቦታውን ስም ያስገቡ',

@@ -11,6 +11,10 @@ import {
   LuHouse,
   LuMessageSquare,
   LuPlus,
+  LuLandPlot,
+  LuBuilding2,
+  LuWrench,
+  LuBriefcase,
 } from 'react-icons/lu';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
@@ -192,42 +196,57 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
               </button>
 
               {isOtherOpen && (
-                <div className="nav-category-dropdown-menu" role="menu">
+                <div className="nav-profile-dropdown nav-category-dropdown-menu" role="menu">
+                  <div className="nav-profile-dropdown-header">
+                    <strong className="nav-profile-dropdown-name">
+                      {t('Other Categories')}
+                    </strong>
+                    <span className="nav-profile-dropdown-email">
+                      {t('Browse specialized listings')}
+                    </span>
+                  </div>
+
+                  <div className="nav-profile-dropdown-divider" />
+
                   <NavLink
                     to="/?category=land"
-                    className={`nav-category-dropdown-item ${
+                    className={`nav-dropdown-item ${
                       categoryParam === 'land' ? 'active' : ''
                     }`}
                     onClick={() => setIsOtherOpen(false)}
                   >
-                    {t('Land & Plots')}
+                    <LuLandPlot size={16} />
+                    <span>{t('Land & Plots')}</span>
                   </NavLink>
                   <NavLink
                     to="/?category=commercial"
-                    className={`nav-category-dropdown-item ${
+                    className={`nav-dropdown-item ${
                       categoryParam === 'commercial' ? 'active' : ''
                     }`}
                     onClick={() => setIsOtherOpen(false)}
                   >
-                    {t('Commercial & Shops')}
+                    <LuBuilding2 size={16} />
+                    <span>{t('Commercial & Shops')}</span>
                   </NavLink>
                   <NavLink
                     to="/?category=machinery"
-                    className={`nav-category-dropdown-item ${
+                    className={`nav-dropdown-item ${
                       categoryParam === 'machinery' ? 'active' : ''
                     }`}
                     onClick={() => setIsOtherOpen(false)}
                   >
-                    {t('Machinery & Equipment')}
+                    <LuWrench size={16} />
+                    <span>{t('Machinery & Equipment')}</span>
                   </NavLink>
                   <NavLink
                     to="/?category=services"
-                    className={`nav-category-dropdown-item ${
+                    className={`nav-dropdown-item ${
                       categoryParam === 'services' ? 'active' : ''
                     }`}
                     onClick={() => setIsOtherOpen(false)}
                   >
-                    {t('Services & Others')}
+                    <LuBriefcase size={16} />
+                    <span>{t('Services & Others')}</span>
                   </NavLink>
                 </div>
               )}
