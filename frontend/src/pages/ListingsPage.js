@@ -17,6 +17,7 @@ import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 import { getLocationLabel } from '../constants/locationOptions';
 import { detectRegion } from '../utils/regionUtils';
+import './Home.css';
 import './ListingsPage.css';
 
 function ListingsPage() {
@@ -160,6 +161,50 @@ function ListingsPage() {
     setFilters((prev) => ({ ...prev, [name]: value }));
   };
 
+  const hasActiveFilters = Boolean(
+    filters.location ||
+      filters.minPrice ||
+      filters.maxPrice ||
+      filters.availability !== 'any'
+  );
+
+  const getActiveFilterCount = () => {
+    let count = 0;
+    if (filters.location) count += 1;
+    if (filters.minPrice) count += 1;
+    if (filters.maxPrice) count += 1;
+    if (filters.availability !== 'any') count += 1;
+    return count;
+  };
+
+  const getMobileFilterTitle = () => {
+    if (filters.location) {
+      return getLocationLabel(filters.location, language);
+    }
+    return t('Where to?');
+  };
+
+  const getMobileFilterSummary = () => {
+    const parts = [];
+    if (filters.minPrice && filters.maxPrice) {
+      parts.push(
+        `${Number(filters.minPrice).toLocaleString()} - ${Number(
+          filters.maxPrice
+        ).toLocaleString()} ETB`
+      );
+    } else if (filters.minPrice) {
+      parts.push(`≥ ${Number(filters.minPrice).toLocaleString()} ETB`);
+    } else if (filters.maxPrice) {
+      parts.push(`≤ ${Number(filters.maxPrice).toLocaleString()} ETB`);
+    }
+    if (filters.availability === 'available') {
+      parts.push(t('Available'));
+    } else if (filters.availability === 'unavailable') {
+      parts.push(t('Unavailable'));
+    }
+    return parts.length > 0 ? parts.join(' • ') : t('Any price • Any type');
+  };
+
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     const newParams = new URLSearchParams(searchParams);
@@ -254,11 +299,66 @@ function ListingsPage() {
     return catLabel || t('All Listings');
   }, [locationParam, categoryParam, language, t]);
 
+  const renderFilterFields = () => (
+    <div className="search-row">
+      <label>
+        {t('Location')}
+        <LocationSearchPicker
+          value={filters.location}
+          onChange={(val) =>
+            setFilters((prev) => ({ ...prev, location: val }))
+          }
+          placeholder={t('All Locations')}
+        />
+      </label>
+
+      <label>
+        {t('Min Price')}
+        <input
+          type="number"
+          name="minPrice"
+          value={filters.minPrice}
+          onChange={handleFilterChange}
+          placeholder="0 ETB"
+          min="0"
+        />
+      </label>
+
+      <label>
+        {t('Max Price')}
+        <input
+          type="number"
+          name="maxPrice"
+          value={filters.maxPrice}
+          onChange={handleFilterChange}
+          placeholder="e.g. 20000 ETB"
+          min="0"
+        />
+      </label>
+
+      <label>
+        {t('Availability')}
+        <select
+          name="availability"
+          value={filters.availability}
+          onChange={handleFilterChange}
+        >
+          <option value="any">{t('Any')}</option>
+          <option value="available">{t('Available Only')}</option>
+          <option value="unavailable">{t('Unavailable')}</option>
+        </select>
+      </label>
+    </div>
+  );
+
   return (
     <div className="listings-page-container">
       {/* Top Breadcrumb & Navigation */}
       <div className="listings-page-topbar">
-        <Link to={`/${categoryParam && categoryParam !== 'all' ? `?category=${categoryParam}` : ''}`} className="listings-back-link">
+        <Link
+          to={`/${categoryParam && categoryParam !== 'all' ? `?category=${categoryParam}` : ''}`}
+          className="listings-back-link"
+        >
           <LuArrowLeft size={16} />
           <span>{t('Back to Explore')}</span>
         </Link>
@@ -304,12 +404,13 @@ function ListingsPage() {
         </div>
       </div>
 
-      {/* Streamlined Search Bar */}
+      {/* Desktop Streamlined Integrated Search Bar (Exact Home Page Filter) */}
       <form
-        className="search-panel desktop-search-panel listings-search-bar"
+        className="search-panel desktop-search-panel"
         onSubmit={handleSearchSubmit}
       >
         <div className="search-bar-inner">
+          {/* Location Segment */}
           <div className="search-segment search-segment-location">
             <div className="search-segment-icon">
               <LuMapPin size={18} />
@@ -328,6 +429,7 @@ function ListingsPage() {
 
           <div className="search-bar-divider" />
 
+          {/* Price Range Segment */}
           <div className="search-segment search-segment-price">
             <div className="search-segment-icon">
               <LuBanknote size={18} />
@@ -362,116 +464,98 @@ function ListingsPage() {
 
           <div className="search-bar-divider" />
 
-          <div className="search-segment search-segment-type">
+          {/* Availability Segment */}
+          <div className="search-segment search-segment-status">
             <div className="search-segment-icon">
               <LuTag size={18} />
             </div>
             <div className="search-segment-body">
-              <span className="search-segment-label">{t('Status')}</span>
+              <span className="search-segment-label">{t('Availability')}</span>
               <select
                 name="availability"
                 value={filters.availability}
                 onChange={handleFilterChange}
-                className="search-select-input"
-                aria-label={t('Status')}
+                className="search-segment-select"
+                aria-label={t('Availability')}
               >
-                <option value="any">{t('Any Status')}</option>
-                <option value="available">{t('Available')}</option>
+                <option value="any">{t('Any')}</option>
+                <option value="available">{t('Available Only')}</option>
                 <option value="unavailable">{t('Unavailable')}</option>
               </select>
             </div>
           </div>
 
-          <button
-            type="submit"
-            className="search-submit-pill"
-            aria-label={t('Search')}
-          >
-            <LuSearch size={18} />
-          </button>
+          {/* Integrated Actions */}
+          <div className="search-bar-actions">
+            {hasActiveFilters && (
+              <button
+                type="button"
+                className="search-clear-pill-btn"
+                onClick={handleClearFilters}
+                title={t('Clear')}
+                aria-label={t('Clear')}
+              >
+                <LuX size={15} />
+                <span>{t('Clear')}</span>
+              </button>
+            )}
+            <button
+              type="submit"
+              className="search-submit-pill-btn"
+              aria-label={t('Search')}
+            >
+              <LuSearch size={16} />
+              <span>{t('Search')}</span>
+            </button>
+          </div>
         </div>
       </form>
 
-      {/* Mobile Search Button */}
-      <div className="mobile-search-pill-wrap">
-        <button
-          type="button"
-          className="mobile-search-pill"
-          onClick={() => setIsSearchPopupOpen(true)}
+      {/* Mobile One-Line Search Bar Trigger (Exact Home Page Filter) */}
+      <div
+        className="mobile-search-bar"
+        onClick={() => setIsSearchPopupOpen(true)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setIsSearchPopupOpen(true);
+          }
+        }}
+        aria-label={t('Open search filters')}
+      >
+        <div className="mobile-search-icon">
+          <LuSearch size={18} />
+        </div>
+        <div className="mobile-search-text">
+          <span className="mobile-search-main">{getMobileFilterTitle()}</span>
+          <span className="mobile-search-sub">{getMobileFilterSummary()}</span>
+        </div>
+        <div
+          className={`mobile-search-pill ${
+            hasActiveFilters ? 'is-active' : ''
+          }`}
+          title={t('Filters')}
         >
-          <div className="mobile-search-icon">
-            <LuSearch size={18} />
-          </div>
-          <div className="mobile-search-info">
-            <span className="mobile-search-title">
-              {filters.location || t('Search & Filters')}
-            </span>
-            <span className="mobile-search-sub">
-              {filters.minPrice || filters.maxPrice ? `${filters.minPrice || 0} - ${filters.maxPrice || '∞'} ETB` : t('Any price • Any type')}
-            </span>
-          </div>
-          <div className="mobile-search-filter-icon">
-            <LuSlidersHorizontal size={16} />
-          </div>
-        </button>
+          <LuSlidersHorizontal size={16} />
+          {hasActiveFilters && (
+            <span className="filter-badge-count">{getActiveFilterCount()}</span>
+          )}
+        </div>
       </div>
 
-      {/* Mobile Search Modal */}
+      {/* Mobile Search Modal Popup (Exact Home Page Modal) */}
       <Modal
         open={isSearchPopupOpen}
         onClose={() => setIsSearchPopupOpen(false)}
         title={t('Search & Filters')}
       >
-        <form onSubmit={handleSearchSubmit} className="mobile-filter-form">
-          <div className="search-row">
-            <label>
-              {t('Location')}
-              <LocationSearchPicker
-                value={filters.location}
-                onChange={(val) =>
-                  setFilters((prev) => ({ ...prev, location: val }))
-                }
-                placeholder={t('All Locations')}
-              />
-            </label>
-            <label>
-              {t('Min Price')}
-              <input
-                type="number"
-                name="minPrice"
-                value={filters.minPrice}
-                onChange={handleFilterChange}
-                placeholder="0 ETB"
-                min="0"
-              />
-            </label>
-            <label>
-              {t('Max Price')}
-              <input
-                type="number"
-                name="maxPrice"
-                value={filters.maxPrice}
-                onChange={handleFilterChange}
-                placeholder="e.g. 50000 ETB"
-                min="0"
-              />
-            </label>
-            <label>
-              {t('Status')}
-              <select
-                name="availability"
-                value={filters.availability}
-                onChange={handleFilterChange}
-              >
-                <option value="any">{t('Any Status')}</option>
-                <option value="available">{t('Available')}</option>
-                <option value="unavailable">{t('Unavailable')}</option>
-              </select>
-            </label>
-          </div>
+        <form onSubmit={handleSearchSubmit} className="search-modal-form">
+          {renderFilterFields()}
           <div className="search-modal-actions">
             <button type="submit" className="primary-btn">
-              {t('Apply Filters')}
+              {t('Show Properties')}
             </button>
             <button
               type="button"
@@ -487,7 +571,7 @@ function ListingsPage() {
         </form>
       </Modal>
 
-      {/* Detailed Properties Grid (Shows full details that user sees now) */}
+      {/* Detailed Properties Grid */}
       <div className="properties-grid listings-detail-grid">
         {isLoading ? (
           <div className="properties-loading-state">
