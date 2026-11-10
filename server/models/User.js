@@ -47,6 +47,24 @@ const userSchema = new mongoose.Schema(
       type: String,
       default: "",
     },
+    location: {
+      region: {
+        type: String,
+        default: "",
+      },
+      zone: {
+        type: String,
+        default: "",
+      },
+      city: {
+        type: String,
+        default: "",
+      },
+      formatted: {
+        type: String,
+        default: "",
+      },
+    },
     isIdentityVerified: {
       type: Boolean,
       default: false,

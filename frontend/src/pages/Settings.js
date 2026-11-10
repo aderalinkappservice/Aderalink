@@ -6,11 +6,13 @@ import {
   LuShieldAlert,
   LuUpload,
   LuExternalLink,
+  LuMapPin,
 } from 'react-icons/lu';
 import { apiFetch, API_BASE_URL } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 import Modal from '../components/Modal';
+import LocationSetter from '../components/LocationSetter';
 import './Settings.css';
 
 const COUNTRY_CODE = '+251';
@@ -36,6 +38,9 @@ function Settings({ user, token, onUpdateUser }) {
   const [bio, setBio] = useState('');
   const [avatar, setAvatar] = useState('');
   const [avatarPreview, setAvatarPreview] = useState('');
+  const [location, setLocation] = useState(
+    user?.location || { region: '', zone: '', city: '', formatted: '' }
+  );
   const [status, setStatus] = useState('');
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
 
@@ -66,6 +71,9 @@ function Settings({ user, token, onUpdateUser }) {
     setBio(user?.bio || '');
     setAvatar(user?.avatar || '');
     setAvatarPreview(user?.avatar || '');
+    setLocation(
+      user?.location || { region: '', zone: '', city: '', formatted: '' }
+    );
     setVerification(user?.verification || { status: 'unverified' });
     setIsIdentityVerified(Boolean(user?.isIdentityVerified));
   }, [user]);
@@ -141,6 +149,7 @@ function Settings({ user, token, onUpdateUser }) {
       phone: phone ? `${COUNTRY_CODE}${phone}` : '',
       bio: bio.trim(),
       avatar: avatar || '',
+      location: location || { region: '', zone: '', city: '', formatted: '' },
     };
     try {
       const updatedUser = await apiFetch('/users/me', {
@@ -290,6 +299,23 @@ function Settings({ user, token, onUpdateUser }) {
             className="settings-bio-textarea"
           />
         </label>
+
+        <div className="settings-location-field" id="location">
+          <label className="settings-field-header-label">
+            <LuMapPin size={16} />
+            <span>{t('Your Location / Address')}</span>
+          </label>
+          <p className="settings-field-hint">
+            {t(
+              'Set your region, woreda/zone, and city so neighbors and tenants know where you are located.'
+            )}
+          </p>
+          <LocationSetter
+            value={location}
+            onChange={setLocation}
+            showSummary={true}
+          />
+        </div>
 
         {status && <p className="settings-status">{status}</p>}
 

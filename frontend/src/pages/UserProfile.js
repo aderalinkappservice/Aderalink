@@ -9,6 +9,7 @@ import {
   LuUser,
   LuArrowLeft,
   LuMessageSquare,
+  LuMapPin,
 } from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
@@ -125,6 +126,28 @@ export default function UserProfile() {
               <LuUser size={14} />
               <span>{isLandlord ? t('Landlord / Host') : t('Tenant')}</span>
             </span>
+
+            {user.location && (user.location.formatted || user.location.city || user.location.region) ? (
+              <span className="user-location-tag" title={t('Location')}>
+                <LuMapPin size={14} />
+                <span>
+                  {user.location.formatted ||
+                    [user.location.city, user.location.zone, user.location.region]
+                      .filter(Boolean)
+                      .join(', ')}
+                </span>
+                {isSelf && (
+                  <Link to="/settings" className="user-location-edit-link" title={t('Edit Location')}>
+                    ({t('Edit')})
+                  </Link>
+                )}
+              </span>
+            ) : isSelf ? (
+              <Link to="/settings" className="user-location-add-tag" title={t('Set Location')}>
+                <LuMapPin size={14} />
+                <span>+ {t('Add Location')}</span>
+              </Link>
+            ) : null}
 
             {joinedDate && (
               <span className="user-joined-tag">

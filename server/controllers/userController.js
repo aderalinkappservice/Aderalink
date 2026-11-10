@@ -68,7 +68,7 @@ const updateUserProfile = async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
-    const { name, email, phone, avatar, bio } = req.body || {};
+    const { name, email, phone, avatar, bio, location } = req.body || {};
 
     if (email && email !== user.email) {
       const normalizedEmail = String(email).toLowerCase().trim();
@@ -81,6 +81,26 @@ const updateUserProfile = async (req, res) => {
 
     if (name !== undefined) user.name = String(name).trim();
     if (bio !== undefined) user.bio = String(bio).trim();
+    if (location !== undefined) {
+      if (typeof location === "object" && location !== null) {
+        user.location = {
+          region: String(location.region || "").trim(),
+          zone: String(location.zone || "").trim(),
+          city: String(location.city || "").trim(),
+          formatted: String(
+            location.formatted ||
+              [location.city, location.zone, location.region].filter(Boolean).join(", ")
+          ).trim(),
+        };
+      } else if (typeof location === "string") {
+        user.location = {
+          region: "",
+          zone: "",
+          city: "",
+          formatted: location.trim(),
+        };
+      }
+    }
     if (phone !== undefined) {
       const normalizedPhone = normalizePhone(phone);
       if (phone && !normalizedPhone) {
@@ -109,6 +129,7 @@ const updateUserProfile = async (req, res) => {
       phone: updatedUser.phone,
       avatar: updatedUser.avatar,
       bio: updatedUser.bio,
+      location: updatedUser.location,
       isIdentityVerified: updatedUser.isIdentityVerified,
       verification: updatedUser.verification,
     });
@@ -379,7 +400,7 @@ const deleteUserAccount = async (req, res) => {
 const getPublicUserProfile = async (req, res) => {
   try {
     const user = await User.findById(req.params.id).select(
-      "name email phone avatar bio role isIdentityVerified createdAt"
+      "name email phone avatar bio role location isIdentityVerified createdAt"
     );
     if (!user) {
       return res.status(404).json({ message: "User not found" });
