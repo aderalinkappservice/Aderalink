@@ -147,26 +147,25 @@ function Home() {
     navigate(query ? `/?${query}` : '/');
   };
 
-  const handleSearch = async (e) => {
-    e.preventDefault();
+  const executeSearch = useCallback(async (searchFilters) => {
     setIsSearching(true);
     setError('');
 
     try {
       const params = new URLSearchParams();
-      if (filters.location.trim()) {
-        params.set('location', filters.location.trim());
+      if (searchFilters.location && searchFilters.location.trim()) {
+        params.set('location', searchFilters.location.trim());
       }
-      if (filters.minPrice) {
-        params.set('minPrice', filters.minPrice);
+      if (searchFilters.minPrice) {
+        params.set('minPrice', searchFilters.minPrice);
       }
-      if (filters.maxPrice) {
-        params.set('maxPrice', filters.maxPrice);
+      if (searchFilters.maxPrice) {
+        params.set('maxPrice', searchFilters.maxPrice);
       }
-      if (filters.availability !== 'any') {
+      if (searchFilters.availability && searchFilters.availability !== 'any') {
         params.set(
           'isAvailable',
-          filters.availability === 'available' ? 'true' : 'false'
+          searchFilters.availability === 'available' ? 'true' : 'false'
         );
       }
 
@@ -181,7 +180,25 @@ function Home() {
     } finally {
       setIsSearching(false);
     }
+  }, []);
+
+  const handleSearch = (e) => {
+    if (e?.preventDefault) e.preventDefault();
+    executeSearch(filters);
   };
+
+  // Listen for search triggered from expanded Navbar search on scroll
+  useEffect(() => {
+    const handleTriggerSearch = (e) => {
+      if (e.detail) {
+        setFilters(e.detail);
+        executeSearch(e.detail);
+      }
+    };
+    window.addEventListener('aderalink:trigger-search', handleTriggerSearch);
+    return () =>
+      window.removeEventListener('aderalink:trigger-search', handleTriggerSearch);
+  }, [executeSearch]);
 
   const handleClear = () => {
     setFilters({

@@ -218,6 +218,41 @@ function ListingsPage() {
     return parts.length > 0 ? parts.join(' • ') : t('Any price • Any type');
   };
 
+  // Listen for search triggered from expanded Navbar search on scroll
+  useEffect(() => {
+    const handleTriggerSearch = (e) => {
+      if (e.detail) {
+        const next = e.detail;
+        setFilters(next);
+        const newParams = new URLSearchParams(searchParams);
+        if (next.location && next.location.trim()) {
+          newParams.set('location', next.location.trim());
+        } else {
+          newParams.delete('location');
+        }
+        if (next.minPrice) {
+          newParams.set('minPrice', next.minPrice);
+        } else {
+          newParams.delete('minPrice');
+        }
+        if (next.maxPrice) {
+          newParams.set('maxPrice', next.maxPrice);
+        } else {
+          newParams.delete('maxPrice');
+        }
+        if (next.availability && next.availability !== 'any') {
+          newParams.set('isAvailable', next.availability);
+        } else {
+          newParams.delete('isAvailable');
+        }
+        setSearchParams(newParams);
+      }
+    };
+    window.addEventListener('aderalink:trigger-search', handleTriggerSearch);
+    return () =>
+      window.removeEventListener('aderalink:trigger-search', handleTriggerSearch);
+  }, [searchParams, setSearchParams]);
+
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     const newParams = new URLSearchParams(searchParams);

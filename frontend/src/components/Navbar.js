@@ -16,12 +16,17 @@ import {
   LuWrench,
   LuBriefcase,
   LuSearch,
+  LuMapPin,
+  LuBanknote,
+  LuTag,
+  LuX,
 } from 'react-icons/lu';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { useAuth } from '../context/AuthContext';
 import { apiFetch } from '../api';
 import { getLocationLabel } from '../constants/locationOptions';
+import LocationSearchPicker from './LocationSearchPicker';
 import './Navbar.css';
 
 function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false }) {
@@ -83,31 +88,82 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
       window.removeEventListener('aderalink:filters-changed', handleFiltersChanged);
   }, []);
 
-  // Smooth scroll and focus filter in main search panel
-  const handleFocusFilter = (field) => {
-    if (location.pathname !== '/' && location.pathname !== '/listings') {
-      navigate(`/?focusSearch=${field}`);
-      return;
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setTimeout(() => {
-      if (field === 'location') {
-        const el = document.querySelector(
-          '.desktop-search-panel .location-search-input'
-        );
-        if (el) el.focus();
-      } else if (field === 'price') {
-        const el = document.querySelector(
-          '.desktop-search-panel input[name="minPrice"]'
-        );
-        if (el) el.focus();
-      } else if (field === 'availability') {
-        const el = document.querySelector(
-          '.desktop-search-panel select[name="availability"]'
-        );
-        if (el) el.focus();
+  const [isExpandedSearchOpen, setIsExpandedSearchOpen] = useState(false);
+
+  // When clicking compact pill in navbar: expand in-place without scrolling to top!
+  const handleOpenExpandedSearch = () => {
+    setIsExpandedSearchOpen(true);
+  };
+
+  // Close expanded search on Escape key
+  useEffect(() => {
+    if (!isExpandedSearchOpen) return undefined;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setIsExpandedSearchOpen(false);
       }
-    }, 280);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isExpandedSearchOpen]);
+
+  // Close expanded search when user scrolls away significantly
+  useEffect(() => {
+    if (!isExpandedSearchOpen) return undefined;
+    const initialY = window.scrollY;
+    const handleScroll = () => {
+      if (Math.abs(window.scrollY - initialY) > 80) {
+        setIsExpandedSearchOpen(false);
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isExpandedSearchOpen]);
+
+  // Filter change handlers for expanded navbar search
+  const handleExpandedFilterChange = (e) => {
+    const { name, value } = e.target;
+    setNavbarFilters((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleExpandedLocationChange = (val) => {
+    setNavbarFilters((prev) => ({ ...prev, location: val }));
+  };
+
+  const handleExpandedSearchSubmit = (e) => {
+    if (e?.preventDefault) e.preventDefault();
+    setIsExpandedSearchOpen(false);
+
+    if (location.pathname === '/' || location.pathname === '/listings') {
+      window.dispatchEvent(
+        new CustomEvent('aderalink:trigger-search', { detail: navbarFilters })
+      );
+    } else {
+      const params = new URLSearchParams();
+      if (navbarFilters.location) params.set('location', navbarFilters.location);
+      if (navbarFilters.minPrice) params.set('minPrice', navbarFilters.minPrice);
+      if (navbarFilters.maxPrice) params.set('maxPrice', navbarFilters.maxPrice);
+      if (navbarFilters.availability && navbarFilters.availability !== 'any') {
+        params.set(
+          'isAvailable',
+          navbarFilters.availability === 'available' ? 'true' : 'false'
+        );
+      }
+      navigate(params.toString() ? `/?${params.toString()}` : '/');
+    }
+  };
+
+  const handleExpandedClear = () => {
+    const cleared = {
+      location: '',
+      minPrice: '',
+      maxPrice: '',
+      availability: 'any',
+    };
+    setNavbarFilters(cleared);
+    window.dispatchEvent(
+      new CustomEvent('aderalink:trigger-search', { detail: cleared })
+    );
   };
 
   useEffect(() => {
@@ -218,8 +274,12 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
         {/* Center Navigation Area: Category Tabs <-> Compact Search Bar */}
         {showCategoryTabs && (
           <div className="navbar-center-area">
-            {/* Category Tabs (visible when unscrolled) */}
-            <div className={`navbar-category-tabs ${isScrolled ? 'is-hidden' : ''}`}>
+            {/* Category Tabs (visible when unscrolled OR when search is expanded on scroll) */}
+            <div
+              className={`navbar-category-tabs ${
+                isScrolled && !isExpandedSearchOpen ? 'is-hidden' : ''
+              }`}
+            >
               <Link
                 to="/"
                 className={`nav-category-tab ${currentCategory === 'all' ? 'active' : ''}`}
@@ -324,16 +384,18 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
               </div>
             </div>
 
-            {/* Compact Search Bar Pill (visible when scrolled) */}
+            {/* Compact Search Bar Pill (visible when scrolled and not expanded) */}
             <div
-              className={`navbar-compact-search ${isScrolled ? 'is-visible' : ''}`}
-              onClick={() => handleFocusFilter('location')}
+              className={`navbar-compact-search ${
+                isScrolled && !isExpandedSearchOpen ? 'is-visible' : ''
+              }`}
+              onClick={handleOpenExpandedSearch}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  handleFocusFilter('location');
+                  handleOpenExpandedSearch();
                 }
               }}
               aria-label={t('Search')}
@@ -343,7 +405,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                 className="compact-search-segment"
                 onClick={(e) => {
                   e.stopPropagation();
-                  handleFocusFilter('location');
+                  handleOpenExpandedSearch();
                 }}
               >
                 <span className="compact-search-text">
@@ -360,7 +422,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                 className="compact-search-segment"
                 onClick={(e) => {
                   e.stopPropagation();
-                  handleFocusFilter('price');
+                  handleOpenExpandedSearch();
                 }}
               >
                 <span className="compact-search-text">
@@ -381,7 +443,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                 className="compact-search-segment"
                 onClick={(e) => {
                   e.stopPropagation();
-                  handleFocusFilter('availability');
+                  handleOpenExpandedSearch();
                 }}
               >
                 <span className="compact-search-text">
@@ -773,6 +835,127 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
           )}
         </div>
       </div>
+
+      {/* Expanded Floating Search Bar on Scroll (Airbnb In-Place Overlay) */}
+      {showCategoryTabs && isScrolled && isExpandedSearchOpen && (
+        <div className="navbar-expanded-search-container">
+          <form
+            className="search-panel navbar-expanded-search-panel"
+            onSubmit={handleExpandedSearchSubmit}
+          >
+            <div className="search-bar-inner">
+              {/* Location Segment */}
+              <div className="search-segment search-segment-location">
+                <div className="search-segment-icon">
+                  <LuMapPin size={18} />
+                </div>
+                <div className="search-segment-body">
+                  <span className="search-segment-label">{t('Location')}</span>
+                  <LocationSearchPicker
+                    value={navbarFilters.location}
+                    onChange={handleExpandedLocationChange}
+                    placeholder={t('All Locations')}
+                  />
+                </div>
+              </div>
+
+              <div className="search-bar-divider" />
+
+              {/* Price Range Segment */}
+              <div className="search-segment search-segment-price">
+                <div className="search-segment-icon">
+                  <LuBanknote size={18} />
+                </div>
+                <div className="search-segment-body">
+                  <span className="search-segment-label">{t('Price (ETB)')}</span>
+                  <div className="search-price-inputs">
+                    <input
+                      type="number"
+                      name="minPrice"
+                      value={navbarFilters.minPrice}
+                      onChange={handleExpandedFilterChange}
+                      placeholder={t('Min')}
+                      min="0"
+                      className="search-range-input"
+                      aria-label={t('Min Price')}
+                    />
+                    <span className="search-range-sep">–</span>
+                    <input
+                      type="number"
+                      name="maxPrice"
+                      value={navbarFilters.maxPrice}
+                      onChange={handleExpandedFilterChange}
+                      placeholder={t('Max')}
+                      min="0"
+                      className="search-range-input"
+                      aria-label={t('Max Price')}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="search-bar-divider" />
+
+              {/* Availability Segment */}
+              <div className="search-segment search-segment-status">
+                <div className="search-segment-icon">
+                  <LuTag size={18} />
+                </div>
+                <div className="search-segment-body">
+                  <span className="search-segment-label">{t('Availability')}</span>
+                  <select
+                    name="availability"
+                    value={navbarFilters.availability}
+                    onChange={handleExpandedFilterChange}
+                    className="search-segment-select"
+                    aria-label={t('Availability')}
+                  >
+                    <option value="any">{t('Any')}</option>
+                    <option value="available">{t('Available Only')}</option>
+                    <option value="unavailable">{t('Unavailable')}</option>
+                  </select>
+                </div>
+              </div>
+
+              {/* Integrated Actions */}
+              <div className="search-bar-actions">
+                {(navbarFilters.location ||
+                  navbarFilters.minPrice ||
+                  navbarFilters.maxPrice ||
+                  navbarFilters.availability !== 'any') && (
+                  <button
+                    type="button"
+                    className="search-clear-pill-btn"
+                    onClick={handleExpandedClear}
+                    title={t('Clear')}
+                    aria-label={t('Clear')}
+                  >
+                    <LuX size={15} />
+                    <span>{t('Clear')}</span>
+                  </button>
+                )}
+                <button
+                  type="submit"
+                  className="search-submit-pill-btn"
+                  aria-label={t('Search')}
+                >
+                  <LuSearch size={16} />
+                  <span>{t('Search')}</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Dimmed Backdrop when search is expanded */}
+      {showCategoryTabs && isScrolled && isExpandedSearchOpen && (
+        <div
+          className="navbar-search-backdrop"
+          onClick={() => setIsExpandedSearchOpen(false)}
+          aria-hidden="true"
+        />
+      )}
     </nav>
   );
 }

@@ -217,6 +217,66 @@
   background: var(--btn-primary-hover, #3D4938);
 }
 
+/* ============================================================
+   EXPANDED NAVBAR SEARCH ON SCROLL (Airbnb In-Place Overlay)
+============================================================ */
+
+.navbar-expanded-search-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 6px 24px 18px;
+  animation: navbarSlideDown 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  position: relative;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+@keyframes navbarSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.navbar-expanded-search-panel {
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #FFFFFF;
+}
+
+body.dark .navbar-expanded-search-panel {
+  background: #25281e;
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.navbar-search-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 900;
+  animation: navbarBackdropFade 0.2s ease forwards;
+}
+
+@keyframes navbarBackdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .nav-category-tab {
   display: inline-flex;
   align-items: center;
