@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useState, useMemo } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   LuSearch,
   LuSlidersHorizontal,
@@ -41,6 +41,31 @@ function Home() {
     availability: 'any',
   });
   const { t, language } = useI18n();
+  const [searchParams] = useSearchParams();
+  const activeCategory = searchParams.get('category') || 'all';
+
+  const displayedProperties = useMemo(() => {
+    if (!activeCategory || activeCategory === 'all' || activeCategory === 'homes') {
+      return properties;
+    }
+    const q = activeCategory.toLowerCase();
+    if (q === 'cars') {
+      return properties.filter((p) =>
+        (p.title + ' ' + (p.description || '')).toLowerCase().match(/car|መኪና|auto|vehicle|ride/)
+      );
+    }
+    if (q === 'land') {
+      return properties.filter((p) =>
+        (p.title + ' ' + (p.description || '')).toLowerCase().match(/land|መሬት|ቦታ|plot/)
+      );
+    }
+    if (q === 'commercial') {
+      return properties.filter((p) =>
+        (p.title + ' ' + (p.description || '')).toLowerCase().match(/commercial|shop|ሱቅ|ቢሮ|office/)
+      );
+    }
+    return properties;
+  }, [properties, activeCategory]);
 
   const loadProperties = useCallback(async () => {
     setIsLoading(true);
@@ -432,9 +457,17 @@ function Home() {
     <section className="authenticated-home-page">
       <div className="authenticated-home-header">
         <div>
-          <h2>{t('Available Properties')}</h2>
+          <h2>
+            {activeCategory === 'cars'
+              ? t('Available Cars')
+              : activeCategory === 'land'
+              ? t('Available Land & Plots')
+              : activeCategory === 'commercial'
+              ? t('Commercial Spaces')
+              : t('Available Properties')}
+          </h2>
           <p className="authenticated-home-sub">
-            {properties.length} {t('listings available for rent')}
+            {displayedProperties.length} {t('listings available for rent')}
           </p>
         </div>
       </div>
@@ -629,8 +662,8 @@ function Home() {
               {t('Try Again')}
             </button>
           </div>
-        ) : properties.length > 0 ? (
-          properties.map((property) => (
+        ) : displayedProperties.length > 0 ? (
+          displayedProperties.map((property) => (
             <PropertyCard
               key={property._id}
               property={property}
@@ -640,7 +673,15 @@ function Home() {
           ))
         ) : (
           <div className="properties-empty-state">
-            <p className="properties-empty-msg">{t('No properties found.')}</p>
+            <p className="properties-empty-msg">
+              {activeCategory === 'cars'
+                ? t('No car rentals listed yet. Check back soon!')
+                : activeCategory === 'land'
+                ? t('No land or plots listed yet.')
+                : activeCategory === 'commercial'
+                ? t('No commercial spaces listed yet.')
+                : t('No properties found.')}
+            </p>
           </div>
         )}
       </div>

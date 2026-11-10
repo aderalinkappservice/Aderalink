@@ -78,6 +78,185 @@
   font-family: var(--font-body);
 }
 
+/* ============================================================
+   CENTER CATEGORY TABS (All | Homes | Cars | Other ▾)
+============================================================ */
+
+.navbar-category-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+@media (min-width: 881px) and (max-width: 1050px) {
+  .navbar-category-tabs {
+    position: static;
+    transform: none;
+    margin: 0 auto;
+  }
+}
+
+.nav-category-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(247, 245, 238, 0.78);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.nav-category-tab:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-category-tab.active {
+  color: #FFFFFF;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.nav-category-dropdown-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.nav-category-chevron {
+  color: rgba(255, 255, 255, 0.6);
+  transition: transform 0.2s ease;
+}
+
+.nav-category-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.nav-category-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1C1E17;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  min-width: 190px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  z-index: 1050;
+  animation: dropdownFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.nav-category-dropdown-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: rgba(247, 245, 238, 0.85);
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.nav-category-dropdown-item:hover,
+.nav-category-dropdown-item.active {
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+/* ============================================================
+   RIGHT UTILITIES & VERTICAL DIVIDER
+============================================================ */
+
+.navbar-right-utilities {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.navbar-vertical-divider {
+  width: 1px;
+  height: 22px;
+  background-color: rgba(255, 255, 255, 0.18);
+  margin: 0 4px;
+}
+
+.nav-guest-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-login-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #F7F5EE;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.nav-login-pill:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.nav-menu-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 8px;
+}
+
+.nav-menu-section-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(247, 245, 238, 0.5);
+  padding: 4px 8px;
+}
+
+.nav-menu-divider {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.1);
+  margin: 4px 0;
+}
+
+.nav-menu-utilities {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 .navbar-utilities {
   display: inline-flex;
   align-items: center;
@@ -460,7 +639,9 @@
     height: 36px;
   }
 
-  .navbar-links {
+  .navbar-links,
+  .navbar-category-tabs,
+  .navbar-vertical-divider {
     display: none;
   }
 

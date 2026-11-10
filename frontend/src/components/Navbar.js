@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import {
   LuLanguages,
   LuMoonStar,
@@ -10,6 +10,7 @@ import {
   LuLogOut,
   LuHouse,
   LuMessageSquare,
+  LuPlus,
 } from 'react-icons/lu';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
@@ -21,11 +22,20 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
   const navLinkClass = ({ isActive }) =>
     `nav-link${isActive ? ' active' : ''}`;
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isOtherOpen, setIsOtherOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [unreadChatCount, setUnreadChatCount] = useState(0);
+
   const profileRef = useRef(null);
+  const otherMenuRef = useRef(null);
   const { language, setLanguage, t } = useI18n();
   const { token } = useAuth();
+  const location = useLocation();
+
+  const searchParams = new URLSearchParams(location.search);
+  const categoryParam = searchParams.get('category');
+  const currentCategory = categoryParam || (location.pathname === '/' ? 'all' : '');
+  const isOtherActive = ['land', 'commercial', 'machinery', 'services'].includes(categoryParam);
 
   useEffect(() => {
     if (!token || !user || isAdminPortal) {
@@ -62,6 +72,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
     };
   }, [token, user, isAdminPortal]);
 
+  // Click outside for profile popup
   useEffect(() => {
     if (!isProfileOpen) return undefined;
     const handleClick = (event) => {
@@ -74,6 +85,20 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
     return () => window.removeEventListener('click', handleClick);
   }, [isProfileOpen]);
 
+  // Click outside for "Other" category dropdown
+  useEffect(() => {
+    if (!isOtherOpen) return undefined;
+    const handleClick = (event) => {
+      if (!otherMenuRef.current) return;
+      if (!otherMenuRef.current.contains(event.target)) {
+        setIsOtherOpen(false);
+      }
+    };
+    window.addEventListener('click', handleClick);
+    return () => window.removeEventListener('click', handleClick);
+  }, [isOtherOpen]);
+
+  // Click outside for mobile menu
   useEffect(() => {
     if (!isMenuOpen) return undefined;
     const handleClick = (event) => {
@@ -101,6 +126,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
           <span />
         </button>
 
+        {/* Brand Logo */}
         <NavLink
           to={isAdminPortal ? '/admin-portal' : '/'}
           className="navbar-brand"
@@ -116,9 +142,93 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
           )}
         </NavLink>
 
-        <div className="navbar-links">
+        {/* Center Category Tabs (Hand-drawn: All | Homes | Cars | Other v) */}
+        {!isAdminPortal && (
+          <div className="navbar-category-tabs">
+            <NavLink
+              to="/"
+              className={`nav-category-tab ${currentCategory === 'all' ? 'active' : ''}`}
+            >
+              {t('All')}
+            </NavLink>
+            <NavLink
+              to="/?category=homes"
+              className={`nav-category-tab ${currentCategory === 'homes' ? 'active' : ''}`}
+            >
+              {t('Homes')}
+            </NavLink>
+            <NavLink
+              to="/?category=cars"
+              className={`nav-category-tab ${currentCategory === 'cars' ? 'active' : ''}`}
+            >
+              {t('Cars')}
+            </NavLink>
+
+            <div className="nav-category-dropdown-wrap" ref={otherMenuRef}>
+              <button
+                type="button"
+                className={`nav-category-tab nav-category-dropdown-btn ${
+                  isOtherActive ? 'active' : ''
+                } ${isOtherOpen ? 'is-open' : ''}`}
+                onClick={() => setIsOtherOpen((prev) => !prev)}
+                aria-haspopup="menu"
+                aria-expanded={isOtherOpen}
+              >
+                <span>{t('Other')}</span>
+                <LuChevronDown
+                  size={14}
+                  className={`nav-category-chevron ${isOtherOpen ? 'is-open' : ''}`}
+                />
+              </button>
+
+              {isOtherOpen && (
+                <div className="nav-category-dropdown-menu" role="menu">
+                  <NavLink
+                    to="/?category=land"
+                    className={`nav-category-dropdown-item ${
+                      categoryParam === 'land' ? 'active' : ''
+                    }`}
+                    onClick={() => setIsOtherOpen(false)}
+                  >
+                    {t('Land & Plots')}
+                  </NavLink>
+                  <NavLink
+                    to="/?category=commercial"
+                    className={`nav-category-dropdown-item ${
+                      categoryParam === 'commercial' ? 'active' : ''
+                    }`}
+                    onClick={() => setIsOtherOpen(false)}
+                  >
+                    {t('Commercial & Shops')}
+                  </NavLink>
+                  <NavLink
+                    to="/?category=machinery"
+                    className={`nav-category-dropdown-item ${
+                      categoryParam === 'machinery' ? 'active' : ''
+                    }`}
+                    onClick={() => setIsOtherOpen(false)}
+                  >
+                    {t('Machinery & Equipment')}
+                  </NavLink>
+                  <NavLink
+                    to="/?category=services"
+                    className={`nav-category-dropdown-item ${
+                      categoryParam === 'services' ? 'active' : ''
+                    }`}
+                    onClick={() => setIsOtherOpen(false)}
+                  >
+                    {t('Services & Others')}
+                  </NavLink>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Right Section: Divider | Language Toggle | User Avatar Dropdown */}
+        <div className="navbar-right-utilities">
           {isAdminPortal ? (
-            <>
+            <div className="navbar-links">
               <NavLink to="/admin-portal" className={navLinkClass}>
                 {t('Dashboard')}
               </NavLink>
@@ -136,44 +246,26 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                   {t('Logout')}
                 </button>
               )}
-            </>
+            </div>
           ) : (
             <>
-              <NavLink to="/" end className={navLinkClass}>
-                {t('Home')}
-              </NavLink>
+              {/* Vertical divider as shown in sketch */}
+              <div className="navbar-vertical-divider" />
 
-              {!user && (
-                <NavLink to="/login" className={navLinkClass}>
-                  {t('Login')}
-                </NavLink>
-              )}
+              {/* Language Switcher Button */}
+              <button
+                type="button"
+                className="theme-toggle language-toggle"
+                onClick={() => setLanguage(language === 'am' ? 'en' : 'am')}
+                aria-label={language === 'am' ? t('English') : t('Amharic')}
+                title={language === 'am' ? t('English') : t('Amharic')}
+              >
+                <LuLanguages size={15} />
+                <span>{language === 'am' ? 'EN' : 'አማ'}</span>
+              </button>
 
-              <div className="navbar-utilities">
-                {!user && (
-                  <button
-                    onClick={() => setDarkMode(!darkMode)}
-                    className="theme-toggle"
-                    aria-label={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
-                    title={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
-                  >
-                    {darkMode ? <LuSun size={19} /> : <LuMoonStar size={19} />}
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  className="theme-toggle language-toggle"
-                  onClick={() => setLanguage(language === 'am' ? 'en' : 'am')}
-                  aria-label={language === 'am' ? t('English') : t('Amharic')}
-                  title={language === 'am' ? t('English') : t('Amharic')}
-                >
-                  <LuLanguages size={15} />
-                  <span>{language === 'am' ? 'EN' : 'አማ'}</span>
-                </button>
-              </div>
-
-              {user && (
+              {/* User Profile Pill or Login */}
+              {user ? (
                 <div className="nav-profile-menu" ref={profileRef}>
                   <button
                     type="button"
@@ -210,6 +302,8 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                       className={`nav-profile-chevron${isProfileOpen ? ' is-open' : ''}`}
                     />
                   </button>
+
+                  {/* Profile Dropdown Popup */}
                   {isProfileOpen && (
                     <div className="nav-profile-dropdown" role="menu">
                       <div className="nav-profile-dropdown-header">
@@ -238,10 +332,19 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                         <LuMessageSquare size={16} />
                         <span>{t('Messages')}</span>
                         {unreadChatCount > 0 && (
-                          <span className="navbar-dropdown-badge">
+                          <span className="nav-dropdown-badge">
                             {unreadChatCount > 99 ? '99+' : unreadChatCount}
                           </span>
                         )}
+                      </NavLink>
+
+                      <NavLink
+                        to="/properties/new"
+                        className="nav-dropdown-item"
+                        onClick={() => setIsProfileOpen(false)}
+                      >
+                        <LuPlus size={16} />
+                        <span>{t('Add Property')}</span>
                       </NavLink>
 
                       <NavLink
@@ -268,19 +371,22 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                         onClick={() => setIsProfileOpen(false)}
                       >
                         <LuSettings size={16} />
-                        <span>{t('Edit Profile')}</span>
+                        <span>{t('Settings')}</span>
                       </NavLink>
 
                       <div className="nav-profile-dropdown-divider" />
 
                       <button
                         type="button"
-                        className="nav-dropdown-item nav-dropdown-theme-btn"
+                        className="nav-dropdown-item nav-dropdown-theme"
                         onClick={() => setDarkMode(!darkMode)}
-                        title={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
                       >
                         {darkMode ? <LuSun size={16} /> : <LuMoonStar size={16} />}
-                        <span>{darkMode ? t('Switch to light mode') : t('Switch to dark mode')}</span>
+                        <span>
+                          {darkMode
+                            ? t('Switch to Light Mode')
+                            : t('Switch to Dark Mode')}
+                        </span>
                       </button>
 
                       <div className="nav-profile-dropdown-divider" />
@@ -299,13 +405,27 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                     </div>
                   )}
                 </div>
+              ) : (
+                <div className="nav-guest-actions">
+                  <button
+                    onClick={() => setDarkMode(!darkMode)}
+                    className="theme-toggle"
+                    aria-label={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
+                    title={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
+                  >
+                    {darkMode ? <LuSun size={18} /> : <LuMoonStar size={18} />}
+                  </button>
+                  <NavLink to="/login" className="nav-login-pill">
+                    <LuUser size={15} />
+                    <span>{t('Login')}</span>
+                  </NavLink>
+                </div>
               )}
             </>
           )}
         </div>
 
-        <div className="navbar-mobile-actions" />
-
+        {/* Mobile Navigation Drawer */}
         <div className={`navbar-menu ${isMenuOpen ? 'is-open' : ''}`}>
           {user && (
             <div className="nav-menu-profile">
@@ -321,92 +441,112 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
               <span>{user.name || t('Profile')}</span>
             </div>
           )}
-          {isAdminPortal ? (
+
+          {/* Category Tabs in Mobile Drawer */}
+          <div className="nav-menu-categories">
+            <span className="nav-menu-section-title">{t('Browse Categories')}</span>
+            <NavLink
+              to="/"
+              className={`nav-link ${currentCategory === 'all' ? 'active' : ''}`}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {t('All')}
+            </NavLink>
+            <NavLink
+              to="/?category=homes"
+              className={`nav-link ${currentCategory === 'homes' ? 'active' : ''}`}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {t('Homes')}
+            </NavLink>
+            <NavLink
+              to="/?category=cars"
+              className={`nav-link ${currentCategory === 'cars' ? 'active' : ''}`}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {t('Cars')}
+            </NavLink>
+            <NavLink
+              to="/?category=land"
+              className={`nav-link ${categoryParam === 'land' ? 'active' : ''}`}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {t('Land & Plots')}
+            </NavLink>
+            <NavLink
+              to="/?category=commercial"
+              className={`nav-link ${categoryParam === 'commercial' ? 'active' : ''}`}
+              onClick={() => setIsMenuOpen(false)}
+            >
+              {t('Commercial & Shops')}
+            </NavLink>
+          </div>
+
+          <div className="nav-menu-divider" />
+
+          {user && (
             <>
-              <NavLink
-                to="/admin-portal"
-                className={navLinkClass}
-                onClick={() => setIsMenuOpen(false)}
+              <NavLink to="/dashboard" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                {t('My Properties')}
+              </NavLink>
+              <NavLink to="/properties/new" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                {t('Add Property')}
+              </NavLink>
+              <NavLink to="/bookmarks" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                {t('Bookmarks')}
+              </NavLink>
+              <NavLink to="/messages" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                <span>{t('Messages')}</span>
+                {unreadChatCount > 0 && (
+                  <span className="navbar-chat-badge">
+                    {unreadChatCount > 99 ? '99+' : unreadChatCount}
+                  </span>
+                )}
+              </NavLink>
+              <NavLink to={`/user/${user._id || user.id}`} className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                {t('Public Profile')}
+              </NavLink>
+              <NavLink to="/settings" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+                {t('Settings')}
+              </NavLink>
+              <button
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  logoutUser();
+                }}
+                className="nav-link"
               >
-                {t('Dashboard')}
-              </NavLink>
-              {localStorage.getItem('adminToken') && (
-                <button
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                    localStorage.removeItem('adminToken');
-                    localStorage.removeItem('adminUser');
-                    window.location.href = '/admin-portal/login';
-                  }}
-                  className="nav-link"
-                >
-                  {t('Logout')}
-                </button>
-              )}
-            </>
-          ) : (
-            <>
-              <NavLink to="/" end className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-                {t('Home')}
-              </NavLink>
-              {user && (
-                <>
-                  <NavLink to="/dashboard" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-                    {t('My Properties')}
-                  </NavLink>
-                  <NavLink to="/bookmarks" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-                    {t('Bookmarks')}
-                  </NavLink>
-                  <NavLink to="/messages" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-                    <span>{t('Messages')}</span>
-                    {unreadChatCount > 0 && (
-                      <span className="navbar-chat-badge">
-                        {unreadChatCount > 99 ? '99+' : unreadChatCount}
-                      </span>
-                    )}
-                  </NavLink>
-                  <NavLink to={`/user/${user._id || user.id}`} className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-                    {t('Public Profile')}
-                  </NavLink>
-                  <NavLink to="/settings" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-                    {t('Settings')}
-                  </NavLink>
-                  <button
-                    onClick={() => {
-                      setIsMenuOpen(false);
-                      logoutUser();
-                    }}
-                    className="nav-link"
-                  >
-                    {t('Logout')}
-                  </button>
-                </>
-              )}
-              {!user && (
-                <NavLink to="/login" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
-                  {t('Login')}
-                </NavLink>
-              )}
+                {t('Logout')}
+              </button>
             </>
           )}
-          <button
-            onClick={() => setDarkMode(!darkMode)}
-            className="theme-toggle"
-            aria-label={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
-            title={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
-          >
-            {darkMode ? <LuSun size={22.5} /> : <LuMoonStar size={22.5} />}
-          </button>
-          <button
-            type="button"
-            className="theme-toggle language-toggle"
-            onClick={() => setLanguage(language === 'am' ? 'en' : 'am')}
-            aria-label={language === 'am' ? t('English') : t('Amharic')}
-            title={language === 'am' ? t('English') : t('Amharic')}
-          >
-            <LuLanguages size={18} />
-            <span>{language === 'am' ? 'EN' : 'አማ'}</span>
-          </button>
+
+          {!user && (
+            <NavLink to="/login" className={navLinkClass} onClick={() => setIsMenuOpen(false)}>
+              {t('Login')}
+            </NavLink>
+          )}
+
+          <div className="nav-menu-utilities">
+            <button
+              onClick={() => setDarkMode(!darkMode)}
+              className="theme-toggle"
+              aria-label={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
+              title={darkMode ? t('Switch to light mode') : t('Switch to dark mode')}
+            >
+              {darkMode ? <LuSun size={20} /> : <LuMoonStar size={20} />}
+            </button>
+            <button
+              type="button"
+              className="theme-toggle language-toggle"
+              onClick={() => setLanguage(language === 'am' ? 'en' : 'am')}
+              aria-label={language === 'am' ? t('English') : t('Amharic')}
+              title={language === 'am' ? t('English') : t('Amharic')}
+            >
+              <LuLanguages size={18} />
+              <span>{language === 'am' ? 'EN' : 'አማ'}</span>
+            </button>
+          </div>
         </div>
       </div>
     </nav>
