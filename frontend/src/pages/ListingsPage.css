@@ -11,31 +11,31 @@
 .listings-back-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #64748b;
-  text-decoration: none;
-  padding: 6px 14px;
+  gap: 6px;
+  padding: 7px 18px;
   border-radius: 999px;
-  background: rgba(28, 30, 23, 0.05);
-  transition: all 0.18s ease;
-}
-
-body.dark .listings-back-link {
-  color: rgba(247, 245, 238, 0.65);
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(28, 30, 23, 0.05);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .listings-back-link:hover {
-  color: #1C1E17;
-  background: rgba(28, 30, 23, 0.1);
-  transform: translateX(-3px);
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(75, 83, 65, 0.2);
 }
 
 body.dark .listings-back-link:hover {
-  color: #C8BA9F;
-  background: rgba(255, 255, 255, 0.15);
+  background: var(--accent-primary);
+  color: #12140F;
 }
 
 .listings-page-header {
@@ -85,18 +85,38 @@ body.dark .listings-page-sub {
 .listings-filter-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 8px;
+  padding: 7px 16px;
   border-radius: 999px;
-  background: #C8BA9F;
-  color: #1C1E17;
-  font-size: 0.82rem;
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
   font-weight: 600;
+  box-shadow: 0 2px 8px rgba(28, 30, 23, 0.05);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.listings-filter-chip:hover {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(75, 83, 65, 0.2);
+}
+
+body.dark .listings-filter-chip:hover {
+  background: var(--accent-primary);
+  color: #12140F;
 }
 
 .listings-filter-chip button {
-  background: transparent;
+  background: rgba(0, 0, 0, 0.08);
   border: none;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -104,10 +124,25 @@ body.dark .listings-page-sub {
   padding: 0;
   color: inherit;
   margin-left: 2px;
+  transition: all 0.15s ease;
+}
+
+body.dark .listings-filter-chip button {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.listings-filter-chip:hover button {
+  background: rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+}
+
+body.dark .listings-filter-chip:hover button {
+  background: rgba(0, 0, 0, 0.35);
+  color: #12140F;
 }
 
 .listings-filter-chip button:hover {
-  opacity: 0.7;
+  transform: scale(1.15);
 }
 
 .listings-detail-grid {

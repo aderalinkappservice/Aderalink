@@ -1,6 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { LuBookmark, LuBookmarkCheck, LuMapPin, LuCalendar, LuExternalLink } from 'react-icons/lu';
+import {
+  LuBookmark,
+  LuBookmarkCheck,
+  LuMapPin,
+  LuCalendar,
+  LuExternalLink,
+  LuArrowLeft,
+} from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
 import { useAuth } from '../context/AuthContext';
@@ -80,7 +87,8 @@ function PropertyDetails() {
       <section className="property-details">
         <p className="property-details-error">{error}</p>
         <Link className="back-link" to="/">
-          ← {t('Back to listings')}
+          <LuArrowLeft size={15} />
+          <span>{t('Back to listings')}</span>
         </Link>
       </section>
     );
@@ -91,7 +99,8 @@ function PropertyDetails() {
       <section className="property-details">
         <p>{t('Property not found.')}</p>
         <Link className="back-link" to="/">
-          ← {t('Back to listings')}
+          <LuArrowLeft size={15} />
+          <span>{t('Back to listings')}</span>
         </Link>
       </section>
     );
@@ -102,7 +111,8 @@ function PropertyDetails() {
       <div className="property-details-header">
         <div>
           <Link className="back-link" to="/">
-            ← {t('Back to listings')}
+            <LuArrowLeft size={15} />
+            <span>{t('Back to listings')}</span>
           </Link>
           <h2>{property.title}</h2>
           <div className="property-header-meta">
