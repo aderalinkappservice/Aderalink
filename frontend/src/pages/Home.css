@@ -1296,5 +1296,24 @@ body.dark .landing-feature-icon {
   }
 }
 
+/* Regional Grouped Listings Sections */
+.regional-listings-container {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.regional-rows-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.landing-regional-section {
+  width: 100%;
+  margin-top: 10px;
+  margin-bottom: 24px;
+}
+
+
 
 

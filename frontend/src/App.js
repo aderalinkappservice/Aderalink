@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes, Navigate, useLocation } from 'react-route
 import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
+import ListingsPage from './pages/ListingsPage';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
@@ -58,6 +59,7 @@ function AppContent() {
       <main className={`app-content ${isMessagesPage ? 'messages-content' : ''}`}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/listings" element={<ListingsPage />} />
             <Route path="/contact" element={<Contact />} />
             <Route
               path="/property/:id"

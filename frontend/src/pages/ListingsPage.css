@@ -1,0 +1,133 @@
+.listings-page-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 24px 24px 60px;
+}
+
+.listings-page-topbar {
+  margin-bottom: 16px;
+}
+
+.listings-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #64748b;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(28, 30, 23, 0.05);
+  transition: all 0.18s ease;
+}
+
+body.dark .listings-back-link {
+  color: rgba(247, 245, 238, 0.65);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.listings-back-link:hover {
+  color: #1C1E17;
+  background: rgba(28, 30, 23, 0.1);
+  transform: translateX(-3px);
+}
+
+body.dark .listings-back-link:hover {
+  color: #C8BA9F;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.listings-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(28, 30, 23, 0.08);
+}
+
+body.dark .listings-page-header {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.listings-page-title {
+  margin: 0 0 6px;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #1C1E17;
+}
+
+body.dark .listings-page-title {
+  color: #F7F5EE;
+}
+
+.listings-page-sub {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #64748b;
+}
+
+body.dark .listings-page-sub {
+  color: rgba(247, 245, 238, 0.6);
+}
+
+.listings-filter-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.listings-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #C8BA9F;
+  color: #1C1E17;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.listings-filter-chip button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: inherit;
+  margin-left: 2px;
+}
+
+.listings-filter-chip button:hover {
+  opacity: 0.7;
+}
+
+.listings-search-bar {
+  margin-bottom: 32px;
+}
+
+.listings-detail-grid {
+  margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+  .listings-page-container {
+    padding: 16px 16px 48px;
+  }
+
+  .listings-page-title {
+    font-size: 1.45rem;
+  }
+
+  .listings-search-bar {
+    display: none;
+  }
+}

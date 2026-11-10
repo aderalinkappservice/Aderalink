@@ -13,13 +13,14 @@ import {
   LuTag,
   LuX,
 } from 'react-icons/lu';
-import PropertyCard from '../components/PropertyCard';
+import RegionalListingsRow from '../components/RegionalListingsRow';
 import Modal from '../components/Modal';
 import LocationSearchPicker from '../components/LocationSearchPicker';
 import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 import { getLocationLabel } from '../constants/locationOptions';
+import { groupPropertiesByRegion } from '../utils/regionUtils';
 import './Home.css';
 
 function Home() {
@@ -87,6 +88,10 @@ function Home() {
       return propCat === q || (p.title || '').toLowerCase().includes(q);
     });
   }, [properties, activeCategory, getPropertyCategory]);
+
+  const regionalGroups = useMemo(() => {
+    return groupPropertiesByRegion(displayedProperties);
+  }, [displayedProperties]);
 
   const loadProperties = useCallback(async () => {
     setIsLoading(true);
@@ -346,6 +351,31 @@ function Home() {
             </div>
           </div>
         </section>
+
+        {/* Explore by Region Rows on Landing Page */}
+        {regionalGroups.length > 0 && (
+          <section className="landing-regional-section">
+            <div className="landing-section-header">
+              <h2>{t('Explore Properties by Region')}</h2>
+              <p className="landing-section-sub">
+                {t(
+                  'Browse listings across major Ethiopian cities and regional states.'
+                )}
+              </p>
+            </div>
+            <div className="regional-rows-wrapper">
+              {regionalGroups.map((region) => (
+                <RegionalListingsRow
+                  key={region.id}
+                  region={region}
+                  category={activeCategory}
+                  onViewDetails={handleViewDetails}
+                  onRequireLogin={handleRequireLogin}
+                />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Features / Why Choose AderaLink */}
         <section className="landing-section">
@@ -670,7 +700,8 @@ function Home() {
         </form>
       </Modal>
 
-      <div className="properties-grid" id="listings">
+      {/* Regional Grouped Listings Rows (6 listings per row + See All card per region) */}
+      <div className="regional-listings-container" id="listings">
         {isLoading || isSearching ? (
           <div className="properties-loading-state">
             <div className="properties-loading-spinner" />
@@ -687,15 +718,18 @@ function Home() {
               {t('Try Again')}
             </button>
           </div>
-        ) : displayedProperties.length > 0 ? (
-          displayedProperties.map((property) => (
-            <PropertyCard
-              key={property._id}
-              property={property}
-              onViewDetails={handleViewDetails}
-              onRequireLogin={handleRequireLogin}
-            />
-          ))
+        ) : regionalGroups.length > 0 ? (
+          <div className="regional-rows-wrapper">
+            {regionalGroups.map((region) => (
+              <RegionalListingsRow
+                key={region.id}
+                region={region}
+                category={activeCategory}
+                onViewDetails={handleViewDetails}
+                onRequireLogin={handleRequireLogin}
+              />
+            ))}
+          </div>
         ) : (
           <div className="properties-empty-state">
             <p className="properties-empty-msg">

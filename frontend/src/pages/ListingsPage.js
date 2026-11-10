@@ -1,0 +1,576 @@
+import { useCallback, useEffect, useState, useMemo } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import {
+  LuSearch,
+  LuSlidersHorizontal,
+  LuMapPin,
+  LuArrowLeft,
+  LuBanknote,
+  LuTag,
+  LuX,
+} from 'react-icons/lu';
+import PropertyCard from '../components/PropertyCard';
+import Modal from '../components/Modal';
+import LocationSearchPicker from '../components/LocationSearchPicker';
+import { apiFetch } from '../api';
+import { useAuth } from '../context/AuthContext';
+import { useI18n } from '../i18n';
+import { getLocationLabel } from '../constants/locationOptions';
+import { detectRegion } from '../utils/regionUtils';
+import './ListingsPage.css';
+
+function ListingsPage() {
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const [properties, setProperties] = useState([]);
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSearchPopupOpen, setIsSearchPopupOpen] = useState(false);
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+  const [loginModalMessage, setLoginModalMessage] = useState('');
+  const [selectedPropertyId, setSelectedPropertyId] = useState(null);
+
+  const { t, language } = useI18n();
+
+  const locationParam = searchParams.get('location') || '';
+  const categoryParam = searchParams.get('category') || 'all';
+  const minPriceParam = searchParams.get('minPrice') || '';
+  const maxPriceParam = searchParams.get('maxPrice') || '';
+  const availabilityParam = searchParams.get('isAvailable') || 'any';
+
+  const [filters, setFilters] = useState({
+    location: locationParam,
+    minPrice: minPriceParam,
+    maxPrice: maxPriceParam,
+    availability: availabilityParam,
+  });
+
+  // Keep internal filter state in sync if URL params change
+  useEffect(() => {
+    setFilters({
+      location: locationParam,
+      minPrice: minPriceParam,
+      maxPrice: maxPriceParam,
+      availability: availabilityParam,
+    });
+  }, [locationParam, minPriceParam, maxPriceParam, availabilityParam]);
+
+  const loadProperties = useCallback(async () => {
+    setIsLoading(true);
+    try {
+      setError('');
+      const data = await apiFetch('/properties');
+      setProperties(data);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadProperties();
+  }, [loadProperties]);
+
+  const getPropertyCategory = useCallback((p) => {
+    if (p.category) {
+      const c = p.category.toLowerCase().trim();
+      if (c === 'homes' || c === 'home') return 'homes';
+      if (c === 'warehouse' || c === 'warehouses') return 'warehouses';
+      if (c === 'cars' || c === 'car') return 'cars';
+      if (c === 'land') return 'land';
+      if (c === 'commercial') return 'commercial';
+      return c;
+    }
+    const title = (p.title || '').toLowerCase();
+    if (title.match(/መጋዘን|warehouse/)) return 'warehouses';
+    if (title.match(/መኪና|car|vitz|corolla|vehicle/)) return 'cars';
+    if (title.match(/መሬት|land|ቦታ/)) return 'land';
+    if (title.match(/ሱቅ|ንግድ|commercial/)) return 'commercial';
+    return 'homes';
+  }, []);
+
+  const filteredProperties = useMemo(() => {
+    let list = properties;
+
+    // Filter by Category
+    if (categoryParam && categoryParam !== 'all') {
+      const q = categoryParam.toLowerCase().trim();
+      list = list.filter((p) => {
+        const propCat = getPropertyCategory(p);
+        if (q === 'homes' || q === 'home') return propCat === 'homes';
+        if (q === 'warehouses' || q === 'warehouse') return propCat === 'warehouses';
+        if (q === 'cars' || q === 'car') return propCat === 'cars';
+        if (q === 'land') return propCat === 'land';
+        if (q === 'commercial') return propCat === 'commercial';
+        return propCat === q || (p.title || '').toLowerCase().includes(q);
+      });
+    }
+
+    // Filter by Location / Region
+    if (locationParam && locationParam.trim()) {
+      const targetLoc = locationParam.trim().toLowerCase();
+      list = list.filter((p) => {
+        const propLoc = (p.location || '').toLowerCase();
+        if (propLoc.includes(targetLoc) || targetLoc.includes(propLoc)) {
+          return true;
+        }
+        const region = detectRegion(p.location);
+        if (
+          region.nameEn.toLowerCase().includes(targetLoc) ||
+          targetLoc.includes(region.nameEn.toLowerCase()) ||
+          region.nameAm.includes(targetLoc)
+        ) {
+          return true;
+        }
+        return false;
+      });
+    }
+
+    // Filter by Min Price
+    if (filters.minPrice) {
+      const min = Number(filters.minPrice);
+      if (Number.isFinite(min)) {
+        list = list.filter((p) => Number(p.price) >= min);
+      }
+    }
+
+    // Filter by Max Price
+    if (filters.maxPrice) {
+      const max = Number(filters.maxPrice);
+      if (Number.isFinite(max)) {
+        list = list.filter((p) => Number(p.price) <= max);
+      }
+    }
+
+    // Filter by Availability
+    if (filters.availability === 'available') {
+      list = list.filter((p) => p.isAvailable !== false);
+    } else if (filters.availability === 'unavailable') {
+      list = list.filter((p) => p.isAvailable === false);
+    }
+
+    return list;
+  }, [properties, categoryParam, locationParam, filters, getPropertyCategory]);
+
+  const handleFilterChange = (e) => {
+    const { name, value } = e.target;
+    setFilters((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    const newParams = new URLSearchParams(searchParams);
+    if (filters.location.trim()) {
+      newParams.set('location', filters.location.trim());
+    } else {
+      newParams.delete('location');
+    }
+    if (filters.minPrice) {
+      newParams.set('minPrice', filters.minPrice);
+    } else {
+      newParams.delete('minPrice');
+    }
+    if (filters.maxPrice) {
+      newParams.set('maxPrice', filters.maxPrice);
+    } else {
+      newParams.delete('maxPrice');
+    }
+    if (filters.availability !== 'any') {
+      newParams.set('isAvailable', filters.availability);
+    } else {
+      newParams.delete('isAvailable');
+    }
+    setSearchParams(newParams);
+    setIsSearchPopupOpen(false);
+  };
+
+  const handleClearFilters = () => {
+    setFilters({
+      location: '',
+      minPrice: '',
+      maxPrice: '',
+      availability: 'any',
+    });
+    const newParams = new URLSearchParams();
+    if (categoryParam && categoryParam !== 'all') {
+      newParams.set('category', categoryParam);
+    }
+    setSearchParams(newParams);
+  };
+
+  const removeLocationFilter = () => {
+    const newParams = new URLSearchParams(searchParams);
+    newParams.delete('location');
+    setSearchParams(newParams);
+    setFilters((prev) => ({ ...prev, location: '' }));
+  };
+
+  const removeCategoryFilter = () => {
+    const newParams = new URLSearchParams(searchParams);
+    newParams.delete('category');
+    setSearchParams(newParams);
+  };
+
+  const handleViewDetails = (property) => {
+    if (!isAuthenticated) {
+      setSelectedPropertyId(property._id);
+      setLoginModalMessage(t('You must sign in to view property details'));
+      setIsLoginModalOpen(true);
+      return;
+    }
+    navigate(`/property/${property._id}`);
+  };
+
+  const handleRequireLogin = (propertyId) => {
+    setSelectedPropertyId(propertyId);
+    setLoginModalMessage(t('You must sign in to bookmark listings'));
+    setIsLoginModalOpen(true);
+  };
+
+  // Determine Title
+  const pageTitle = useMemo(() => {
+    const locLabel = locationParam
+      ? getLocationLabel(locationParam, language) || locationParam
+      : '';
+
+    let catLabel = '';
+    if (categoryParam === 'homes' || categoryParam === 'home') catLabel = t('Homes');
+    else if (categoryParam === 'warehouses' || categoryParam === 'warehouse')
+      catLabel = t('Warehouses');
+    else if (categoryParam === 'cars' || categoryParam === 'car') catLabel = t('Cars');
+    else if (categoryParam === 'land') catLabel = t('Land & Plots');
+    else if (categoryParam === 'commercial') catLabel = t('Commercial Spaces');
+    else catLabel = t('Listings');
+
+    if (locLabel && catLabel) {
+      return `${catLabel} ${t('in')} ${locLabel}`;
+    }
+    if (locLabel) {
+      return `${t('Listings in')} ${locLabel}`;
+    }
+    return catLabel || t('All Listings');
+  }, [locationParam, categoryParam, language, t]);
+
+  return (
+    <div className="listings-page-container">
+      {/* Top Breadcrumb & Navigation */}
+      <div className="listings-page-topbar">
+        <Link to={`/${categoryParam && categoryParam !== 'all' ? `?category=${categoryParam}` : ''}`} className="listings-back-link">
+          <LuArrowLeft size={16} />
+          <span>{t('Back to Explore')}</span>
+        </Link>
+      </div>
+
+      {/* Page Header */}
+      <div className="listings-page-header">
+        <div>
+          <h1 className="listings-page-title">{pageTitle}</h1>
+          <p className="listings-page-sub">
+            {filteredProperties.length} {t('listings available for rent')}
+          </p>
+        </div>
+
+        {/* Active Filter Chips */}
+        <div className="listings-filter-chips">
+          {locationParam && (
+            <span className="listings-filter-chip">
+              <LuMapPin size={13} />
+              <span>{getLocationLabel(locationParam, language)}</span>
+              <button
+                type="button"
+                onClick={removeLocationFilter}
+                aria-label={t('Remove filter')}
+              >
+                <LuX size={12} />
+              </button>
+            </span>
+          )}
+          {categoryParam && categoryParam !== 'all' && (
+            <span className="listings-filter-chip">
+              <LuTag size={13} />
+              <span>{t(categoryParam.charAt(0).toUpperCase() + categoryParam.slice(1))}</span>
+              <button
+                type="button"
+                onClick={removeCategoryFilter}
+                aria-label={t('Remove filter')}
+              >
+                <LuX size={12} />
+              </button>
+            </span>
+          )}
+        </div>
+      </div>
+
+      {/* Streamlined Search Bar */}
+      <form
+        className="search-panel desktop-search-panel listings-search-bar"
+        onSubmit={handleSearchSubmit}
+      >
+        <div className="search-bar-inner">
+          <div className="search-segment search-segment-location">
+            <div className="search-segment-icon">
+              <LuMapPin size={18} />
+            </div>
+            <div className="search-segment-body">
+              <span className="search-segment-label">{t('Location')}</span>
+              <LocationSearchPicker
+                value={filters.location}
+                onChange={(val) =>
+                  setFilters((prev) => ({ ...prev, location: val }))
+                }
+                placeholder={t('All Locations')}
+              />
+            </div>
+          </div>
+
+          <div className="search-bar-divider" />
+
+          <div className="search-segment search-segment-price">
+            <div className="search-segment-icon">
+              <LuBanknote size={18} />
+            </div>
+            <div className="search-segment-body">
+              <span className="search-segment-label">{t('Price (ETB)')}</span>
+              <div className="search-price-inputs">
+                <input
+                  type="number"
+                  name="minPrice"
+                  value={filters.minPrice}
+                  onChange={handleFilterChange}
+                  placeholder={t('Min')}
+                  min="0"
+                  className="search-range-input"
+                  aria-label={t('Min Price')}
+                />
+                <span className="search-range-sep">–</span>
+                <input
+                  type="number"
+                  name="maxPrice"
+                  value={filters.maxPrice}
+                  onChange={handleFilterChange}
+                  placeholder={t('Max')}
+                  min="0"
+                  className="search-range-input"
+                  aria-label={t('Max Price')}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="search-bar-divider" />
+
+          <div className="search-segment search-segment-type">
+            <div className="search-segment-icon">
+              <LuTag size={18} />
+            </div>
+            <div className="search-segment-body">
+              <span className="search-segment-label">{t('Status')}</span>
+              <select
+                name="availability"
+                value={filters.availability}
+                onChange={handleFilterChange}
+                className="search-select-input"
+                aria-label={t('Status')}
+              >
+                <option value="any">{t('Any Status')}</option>
+                <option value="available">{t('Available')}</option>
+                <option value="unavailable">{t('Unavailable')}</option>
+              </select>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="search-submit-pill"
+            aria-label={t('Search')}
+          >
+            <LuSearch size={18} />
+          </button>
+        </div>
+      </form>
+
+      {/* Mobile Search Button */}
+      <div className="mobile-search-pill-wrap">
+        <button
+          type="button"
+          className="mobile-search-pill"
+          onClick={() => setIsSearchPopupOpen(true)}
+        >
+          <div className="mobile-search-icon">
+            <LuSearch size={18} />
+          </div>
+          <div className="mobile-search-info">
+            <span className="mobile-search-title">
+              {filters.location || t('Search & Filters')}
+            </span>
+            <span className="mobile-search-sub">
+              {filters.minPrice || filters.maxPrice ? `${filters.minPrice || 0} - ${filters.maxPrice || '∞'} ETB` : t('Any price • Any type')}
+            </span>
+          </div>
+          <div className="mobile-search-filter-icon">
+            <LuSlidersHorizontal size={16} />
+          </div>
+        </button>
+      </div>
+
+      {/* Mobile Search Modal */}
+      <Modal
+        open={isSearchPopupOpen}
+        onClose={() => setIsSearchPopupOpen(false)}
+        title={t('Search & Filters')}
+      >
+        <form onSubmit={handleSearchSubmit} className="mobile-filter-form">
+          <div className="search-row">
+            <label>
+              {t('Location')}
+              <LocationSearchPicker
+                value={filters.location}
+                onChange={(val) =>
+                  setFilters((prev) => ({ ...prev, location: val }))
+                }
+                placeholder={t('All Locations')}
+              />
+            </label>
+            <label>
+              {t('Min Price')}
+              <input
+                type="number"
+                name="minPrice"
+                value={filters.minPrice}
+                onChange={handleFilterChange}
+                placeholder="0 ETB"
+                min="0"
+              />
+            </label>
+            <label>
+              {t('Max Price')}
+              <input
+                type="number"
+                name="maxPrice"
+                value={filters.maxPrice}
+                onChange={handleFilterChange}
+                placeholder="e.g. 50000 ETB"
+                min="0"
+              />
+            </label>
+            <label>
+              {t('Status')}
+              <select
+                name="availability"
+                value={filters.availability}
+                onChange={handleFilterChange}
+              >
+                <option value="any">{t('Any Status')}</option>
+                <option value="available">{t('Available')}</option>
+                <option value="unavailable">{t('Unavailable')}</option>
+              </select>
+            </label>
+          </div>
+          <div className="search-modal-actions">
+            <button type="submit" className="primary-btn">
+              {t('Apply Filters')}
+            </button>
+            <button
+              type="button"
+              className="secondary-btn"
+              onClick={() => {
+                handleClearFilters();
+                setIsSearchPopupOpen(false);
+              }}
+            >
+              {t('Clear Filters')}
+            </button>
+          </div>
+        </form>
+      </Modal>
+
+      {/* Detailed Properties Grid (Shows full details that user sees now) */}
+      <div className="properties-grid listings-detail-grid">
+        {isLoading ? (
+          <div className="properties-loading-state">
+            <div className="properties-loading-spinner" />
+            <p className="properties-loading-msg">{t('Loading properties...')}</p>
+          </div>
+        ) : error ? (
+          <div className="properties-error-state">
+            <p className="properties-error-msg">{error}</p>
+            <button
+              type="button"
+              className="primary-btn retry-btn"
+              onClick={loadProperties}
+            >
+              {t('Try Again')}
+            </button>
+          </div>
+        ) : filteredProperties.length > 0 ? (
+          filteredProperties.map((property) => (
+            <PropertyCard
+              key={property._id}
+              property={property}
+              onViewDetails={handleViewDetails}
+              onRequireLogin={handleRequireLogin}
+            />
+          ))
+        ) : (
+          <div className="properties-empty-state">
+            <p className="properties-empty-msg">
+              {t('No properties found matching your criteria.')}
+            </p>
+            <button
+              type="button"
+              className="secondary-btn"
+              onClick={handleClearFilters}
+              style={{ marginTop: 12 }}
+            >
+              {t('Clear Filters')}
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Login Required Modal */}
+      <Modal
+        open={isLoginModalOpen}
+        onClose={() => setIsLoginModalOpen(false)}
+        title={t('Sign In Required')}
+        size="compact"
+      >
+        <div className="login-modal-content">
+          <p className="login-modal-message">
+            {loginModalMessage || t('You must sign in to view details')}
+          </p>
+          <div className="login-modal-actions">
+            <button
+              type="button"
+              className="secondary-btn"
+              onClick={() => setIsLoginModalOpen(false)}
+            >
+              {t('Cancel')}
+            </button>
+            <button
+              type="button"
+              className="primary-btn"
+              onClick={() => {
+                setIsLoginModalOpen(false);
+                navigate('/login', {
+                  state: {
+                    from: selectedPropertyId
+                      ? `/property/${selectedPropertyId}`
+                      : `/listings?${searchParams.toString()}`,
+                  },
+                });
+              }}
+            >
+              {t('Login')}
+            </button>
+          </div>
+        </div>
+      </Modal>
+    </div>
+  );
+}
+
+export default ListingsPage;
