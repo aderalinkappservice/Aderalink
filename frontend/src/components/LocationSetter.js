@@ -236,7 +236,6 @@ export default function LocationSetter({
         {/* Column 1: Heading 1 - Region (ክልል) */}
         <div className="location-setter-col">
           <label className="location-setter-label" htmlFor="location-region-select">
-            <span className="location-heading-level">1</span>
             <span className="location-heading-title">{t('Region')}</span>
             <span className="location-heading-sub">({t('ክልል')})</span>
           </label>
@@ -251,11 +250,11 @@ export default function LocationSetter({
               <option value="">-- {t('Select Region')} --</option>
               {ETHIOPIA_REGIONS.map((reg) => (
                 <option key={reg.id} value={reg.id}>
-                  {reg.index}. {getLocalizedName(reg, lang)}
+                  {getLocalizedName(reg, lang)}
                 </option>
               ))}
               <option value={OTHER_OPTION_VALUE}>
-                ✨ {t('Other')} ({t('ሌላ ክልል')})
+                {t('Other')} ({t('ሌላ ክልል')})
               </option>
             </select>
           </div>
@@ -273,10 +272,9 @@ export default function LocationSetter({
           )}
         </div>
 
-        {/* Column 2: Heading 2 with sub-numbering - Woreda / Zone (ወረዳ / ዞን) */}
+        {/* Column 2: Heading 2 - Woreda / Zone (ወረዳ / ዞን) */}
         <div className="location-setter-col">
           <label className="location-setter-label" htmlFor="location-woreda-select">
-            <span className="location-heading-level">2</span>
             <span className="location-heading-title">{t('Woreda / Zone')}</span>
             <span className="location-heading-sub">({t('ወረዳ / ዞን')})</span>
           </label>
@@ -295,11 +293,11 @@ export default function LocationSetter({
               </option>
               {currentWoredas.map((w) => (
                 <option key={w.id} value={w.id}>
-                  {w.subNumber} {getLocalizedName(w, lang)}
+                  {getLocalizedName(w, lang)}
                 </option>
               ))}
               <option value={OTHER_OPTION_VALUE}>
-                ✨ {t('Other')} ({t('ሌላ ወረዳ / ዞን')})
+                {t('Other')} ({t('ሌላ ወረዳ / ዞን')})
               </option>
             </select>
           </div>
@@ -320,7 +318,6 @@ export default function LocationSetter({
         {/* Column 3: Heading 3 - City / Sub-city / Kebele (ከተማ / አካባቢ) */}
         <div className="location-setter-col">
           <label className="location-setter-label" htmlFor="location-city-select">
-            <span className="location-heading-level">3</span>
             <span className="location-heading-title">{t('City')}</span>
             <span className="location-heading-sub">({t('ከተማ / ቀበሌ')})</span>
           </label>
@@ -347,7 +344,7 @@ export default function LocationSetter({
                 </option>
               ))}
               <option value={OTHER_OPTION_VALUE}>
-                ✨ {t('Other')} ({t('ሌላ ከተማ / አካባቢ')})
+                {t('Other')} ({t('ሌላ ከተማ / አካባቢ')})
               </option>
             </select>
           </div>
@@ -368,7 +365,7 @@ export default function LocationSetter({
 
       {showSummary && summaryString && (
         <div className="location-setter-summary">
-          <span className="location-summary-badge">📍 {t('Selected Location')}:</span>
+          <span className="location-summary-badge">{t('Selected Location')}:</span>
           <span className="location-summary-text">{summaryString}</span>
         </div>
       )}
