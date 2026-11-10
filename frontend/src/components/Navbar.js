@@ -10,7 +10,6 @@ import {
   LuLogOut,
   LuHouse,
   LuMessageSquare,
-  LuPlus,
   LuLandPlot,
   LuBuilding2,
   LuWrench,
@@ -664,15 +663,6 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                       </NavLink>
 
                       <NavLink
-                        to="/properties/new"
-                        className="nav-dropdown-item"
-                        onClick={() => setIsProfileOpen(false)}
-                      >
-                        <LuPlus size={16} />
-                        <span>{t('Add Property')}</span>
-                      </NavLink>
-
-                      <NavLink
                         to="/bookmarks"
                         className="nav-dropdown-item"
                         onClick={() => setIsProfileOpen(false)}
@@ -809,15 +799,6 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                     {unreadChatCount > 99 ? '99+' : unreadChatCount}
                   </span>
                 )}
-              </NavLink>
-
-              <NavLink
-                to="/properties/new"
-                className="nav-dropdown-item"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <LuPlus size={16} />
-                <span>{t('Add Property')}</span>
               </NavLink>
 
               <NavLink
