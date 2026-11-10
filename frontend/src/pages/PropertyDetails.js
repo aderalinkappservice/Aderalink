@@ -6,7 +6,6 @@ import {
   LuMapPin,
   LuCalendar,
   LuExternalLink,
-  LuArrowLeft,
 } from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
@@ -16,6 +15,7 @@ import { getLocationLabel } from '../constants/locationOptions';
 import MapPicker from '../components/MapPicker';
 import PropertyGallery from '../components/PropertyGallery';
 import ReviewsSection from '../components/ReviewsSection';
+import BackToListings from '../components/BackToListings';
 import './PropertyDetails.css';
 
 function PropertyDetails() {
@@ -86,10 +86,7 @@ function PropertyDetails() {
     return (
       <section className="property-details">
         <p className="property-details-error">{error}</p>
-        <Link className="back-link" to="/">
-          <LuArrowLeft size={15} />
-          <span>{t('Back to listings')}</span>
-        </Link>
+        <BackToListings />
       </section>
     );
   }
@@ -98,10 +95,7 @@ function PropertyDetails() {
     return (
       <section className="property-details">
         <p>{t('Property not found.')}</p>
-        <Link className="back-link" to="/">
-          <LuArrowLeft size={15} />
-          <span>{t('Back to listings')}</span>
-        </Link>
+        <BackToListings />
       </section>
     );
   }
@@ -110,10 +104,7 @@ function PropertyDetails() {
     <section className="property-details">
       <div className="property-details-header">
         <div>
-          <Link className="back-link" to="/">
-            <LuArrowLeft size={15} />
-            <span>{t('Back to listings')}</span>
-          </Link>
+          <BackToListings />
           <h2>{property.title}</h2>
           <div className="property-header-meta">
             <span className="property-location">

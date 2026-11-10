@@ -1,4 +1,5 @@
 import { useI18n } from '../i18n';
+import BackToListings from '../components/BackToListings';
 import './Contact.css';
 
 function Contact() {
@@ -6,6 +7,7 @@ function Contact() {
 
   return (
     <section className="contact-page">
+      <BackToListings />
       <header className="contact-hero">
         <p className="contact-kicker">{t('Contact')}</p>
         <h1>{t('We are here to help')}</h1>

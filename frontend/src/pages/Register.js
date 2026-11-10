@@ -5,6 +5,7 @@ import { GoogleLogin } from '@react-oauth/google';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
 import LegalModal from '../components/LegalModal';
+import BackToListings from '../components/BackToListings';
 import './Auth.css';
 
 function Register({ loginUser }) {
@@ -193,6 +194,7 @@ function Register({ loginUser }) {
 
   return (
     <section className="auth-page">
+      <BackToListings style={{ marginBottom: '20px' }} />
       <h2>{step === 'form' ? t('Register') : t('Verify Email')}</h2>
 
       {error && <div className="auth-error">{error}</div>}

@@ -25,6 +25,7 @@ import { useI18n } from '../../i18n';
 import { getLocationLabel } from '../../constants/locationOptions';
 import Modal from '../../components/Modal';
 import normalizeImageUrl from '../../utils/normalizeImageUrl';
+import BackToListings from '../../components/BackToListings';
 import './AdminDashboard.css';
 
 const PLACEHOLDER_IMAGE =
@@ -384,6 +385,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="admin-container">
+      <BackToListings style={{ marginBottom: '16px' }} />
       {/* Top Banner / Header */}
       <header className="admin-header">
         <div className="admin-title-group">

@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useState, useMemo } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   LuSearch,
   LuSlidersHorizontal,
   LuMapPin,
-  LuArrowLeft,
   LuBanknote,
   LuTag,
   LuX,
@@ -23,6 +22,7 @@ import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 import { getLocationLabel } from '../constants/locationOptions';
 import { detectRegion } from '../utils/regionUtils';
+import BackToListings from '../components/BackToListings';
 import './Home.css';
 import './ListingsPage.css';
 
@@ -429,13 +429,9 @@ function ListingsPage() {
     <div className="listings-page-container">
       {/* Top Breadcrumb & Navigation */}
       <div className="listings-page-topbar">
-        <Link
+        <BackToListings
           to={`/${categoryParam && categoryParam !== 'all' ? `?category=${categoryParam}` : ''}`}
-          className="listings-back-link"
-        >
-          <LuArrowLeft size={16} />
-          <span>{t('Back to Explore')}</span>
-        </Link>
+        />
       </div>
 
       {/* Page Header */}

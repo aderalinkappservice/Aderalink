@@ -352,3 +352,49 @@ h1, h2, h3, h4, h5, h6 {
   transform: none !important;
   box-shadow: none !important;
 }
+
+/* ============================================================
+   GLOBAL BACK-TO-LISTINGS PILL (Matches View Details aesthetic)
+============================================================ */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(28, 30, 23, 0.05);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  width: fit-content;
+}
+
+.back-link:hover {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(75, 83, 65, 0.2);
+}
+
+body.dark .back-link:hover {
+  background: var(--accent-primary);
+  color: #12140F;
+}
+
+@media (max-width: 640px) {
+  .back-link {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    margin-bottom: 12px;
+  }
+}
+
+

@@ -13,6 +13,7 @@ import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 import Modal from '../components/Modal';
 import LocationSetter from '../components/LocationSetter';
+import BackToListings from '../components/BackToListings';
 import './Settings.css';
 
 const COUNTRY_CODE = '+251';
@@ -212,6 +213,7 @@ function Settings({ user, token, onUpdateUser }) {
   if (!user) {
     return (
       <section className="settings-page">
+        <BackToListings />
         <h2>{t('Settings')}</h2>
         <p>{t('Please log in to edit your profile settings.')}</p>
       </section>
@@ -220,6 +222,7 @@ function Settings({ user, token, onUpdateUser }) {
 
   return (
     <section className="settings-page">
+      <BackToListings />
       <header className="settings-header">
         <h2>{t('Profile Settings')}</h2>
         <p>{t('Update your profile details and profile photo.')}</p>

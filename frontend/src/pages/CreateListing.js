@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import PropertyForm from './PropertyForm';
 import { useI18n } from '../i18n';
+import BackToListings from '../components/BackToListings';
 import './CreateListing.css';
 
 function CreateListing({ token, user }) {
@@ -9,6 +10,7 @@ function CreateListing({ token, user }) {
 
   return (
     <section className="create-listing-page">
+      <BackToListings />
       <div className="create-listing-header">
         <h2>{t('Create Listing')}</h2>
         <button

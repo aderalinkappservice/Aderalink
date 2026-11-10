@@ -21,6 +21,7 @@ import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 import normalizeImageUrl from '../utils/normalizeImageUrl';
+import BackToListings from '../components/BackToListings';
 import './Messages.css';
 
 const REPORT_REASONS = [
@@ -490,6 +491,7 @@ export default function Messages() {
       {/* Left Column: Conversations List */}
       <aside className="conversations-sidebar">
         <div className="conversations-header">
+          <BackToListings style={{ marginBottom: '10px' }} />
           <h2>{t('Messages')}</h2>
         </div>
 

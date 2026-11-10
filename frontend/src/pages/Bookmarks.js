@@ -4,6 +4,7 @@ import { LuBookmark, LuCompass } from 'react-icons/lu';
 import PropertyCard from '../components/PropertyCard';
 import { useBookmarks } from '../context/BookmarkContext';
 import { useI18n } from '../i18n';
+import BackToListings from '../components/BackToListings';
 import './Bookmarks.css';
 
 function Bookmarks() {
@@ -17,6 +18,7 @@ function Bookmarks() {
 
   return (
     <section className="bookmarks-page">
+      <BackToListings />
       <div className="bookmarks-header">
         <div>
           <h2>{t('My Bookmarks')}</h2>

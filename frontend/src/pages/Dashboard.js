@@ -7,6 +7,7 @@ import locationOptions, { regionalLocations } from '../constants/locationOptions
 import MapLocationModal from '../components/MapLocationModal';
 import Modal from '../components/Modal';
 import MultiImageUploader from '../components/MultiImageUploader';
+import BackToListings from '../components/BackToListings';
 import './Dashboard.css';
 
 function PropertyEditor({ property, token, onCancel, onSaved }) {
@@ -353,6 +354,7 @@ function Dashboard({ token }) {
 
   return (
     <section className="dashboard-page">
+      <BackToListings />
       <div className="dashboard-header">
         <h2>{t('My Properties')}</h2>
         <Link to="/create-listing" className="primary-btn">

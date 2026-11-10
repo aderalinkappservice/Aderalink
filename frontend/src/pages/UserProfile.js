@@ -7,13 +7,13 @@ import {
   LuCalendar,
   LuHouse,
   LuUser,
-  LuArrowLeft,
   LuMessageSquare,
   LuMapPin,
 } from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
+import BackToListings from '../components/BackToListings';
 import PropertyCard from '../components/PropertyCard';
 import StarRating from '../components/StarRating';
 import ReviewsSection from '../components/ReviewsSection';
@@ -61,9 +61,7 @@ export default function UserProfile() {
       <div className="user-profile-page">
         <div className="user-profile-error">
           <p>{error || t('User not found.')}</p>
-          <Link to="/" className="secondary-btn">
-            ← {t('Back to Home')}
-          </Link>
+          <BackToListings />
         </div>
       </div>
     );
@@ -85,14 +83,7 @@ export default function UserProfile() {
   return (
     <div className="user-profile-page">
       <div className="user-profile-nav">
-        <button
-          type="button"
-          className="back-btn"
-          onClick={() => navigate(-1)}
-        >
-          <LuArrowLeft size={18} />
-          <span>{t('Back')}</span>
-        </button>
+        <BackToListings />
       </div>
 
       <header className="user-profile-hero">

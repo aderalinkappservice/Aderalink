@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { LuShieldCheck, LuLock, LuMail, LuEye, LuEyeOff, LuArrowRight } from 'react-icons/lu';
 import { API_BASE_URL } from '../../api';
 import { useI18n } from '../../i18n';
+import BackToListings from '../../components/BackToListings';
 import './AdminLogin.css';
 
 export default function AdminLogin() {
@@ -65,6 +66,7 @@ export default function AdminLogin() {
   return (
     <div className="admin-login-page">
       <div className="admin-login-card">
+        <BackToListings style={{ marginBottom: '18px' }} />
         <div className="admin-login-header">
           <div className="admin-login-shield">
             <LuShieldCheck size={36} />
