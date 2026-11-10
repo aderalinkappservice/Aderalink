@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useMemo } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   LuSearch,
@@ -15,10 +15,11 @@ import {
 } from 'react-icons/lu';
 import PropertyCard from '../components/PropertyCard';
 import Modal from '../components/Modal';
+import LocationSearchPicker from '../components/LocationSearchPicker';
 import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
-import { regionalLocations, getLocationLabel } from '../constants/locationOptions';
+import { getLocationLabel } from '../constants/locationOptions';
 import './Home.css';
 
 function Home() {
@@ -40,26 +41,6 @@ function Home() {
     availability: 'any',
   });
   const { t, language } = useI18n();
-
-  const locationSuggestions = useMemo(() => {
-    const list = [];
-    const seen = new Set();
-    regionalLocations.forEach((group) => {
-      const regLabel = language === 'en' ? group.regionEn : group.regionAm;
-      if (regLabel && !seen.has(regLabel.toLowerCase())) {
-        seen.add(regLabel.toLowerCase());
-        list.push(regLabel);
-      }
-      group.cities.forEach((c) => {
-        const cityLabel = language === 'en' ? c.en : c.am;
-        if (cityLabel && !seen.has(cityLabel.toLowerCase())) {
-          seen.add(cityLabel.toLowerCase());
-          list.push(cityLabel);
-        }
-      });
-    });
-    return list;
-  }, [language]);
 
   const loadProperties = useCallback(async () => {
     setIsLoading(true);
@@ -187,20 +168,13 @@ function Home() {
     <div className="search-row">
       <label>
         {t('Location')}
-        <input
-          type="text"
-          name="location"
+        <LocationSearchPicker
           value={filters.location}
-          onChange={handleFilterChange}
-          placeholder={t('Enter city or location')}
-          list="mobile-location-datalist"
-          autoComplete="off"
+          onChange={(val) =>
+            setFilters((prev) => ({ ...prev, location: val }))
+          }
+          placeholder={t('All Locations')}
         />
-        <datalist id="mobile-location-datalist">
-          {locationSuggestions.map((loc) => (
-            <option key={loc} value={loc} />
-          ))}
-        </datalist>
       </label>
 
       <label>
@@ -478,34 +452,14 @@ function Home() {
             </div>
             <div className="search-segment-body">
               <span className="search-segment-label">{t('Location')}</span>
-              <input
-                type="text"
-                name="location"
+              <LocationSearchPicker
                 value={filters.location}
-                onChange={handleFilterChange}
-                placeholder={t('Enter city or location')}
-                className="search-segment-input"
-                list="desktop-location-datalist"
-                autoComplete="off"
-                aria-label={t('Location')}
+                onChange={(val) =>
+                  setFilters((prev) => ({ ...prev, location: val }))
+                }
+                placeholder={t('All Locations')}
               />
-              <datalist id="desktop-location-datalist">
-                {locationSuggestions.map((loc) => (
-                  <option key={loc} value={loc} />
-                ))}
-              </datalist>
             </div>
-            {filters.location && (
-              <button
-                type="button"
-                className="search-segment-inline-clear"
-                onClick={() => setFilters((prev) => ({ ...prev, location: '' }))}
-                title={t('Clear')}
-                aria-label={t('Clear')}
-              >
-                <LuX size={14} />
-              </button>
-            )}
           </div>
 
           <div className="search-bar-divider" />
