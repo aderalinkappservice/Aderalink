@@ -8,6 +8,12 @@ import {
   LuBanknote,
   LuTag,
   LuX,
+  LuHouse,
+  LuLayoutGrid,
+  LuWarehouse,
+  LuCar,
+  LuLandPlot,
+  LuBuilding2,
 } from 'react-icons/lu';
 import PropertyCard from '../components/PropertyCard';
 import Modal from '../components/Modal';
@@ -230,6 +236,16 @@ function ListingsPage() {
     }
     setSearchParams(newParams);
     setIsSearchPopupOpen(false);
+  };
+
+  const handleCategorySelect = (cat) => {
+    const newParams = new URLSearchParams(searchParams);
+    if (!cat || cat === 'all') {
+      newParams.delete('category');
+    } else {
+      newParams.set('category', cat);
+    }
+    setSearchParams(newParams);
   };
 
   const handleClearFilters = () => {
@@ -543,6 +559,82 @@ function ListingsPage() {
             <span className="filter-badge-count">{getActiveFilterCount()}</span>
           )}
         </div>
+      </div>
+
+      {/* Mobile Horizontal Category Bar (Below Search Bar) */}
+      <div className="mobile-category-bar" role="tablist" aria-label={t('Categories')}>
+        <button
+          type="button"
+          className={`mobile-category-pill ${categoryParam === 'all' ? 'active' : ''}`}
+          onClick={() => handleCategorySelect('all')}
+          role="tab"
+          aria-selected={categoryParam === 'all'}
+        >
+          <LuLayoutGrid size={15} />
+          <span>{t('All')}</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-category-pill ${
+            categoryParam === 'homes' || categoryParam === 'home' ? 'active' : ''
+          }`}
+          onClick={() => handleCategorySelect('homes')}
+          role="tab"
+          aria-selected={categoryParam === 'homes' || categoryParam === 'home'}
+        >
+          <LuHouse size={15} />
+          <span>{t('Homes')}</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-category-pill ${
+            categoryParam === 'warehouses' || categoryParam === 'warehouse'
+              ? 'active'
+              : ''
+          }`}
+          onClick={() => handleCategorySelect('warehouses')}
+          role="tab"
+          aria-selected={
+            categoryParam === 'warehouses' || categoryParam === 'warehouse'
+          }
+        >
+          <LuWarehouse size={15} />
+          <span>{t('Warehouse')}</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-category-pill ${
+            categoryParam === 'cars' || categoryParam === 'car' ? 'active' : ''
+          }`}
+          onClick={() => handleCategorySelect('cars')}
+          role="tab"
+          aria-selected={categoryParam === 'cars' || categoryParam === 'car'}
+        >
+          <LuCar size={15} />
+          <span>{t('Cars')}</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-category-pill ${categoryParam === 'land' ? 'active' : ''}`}
+          onClick={() => handleCategorySelect('land')}
+          role="tab"
+          aria-selected={categoryParam === 'land'}
+        >
+          <LuLandPlot size={15} />
+          <span>{t('Land & Plots')}</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-category-pill ${
+            categoryParam === 'commercial' ? 'active' : ''
+          }`}
+          onClick={() => handleCategorySelect('commercial')}
+          role="tab"
+          aria-selected={categoryParam === 'commercial'}
+        >
+          <LuBuilding2 size={15} />
+          <span>{t('Commercial')}</span>
+        </button>
       </div>
 
       {/* Mobile Search Modal Popup (Exact Home Page Modal) */}

@@ -12,6 +12,11 @@ import {
   LuBanknote,
   LuTag,
   LuX,
+  LuLayoutGrid,
+  LuWarehouse,
+  LuCar,
+  LuLandPlot,
+  LuBuilding2,
 } from 'react-icons/lu';
 import RegionalListingsRow from '../components/RegionalListingsRow';
 import Modal from '../components/Modal';
@@ -122,6 +127,17 @@ function Home() {
   const handleFilterChange = (e) => {
     const { name, value } = e.target;
     setFilters((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleCategorySelect = (cat) => {
+    const newParams = new URLSearchParams(searchParams);
+    if (!cat || cat === 'all') {
+      newParams.delete('category');
+    } else {
+      newParams.set('category', cat);
+    }
+    const query = newParams.toString();
+    navigate(query ? `/?${query}` : '/');
   };
 
   const handleSearch = async (e) => {
@@ -667,6 +683,82 @@ function Home() {
             <span className="filter-badge-count">{getActiveFilterCount()}</span>
           )}
         </div>
+      </div>
+
+      {/* Mobile Horizontal Category Bar (Below Search Bar) */}
+      <div className="mobile-category-bar" role="tablist" aria-label={t('Categories')}>
+        <button
+          type="button"
+          className={`mobile-category-pill ${activeCategory === 'all' ? 'active' : ''}`}
+          onClick={() => handleCategorySelect('all')}
+          role="tab"
+          aria-selected={activeCategory === 'all'}
+        >
+          <LuLayoutGrid size={15} />
+          <span>{t('All')}</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-category-pill ${
+            activeCategory === 'homes' || activeCategory === 'home' ? 'active' : ''
+          }`}
+          onClick={() => handleCategorySelect('homes')}
+          role="tab"
+          aria-selected={activeCategory === 'homes' || activeCategory === 'home'}
+        >
+          <LuHouse size={15} />
+          <span>{t('Homes')}</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-category-pill ${
+            activeCategory === 'warehouses' || activeCategory === 'warehouse'
+              ? 'active'
+              : ''
+          }`}
+          onClick={() => handleCategorySelect('warehouses')}
+          role="tab"
+          aria-selected={
+            activeCategory === 'warehouses' || activeCategory === 'warehouse'
+          }
+        >
+          <LuWarehouse size={15} />
+          <span>{t('Warehouse')}</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-category-pill ${
+            activeCategory === 'cars' || activeCategory === 'car' ? 'active' : ''
+          }`}
+          onClick={() => handleCategorySelect('cars')}
+          role="tab"
+          aria-selected={activeCategory === 'cars' || activeCategory === 'car'}
+        >
+          <LuCar size={15} />
+          <span>{t('Cars')}</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-category-pill ${activeCategory === 'land' ? 'active' : ''}`}
+          onClick={() => handleCategorySelect('land')}
+          role="tab"
+          aria-selected={activeCategory === 'land'}
+        >
+          <LuLandPlot size={15} />
+          <span>{t('Land & Plots')}</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-category-pill ${
+            activeCategory === 'commercial' ? 'active' : ''
+          }`}
+          onClick={() => handleCategorySelect('commercial')}
+          role="tab"
+          aria-selected={activeCategory === 'commercial'}
+        >
+          <LuBuilding2 size={15} />
+          <span>{t('Commercial')}</span>
+        </button>
       </div>
 
       {/* Mobile Search Modal Popup */}

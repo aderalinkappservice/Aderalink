@@ -15,9 +15,6 @@ import {
   LuBuilding2,
   LuWrench,
   LuBriefcase,
-  LuWarehouse,
-  LuCar,
-  LuLayoutGrid,
 } from 'react-icons/lu';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
@@ -489,68 +486,6 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                   )}
                 </div>
               </div>
-            </div>
-          )}
-
-          {/* Category Tabs in Mobile Drawer */}
-          {showCategoryTabs && (
-            <div className="nav-menu-categories">
-              <div className="nav-profile-dropdown-divider" />
-              <div className="nav-menu-section-header">
-                <span className="nav-menu-section-title">{t('Browse Categories')}</span>
-              </div>
-              <Link
-                to="/"
-                className={`nav-dropdown-item ${currentCategory === 'all' ? 'active' : ''}`}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <LuLayoutGrid size={16} />
-                <span>{t('All')}</span>
-              </Link>
-              <Link
-                to="/?category=homes"
-                className={`nav-dropdown-item ${currentCategory === 'homes' ? 'active' : ''}`}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <LuHouse size={16} />
-                <span>{t('Homes')}</span>
-              </Link>
-              <Link
-                to="/?category=warehouses"
-                className={`nav-dropdown-item ${
-                  currentCategory === 'warehouses' || currentCategory === 'warehouse'
-                    ? 'active'
-                    : ''
-                }`}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <LuWarehouse size={16} />
-                <span>{t('Warehouse')}</span>
-              </Link>
-              <Link
-                to="/?category=cars"
-                className={`nav-dropdown-item ${currentCategory === 'cars' ? 'active' : ''}`}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <LuCar size={16} />
-                <span>{t('Cars')}</span>
-              </Link>
-              <Link
-                to="/?category=land"
-                className={`nav-dropdown-item ${categoryParam === 'land' ? 'active' : ''}`}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <LuLandPlot size={16} />
-                <span>{t('Land & Plots')}</span>
-              </Link>
-              <Link
-                to="/?category=commercial"
-                className={`nav-dropdown-item ${categoryParam === 'commercial' ? 'active' : ''}`}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <LuBuilding2 size={16} />
-                <span>{t('Commercial & Shops')}</span>
-              </Link>
             </div>
           )}
 
