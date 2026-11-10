@@ -83,6 +83,11 @@ function PropertyCard({
           <p className="property-location">
             {getLocationLabel(property.location, language)}
           </p>
+          {property.category && (
+            <span className="property-card-category-tag">
+              {t(property.category) || property.category}
+            </span>
+          )}
           {property.averageRating > 0 && (
             <span className="property-card-rating" title={`${property.averageRating} average rating`}>
               <LuStar size={13} className="property-card-star" />

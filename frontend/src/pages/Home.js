@@ -51,31 +51,44 @@ function Home() {
     const q = activeCategory.toLowerCase();
     if (q === 'homes' || q === 'home') {
       return properties.filter((p) => {
+        if (p.category) {
+          const cat = p.category.toLowerCase();
+          if (cat === 'homes' || cat === 'home' || cat.match(/ቤት|residential|house/)) return true;
+          if (cat !== 'homes' && cat !== 'home') return false;
+        }
         const text = (p.title + ' ' + (p.description || '')).toLowerCase();
         return !text.match(/warehouse|መጋዘን|storage|store|car|መኪና|auto|vehicle|ride|land|መሬት|ቦታ|commercial|shop|ሱቅ|ቢሮ|office/);
       });
     }
     if (q === 'warehouses' || q === 'warehouse') {
-      return properties.filter((p) =>
-        (p.title + ' ' + (p.description || '')).toLowerCase().match(/warehouse|መጋዘን|storage|store/)
-      );
+      return properties.filter((p) => {
+        if (p.category && (p.category.toLowerCase() === 'warehouse' || p.category.toLowerCase() === 'warehouses')) return true;
+        return (p.title + ' ' + (p.description || '')).toLowerCase().match(/warehouse|መጋዘን|storage|store/);
+      });
     }
     if (q === 'cars' || q === 'car') {
-      return properties.filter((p) =>
-        (p.title + ' ' + (p.description || '')).toLowerCase().match(/car|መኪና|auto|vehicle|ride/)
-      );
+      return properties.filter((p) => {
+        if (p.category && (p.category.toLowerCase() === 'cars' || p.category.toLowerCase() === 'car')) return true;
+        return (p.title + ' ' + (p.description || '')).toLowerCase().match(/car|መኪና|auto|vehicle|ride/);
+      });
     }
     if (q === 'land') {
-      return properties.filter((p) =>
-        (p.title + ' ' + (p.description || '')).toLowerCase().match(/land|መሬት|ቦታ|plot/)
-      );
+      return properties.filter((p) => {
+        if (p.category && p.category.toLowerCase() === 'land') return true;
+        return (p.title + ' ' + (p.description || '')).toLowerCase().match(/land|መሬት|ቦታ|plot/);
+      });
     }
     if (q === 'commercial') {
-      return properties.filter((p) =>
-        (p.title + ' ' + (p.description || '')).toLowerCase().match(/commercial|shop|ሱቅ|ቢሮ|office/)
-      );
+      return properties.filter((p) => {
+        if (p.category && p.category.toLowerCase() === 'commercial') return true;
+        return (p.title + ' ' + (p.description || '')).toLowerCase().match(/commercial|shop|ሱቅ|ቢሮ|office/);
+      });
     }
-    return properties;
+    // Custom category filter (e.g. user-defined category)
+    return properties.filter((p) => {
+      if (p.category && p.category.toLowerCase() === q) return true;
+      return (p.title + ' ' + (p.description || '')).toLowerCase().includes(q);
+    });
   }, [properties, activeCategory]);
 
   const loadProperties = useCallback(async () => {

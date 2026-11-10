@@ -15,6 +15,9 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
   const [location, setLocation] = useState(property?.location || '');
   const [isCustomLocation, setIsCustomLocation] = useState(false);
   const [customLocationText, setCustomLocationText] = useState('');
+  const [category, setCategory] = useState(property?.category || 'Homes');
+  const [isCustomCategory, setIsCustomCategory] = useState(false);
+  const [customCategoryText, setCustomCategoryText] = useState('');
   const [coordinates, setCoordinates] = useState(
     property?.coordinates || null
   );
@@ -52,6 +55,20 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
       setCustomLocationText('');
     }
     setCoordinates(property?.coordinates || null);
+    const initialCat = property?.category || 'Homes';
+    if (['Homes', 'Warehouse', 'Cars', 'Land', 'Commercial'].includes(initialCat)) {
+      setCategory(initialCat);
+      setIsCustomCategory(false);
+      setCustomCategoryText('');
+    } else if (initialCat) {
+      setCategory(initialCat);
+      setIsCustomCategory(true);
+      setCustomCategoryText(initialCat);
+    } else {
+      setCategory('Homes');
+      setIsCustomCategory(false);
+      setCustomCategoryText('');
+    }
     setPrice(property?.price !== undefined ? String(property.price) : '');
     const currentImages = Array.isArray(property?.images)
       ? property.images
@@ -68,10 +85,15 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
     setError('');
 
     try {
+      const effectiveCategory = isCustomCategory
+        ? customCategoryText.trim() || 'Other'
+        : category || 'Homes';
+
       const payload = {
         title: title.trim() || undefined,
         description: description.trim() || undefined,
         location: location.trim() || undefined,
+        category: effectiveCategory,
         coordinates: coordinates || undefined,
         price: price !== '' ? Number(price) : undefined,
         images: images.slice(0, 5),
@@ -156,6 +178,44 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
               required
               style={{ marginTop: '8px' }}
               autoFocus
+            />
+          )}
+        </label>
+
+        <label>
+          {t('Category')}
+          <select
+            value={isCustomCategory ? 'Other' : category}
+            onChange={(e) => {
+              const val = e.target.value;
+              if (val === 'Other') {
+                setIsCustomCategory(true);
+                setCategory(customCategoryText.trim() || 'Other');
+              } else {
+                setIsCustomCategory(false);
+                setCategory(val);
+              }
+            }}
+          >
+            <option value="Homes">{t('Homes')}</option>
+            <option value="Warehouse">{t('Warehouse')}</option>
+            <option value="Cars">{t('Cars')}</option>
+            <option value="Land">{t('Land & Plots')}</option>
+            <option value="Commercial">{t('Commercial & Shops')}</option>
+            <option value="Other">✨ {t('Other (Write your own)')}</option>
+          </select>
+          {isCustomCategory && (
+            <input
+              type="text"
+              value={customCategoryText}
+              onChange={(e) => {
+                const val = e.target.value;
+                setCustomCategoryText(val);
+                setCategory(val);
+              }}
+              placeholder={t('Write custom category name...')}
+              style={{ marginTop: '8px' }}
+              required
             />
           )}
         </label>

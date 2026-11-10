@@ -192,6 +192,20 @@ body.dark .property-bookmark-btn.is-bookmarked {
   color: var(--text-secondary);
 }
 
+.property-card-category-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  text-transform: capitalize;
+  margin-left: auto;
+}
+
 .property-card-rating {
   display: inline-flex;
   align-items: center;

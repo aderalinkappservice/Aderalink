@@ -18,6 +18,11 @@ const propertySchema = new mongoose.Schema(
       type: String,
       required: [true, "Please add a location"],
     },
+    category: {
+      type: String,
+      trim: true,
+      default: "Homes",
+    },
     coordinates: {
       lat: {
         type: Number,
@@ -56,6 +61,7 @@ const propertySchema = new mongoose.Schema(
 );
 
 propertySchema.index({ location: 1 });
+propertySchema.index({ category: 1 });
 propertySchema.index({ price: 1 });
 propertySchema.index({ owner: 1 });
 propertySchema.index({ isAvailable: 1 });

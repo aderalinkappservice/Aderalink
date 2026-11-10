@@ -1,4 +1,4 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   LuLanguages,
   LuMoonStar,
@@ -40,6 +40,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
   const categoryParam = searchParams.get('category');
   const currentCategory = categoryParam || (location.pathname === '/' ? 'all' : '');
   const isOtherActive = ['land', 'commercial', 'machinery', 'services'].includes(categoryParam);
+  const showCategoryTabs = !isAdminPortal && !!user && location.pathname === '/';
 
   useEffect(() => {
     if (!token || !user || isAdminPortal) {
@@ -147,21 +148,21 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
         </NavLink>
 
         {/* Center Category Tabs (Hand-drawn: All | Homes | Cars | Other v) */}
-        {!isAdminPortal && (
+        {showCategoryTabs && (
           <div className="navbar-category-tabs">
-            <NavLink
+            <Link
               to="/"
               className={`nav-category-tab ${currentCategory === 'all' ? 'active' : ''}`}
             >
               {t('All')}
-            </NavLink>
-            <NavLink
+            </Link>
+            <Link
               to="/?category=homes"
               className={`nav-category-tab ${currentCategory === 'homes' ? 'active' : ''}`}
             >
               {t('Homes')}
-            </NavLink>
-            <NavLink
+            </Link>
+            <Link
               to="/?category=warehouses"
               className={`nav-category-tab ${
                 currentCategory === 'warehouses' || currentCategory === 'warehouse'
@@ -170,13 +171,13 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
               }`}
             >
               {t('Warehouse')}
-            </NavLink>
-            <NavLink
+            </Link>
+            <Link
               to="/?category=cars"
               className={`nav-category-tab ${currentCategory === 'cars' ? 'active' : ''}`}
             >
               {t('Cars')}
-            </NavLink>
+            </Link>
 
             <div className="nav-category-dropdown-wrap" ref={otherMenuRef}>
               <button
@@ -208,7 +209,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
 
                   <div className="nav-profile-dropdown-divider" />
 
-                  <NavLink
+                  <Link
                     to="/?category=land"
                     className={`nav-dropdown-item ${
                       categoryParam === 'land' ? 'active' : ''
@@ -217,8 +218,8 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                   >
                     <LuLandPlot size={16} />
                     <span>{t('Land & Plots')}</span>
-                  </NavLink>
-                  <NavLink
+                  </Link>
+                  <Link
                     to="/?category=commercial"
                     className={`nav-dropdown-item ${
                       categoryParam === 'commercial' ? 'active' : ''
@@ -227,8 +228,8 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                   >
                     <LuBuilding2 size={16} />
                     <span>{t('Commercial & Shops')}</span>
-                  </NavLink>
-                  <NavLink
+                  </Link>
+                  <Link
                     to="/?category=machinery"
                     className={`nav-dropdown-item ${
                       categoryParam === 'machinery' ? 'active' : ''
@@ -237,8 +238,8 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                   >
                     <LuWrench size={16} />
                     <span>{t('Machinery & Equipment')}</span>
-                  </NavLink>
-                  <NavLink
+                  </Link>
+                  <Link
                     to="/?category=services"
                     className={`nav-dropdown-item ${
                       categoryParam === 'services' ? 'active' : ''
@@ -247,7 +248,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                   >
                     <LuBriefcase size={16} />
                     <span>{t('Services & Others')}</span>
-                  </NavLink>
+                  </Link>
                 </div>
               )}
             </div>
@@ -472,55 +473,57 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
           )}
 
           {/* Category Tabs in Mobile Drawer */}
-          <div className="nav-menu-categories">
-            <span className="nav-menu-section-title">{t('Browse Categories')}</span>
-            <NavLink
-              to="/"
-              className={`nav-link ${currentCategory === 'all' ? 'active' : ''}`}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {t('All')}
-            </NavLink>
-            <NavLink
-              to="/?category=homes"
-              className={`nav-link ${currentCategory === 'homes' ? 'active' : ''}`}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {t('Homes')}
-            </NavLink>
-            <NavLink
-              to="/?category=warehouses"
-              className={`nav-link ${
-                currentCategory === 'warehouses' || currentCategory === 'warehouse'
-                  ? 'active'
-                  : ''
-              }`}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {t('Warehouse')}
-            </NavLink>
-            <NavLink
-              to="/?category=cars"
-              className={`nav-link ${currentCategory === 'cars' ? 'active' : ''}`}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {t('Cars')}
-            </NavLink>
-            <NavLink
-              to="/?category=land"
-              className={`nav-link ${categoryParam === 'land' ? 'active' : ''}`}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {t('Land & Plots')}
-            </NavLink>
-            <NavLink
-              to="/?category=commercial"
-              className={`nav-link ${categoryParam === 'commercial' ? 'active' : ''}`}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {t('Commercial & Shops')}
-            </NavLink>
-          </div>
+          {showCategoryTabs && (
+            <div className="nav-menu-categories">
+              <span className="nav-menu-section-title">{t('Browse Categories')}</span>
+              <Link
+                to="/"
+                className={`nav-link ${currentCategory === 'all' ? 'active' : ''}`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {t('All')}
+              </Link>
+              <Link
+                to="/?category=homes"
+                className={`nav-link ${currentCategory === 'homes' ? 'active' : ''}`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {t('Homes')}
+              </Link>
+              <Link
+                to="/?category=warehouses"
+                className={`nav-link ${
+                  currentCategory === 'warehouses' || currentCategory === 'warehouse'
+                    ? 'active'
+                    : ''
+                }`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {t('Warehouse')}
+              </Link>
+              <Link
+                to="/?category=cars"
+                className={`nav-link ${currentCategory === 'cars' ? 'active' : ''}`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {t('Cars')}
+              </Link>
+              <Link
+                to="/?category=land"
+                className={`nav-link ${categoryParam === 'land' ? 'active' : ''}`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {t('Land & Plots')}
+              </Link>
+              <Link
+                to="/?category=commercial"
+                className={`nav-link ${categoryParam === 'commercial' ? 'active' : ''}`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {t('Commercial & Shops')}
+              </Link>
+            </div>
+          )}
 
           <div className="nav-menu-divider" />
 

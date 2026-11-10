@@ -110,6 +110,11 @@ function PropertyDetails() {
               <LuMapPin size={15} />
               <span>{getLocationLabel(property.location, language)}</span>
             </span>
+            {property.category && (
+              <span className="property-category-tag">
+                {t(property.category) || property.category}
+              </span>
+            )}
             {formattedCreatedDate && (
               <span className="property-date-meta">
                 <LuCalendar size={14} />

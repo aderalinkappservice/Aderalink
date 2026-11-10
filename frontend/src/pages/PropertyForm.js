@@ -19,6 +19,8 @@ const extractLocalPhone = (phoneValue) => {
   return digits;
 };
 
+const STANDARD_CATEGORIES = ['Homes', 'Warehouse', 'Cars', 'Land', 'Commercial'];
+
 function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property' }) {
   const { updateUser } = useAuth();
   const [title, setTitle] = useState('');
@@ -26,6 +28,9 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
   const [location, setLocation] = useState('');
   const [isCustomLocation, setIsCustomLocation] = useState(false);
   const [customLocationText, setCustomLocationText] = useState('');
+  const [category, setCategory] = useState('Homes');
+  const [isCustomCategory, setIsCustomCategory] = useState(false);
+  const [customCategoryText, setCustomCategoryText] = useState('');
   const [coordinates, setCoordinates] = useState(null);
   const [isMapOpen, setIsMapOpen] = useState(false);
   const [price, setPrice] = useState('');
@@ -60,6 +65,18 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
           setCustomLocationText(savedLoc);
         }
       }
+      if (draft.category !== undefined) {
+        const savedCat = draft.category;
+        if (STANDARD_CATEGORIES.includes(savedCat)) {
+          setCategory(savedCat);
+          setIsCustomCategory(false);
+          setCustomCategoryText('');
+        } else if (savedCat) {
+          setCategory(savedCat);
+          setIsCustomCategory(true);
+          setCustomCategoryText(savedCat);
+        }
+      }
       if (draft.coordinates !== undefined) setCoordinates(draft.coordinates);
       if (draft.price !== undefined) setPrice(draft.price);
       if (draft.phone !== undefined && !user?.phone) setPhone(draft.phone);
@@ -78,13 +95,14 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
       title,
       description,
       location,
+      category: isCustomCategory ? customCategoryText : category,
       coordinates,
       price,
       phone,
       images,
     };
     localStorage.setItem(draftKey, JSON.stringify(draft));
-  }, [title, description, location, coordinates, price, phone, images, draftKey]);
+  }, [title, description, location, category, isCustomCategory, customCategoryText, coordinates, price, phone, images, draftKey]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -102,10 +120,15 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
 
     try {
       setError('');
+      const effectiveCategory = isCustomCategory
+        ? customCategoryText.trim() || 'Other'
+        : category || 'Homes';
+
       const payload = {
         title,
         description,
         location,
+        category: effectiveCategory,
         coordinates,
         price: Number(price),
         phone: fullPhone,
@@ -128,6 +151,9 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
       setTitle('');
       setDescription('');
       setLocation('');
+      setCategory('Homes');
+      setIsCustomCategory(false);
+      setCustomCategoryText('');
       setCoordinates(null);
       setPrice('');
       if (!user?.phone) setPhone('');
@@ -217,6 +243,48 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
                 setLocation(val);
               }}
               placeholder={t('Enter city or town name')}
+              required
+              autoFocus
+            />
+          </div>
+        )}
+
+        <label>
+          {t('Category')} <span className="required-star">*</span>
+        </label>
+        <select
+          value={isCustomCategory ? 'Other' : category}
+          onChange={(e) => {
+            const val = e.target.value;
+            if (val === 'Other') {
+              setIsCustomCategory(true);
+              setCategory(customCategoryText.trim() || 'Other');
+            } else {
+              setIsCustomCategory(false);
+              setCategory(val);
+            }
+          }}
+          required={!isCustomCategory}
+        >
+          <option value="Homes">{t('Homes')}</option>
+          <option value="Warehouse">{t('Warehouse')}</option>
+          <option value="Cars">{t('Cars')}</option>
+          <option value="Land">{t('Land & Plots')}</option>
+          <option value="Commercial">{t('Commercial & Shops')}</option>
+          <option value="Other">✨ {t('Other (Write your own)')}</option>
+        </select>
+
+        {isCustomCategory && (
+          <div style={{ marginTop: '8px' }}>
+            <input
+              type="text"
+              value={customCategoryText}
+              onChange={(e) => {
+                const val = e.target.value;
+                setCustomCategoryText(val);
+                setCategory(val);
+              }}
+              placeholder={t('Write custom category name...')}
               required
               autoFocus
             />

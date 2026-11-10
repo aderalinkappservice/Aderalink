@@ -64,6 +64,19 @@ body.dark .back-link:hover {
   color: var(--text-secondary);
 }
 
+.property-category-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}
+
 .property-location {
   display: inline-flex;
   align-items: center;
