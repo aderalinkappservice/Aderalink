@@ -22,12 +22,14 @@ import './App.css';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { BookmarkProvider } from './context/BookmarkContext';
 
-function ProtectedPropertyDetails({ token }) {
-  const location = useLocation();
-  if (!token) {
-    return <Navigate to="/login" state={{ from: location.pathname }} replace />;
-  }
-  return <PropertyDetails />;
+function ScrollToTop() {
+  const { pathname, search } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [pathname, search]);
+
+  return null;
 }
 
 function AppContent() {
@@ -49,6 +51,7 @@ function AppContent() {
 
   return (
     <div className={`app-shell ${isMessagesPage ? 'messages-shell' : ''}`}>
+      <ScrollToTop />
       <Navbar
         user={user}
         logoutUser={logout}
@@ -63,7 +66,7 @@ function AppContent() {
             <Route path="/contact" element={<Contact />} />
             <Route
               path="/property/:id"
-              element={<ProtectedPropertyDetails token={token} />}
+              element={<PropertyDetails />}
             />
             <Route path="/user/:id" element={<UserProfile />} />
             <Route

@@ -88,6 +88,18 @@
   }
 }
 
+@media (max-width: 768px) {
+  :root {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    font-size: 14px;
+  }
+}
+
 body.dark {
   /* ============================================================
      DARK THEME (Nocturne Espresso & Sage Night)
@@ -176,6 +188,34 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-primary);
 }
 
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.85rem;
+    line-height: 1.2;
+  }
+  h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+  h3 {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.65rem;
+    line-height: 1.2;
+  }
+  h2 {
+    font-size: 1.35rem;
+    line-height: 1.25;
+  }
+  h3 {
+    font-size: 1.15rem;
+  }
+}
+
 .app-shell {
   min-height: 100vh;
   display: flex;
@@ -236,10 +276,14 @@ h1, h2, h3, h4, h5, h6 {
 
 .properties-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 24px;
   width: 100%;
   box-sizing: border-box;
+}
+
+.properties-grid > * {
+  min-width: 0;
 }
 
 @media (min-width: 1440px) {
@@ -256,10 +300,10 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .properties-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
 }
 

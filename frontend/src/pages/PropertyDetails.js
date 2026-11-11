@@ -6,6 +6,7 @@ import {
   LuMapPin,
   LuCalendar,
   LuExternalLink,
+  LuLock,
 } from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
@@ -213,29 +214,50 @@ function PropertyDetails() {
               </div>
 
               <div className="host-actions">
-                {!isOwner && (
-                  <Link
-                    to={`/messages?user=${property.owner._id}&property=${property._id}`}
-                    className="primary-btn chat-host-btn"
-                  >
-                    💬 {t('Chat with Host')}
-                  </Link>
-                )}
-                {property.owner.phone && (
-                  <a
-                    href={`tel:${property.owner.phone}`}
-                    className="secondary-btn call-host-btn"
-                  >
-                    📞 {t('Call Owner')} ({property.owner.phone})
-                  </a>
-                )}
-                {property.owner.email && (
-                  <a
-                    href={`mailto:${property.owner.email}`}
-                    className="secondary-btn email-host-btn"
-                  >
-                    ✉️ {property.owner.email}
-                  </a>
+                {user ? (
+                  <>
+                    {!isOwner && (
+                      <Link
+                        to={`/messages?user=${property.owner._id}&property=${property._id}`}
+                        className="primary-btn chat-host-btn"
+                      >
+                        💬 {t('Chat with Host')}
+                      </Link>
+                    )}
+                    {property.owner.phone && (
+                      <a
+                        href={`tel:${property.owner.phone}`}
+                        className="secondary-btn call-host-btn"
+                      >
+                        📞 {t('Call Owner')} ({property.owner.phone})
+                      </a>
+                    )}
+                    {property.owner.email && (
+                      <a
+                        href={`mailto:${property.owner.email}`}
+                        className="secondary-btn email-host-btn"
+                      >
+                        ✉️ {property.owner.email}
+                      </a>
+                    )}
+                  </>
+                ) : (
+                  <div className="host-guest-lock">
+                    <div className="host-guest-lock-header">
+                      <LuLock size={15} />
+                      <strong>{t('Contact & In-App Chat')}</strong>
+                    </div>
+                    <p className="host-guest-lock-desc">
+                      {t('Sign in to view host phone number, email address, and chat directly.')}
+                    </p>
+                    <Link
+                      to="/login"
+                      state={{ from: `/property/${property._id}` }}
+                      className="primary-btn host-signin-prompt-btn"
+                    >
+                      {t('Sign in to Contact Host')}
+                    </Link>
+                  </div>
                 )}
               </div>
             </div>
@@ -250,7 +272,7 @@ function PropertyDetails() {
           <div className="property-map-block">
             <div className="property-map-header">
               <h3>{t('Map Preview')}</h3>
-              {googleMapsUrl && (
+              {user && googleMapsUrl && (
                 <a
                   href={googleMapsUrl}
                   target="_blank"
@@ -264,12 +286,33 @@ function PropertyDetails() {
                 </a>
               )}
             </div>
-            {hasCoordinates ? (
-              <MapPicker value={property.coordinates} readOnly height={200} />
+            {user ? (
+              hasCoordinates ? (
+                <MapPicker value={property.coordinates} readOnly height={200} />
+              ) : (
+                <p className="property-details-muted">
+                  {t('No coordinates available for this listing.')}
+                </p>
+              )
             ) : (
-              <p className="property-details-muted">
-                {t('No coordinates available for this listing.')}
-              </p>
+              <div className="property-map-guest-lock">
+                <div className="map-lock-card">
+                  <div className="map-lock-icon">
+                    <LuLock size={22} />
+                  </div>
+                  <h4>{t('Exact Map Location Protected')}</h4>
+                  <p>
+                    {t('Sign in to view precise coordinates, interactive map, and directions.')}
+                  </p>
+                  <Link
+                    to="/login"
+                    state={{ from: `/property/${property._id}` }}
+                    className="secondary-btn map-signin-prompt-btn"
+                  >
+                    {t('Sign in to View Map')}
+                  </Link>
+                </div>
+              </div>
             )}
           </div>
         </div>

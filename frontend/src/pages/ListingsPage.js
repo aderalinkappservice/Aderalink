@@ -18,7 +18,6 @@ import PropertyCard from '../components/PropertyCard';
 import Modal from '../components/Modal';
 import LocationSearchPicker from '../components/LocationSearchPicker';
 import { apiFetch } from '../api';
-import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 import { getLocationLabel } from '../constants/locationOptions';
 import { detectRegion } from '../utils/regionUtils';
@@ -27,7 +26,6 @@ import './Home.css';
 import './ListingsPage.css';
 
 function ListingsPage() {
-  const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -334,12 +332,6 @@ function ListingsPage() {
   };
 
   const handleViewDetails = (property) => {
-    if (!isAuthenticated) {
-      setSelectedPropertyId(property._id);
-      setLoginModalMessage(t('You must sign in to view property details'));
-      setIsLoginModalOpen(true);
-      return;
-    }
     navigate(`/property/${property._id}`);
   };
 

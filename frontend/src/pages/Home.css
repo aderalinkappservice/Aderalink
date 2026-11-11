@@ -571,10 +571,14 @@ body.dark .search-segment-select {
 
 .properties-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 24px;
   width: 100%;
   box-sizing: border-box;
+}
+
+.properties-grid > * {
+  min-width: 0;
 }
 
 @media (min-width: 1440px) {
@@ -588,6 +592,13 @@ body.dark .search-segment-select {
   .properties-grid {
     grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
     gap: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .properties-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
   }
 }
 
@@ -706,12 +717,7 @@ body.dark .search-segment-select {
   }
 }
 
-@media (max-width: 640px) {
-  .properties-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-}
+
 
 /* ===============================
    LOGIN REQUIRED MODAL
@@ -886,11 +892,13 @@ body.dark .properties-loading-spinner {
 
 /* 1. Landing Hero */
 .landing-hero {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 40px;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  padding: 48px 40px;
+  text-align: center;
+  padding: 56px 36px;
+  max-width: 860px;
+  margin: 0 auto;
   border-radius: 12px;
   background: linear-gradient(
       135deg,
@@ -916,7 +924,9 @@ body.dark .landing-hero {
 .landing-hero-content {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 18px;
+  width: 100%;
 }
 
 .landing-hero-content h1 {
@@ -927,6 +937,7 @@ body.dark .landing-hero {
   letter-spacing: -0.02em;
   color: var(--text-primary);
   margin: 0;
+  max-width: 720px;
 }
 
 .landing-subtitle {
@@ -935,12 +946,13 @@ body.dark .landing-hero {
   line-height: 1.65;
   color: var(--text-secondary);
   margin: 0;
-  max-width: 520px;
+  max-width: 600px;
 }
 
 .landing-hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
   margin-top: 6px;
 }
@@ -1269,13 +1281,8 @@ body.dark .landing-feature-icon {
 /* Responsive adjustments */
 @media (max-width: 900px) {
   .landing-hero {
-    grid-template-columns: 1fr;
-    padding: 36px 24px;
-    gap: 32px;
-  }
-
-  .landing-hero-visual {
-    order: -1;
+    padding: 36px 20px;
+    gap: 24px;
   }
 
   .landing-page {

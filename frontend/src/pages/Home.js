@@ -32,7 +32,6 @@ function Home() {
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const [properties, setProperties] = useState([]);
-  const [featuredProperty, setFeaturedProperty] = useState(null);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [isSearching, setIsSearching] = useState(false);
@@ -137,15 +136,6 @@ function Home() {
   useEffect(() => {
     loadProperties();
   }, [loadProperties]);
-
-  useEffect(() => {
-    if (properties.length === 0) {
-      setFeaturedProperty(null);
-      return;
-    }
-    const randomIndex = Math.floor(Math.random() * properties.length);
-    setFeaturedProperty(properties[randomIndex]);
-  }, [properties]);
 
   const handleFilterChange = (e) => {
     const { name, value } = e.target;
@@ -324,12 +314,6 @@ function Home() {
   );
 
   const handleViewDetails = (property) => {
-    if (!isAuthenticated) {
-      setSelectedPropertyId(property._id);
-      setLoginModalMessage(t('You must sign in to view details'));
-      setIsLoginModalOpen(true);
-      return;
-    }
     navigate(`/property/${property._id}`);
   };
 
@@ -367,43 +351,6 @@ function Home() {
               >
                 {t('Sign In')}
               </button>
-            </div>
-          </div>
-
-          <div className="landing-hero-visual">
-            <div className="landing-preview-card">
-              <div className="landing-preview-tag">{t('Featured Today')}</div>
-              {featuredProperty ? (
-                <>
-                  <div
-                    className="landing-card-image"
-                    style={{
-                      backgroundImage: featuredProperty.images?.[0]
-                        ? `url(${featuredProperty.images[0]})`
-                        : 'none',
-                    }}
-                  />
-                  <div className="landing-card-info">
-                    <h4>{featuredProperty.title}</h4>
-                    <p className="landing-card-loc">
-                      <LuMapPin size={14} />{' '}
-                      {getLocationLabel(featuredProperty.location, language)}
-                    </p>
-                    <div className="landing-card-price">
-                      {featuredProperty.price?.toLocaleString()} ETB{' '}
-                      <span>/ month</span>
-                    </div>
-                  </div>
-                </>
-              ) : (
-                <div className="landing-card-placeholder">
-                  <LuHouse size={48} />
-                  <h4>{t('Verified Ethiopian Homes')}</h4>
-                  <p>
-                    {t('Browse handpicked properties across top locations.')}
-                  </p>
-                </div>
-              )}
             </div>
           </div>
         </section>

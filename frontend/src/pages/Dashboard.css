@@ -97,7 +97,7 @@
 .property-manage-item {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 16px;
   box-shadow: var(--shadow-soft);
   display: flex;
@@ -105,7 +105,9 @@
   justify-content: space-between;
   width: 100%;
   max-width: 100%;
+  min-width: 0;
   box-sizing: border-box;
+  overflow: hidden;
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
@@ -467,15 +469,19 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  .dashboard-header h2 {
+    font-size: 1.5rem;
+  }
+
   .dashboard-properties {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
 
   .property-manage-item {
     max-width: 100%;
-    padding: 14px;
+    padding: 12px;
   }
 
   .property-manage-actions {

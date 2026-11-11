@@ -116,10 +116,14 @@
 
 .bookmarks-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 24px;
   width: 100%;
   box-sizing: border-box;
+}
+
+.bookmarks-grid > * {
+  min-width: 0;
 }
 
 @media (min-width: 1440px) {
@@ -136,10 +140,10 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .bookmarks-grid {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 16px;
   }
 }
 

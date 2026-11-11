@@ -707,6 +707,9 @@ export default function Messages() {
                 <div className="messages-loading">{t('Loading conversation...')}</div>
               ) : messages.length === 0 ? (
                 <div className="messages-empty-stream">
+                  <div className="messages-empty-icon-wrap">
+                    <LuMessageSquare size={32} />
+                  </div>
                   <p>{t('No messages yet. Send a greeting to start chatting!')}</p>
                 </div>
               ) : (
@@ -785,7 +788,7 @@ export default function Messages() {
                     handleSendMessage(e);
                   }
                 }}
-                placeholder={t('Type a message... (Press Enter to send)')}
+                placeholder={t('Type a message...')}
                 className="chat-textarea"
               />
               <button

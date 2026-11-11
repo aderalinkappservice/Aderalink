@@ -1,7 +1,10 @@
 .listings-page-container {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 24px 24px 60px;
+  padding: 0 0 60px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 .listings-page-topbar {
@@ -151,10 +154,10 @@ body.dark .listings-filter-chip:hover button {
 
 @media (max-width: 768px) {
   .listings-page-container {
-    padding: 16px 16px 48px;
+    padding: 0 0 40px;
   }
 
   .listings-page-title {
-    font-size: 1.45rem;
+    font-size: 1.35rem;
   }
 }
