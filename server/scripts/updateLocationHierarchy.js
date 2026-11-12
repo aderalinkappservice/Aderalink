@@ -14,7 +14,114 @@ const regionalLocations = regionalLocationsData.regionalLocations;
 const cityImagesPath = path.join(__dirname, '../constants/cityPropertyImages.json');
 const cityImages = JSON.parse(fs.readFileSync(cityImagesPath, 'utf8'));
 
-// City to region map
+// Authentic Neighborhoods dictionary for major metropolitan cities ONLY
+const MAJOR_CITY_NEIGHBORHOODS = {
+  'አዲስ አበባ': [
+    'ቦሌ ሰፈር',
+    'ካዛንቺስ ሰፈር',
+    'ፒያሳ ሰፈር',
+    'ሳርቤት ሰፈር',
+    'መገናኛ ሰፈር',
+    'ሲኤምሲ ሰፈር',
+    'ሰሚት ሰፈር',
+    'ገርጂ ሰፈር',
+    'አያት ሰፈር',
+    'ጃክሮስ ሰፈር',
+    'ጎፋ ሰፈር',
+    'ቂርቆስ ሰፈር',
+    'ልደታ ሰፈር',
+    'አራዳ ሰፈር',
+    'ቄራ ሰፈር',
+    'ሜክሲኮ ሰፈር',
+    'ኮተቤ ሰፈር',
+    'ቃሊቲ ሰፈር',
+    'አቃቂ ሰፈር',
+    'ጀሞ ሰፈር',
+    'ለቡ ሰፈር',
+    'ላፍቶ ሰፈር',
+    'አየር ጤና ሰፈር',
+    'ጉለሌ ሰፈር',
+    'ሽሮሜዳ ሰፈር',
+    'ፈረንሳይ ሰፈር',
+    'አስኮ ሰፈር',
+    'ቤተል ሰፈር',
+  ],
+  'ድሬዳዋ': [
+    'ሳቢያን ሰፈር',
+    'መጋላ ሰፈር',
+    'አሸዋ ሰፈር',
+    'ግንደቆር ሰፈር',
+    'ደቻቱ ሰፈር',
+    'ከፊራ ሰፈር',
+    'ታይዋን ሰፈር',
+    'መልካ ጀብዱ ሰፈር',
+  ],
+  'ሀዋሳ': [
+    'ፒያሳ ሰፈር',
+    'ታቦር ሰፈር',
+    'መናኸሪያ ሰፈር',
+    'ገበያ ሰፈር',
+    'ዳቶ ሰፈር',
+    'አዲስ ከተማ ሰፈር',
+  ],
+  'ባሕር ዳር': [
+    'ቀበሌ 01 ሰፈር',
+    'ቀበሌ 04 ሰፈር',
+    'ቀበሌ 08 ሰፈር',
+    'ቀበሌ 14 ሰፈር',
+    'ጊዮርጊስ ሰፈር',
+    'ዲፖ ሰፈር',
+    'አባይ ማዶ ሰፈር',
+  ],
+  'አዳማ': [
+    'ቦሌ ሰፈር',
+    'ደሜካ ሰፈር',
+    'መናኸሪያ ሰፈር',
+    'ፖስታ ቤት ሰፈር',
+    'ፍራንኮ ሰፈር',
+  ],
+  'መቐለ': [
+    'ቀበሌ 16 ሰፈር',
+    'ቀበሌ 18 ሰፈር',
+    'ሓወልቲ ሰፈር',
+    'ሰሜን ሰፈር',
+    'ዓዲ ሓቂ ሰፈር',
+    'ዓይደር ሰፈር',
+  ],
+  'ጎንደር': [
+    'አራዳ ሰፈር',
+    'ፒያሳ ሰፈር',
+    'አዘዞ ሰፈር',
+    'ማራኪ ሰፈር',
+    'ቸቸላ ሰፈር',
+  ],
+  'ደሴ': [
+    'ፒያሳ ሰፈር',
+    'ሮቢት ሰፈር',
+    'ሆቴል ሰፈር',
+    'መናኸሪያ ሰፈር',
+  ],
+  'ጅማ': [
+    'አራዳ ሰፈር',
+    'መንደራ ሰፈር',
+    'አባ ጅፋር ሰፈር',
+    'ጂንጆ ሰፈር',
+    'ሂርማታ ሰፈር',
+  ],
+  'ቢሾፍቱ': [
+    'ሆራ ሰፈር',
+    'ባቦጋያ ሰፈር',
+    'ኩሪፍቱ ሰፈር',
+    'ካጂማ ሰፈር',
+  ],
+  'ሐረር': [
+    'ጁጎል ሰፈር',
+    'አራተኛ ሰፈር',
+    'ሸንኮር ሰፈር',
+  ],
+};
+
+// Map of all cities to their official Region
 const cityToRegion = {
   'ቄራ': { regionAm: 'የአዲስ አበባ ከተማ አስተዳደር', regionEn: 'Addis Ababa City Administration' },
   'መገናኛ': { regionAm: 'የአዲስ አበባ ከተማ አስተዳደር', regionEn: 'Addis Ababa City Administration' },
@@ -32,41 +139,8 @@ regionalLocations.forEach((reg) => {
   });
 });
 
-const NEIGHBORHOOD_POOL = [
-  'ቀበሌ 01 ሰፈር',
-  'ቀበሌ 02 ሰፈር',
-  'ቀበሌ 03 ሰፈር',
-  'ፒያሳ ሰፈር',
-  'መናኸሪያ ሰፈር',
-  'ማዕከል ሰፈር',
-  'አራዳ ሰፈር',
-  'ገበያ ሰፈር',
-];
-
-const ADDIS_NEIGHBORHOODS = [
-  'ቦሌ ሰፈር',
-  'ካዛንቺስ ሰፈር',
-  'ፒያሳ ሰፈር',
-  'ሳርቤት ሰፈር',
-  'መገናኛ ሰፈር',
-  'ሲኤምሲ ሰፈር',
-  'ሰሚት ሰፈር',
-  'ገርጂ ሰፈር',
-  'አያት ሰፈር',
-  'ልደታ ሰፈር',
-];
-
-const VILLAGE_POOL = [
-  'መንደር 01',
-  'መንደር 02',
-  'መንደር 03',
-  'መንደር 04',
-  'ሰላም መንደር',
-  'ልማት መንደር',
-];
-
 // Deterministic PRNG
-function createRng(seed = 987654321) {
+function createRng(seed = 543210987) {
   let s = seed;
   return function () {
     s = (s * 1664525 + 1013904223) % 4294967296;
@@ -74,36 +148,99 @@ function createRng(seed = 987654321) {
   };
 }
 
+/**
+ * Resolves proper 4-tier location for any city key.
+ * Only major metropolitan cities get authentic neighborhoods.
+ * Small towns do not have fake neighborhoods.
+ */
+function resolveLocationForCity(rawCityKey, rng) {
+  const trimmed = rawCityKey.trim();
+  const regMatch = cityToRegion[trimmed] || {
+    regionAm: 'የኢትዮጵያ ክልል',
+    regionEn: 'Ethiopia Region',
+  };
+
+  const isAddis = regMatch.regionAm.includes('አዲስ አበባ');
+
+  // Case 1: Addis Ababa sub-city/neighborhood listed as the city key
+  // e.g. "መገናኛ", "ቄራ", "ቦሌ", "ካዛንቺስ", "ፒያሳ"
+  if (isAddis) {
+    let neighborhoodName = '';
+    let cityName = 'አዲስ አበባ';
+
+    if (trimmed === 'አዲስ አበባ') {
+      const pool = MAJOR_CITY_NEIGHBORHOODS['አዲስ አበባ'];
+      neighborhoodName = pool[Math.floor(rng() * pool.length)];
+    } else {
+      // The key is the neighborhood itself!
+      neighborhoodName = trimmed.endsWith(' ሰፈር') ? trimmed : `${trimmed} ሰፈር`;
+    }
+
+    const formatted = `${neighborhoodName}, ${cityName}, ${regMatch.regionAm}`;
+    return {
+      region: regMatch.regionAm,
+      city: cityName,
+      neighborhood: neighborhoodName,
+      village: '',
+      formatted,
+    };
+  }
+
+  // Case 2: Other Major Cities that have known neighborhoods
+  if (MAJOR_CITY_NEIGHBORHOODS[trimmed]) {
+    const pool = MAJOR_CITY_NEIGHBORHOODS[trimmed];
+    const neighborhoodName = pool[Math.floor(rng() * pool.length)];
+    const formatted = `${neighborhoodName}, ${trimmed}, ${regMatch.regionAm}`;
+    return {
+      region: regMatch.regionAm,
+      city: trimmed,
+      neighborhood: neighborhoodName,
+      village: '',
+      formatted,
+    };
+  }
+
+  // Case 3: Smaller regional towns (Dansha, Kutse, Sazga, Yala, etc.)
+  // These towns do NOT have metropolitan neighborhoods!
+  const formatted = `${trimmed}, ${regMatch.regionAm}`;
+  return {
+    region: regMatch.regionAm,
+    city: trimmed,
+    neighborhood: '',
+    village: '',
+    formatted,
+  };
+}
+
 async function migrate() {
   const rng = createRng();
-  console.log('--- Starting Location Hierarchy 4-Tier Migration ---');
+  console.log('--- Starting Realistic Location Hierarchy Migration ---');
+  console.log('Rules: Major cities have authentic neighborhoods. Small towns have NO fake neighborhoods.');
 
   // 1. Update cityPropertyImages.json
   console.log('Updating cityPropertyImages.json...');
+  let majorCount = 0;
+  let smallTownCount = 0;
+
   for (const [cityName, info] of Object.entries(cityImages)) {
-    const regMatch = cityToRegion[cityName] || {
-      regionAm: 'የኢትዮጵያ ክልል',
-      regionEn: 'Ethiopia Region',
-    };
+    const loc = resolveLocationForCity(cityName, rng);
+    info.region = loc.region;
+    info.city = loc.city;
+    info.neighborhood = loc.neighborhood;
+    info.village = loc.village;
+    info.location = loc.formatted;
 
-    const isAddis = regMatch.regionAm.includes('አዲስ አበባ');
-    const nPool = isAddis ? ADDIS_NEIGHBORHOODS : NEIGHBORHOOD_POOL;
-    const neighborhood = nPool[Math.floor(rng() * nPool.length)];
-    const village = VILLAGE_POOL[Math.floor(rng() * VILLAGE_POOL.length)];
-    const region = regMatch.regionAm;
-    const city = cityName;
-
-    const formattedLocation = [village, neighborhood, city, region].join(', ');
-
-    info.region = region;
-    info.city = city;
-    info.neighborhood = neighborhood;
-    info.village = village;
-    info.location = formattedLocation;
+    if (loc.neighborhood) {
+      majorCount++;
+    } else {
+      smallTownCount++;
+    }
   }
 
   fs.writeFileSync(cityImagesPath, JSON.stringify(cityImages, null, 2), 'utf8');
   console.log(`Saved updated cityPropertyImages.json with ${Object.keys(cityImages).length} entries.`);
+  console.log(`-> Major city listings with authentic neighborhoods: ${majorCount}`);
+  console.log(`-> Small town listings without fake neighborhoods: ${smallTownCount}`);
 
   // 2. Connect to MongoDB Atlas and update all Property listings
   console.log('Connecting to MongoDB Atlas...');
@@ -117,41 +254,32 @@ async function migrate() {
   let updatedCount = 0;
   for (const prop of properties) {
     const rawLoc = prop.location || '';
-    // Extract base city from existing location (could be "መገናኛ" or already compound)
-    let baseCity = rawLoc.split(',').map((p) => p.trim()).pop() || rawLoc.trim();
-    // If it was already a city or part of it, check match
-    let matchedCityKey = Object.keys(cityToRegion).find(
-      (k) => rawLoc.includes(k) || k === rawLoc || k === baseCity
-    );
+    // Look up in cityPropertyImages by matching any city key
+    let matchedCityKey = Object.keys(cityImages).find((k) => rawLoc.includes(k));
 
     if (!matchedCityKey) {
-      // Fallback: check if any city in cityToRegion matches title or description
-      matchedCityKey = Object.keys(cityToRegion).find(
+      matchedCityKey = Object.keys(cityImages).find(
         (k) => prop.title.includes(k) || prop.description.includes(k)
       );
+    }
+
+    if (!matchedCityKey) {
+      matchedCityKey = Object.keys(cityToRegion).find((k) => rawLoc.includes(k));
     }
 
     if (!matchedCityKey) {
       matchedCityKey = 'አዲስ አበባ';
     }
 
-    const regMatch = cityToRegion[matchedCityKey];
-    const isAddis = regMatch.regionAm.includes('አዲስ አበባ');
-    const nPool = isAddis ? ADDIS_NEIGHBORHOODS : NEIGHBORHOOD_POOL;
-    const neighborhood = nPool[Math.floor(rng() * nPool.length)];
-    const village = VILLAGE_POOL[Math.floor(rng() * VILLAGE_POOL.length)];
-    const region = regMatch.regionAm;
-    const city = matchedCityKey;
+    const loc = resolveLocationForCity(matchedCityKey, rng);
 
-    const formatted = [village, neighborhood, city, region].join(', ');
-
-    prop.location = formatted;
+    prop.location = loc.formatted;
     prop.locationDetails = {
-      region,
-      city,
-      neighborhood,
-      village,
-      formatted,
+      region: loc.region,
+      city: loc.city,
+      neighborhood: loc.neighborhood,
+      village: loc.village,
+      formatted: loc.formatted,
     };
 
     await prop.save();
@@ -163,15 +291,25 @@ async function migrate() {
 
   console.log(`--- Migration Complete: ${updatedCount} properties updated successfully ---`);
 
-  // Verify sample property
-  const sample = await Property.findOne();
-  console.log('Sample updated property:');
-  console.log('Title:', sample.title);
-  console.log('Location (String):', sample.location);
-  console.log('LocationDetails (Object):', sample.locationDetails);
+  // Verify sample properties
+  console.log('\n--- Verification Samples ---');
+  const addisSample = await Property.findOne({ 'locationDetails.region': { $regex: 'አዲስ አበባ' } });
+  console.log('Addis Ababa Sample:');
+  console.log('Title:', addisSample?.title);
+  console.log('Location:', addisSample?.location);
+  console.log('LocationDetails:', addisSample?.locationDetails);
+
+  const townSample = await Property.findOne({
+    'locationDetails.region': { $not: { $regex: 'አዲስ አበባ' } },
+    'locationDetails.neighborhood': '',
+  });
+  console.log('\nRegional Small Town Sample:');
+  console.log('Title:', townSample?.title);
+  console.log('Location:', townSample?.location);
+  console.log('LocationDetails:', townSample?.locationDetails);
 
   await mongoose.disconnect();
-  console.log('Disconnected from MongoDB.');
+  console.log('\nDisconnected from MongoDB.');
 }
 
 migrate().catch((err) => {

@@ -174,7 +174,7 @@ export default function LocationSetter({
       }
     }
 
-    // Standard 4-tier hierarchy display: [Village, Neighborhood, City, Region]
+    // Standard hierarchy display: [Village, Neighborhood, City, Region] (omits empty levels)
     const formatted = [villageVal, neighborhoodVal, cityVal, regionVal]
       .filter((part) => Boolean(part && part.trim()))
       .join(', ');
@@ -297,6 +297,8 @@ export default function LocationSetter({
     .filter(Boolean)
     .join(', ');
 
+  const hasPredefinedNeighborhoods = currentNeighborhoods.length > 0;
+
   return (
     <div className={`location-setter-container ${className}`}>
       <div className="location-setter-row">
@@ -386,7 +388,9 @@ export default function LocationSetter({
         <div className="location-setter-col">
           <label className="location-setter-label" htmlFor="location-neighborhood-select">
             <span className="location-heading-title">{t('Neighborhood')}</span>
-            <span className="location-heading-sub">({t('ሰፈር')})</span>
+            <span className="location-heading-sub">
+              ({hasPredefinedNeighborhoods ? t('ሰፈር') : t('ከተፈለገ / ሰፈር')})
+            </span>
           </label>
           <div className="location-setter-select-wrap">
             <select
@@ -402,7 +406,9 @@ export default function LocationSetter({
               <option value="">
                 {!selectedCityName && !customCity
                   ? `-- ${t('Select City / Town first')} --`
-                  : `-- ${t('Select Neighborhood')} --`}
+                  : hasPredefinedNeighborhoods
+                  ? `-- ${t('Select Neighborhood (Optional)')} --`
+                  : `-- ${t('No Neighborhood / None (ሰፈር የለም)')} --`}
               </option>
               {currentNeighborhoods.map((n, idx) => (
                 <option key={idx} value={n.am}>
@@ -432,7 +438,7 @@ export default function LocationSetter({
         <div className="location-setter-col">
           <label className="location-setter-label" htmlFor="location-village-select">
             <span className="location-heading-title">{t('Village')}</span>
-            <span className="location-heading-sub">({t('መንደር')})</span>
+            <span className="location-heading-sub">({t('ከተፈለገ / መንደር')})</span>
           </label>
           <div className="location-setter-select-wrap">
             <select
@@ -440,12 +446,12 @@ export default function LocationSetter({
               className="location-setter-select"
               value={selectedVillage}
               onChange={handleVillageChange}
-              disabled={disabled || (!selectedNeighborhood && !customNeighborhood)}
+              disabled={disabled || (!selectedCityName && !customCity)}
             >
               <option value="">
-                {!selectedNeighborhood && !customNeighborhood
-                  ? `-- ${t('Select Neighborhood first')} --`
-                  : `-- ${t('Select Village')} --`}
+                {!selectedCityName && !customCity
+                  ? `-- ${t('Select City / Town first')} --`
+                  : `-- ${t('Select Village (Optional)')} --`}
               </option>
               {DEFAULT_VILLAGES.map((v, idx) => (
                 <option key={idx} value={v.am}>

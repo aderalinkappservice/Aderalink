@@ -10,9 +10,9 @@
     "price": 38000,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ቁፄ",
-    "neighborhood": "ቀበሌ 01 ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ቀበሌ 01 ሰፈር, ቁፄ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቁፄ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ቦትሬ": {
     "english": "Botre",
@@ -25,9 +25,9 @@
     "price": 9000,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ቦትሬ",
-    "neighborhood": "መናኸሪያ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, መናኸሪያ ሰፈር, ቦትሬ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቦትሬ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ቄራ": {
     "english": "Kera",
@@ -39,10 +39,10 @@
     "description": "በቄራ (Kera) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 2800,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "ቄራ",
-    "neighborhood": "ሰሚት ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ሰሚት ሰፈር, ቄራ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "ቄራ ሰፈር",
+    "village": "",
+    "location": "ቄራ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "ያላ": {
     "english": "Yala",
@@ -55,9 +55,9 @@
     "price": 2800,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ያላ",
-    "neighborhood": "አራዳ ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, አራዳ ሰፈር, ያላ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ያላ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ጻምባ ጻላ": {
     "english": "Tsamba Tsala",
@@ -70,9 +70,9 @@
     "price": 2800,
     "region": "ትግራይ ክልል",
     "city": "ጻምባ ጻላ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ቀበሌ 02 ሰፈር, ጻምባ ጻላ, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ጻምባ ጻላ, ትግራይ ክልል"
   },
   "ሳዝጋ": {
     "english": "Sazga",
@@ -85,9 +85,9 @@
     "price": 3500,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ሳዝጋ",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ገበያ ሰፈር, ሳዝጋ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሳዝጋ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ዚርቆ": {
     "english": "Zirko",
@@ -100,9 +100,9 @@
     "price": 18000,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ዚርቆ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ቀበሌ 02 ሰፈር, ዚርቆ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ዚርቆ, የደቡብ ኢትዮጵያ ክልል"
   },
   "መገናኛ": {
     "english": "Megenagna",
@@ -114,10 +114,10 @@
     "description": "በመገናኛ (Megenagna) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 22000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "መገናኛ",
-    "neighborhood": "ሲኤምሲ ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ሲኤምሲ ሰፈር, መገናኛ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "መገናኛ ሰፈር",
+    "village": "",
+    "location": "መገናኛ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "ኩስቲ": {
     "english": "Kusti",
@@ -130,9 +130,9 @@
     "price": 6500,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ኩስቲ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ቀበሌ 02 ሰፈር, ኩስቲ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ኩስቲ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ቦላ": {
     "english": "Bola",
@@ -145,9 +145,9 @@
     "price": 3000,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ቦላ",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ቀበሌ 03 ሰፈር, ቦላ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቦላ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ጉራዴ": {
     "english": "Gurade",
@@ -160,9 +160,9 @@
     "price": 6500,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ጉራዴ",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ገበያ ሰፈር, ጉራዴ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ጉራዴ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ጻላ": {
     "english": "Tsala",
@@ -175,9 +175,9 @@
     "price": 45000,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ጻላ",
-    "neighborhood": "አራዳ ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, አራዳ ሰፈር, ጻላ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ጻላ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ሱካ": {
     "english": "Suka",
@@ -190,9 +190,9 @@
     "price": 26000,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ሱካ",
-    "neighborhood": "መናኸሪያ ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, መናኸሪያ ሰፈር, ሱካ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሱካ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ኣቢ ዓዲ": {
     "english": "Abi Adi",
@@ -205,9 +205,9 @@
     "price": 22000,
     "region": "ትግራይ ክልል",
     "city": "ኣቢ ዓዲ",
-    "neighborhood": "ማዕከል ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ማዕከል ሰፈር, ኣቢ ዓዲ, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ኣቢ ዓዲ, ትግራይ ክልል"
   },
   "ሽሬ እንዳሥላሴ": {
     "english": "Shire Endasilasie",
@@ -220,9 +220,9 @@
     "price": 3200,
     "region": "ትግራይ ክልል",
     "city": "ሽሬ እንዳሥላሴ",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ፒያሳ ሰፈር, ሽሬ እንዳሥላሴ, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሽሬ እንዳሥላሴ, ትግራይ ክልል"
   },
   "መቐለ": {
     "english": "Mekelle",
@@ -235,9 +235,9 @@
     "price": 9000,
     "region": "ትግራይ ክልል",
     "city": "መቐለ",
-    "neighborhood": "አራዳ ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, አራዳ ሰፈር, መቐለ, ትግራይ ክልል"
+    "neighborhood": "ዓይደር ሰፈር",
+    "village": "",
+    "location": "ዓይደር ሰፈር, መቐለ, ትግራይ ክልል"
   },
   "ሽራሮ": {
     "english": "Shiraro",
@@ -250,9 +250,9 @@
     "price": 3000,
     "region": "ትግራይ ክልል",
     "city": "ሽራሮ",
-    "neighborhood": "ማዕከል ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ማዕከል ሰፈር, ሽራሮ, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሽራሮ, ትግራይ ክልል"
   },
   "ቱርጋ": {
     "english": "Turga",
@@ -265,9 +265,9 @@
     "price": 13500,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ቱርጋ",
-    "neighborhood": "መናኸሪያ ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, መናኸሪያ ሰፈር, ቱርጋ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቱርጋ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ቆረም": {
     "english": "Korem",
@@ -280,9 +280,9 @@
     "price": 3000,
     "region": "ትግራይ ክልል",
     "city": "ቆረም",
-    "neighborhood": "አራዳ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, አራዳ ሰፈር, ቆረም, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቆረም, ትግራይ ክልል"
   },
   "ዓዲግራት": {
     "english": "Adigrat",
@@ -295,9 +295,9 @@
     "price": 3200,
     "region": "ትግራይ ክልል",
     "city": "ዓዲግራት",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ቀበሌ 03 ሰፈር, ዓዲግራት, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ዓዲግራት, ትግራይ ክልል"
   },
   "ውቕሮ": {
     "english": "Wukro",
@@ -310,9 +310,9 @@
     "price": 6500,
     "region": "ትግራይ ክልል",
     "city": "ውቕሮ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ቀበሌ 02 ሰፈር, ውቕሮ, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ውቕሮ, ትግራይ ክልል"
   },
   "ኣድዋ": {
     "english": "Adwa",
@@ -325,9 +325,9 @@
     "price": 2800,
     "region": "ትግራይ ክልል",
     "city": "ኣድዋ",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ገበያ ሰፈር, ኣድዋ, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ኣድዋ, ትግራይ ክልል"
   },
   "ማይጨው": {
     "english": "Maychew",
@@ -340,9 +340,9 @@
     "price": 7500,
     "region": "ትግራይ ክልል",
     "city": "ማይጨው",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ገበያ ሰፈር, ማይጨው, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ማይጨው, ትግራይ ክልል"
   },
   "ኣኽሱም": {
     "english": "Axum",
@@ -355,9 +355,9 @@
     "price": 2500,
     "region": "ትግራይ ክልል",
     "city": "ኣኽሱም",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ቀበሌ 02 ሰፈር, ኣኽሱም, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ኣኽሱም, ትግራይ ክልል"
   },
   "ኣጽቢ": {
     "english": "Atsbi",
@@ -370,9 +370,9 @@
     "price": 22000,
     "region": "ትግራይ ክልል",
     "city": "ኣጽቢ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ቀበሌ 02 ሰፈር, ኣጽቢ, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ኣጽቢ, ትግራይ ክልል"
   },
   "ኣላማጣ": {
     "english": "Alamata",
@@ -385,9 +385,9 @@
     "price": 16000,
     "region": "ትግራይ ክልል",
     "city": "ኣላማጣ",
-    "neighborhood": "መናኸሪያ ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, መናኸሪያ ሰፈር, ኣላማጣ, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ኣላማጣ, ትግራይ ክልል"
   },
   "እንቲቾ": {
     "english": "Enticho",
@@ -400,9 +400,9 @@
     "price": 13500,
     "region": "ትግራይ ክልል",
     "city": "እንቲቾ",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ገበያ ሰፈር, እንቲቾ, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "እንቲቾ, ትግራይ ክልል"
   },
   "እንዳባጉና": {
     "english": "Endabaguna",
@@ -415,9 +415,9 @@
     "price": 9000,
     "region": "ትግራይ ክልል",
     "city": "እንዳባጉና",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ፒያሳ ሰፈር, እንዳባጉና, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "እንዳባጉና, ትግራይ ክልል"
   },
   "ሑመራ": {
     "english": "Humera",
@@ -430,9 +430,9 @@
     "price": 26000,
     "region": "ትግራይ ክልል",
     "city": "ሑመራ",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ፒያሳ ሰፈር, ሑመራ, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሑመራ, ትግራይ ክልል"
   },
   "ዳንሻ": {
     "english": "Dansha",
@@ -445,9 +445,9 @@
     "price": 32000,
     "region": "ትግራይ ክልል",
     "city": "ዳንሻ",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ገበያ ሰፈር, ዳንሻ, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ዳንሻ, ትግራይ ክልል"
   },
   "ኣዲ ጉዶም": {
     "english": "Adi Gudom",
@@ -460,9 +460,9 @@
     "price": 32000,
     "region": "ትግራይ ክልል",
     "city": "ኣዲ ጉዶም",
-    "neighborhood": "መናኸሪያ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, መናኸሪያ ሰፈር, ኣዲ ጉዶም, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ኣዲ ጉዶም, ትግራይ ክልል"
   },
   "ዛላ ኣንበሳ": {
     "english": "Zala Anbesa",
@@ -475,9 +475,9 @@
     "price": 38000,
     "region": "ትግራይ ክልል",
     "city": "ዛላ ኣንበሳ",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ፒያሳ ሰፈር, ዛላ ኣንበሳ, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ዛላ ኣንበሳ, ትግራይ ክልል"
   },
   "ሓገረ ሰላም": {
     "english": "Hagere Selam",
@@ -490,9 +490,9 @@
     "price": 3200,
     "region": "ትግራይ ክልል",
     "city": "ሓገረ ሰላም",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ፒያሳ ሰፈር, ሓገረ ሰላም, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሓገረ ሰላም, ትግራይ ክልል"
   },
   "ሓውዜን": {
     "english": "Hawzen",
@@ -505,9 +505,9 @@
     "price": 11000,
     "region": "ትግራይ ክልል",
     "city": "ሓውዜን",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ቀበሌ 03 ሰፈር, ሓውዜን, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሓውዜን, ትግራይ ክልል"
   },
   "ኤዳጋ ሓሙስ": {
     "english": "Edaga Hamus",
@@ -520,9 +520,9 @@
     "price": 16000,
     "region": "ትግራይ ክልል",
     "city": "ኤዳጋ ሓሙስ",
-    "neighborhood": "አራዳ ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, አራዳ ሰፈር, ኤዳጋ ሓሙስ, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ኤዳጋ ሓሙስ, ትግራይ ክልል"
   },
   "ፍሬወይኒ": {
     "english": "Freweyni",
@@ -535,9 +535,9 @@
     "price": 16000,
     "region": "ትግራይ ክልል",
     "city": "ፍሬወይኒ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ቀበሌ 02 ሰፈር, ፍሬወይኒ, ትግራይ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ፍሬወይኒ, ትግራይ ክልል"
   },
   "ዱብቲ": {
     "english": "Dubti",
@@ -550,9 +550,9 @@
     "price": 38000,
     "region": "አፋር ክልል",
     "city": "ዱብቲ",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ፒያሳ ሰፈር, ዱብቲ, አፋር ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ዱብቲ, አፋር ክልል"
   },
   "ቺፍራ": {
     "english": "Chifra",
@@ -565,9 +565,9 @@
     "price": 26000,
     "region": "አፋር ክልል",
     "city": "ቺፍራ",
-    "neighborhood": "ማዕከል ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ማዕከል ሰፈር, ቺፍራ, አፋር ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቺፍራ, አፋር ክልል"
   },
   "አሳይታ": {
     "english": "Asayita",
@@ -580,9 +580,9 @@
     "price": 13500,
     "region": "አፋር ክልል",
     "city": "አሳይታ",
-    "neighborhood": "ማዕከል ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ማዕከል ሰፈር, አሳይታ, አፋር ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "አሳይታ, አፋር ክልል"
   },
   "አሳማዱን": {
     "english": "Assamadun",
@@ -595,9 +595,9 @@
     "price": 2800,
     "region": "አፋር ክልል",
     "city": "አሳማዱን",
-    "neighborhood": "መናኸሪያ ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, መናኸሪያ ሰፈር, አሳማዱን, አፋር ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "አሳማዱን, አፋር ክልል"
   },
   "ሰመራ ሎጊያ": {
     "english": "Semera Logiya",
@@ -610,9 +610,9 @@
     "price": 3500,
     "region": "አፋር ክልል",
     "city": "ሰመራ ሎጊያ",
-    "neighborhood": "አራዳ ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, አራዳ ሰፈር, ሰመራ ሎጊያ, አፋር ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሰመራ ሎጊያ, አፋር ክልል"
   },
   "ሚሌ": {
     "english": "Mille",
@@ -625,9 +625,9 @@
     "price": 7500,
     "region": "አፋር ክልል",
     "city": "ሚሌ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ቀበሌ 02 ሰፈር, ሚሌ, አፋር ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሚሌ, አፋር ክልል"
   },
   "አዋሽ": {
     "english": "Awash",
@@ -640,9 +640,9 @@
     "price": 7500,
     "region": "አፋር ክልል",
     "city": "አዋሽ",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ቀበሌ 03 ሰፈር, አዋሽ, አፋር ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "አዋሽ, አፋር ክልል"
   },
   "ደብረ ብርሃን": {
     "english": "Debre Birhan",
@@ -655,9 +655,9 @@
     "price": 3200,
     "region": "አማራ ክልል",
     "city": "ደብረ ብርሃን",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ቀበሌ 02 ሰፈር, ደብረ ብርሃን, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ደብረ ብርሃን, አማራ ክልል"
   },
   "ወረር": {
     "english": "Werer",
@@ -670,9 +670,9 @@
     "price": 9000,
     "region": "አፋር ክልል",
     "city": "ወረር",
-    "neighborhood": "መናኸሪያ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, መናኸሪያ ሰፈር, ወረር, አፋር ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ወረር, አፋር ክልል"
   },
   "ደሴ": {
     "english": "Dessie",
@@ -685,9 +685,9 @@
     "price": 6500,
     "region": "አማራ ክልል",
     "city": "ደሴ",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ገበያ ሰፈር, ደሴ, አማራ ክልል"
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "",
+    "location": "ፒያሳ ሰፈር, ደሴ, አማራ ክልል"
   },
   "ጎንደር": {
     "english": "Gondar",
@@ -700,9 +700,9 @@
     "price": 45000,
     "region": "አማራ ክልል",
     "city": "ጎንደር",
-    "neighborhood": "አራዳ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, አራዳ ሰፈር, ጎንደር, አማራ ክልል"
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "",
+    "location": "ፒያሳ ሰፈር, ጎንደር, አማራ ክልል"
   },
   "ባሕር ዳር": {
     "english": "Bahir Dar",
@@ -715,9 +715,9 @@
     "price": 11000,
     "region": "አማራ ክልል",
     "city": "ባሕር ዳር",
-    "neighborhood": "መናኸሪያ ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, መናኸሪያ ሰፈር, ባሕር ዳር, አማራ ክልል"
+    "neighborhood": "ቀበሌ 08 ሰፈር",
+    "village": "",
+    "location": "ቀበሌ 08 ሰፈር, ባሕር ዳር, አማራ ክልል"
   },
   "ላሊበላ": {
     "english": "Lalibela",
@@ -730,9 +730,9 @@
     "price": 18000,
     "region": "አማራ ክልል",
     "city": "ላሊበላ",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ቀበሌ 03 ሰፈር, ላሊበላ, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ላሊበላ, አማራ ክልል"
   },
   "ደብረ ታቦር": {
     "english": "Debre Tabor",
@@ -745,9 +745,9 @@
     "price": 3500,
     "region": "አማራ ክልል",
     "city": "ደብረ ታቦር",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ቀበሌ 03 ሰፈር, ደብረ ታቦር, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ደብረ ታቦር, አማራ ክልል"
   },
   "ደብረ ማርቆስ": {
     "english": "Debre Markos",
@@ -760,9 +760,9 @@
     "price": 16000,
     "region": "አማራ ክልል",
     "city": "ደብረ ማርቆስ",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ፒያሳ ሰፈር, ደብረ ማርቆስ, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ደብረ ማርቆስ, አማራ ክልል"
   },
   "ሰቆጣ": {
     "english": "Sekota",
@@ -775,9 +775,9 @@
     "price": 7500,
     "region": "አማራ ክልል",
     "city": "ሰቆጣ",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ፒያሳ ሰፈር, ሰቆጣ, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሰቆጣ, አማራ ክልል"
   },
   "ወልድያ": {
     "english": "Woldia",
@@ -790,9 +790,9 @@
     "price": 6500,
     "region": "አማራ ክልል",
     "city": "ወልድያ",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ቀበሌ 03 ሰፈር, ወልድያ, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ወልድያ, አማራ ክልል"
   },
   "ኮምቦልቻ": {
     "english": "Kombolcha",
@@ -805,9 +805,9 @@
     "price": 38000,
     "region": "አማራ ክልል",
     "city": "ኮምቦልቻ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ቀበሌ 02 ሰፈር, ኮምቦልቻ, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ኮምቦልቻ, አማራ ክልል"
   },
   "ሞጣ": {
     "english": "Mota",
@@ -820,9 +820,9 @@
     "price": 22000,
     "region": "አማራ ክልል",
     "city": "ሞጣ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ቀበሌ 02 ሰፈር, ሞጣ, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሞጣ, አማራ ክልል"
   },
   "ፍኖተ ሰላም": {
     "english": "Finote Selam",
@@ -835,9 +835,9 @@
     "price": 2800,
     "region": "አማራ ክልል",
     "city": "ፍኖተ ሰላም",
-    "neighborhood": "ቀበሌ 01 ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ቀበሌ 01 ሰፈር, ፍኖተ ሰላም, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ፍኖተ ሰላም, አማራ ክልል"
   },
   "ቡሬ": {
     "english": "Bure",
@@ -850,9 +850,9 @@
     "price": 11000,
     "region": "አማራ ክልል",
     "city": "ቡሬ",
-    "neighborhood": "ቀበሌ 01 ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ቀበሌ 01 ሰፈር, ቡሬ, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቡሬ, አማራ ክልል"
   },
   "ከሚሴ": {
     "english": "Kemise",
@@ -865,9 +865,9 @@
     "price": 2800,
     "region": "አማራ ክልል",
     "city": "ከሚሴ",
-    "neighborhood": "መናኸሪያ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, መናኸሪያ ሰፈር, ከሚሴ, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ከሚሴ, አማራ ክልል"
   },
   "አዲስ ዘመን": {
     "english": "Addis Zemen",
@@ -880,9 +880,9 @@
     "price": 45000,
     "region": "አማራ ክልል",
     "city": "አዲስ ዘመን",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ገበያ ሰፈር, አዲስ ዘመን, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "አዲስ ዘመን, አማራ ክልል"
   },
   "ዳንግላ": {
     "english": "Dangila",
@@ -895,9 +895,9 @@
     "price": 7500,
     "region": "አማራ ክልል",
     "city": "ዳንግላ",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ቀበሌ 03 ሰፈር, ዳንግላ, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ዳንግላ, አማራ ክልል"
   },
   "ሸዋ ሮቢት": {
     "english": "Shewa Robit",
@@ -910,9 +910,9 @@
     "price": 2800,
     "region": "አማራ ክልል",
     "city": "ሸዋ ሮቢት",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ቀበሌ 03 ሰፈር, ሸዋ ሮቢት, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሸዋ ሮቢት, አማራ ክልል"
   },
   "አርጎባ": {
     "english": "Argoba",
@@ -925,9 +925,9 @@
     "price": 22000,
     "region": "አማራ ክልል",
     "city": "አርጎባ",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ቀበሌ 03 ሰፈር, አርጎባ, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "አርጎባ, አማራ ክልል"
   },
   "እንጅባራ": {
     "english": "Injibara",
@@ -940,9 +940,9 @@
     "price": 2800,
     "region": "አማራ ክልል",
     "city": "እንጅባራ",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ቀበሌ 03 ሰፈር, እንጅባራ, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "እንጅባራ, አማራ ክልል"
   },
   "ወረታ": {
     "english": "Wereta",
@@ -955,9 +955,9 @@
     "price": 6500,
     "region": "አማራ ክልል",
     "city": "ወረታ",
-    "neighborhood": "አራዳ ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, አራዳ ሰፈር, ወረታ, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ወረታ, አማራ ክልል"
   },
   "ባቲ": {
     "english": "Bati",
@@ -970,9 +970,9 @@
     "price": 26000,
     "region": "አማራ ክልል",
     "city": "ባቲ",
-    "neighborhood": "አራዳ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, አራዳ ሰፈር, ባቲ, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ባቲ, አማራ ክልል"
   },
   "መርአዊ": {
     "english": "Merawi",
@@ -985,9 +985,9 @@
     "price": 13500,
     "region": "አማራ ክልል",
     "city": "መርአዊ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ቀበሌ 02 ሰፈር, መርአዊ, አማራ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "መርአዊ, አማራ ክልል"
   },
   "ጅማ": {
     "english": "Jimma",
@@ -1001,8 +1001,8 @@
     "region": "ኦሮሚያ ክልል",
     "city": "ጅማ",
     "neighborhood": "አራዳ ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, አራዳ ሰፈር, ጅማ, ኦሮሚያ ክልል"
+    "village": "",
+    "location": "አራዳ ሰፈር, ጅማ, ኦሮሚያ ክልል"
   },
   "አዳማ": {
     "english": "Adama",
@@ -1015,9 +1015,9 @@
     "price": 7500,
     "region": "ኦሮሚያ ክልል",
     "city": "አዳማ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ቀበሌ 02 ሰፈር, አዳማ, ኦሮሚያ ክልል"
+    "neighborhood": "ፖስታ ቤት ሰፈር",
+    "village": "",
+    "location": "ፖስታ ቤት ሰፈር, አዳማ, ኦሮሚያ ክልል"
   },
   "ቡራዩ": {
     "english": "Burayu",
@@ -1030,9 +1030,9 @@
     "price": 2500,
     "region": "ኦሮሚያ ክልል",
     "city": "ቡራዩ",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ገበያ ሰፈር, ቡራዩ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቡራዩ, ኦሮሚያ ክልል"
   },
   "አሰላ": {
     "english": "Asella",
@@ -1045,9 +1045,9 @@
     "price": 16000,
     "region": "ኦሮሚያ ክልል",
     "city": "አሰላ",
-    "neighborhood": "ቀበሌ 01 ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ቀበሌ 01 ሰፈር, አሰላ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "አሰላ, ኦሮሚያ ክልል"
   },
   "ቢሾፍቱ": {
     "english": "Bishoftu",
@@ -1060,9 +1060,9 @@
     "price": 3500,
     "region": "ኦሮሚያ ክልል",
     "city": "ቢሾፍቱ",
-    "neighborhood": "ቀበሌ 01 ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ቀበሌ 01 ሰፈር, ቢሾፍቱ, ኦሮሚያ ክልል"
+    "neighborhood": "ሆራ ሰፈር",
+    "village": "",
+    "location": "ሆራ ሰፈር, ቢሾፍቱ, ኦሮሚያ ክልል"
   },
   "ሻሸመኔ": {
     "english": "Shashemene",
@@ -1075,9 +1075,9 @@
     "price": 7500,
     "region": "ኦሮሚያ ክልል",
     "city": "ሻሸመኔ",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ፒያሳ ሰፈር, ሻሸመኔ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሻሸመኔ, ኦሮሚያ ክልል"
   },
   "ባቱ": {
     "english": "Batu",
@@ -1090,9 +1090,9 @@
     "price": 2500,
     "region": "ኦሮሚያ ክልል",
     "city": "ባቱ",
-    "neighborhood": "ማዕከል ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ማዕከል ሰፈር, ባቱ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ባቱ, ኦሮሚያ ክልል"
   },
   "ሆለታ": {
     "english": "Holeta",
@@ -1105,9 +1105,9 @@
     "price": 16000,
     "region": "ኦሮሚያ ክልል",
     "city": "ሆለታ",
-    "neighborhood": "አራዳ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, አራዳ ሰፈር, ሆለታ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሆለታ, ኦሮሚያ ክልል"
   },
   "ሰበታ": {
     "english": "Sebeta",
@@ -1120,9 +1120,9 @@
     "price": 2500,
     "region": "ኦሮሚያ ክልል",
     "city": "ሰበታ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ቀበሌ 02 ሰፈር, ሰበታ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሰበታ, ኦሮሚያ ክልል"
   },
   "አምቦ": {
     "english": "Ambo",
@@ -1135,9 +1135,9 @@
     "price": 22000,
     "region": "ኦሮሚያ ክልል",
     "city": "አምቦ",
-    "neighborhood": "ቀበሌ 01 ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ቀበሌ 01 ሰፈር, አምቦ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "አምቦ, ኦሮሚያ ክልል"
   },
   "ሮቤ": {
     "english": "Robe",
@@ -1150,9 +1150,9 @@
     "price": 2800,
     "region": "ኦሮሚያ ክልል",
     "city": "ሮቤ",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ፒያሳ ሰፈር, ሮቤ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሮቤ, ኦሮሚያ ክልል"
   },
   "ነቀምት": {
     "english": "Nekemte",
@@ -1165,9 +1165,9 @@
     "price": 38000,
     "region": "ኦሮሚያ ክልል",
     "city": "ነቀምት",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ገበያ ሰፈር, ነቀምት, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ነቀምት, ኦሮሚያ ክልል"
   },
   "ደምቢ ዶሎ": {
     "english": "Dembi Dolo",
@@ -1180,9 +1180,9 @@
     "price": 26000,
     "region": "ኦሮሚያ ክልል",
     "city": "ደምቢ ዶሎ",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ቀበሌ 03 ሰፈር, ደምቢ ዶሎ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ደምቢ ዶሎ, ኦሮሚያ ክልል"
   },
   "ወሊሶ": {
     "english": "Woliso",
@@ -1195,9 +1195,9 @@
     "price": 13500,
     "region": "ኦሮሚያ ክልል",
     "city": "ወሊሶ",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ፒያሳ ሰፈር, ወሊሶ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ወሊሶ, ኦሮሚያ ክልል"
   },
   "ጊምቢ": {
     "english": "Gimbi",
@@ -1210,9 +1210,9 @@
     "price": 7500,
     "region": "ኦሮሚያ ክልል",
     "city": "ጊምቢ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ቀበሌ 02 ሰፈር, ጊምቢ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ጊምቢ, ኦሮሚያ ክልል"
   },
   "ፊንፊኔ ዙሪያ": {
     "english": "Finfinne Surrounding",
@@ -1225,9 +1225,9 @@
     "price": 3000,
     "region": "ኦሮሚያ ክልል",
     "city": "ፊንፊኔ ዙሪያ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ቀበሌ 02 ሰፈር, ፊንፊኔ ዙሪያ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ፊንፊኔ ዙሪያ, ኦሮሚያ ክልል"
   },
   "ጉደር": {
     "english": "Guder",
@@ -1240,9 +1240,9 @@
     "price": 13500,
     "region": "ኦሮሚያ ክልል",
     "city": "ጉደር",
-    "neighborhood": "ማዕከል ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ማዕከል ሰፈር, ጉደር, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ጉደር, ኦሮሚያ ክልል"
   },
   "ሻገር": {
     "english": "Shaggar",
@@ -1255,9 +1255,9 @@
     "price": 32000,
     "region": "ኦሮሚያ ክልል",
     "city": "ሻገር",
-    "neighborhood": "ቀበሌ 01 ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ቀበሌ 01 ሰፈር, ሻገር, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሻገር, ኦሮሚያ ክልል"
   },
   "ነገሌ ቦረና": {
     "english": "Negele Borana",
@@ -1270,9 +1270,9 @@
     "price": 3500,
     "region": "ኦሮሚያ ክልል",
     "city": "ነገሌ ቦረና",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ገበያ ሰፈር, ነገሌ ቦረና, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ነገሌ ቦረና, ኦሮሚያ ክልል"
   },
   "ሊሙ ገነት": {
     "english": "Limmu Genet",
@@ -1285,9 +1285,9 @@
     "price": 11000,
     "region": "ኦሮሚያ ክልል",
     "city": "ሊሙ ገነት",
-    "neighborhood": "ማዕከል ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ማዕከል ሰፈር, ሊሙ ገነት, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሊሙ ገነት, ኦሮሚያ ክልል"
   },
   "በደሌ": {
     "english": "Bedele",
@@ -1300,9 +1300,9 @@
     "price": 11000,
     "region": "ኦሮሚያ ክልል",
     "city": "በደሌ",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ገበያ ሰፈር, በደሌ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "በደሌ, ኦሮሚያ ክልል"
   },
   "ያቤሎ": {
     "english": "Yabelo",
@@ -1315,9 +1315,9 @@
     "price": 38000,
     "region": "ኦሮሚያ ክልል",
     "city": "ያቤሎ",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ገበያ ሰፈር, ያቤሎ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ያቤሎ, ኦሮሚያ ክልል"
   },
   "ዶዶላ": {
     "english": "Dodola",
@@ -1330,9 +1330,9 @@
     "price": 22000,
     "region": "ኦሮሚያ ክልል",
     "city": "ዶዶላ",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ገበያ ሰፈር, ዶዶላ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ዶዶላ, ኦሮሚያ ክልል"
   },
   "መቱ": {
     "english": "Metu",
@@ -1345,9 +1345,9 @@
     "price": 3200,
     "region": "ኦሮሚያ ክልል",
     "city": "መቱ",
-    "neighborhood": "ማዕከል ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ማዕከል ሰፈር, መቱ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "መቱ, ኦሮሚያ ክልል"
   },
   "ደደር": {
     "english": "Deder",
@@ -1360,9 +1360,9 @@
     "price": 18000,
     "region": "ኦሮሚያ ክልል",
     "city": "ደደር",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ፒያሳ ሰፈር, ደደር, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ደደር, ኦሮሚያ ክልል"
   },
   "ሻኪሶ": {
     "english": "Shakiso",
@@ -1375,9 +1375,9 @@
     "price": 26000,
     "region": "ኦሮሚያ ክልል",
     "city": "ሻኪሶ",
-    "neighborhood": "መናኸሪያ ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, መናኸሪያ ሰፈር, ሻኪሶ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሻኪሶ, ኦሮሚያ ክልል"
   },
   "ሱሉልታ": {
     "english": "Sululta",
@@ -1390,9 +1390,9 @@
     "price": 13500,
     "region": "ኦሮሚያ ክልል",
     "city": "ሱሉልታ",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ፒያሳ ሰፈር, ሱሉልታ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሱሉልታ, ኦሮሚያ ክልል"
   },
   "ሞጆ": {
     "english": "Mojo",
@@ -1405,9 +1405,9 @@
     "price": 32000,
     "region": "ኦሮሚያ ክልል",
     "city": "ሞጆ",
-    "neighborhood": "ማዕከል ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ማዕከል ሰፈር, ሞጆ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሞጆ, ኦሮሚያ ክልል"
   },
   "ነገሌ አርሲ": {
     "english": "Negele Arsi",
@@ -1420,9 +1420,9 @@
     "price": 7500,
     "region": "ኦሮሚያ ክልል",
     "city": "ነገሌ አርሲ",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ፒያሳ ሰፈር, ነገሌ አርሲ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ነገሌ አርሲ, ኦሮሚያ ክልል"
   },
   "ጭሮ": {
     "english": "Chiro",
@@ -1435,9 +1435,9 @@
     "price": 3500,
     "region": "ኦሮሚያ ክልል",
     "city": "ጭሮ",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ቀበሌ 03 ሰፈር, ጭሮ, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ጭሮ, ኦሮሚያ ክልል"
   },
   "ዱከም": {
     "english": "Dukem",
@@ -1450,9 +1450,9 @@
     "price": 11000,
     "region": "ኦሮሚያ ክልል",
     "city": "ዱከም",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ቀበሌ 03 ሰፈር, ዱከም, ኦሮሚያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ዱከም, ኦሮሚያ ክልል"
   },
   "ጎዴ": {
     "english": "Gode",
@@ -1465,9 +1465,9 @@
     "price": 18000,
     "region": "ሶማሌ ክልል",
     "city": "ጎዴ",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ገበያ ሰፈር, ጎዴ, ሶማሌ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ጎዴ, ሶማሌ ክልል"
   },
   "ጅግጅጋ": {
     "english": "Jijiga",
@@ -1480,9 +1480,9 @@
     "price": 6500,
     "region": "ሶማሌ ክልል",
     "city": "ጅግጅጋ",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ፒያሳ ሰፈር, ጅግጅጋ, ሶማሌ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ጅግጅጋ, ሶማሌ ክልል"
   },
   "ደገሃቡር": {
     "english": "Degehabur",
@@ -1495,9 +1495,9 @@
     "price": 3200,
     "region": "ሶማሌ ክልል",
     "city": "ደገሃቡር",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ቀበሌ 03 ሰፈር, ደገሃቡር, ሶማሌ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ደገሃቡር, ሶማሌ ክልል"
   },
   "ቀብሪደሃር": {
     "english": "Kebri Dahar",
@@ -1510,9 +1510,9 @@
     "price": 3200,
     "region": "ሶማሌ ክልል",
     "city": "ቀብሪደሃር",
-    "neighborhood": "ማዕከል ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ማዕከል ሰፈር, ቀብሪደሃር, ሶማሌ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቀብሪደሃር, ሶማሌ ክልል"
   },
   "ቶጎጫሌ": {
     "english": "Tog Wajaale",
@@ -1525,9 +1525,9 @@
     "price": 2500,
     "region": "ሶማሌ ክልል",
     "city": "ቶጎጫሌ",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ቀበሌ 03 ሰፈር, ቶጎጫሌ, ሶማሌ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቶጎጫሌ, ሶማሌ ክልል"
   },
   "ጊልጌል በለስ": {
     "english": "Gilgel Beles",
@@ -1540,9 +1540,9 @@
     "price": 2800,
     "region": "የቤንሻንጉል-ጉሙዝ ክልል",
     "city": "ጊልጌል በለስ",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ገበያ ሰፈር, ጊልጌል በለስ, የቤንሻንጉል-ጉሙዝ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ጊልጌል በለስ, የቤንሻንጉል-ጉሙዝ ክልል"
   },
   "አሶሳ": {
     "english": "Assosa",
@@ -1555,9 +1555,9 @@
     "price": 3000,
     "region": "የቤንሻንጉል-ጉሙዝ ክልል",
     "city": "አሶሳ",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ቀበሌ 03 ሰፈር, አሶሳ, የቤንሻንጉል-ጉሙዝ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "አሶሳ, የቤንሻንጉል-ጉሙዝ ክልል"
   },
   "ቶንጎ": {
     "english": "Tongo",
@@ -1570,9 +1570,9 @@
     "price": 3200,
     "region": "የቤንሻንጉል-ጉሙዝ ክልል",
     "city": "ቶንጎ",
-    "neighborhood": "መናኸሪያ ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, መናኸሪያ ሰፈር, ቶንጎ, የቤንሻንጉል-ጉሙዝ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቶንጎ, የቤንሻንጉል-ጉሙዝ ክልል"
   },
   "ፓዌ": {
     "english": "Pawe",
@@ -1585,9 +1585,9 @@
     "price": 32000,
     "region": "የቤንሻንጉል-ጉሙዝ ክልል",
     "city": "ፓዌ",
-    "neighborhood": "ማዕከል ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ማዕከል ሰፈር, ፓዌ, የቤንሻንጉል-ጉሙዝ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ፓዌ, የቤንሻንጉል-ጉሙዝ ክልል"
   },
   "ቀብሪበያህ": {
     "english": "Kebri Beyah",
@@ -1600,9 +1600,9 @@
     "price": 22000,
     "region": "ሶማሌ ክልል",
     "city": "ቀብሪበያህ",
-    "neighborhood": "ቀበሌ 01 ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ቀበሌ 01 ሰፈር, ቀብሪበያህ, ሶማሌ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቀብሪበያህ, ሶማሌ ክልል"
   },
   "ካማሺ": {
     "english": "Kamashi",
@@ -1615,9 +1615,9 @@
     "price": 3500,
     "region": "የቤንሻንጉል-ጉሙዝ ክልል",
     "city": "ካማሺ",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ገበያ ሰፈር, ካማሺ, የቤንሻንጉል-ጉሙዝ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ካማሺ, የቤንሻንጉል-ጉሙዝ ክልል"
   },
   "ቡታጅራ": {
     "english": "Butajira",
@@ -1630,9 +1630,9 @@
     "price": 45000,
     "region": "የማዕከላዊ ኢትዮጵያ ክልል",
     "city": "ቡታጅራ",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ቀበሌ 03 ሰፈር, ቡታጅራ, የማዕከላዊ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቡታጅራ, የማዕከላዊ ኢትዮጵያ ክልል"
   },
   "ዱራሜ": {
     "english": "Durame",
@@ -1645,9 +1645,9 @@
     "price": 32000,
     "region": "የማዕከላዊ ኢትዮጵያ ክልል",
     "city": "ዱራሜ",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ገበያ ሰፈር, ዱራሜ, የማዕከላዊ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ዱራሜ, የማዕከላዊ ኢትዮጵያ ክልል"
   },
   "ወራቤ": {
     "english": "Worabe",
@@ -1660,9 +1660,9 @@
     "price": 2800,
     "region": "የማዕከላዊ ኢትዮጵያ ክልል",
     "city": "ወራቤ",
-    "neighborhood": "አራዳ ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, አራዳ ሰፈር, ወራቤ, የማዕከላዊ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ወራቤ, የማዕከላዊ ኢትዮጵያ ክልል"
   },
   "አላባ ቁሊቶ": {
     "english": "Alaba Kulito",
@@ -1675,9 +1675,9 @@
     "price": 6500,
     "region": "የማዕከላዊ ኢትዮጵያ ክልል",
     "city": "አላባ ቁሊቶ",
-    "neighborhood": "መናኸሪያ ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, መናኸሪያ ሰፈር, አላባ ቁሊቶ, የማዕከላዊ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "አላባ ቁሊቶ, የማዕከላዊ ኢትዮጵያ ክልል"
   },
   "ሆሳዕና": {
     "english": "Hosanna",
@@ -1690,9 +1690,9 @@
     "price": 7500,
     "region": "የማዕከላዊ ኢትዮጵያ ክልል",
     "city": "ሆሳዕና",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ቀበሌ 03 ሰፈር, ሆሳዕና, የማዕከላዊ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሆሳዕና, የማዕከላዊ ኢትዮጵያ ክልል"
   },
   "ወልቂጤ": {
     "english": "Wolkite",
@@ -1705,9 +1705,9 @@
     "price": 32000,
     "region": "የማዕከላዊ ኢትዮጵያ ክልል",
     "city": "ወልቂጤ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ቀበሌ 02 ሰፈር, ወልቂጤ, የማዕከላዊ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ወልቂጤ, የማዕከላዊ ኢትዮጵያ ክልል"
   },
   "አርባ ምንጭ": {
     "english": "Arba Minch",
@@ -1720,9 +1720,9 @@
     "price": 38000,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "አርባ ምንጭ",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ፒያሳ ሰፈር, አርባ ምንጭ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "አርባ ምንጭ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ጂንካ": {
     "english": "Jinka",
@@ -1735,9 +1735,9 @@
     "price": 22000,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ጂንካ",
-    "neighborhood": "መናኸሪያ ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, መናኸሪያ ሰፈር, ጂንካ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ጂንካ, የደቡብ ኢትዮጵያ ክልል"
   },
   "አገና": {
     "english": "Agena",
@@ -1750,9 +1750,9 @@
     "price": 2500,
     "region": "የማዕከላዊ ኢትዮጵያ ክልል",
     "city": "አገና",
-    "neighborhood": "ማዕከል ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ማዕከል ሰፈር, አገና, የማዕከላዊ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "አገና, የማዕከላዊ ኢትዮጵያ ክልል"
   },
   "ወላይታ ሶዶ": {
     "english": "Wolaita Sodo",
@@ -1765,9 +1765,9 @@
     "price": 45000,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ወላይታ ሶዶ",
-    "neighborhood": "መናኸሪያ ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, መናኸሪያ ሰፈር, ወላይታ ሶዶ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ወላይታ ሶዶ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ዲላ": {
     "english": "Dilla",
@@ -1780,9 +1780,9 @@
     "price": 32000,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ዲላ",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ፒያሳ ሰፈር, ዲላ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ዲላ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ሳውላ": {
     "english": "Sawla",
@@ -1795,9 +1795,9 @@
     "price": 26000,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ሳውላ",
-    "neighborhood": "ማዕከል ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ማዕከል ሰፈር, ሳውላ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሳውላ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ቄራ (ሳውላ)": {
     "english": "Kera (Sawla)",
@@ -1810,9 +1810,9 @@
     "price": 3500,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ቄራ (ሳውላ)",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ገበያ ሰፈር, ቄራ (ሳውላ), የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቄራ (ሳውላ), የደቡብ ኢትዮጵያ ክልል"
   },
   "መገናኛ (ሳውላ)": {
     "english": "Megenagna (Sawla)",
@@ -1825,9 +1825,9 @@
     "price": 2800,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "መገናኛ (ሳውላ)",
-    "neighborhood": "አራዳ ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, አራዳ ሰፈር, መገናኛ (ሳውላ), የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "መገናኛ (ሳውላ), የደቡብ ኢትዮጵያ ክልል"
   },
   "ቦዲቲ": {
     "english": "Boditi",
@@ -1840,9 +1840,9 @@
     "price": 6500,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ቦዲቲ",
-    "neighborhood": "ቀበሌ 01 ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ቀበሌ 01 ሰፈር, ቦዲቲ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቦዲቲ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ጨንቻ": {
     "english": "Chencha",
@@ -1855,9 +1855,9 @@
     "price": 2800,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ጨንቻ",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ፒያሳ ሰፈር, ጨንቻ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ጨንቻ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ካራት": {
     "english": "Karat",
@@ -1870,9 +1870,9 @@
     "price": 32000,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ካራት",
-    "neighborhood": "ማዕከል ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ማዕከል ሰፈር, ካራት, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ካራት, የደቡብ ኢትዮጵያ ክልል"
   },
   "ይርጋ ጨፌ": {
     "english": "Yirgachefe",
@@ -1885,9 +1885,9 @@
     "price": 26000,
     "region": "የደቡብ ኢትዮጵያ ክልል",
     "city": "ይርጋ ጨፌ",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ገበያ ሰፈር, ይርጋ ጨፌ, የደቡብ ኢትዮጵያ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ይርጋ ጨፌ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ማሻ": {
     "english": "Masha",
@@ -1900,9 +1900,9 @@
     "price": 16000,
     "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
     "city": "ማሻ",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ፒያሳ ሰፈር, ማሻ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ማሻ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ቴፒ": {
     "english": "Tepi",
@@ -1915,9 +1915,9 @@
     "price": 2800,
     "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
     "city": "ቴፒ",
-    "neighborhood": "ማዕከል ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ማዕከል ሰፈር, ቴፒ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቴፒ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ሚዛን አማን": {
     "english": "Mizan Aman",
@@ -1930,9 +1930,9 @@
     "price": 7500,
     "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
     "city": "ሚዛን አማን",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ቀበሌ 03 ሰፈር, ሚዛን አማን, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሚዛን አማን, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ቦንጋ": {
     "english": "Bonga",
@@ -1945,9 +1945,9 @@
     "price": 2500,
     "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
     "city": "ቦንጋ",
-    "neighborhood": "ቀበሌ 01 ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ቀበሌ 01 ሰፈር, ቦንጋ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቦንጋ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ቱርጫ": {
     "english": "Turcha",
@@ -1960,9 +1960,9 @@
     "price": 38000,
     "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
     "city": "ቱርጫ",
-    "neighborhood": "ቀበሌ 01 ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ቀበሌ 01 ሰፈር, ቱርጫ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ቱርጫ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ተርጫ": {
     "english": "Tercha",
@@ -1975,9 +1975,9 @@
     "price": 2800,
     "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
     "city": "ተርጫ",
-    "neighborhood": "አራዳ ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, አራዳ ሰፈር, ተርጫ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ተርጫ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ማጂ": {
     "english": "Maji",
@@ -1990,9 +1990,9 @@
     "price": 2800,
     "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
     "city": "ማጂ",
-    "neighborhood": "መናኸሪያ ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, መናኸሪያ ሰፈር, ማጂ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ማጂ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ጊዶሌ": {
     "english": "Gidole",
@@ -2005,9 +2005,9 @@
     "price": 3000,
     "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
     "city": "ጊዶሌ",
-    "neighborhood": "ቀበሌ 01 ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ቀበሌ 01 ሰፈር, ጊዶሌ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ጊዶሌ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ይርጋለም": {
     "english": "Yirgalem",
@@ -2020,9 +2020,9 @@
     "price": 3000,
     "region": "የሲዳማ ክልል",
     "city": "ይርጋለም",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ቀበሌ 02 ሰፈር, ይርጋለም, የሲዳማ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ይርጋለም, የሲዳማ ክልል"
   },
   "ሐረር": {
     "english": "Harar",
@@ -2035,9 +2035,9 @@
     "price": 11000,
     "region": "የሐረሪ ሕዝብ ክልል",
     "city": "ሐረር",
-    "neighborhood": "ማዕከል ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ማዕከል ሰፈር, ሐረር, የሐረሪ ሕዝብ ክልል"
+    "neighborhood": "ጁጎል ሰፈር",
+    "village": "",
+    "location": "ጁጎል ሰፈር, ሐረር, የሐረሪ ሕዝብ ክልል"
   },
   "ጋምቤላ": {
     "english": "Gambella",
@@ -2050,9 +2050,9 @@
     "price": 2500,
     "region": "ጋምቤላ ክልል",
     "city": "ጋምቤላ",
-    "neighborhood": "ቀበሌ 01 ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ቀበሌ 01 ሰፈር, ጋምቤላ, ጋምቤላ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ጋምቤላ, ጋምቤላ ክልል"
   },
   "ሀዋሳ": {
     "english": "Hawassa",
@@ -2065,9 +2065,9 @@
     "price": 9000,
     "region": "የሲዳማ ክልል",
     "city": "ሀዋሳ",
-    "neighborhood": "ቀበሌ 01 ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ቀበሌ 01 ሰፈር, ሀዋሳ, የሲዳማ ክልል"
+    "neighborhood": "ታቦር ሰፈር",
+    "village": "",
+    "location": "ታቦር ሰፈር, ሀዋሳ, የሲዳማ ክልል"
   },
   "አዲስ አበባ - ቂርቆስ": {
     "english": "Addis Ababa - Kirkos",
@@ -2079,10 +2079,10 @@
     "description": "በአዲስ አበባ - ቂርቆስ (Addis Ababa - Kirkos) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 13500,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - ቂርቆስ",
-    "neighborhood": "ካዛንቺስ ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ካዛንቺስ ሰፈር, አዲስ አበባ - ቂርቆስ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - ቂርቆስ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - ቂርቆስ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - አራዳ": {
     "english": "Addis Ababa - Arada",
@@ -2094,10 +2094,10 @@
     "description": "በአዲስ አበባ - አራዳ (Addis Ababa - Arada) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 9000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - አራዳ",
-    "neighborhood": "አያት ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, አያት ሰፈር, አዲስ አበባ - አራዳ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - አራዳ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - አራዳ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - የካ": {
     "english": "Addis Ababa - Yeka",
@@ -2109,10 +2109,10 @@
     "description": "በአዲስ አበባ - የካ (Addis Ababa - Yeka) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 16000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - የካ",
-    "neighborhood": "ሰሚት ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ሰሚት ሰፈር, አዲስ አበባ - የካ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - የካ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - የካ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ቦሌ": {
     "english": "Addis Ababa - Bole",
@@ -2124,10 +2124,10 @@
     "description": "በአዲስ አበባ - ቦሌ (Addis Ababa - Bole) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 3200,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - ቦሌ",
-    "neighborhood": "ሳርቤት ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ሳርቤት ሰፈር, አዲስ አበባ - ቦሌ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - ቦሌ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - ቦሌ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አለታ ወንዶ": {
     "english": "Aleta Wondo",
@@ -2140,9 +2140,9 @@
     "price": 45000,
     "region": "የሲዳማ ክልል",
     "city": "አለታ ወንዶ",
-    "neighborhood": "ቀበሌ 03 ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ቀበሌ 03 ሰፈር, አለታ ወንዶ, የሲዳማ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "አለታ ወንዶ, የሲዳማ ክልል"
   },
   "ሌኩ": {
     "english": "Leku",
@@ -2155,9 +2155,9 @@
     "price": 3200,
     "region": "የሲዳማ ክልል",
     "city": "ሌኩ",
-    "neighborhood": "ቀበሌ 01 ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ቀበሌ 01 ሰፈር, ሌኩ, የሲዳማ ክልል"
+    "neighborhood": "",
+    "village": "",
+    "location": "ሌኩ, የሲዳማ ክልል"
   },
   "አዲስ አበባ - ንፋስ ስልክ ላፍቶ": {
     "english": "Addis Ababa - Nifas Silk-Lafto",
@@ -2169,10 +2169,10 @@
     "description": "በአዲስ አበባ - ንፋስ ስልክ ላፍቶ (Addis Ababa - Nifas Silk-Lafto) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 38000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - ንፋስ ስልክ ላፍቶ",
-    "neighborhood": "አያት ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, አያት ሰፈር, አዲስ አበባ - ንፋስ ስልክ ላፍቶ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - ንፋስ ስልክ ላፍቶ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - ንፋስ ስልክ ላፍቶ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - አቃቂ ቃሊቲ": {
     "english": "Addis Ababa - Akaky Kaliti",
@@ -2184,10 +2184,10 @@
     "description": "በአዲስ አበባ - አቃቂ ቃሊቲ (Addis Ababa - Akaky Kaliti) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 3500,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - አቃቂ ቃሊቲ",
-    "neighborhood": "ሰሚት ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ሰሚት ሰፈር, አዲስ አበባ - አቃቂ ቃሊቲ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - አቃቂ ቃሊቲ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - አቃቂ ቃሊቲ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ልደታ": {
     "english": "Addis Ababa - Lideta",
@@ -2199,10 +2199,10 @@
     "description": "በአዲስ አበባ - ልደታ (Addis Ababa - Lideta) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 45000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - ልደታ",
-    "neighborhood": "ካዛንቺስ ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ካዛንቺስ ሰፈር, አዲስ አበባ - ልደታ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - ልደታ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - ልደታ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ኮልፌ ቀራንዮ": {
     "english": "Addis Ababa - Kolfe Keranio",
@@ -2214,10 +2214,10 @@
     "description": "በአዲስ አበባ - ኮልፌ ቀራንዮ (Addis Ababa - Kolfe Keranio) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 3500,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - ኮልፌ ቀራንዮ",
-    "neighborhood": "ሰሚት ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ሰሚት ሰፈር, አዲስ አበባ - ኮልፌ ቀራንዮ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - ኮልፌ ቀራንዮ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - ኮልፌ ቀራንዮ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ጉለሌ": {
     "english": "Addis Ababa - Gullele",
@@ -2229,10 +2229,10 @@
     "description": "በአዲስ አበባ - ጉለሌ (Addis Ababa - Gullele) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 22000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - ጉለሌ",
-    "neighborhood": "ካዛንቺስ ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ካዛንቺስ ሰፈር, አዲስ አበባ - ጉለሌ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - ጉለሌ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - ጉለሌ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - አዲስ ከተማ": {
     "english": "Addis Ababa - Addis Ketema",
@@ -2244,10 +2244,10 @@
     "description": "በአዲስ አበባ - አዲስ ከተማ (Addis Ababa - Addis Ketema) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 38000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - አዲስ ከተማ",
-    "neighborhood": "ልደታ ሰፈር",
-    "village": "ሰላም መንደር",
-    "location": "ሰላም መንደር, ልደታ ሰፈር, አዲስ አበባ - አዲስ ከተማ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - አዲስ ከተማ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - አዲስ ከተማ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ፒያሳ": {
     "english": "Addis Ababa - Piassa",
@@ -2259,10 +2259,10 @@
     "description": "በአዲስ አበባ - ፒያሳ (Addis Ababa - Piassa) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 32000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - ፒያሳ",
-    "neighborhood": "ካዛንቺስ ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ካዛንቺስ ሰፈር, አዲስ አበባ - ፒያሳ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - ፒያሳ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - ፒያሳ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ሳርቤት": {
     "english": "Addis Ababa - Sarbet",
@@ -2274,10 +2274,10 @@
     "description": "በአዲስ አበባ - ሳርቤት (Addis Ababa - Sarbet) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 45000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - ሳርቤት",
-    "neighborhood": "ፒያሳ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ፒያሳ ሰፈር, አዲስ አበባ - ሳርቤት, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - ሳርቤት ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - ሳርቤት ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ሲኤምሲ": {
     "english": "Addis Ababa - CMC",
@@ -2289,10 +2289,10 @@
     "description": "በአዲስ አበባ - ሲኤምሲ (Addis Ababa - CMC) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 11000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - ሲኤምሲ",
-    "neighborhood": "መገናኛ ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, መገናኛ ሰፈር, አዲስ አበባ - ሲኤምሲ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - ሲኤምሲ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - ሲኤምሲ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ሰሚት": {
     "english": "Addis Ababa - Summit",
@@ -2304,10 +2304,10 @@
     "description": "በአዲስ አበባ - ሰሚት (Addis Ababa - Summit) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 3000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - ሰሚት",
-    "neighborhood": "ልደታ ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ልደታ ሰፈር, አዲስ አበባ - ሰሚት, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - ሰሚት ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - ሰሚት ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ለሚ ኩራ": {
     "english": "Addis Ababa - Lemi Kura",
@@ -2319,10 +2319,10 @@
     "description": "በአዲስ አበባ - ለሚ ኩራ (Addis Ababa - Lemi Kura) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 18000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - ለሚ ኩራ",
-    "neighborhood": "ካዛንቺስ ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, ካዛንቺስ ሰፈር, አዲስ አበባ - ለሚ ኩራ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - ለሚ ኩራ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - ለሚ ኩራ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - መገናኛ": {
     "english": "Addis Ababa - Megenagna",
@@ -2334,10 +2334,10 @@
     "description": "በአዲስ አበባ - መገናኛ (Addis Ababa - Megenagna) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 13500,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - መገናኛ",
-    "neighborhood": "ሳርቤት ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ሳርቤት ሰፈር, አዲስ አበባ - መገናኛ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - መገናኛ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - መገናኛ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - አሸዋ": {
     "english": "Dire Dawa - Ashewa",
@@ -2350,9 +2350,9 @@
     "price": 6500,
     "region": "ድሬዳዋ ከተማ አስተዳደር",
     "city": "ድሬዳዋ - አሸዋ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ቀበሌ 02 ሰፈር, ድሬዳዋ - አሸዋ, ድሬዳዋ ከተማ አስተዳደር"
+    "neighborhood": "",
+    "village": "",
+    "location": "ድሬዳዋ - አሸዋ, ድሬዳዋ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ጃክሮስ": {
     "english": "Addis Ababa - Jacros",
@@ -2364,10 +2364,10 @@
     "description": "በአዲስ አበባ - ጃክሮስ (Addis Ababa - Jacros) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 2800,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - ጃክሮስ",
-    "neighborhood": "ልደታ ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ልደታ ሰፈር, አዲስ አበባ - ጃክሮስ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - ጃክሮስ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - ጃክሮስ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - መጋላ": {
     "english": "Dire Dawa - Megala",
@@ -2380,9 +2380,9 @@
     "price": 38000,
     "region": "ድሬዳዋ ከተማ አስተዳደር",
     "city": "ድሬዳዋ - መጋላ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "ልማት መንደር",
-    "location": "ልማት መንደር, ቀበሌ 02 ሰፈር, ድሬዳዋ - መጋላ, ድሬዳዋ ከተማ አስተዳደር"
+    "neighborhood": "",
+    "village": "",
+    "location": "ድሬዳዋ - መጋላ, ድሬዳዋ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - አያት": {
     "english": "Addis Ababa - Ayat",
@@ -2394,10 +2394,10 @@
     "description": "በአዲስ አበባ - አያት (Addis Ababa - Ayat) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 3500,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - አያት",
-    "neighborhood": "ልደታ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, ልደታ ሰፈር, አዲስ አበባ - አያት, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - አያት ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - አያት ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ገርጂ": {
     "english": "Addis Ababa - Gerji",
@@ -2409,10 +2409,10 @@
     "description": "በአዲስ አበባ - ገርጂ (Addis Ababa - Gerji) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 7500,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - ገርጂ",
-    "neighborhood": "አያት ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, አያት ሰፈር, አዲስ አበባ - ገርጂ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - ገርጂ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - ገርጂ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ካዛንችስ": {
     "english": "Addis Ababa - Kazanchis",
@@ -2424,10 +2424,10 @@
     "description": "በአዲስ አበባ - ካዛንችስ (Addis Ababa - Kazanchis) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 45000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ - ካዛንችስ",
-    "neighborhood": "ሲኤምሲ ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ሲኤምሲ ሰፈር, አዲስ አበባ - ካዛንችስ, የአዲስ አበባ ከተማ አስተዳደር"
+    "city": "አዲስ አበባ",
+    "neighborhood": "አዲስ አበባ - ካዛንችስ ሰፈር",
+    "village": "",
+    "location": "አዲስ አበባ - ካዛንችስ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - መልካ ጀብዱ": {
     "english": "Dire Dawa - Melka Jebdu",
@@ -2440,9 +2440,9 @@
     "price": 18000,
     "region": "ድሬዳዋ ከተማ አስተዳደር",
     "city": "ድሬዳዋ - መልካ ጀብዱ",
-    "neighborhood": "አራዳ ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, አራዳ ሰፈር, ድሬዳዋ - መልካ ጀብዱ, ድሬዳዋ ከተማ አስተዳደር"
+    "neighborhood": "",
+    "village": "",
+    "location": "ድሬዳዋ - መልካ ጀብዱ, ድሬዳዋ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - ከፊራ": {
     "english": "Dire Dawa - Kefira",
@@ -2455,9 +2455,9 @@
     "price": 26000,
     "region": "ድሬዳዋ ከተማ አስተዳደር",
     "city": "ድሬዳዋ - ከፊራ",
-    "neighborhood": "አራዳ ሰፈር",
-    "village": "መንደር 04",
-    "location": "መንደር 04, አራዳ ሰፈር, ድሬዳዋ - ከፊራ, ድሬዳዋ ከተማ አስተዳደር"
+    "neighborhood": "",
+    "village": "",
+    "location": "ድሬዳዋ - ከፊራ, ድሬዳዋ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - ግንደቆር": {
     "english": "Dire Dawa - Gendakor",
@@ -2470,9 +2470,9 @@
     "price": 26000,
     "region": "ድሬዳዋ ከተማ አስተዳደር",
     "city": "ድሬዳዋ - ግንደቆር",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "መንደር 02",
-    "location": "መንደር 02, ቀበሌ 02 ሰፈር, ድሬዳዋ - ግንደቆር, ድሬዳዋ ከተማ አስተዳደር"
+    "neighborhood": "",
+    "village": "",
+    "location": "ድሬዳዋ - ግንደቆር, ድሬዳዋ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - ደቻቱ": {
     "english": "Dire Dawa - Dechatu",
@@ -2485,9 +2485,9 @@
     "price": 6500,
     "region": "ድሬዳዋ ከተማ አስተዳደር",
     "city": "ድሬዳዋ - ደቻቱ",
-    "neighborhood": "ቀበሌ 02 ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ቀበሌ 02 ሰፈር, ድሬዳዋ - ደቻቱ, ድሬዳዋ ከተማ አስተዳደር"
+    "neighborhood": "",
+    "village": "",
+    "location": "ድሬዳዋ - ደቻቱ, ድሬዳዋ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - ሳቢያን": {
     "english": "Dire Dawa - Sabiyan",
@@ -2500,9 +2500,9 @@
     "price": 2500,
     "region": "ድሬዳዋ ከተማ አስተዳደር",
     "city": "ድሬዳዋ - ሳቢያን",
-    "neighborhood": "አራዳ ሰፈር",
-    "village": "መንደር 03",
-    "location": "መንደር 03, አራዳ ሰፈር, ድሬዳዋ - ሳቢያን, ድሬዳዋ ከተማ አስተዳደር"
+    "neighborhood": "",
+    "village": "",
+    "location": "ድሬዳዋ - ሳቢያን, ድሬዳዋ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - ታይዋን": {
     "english": "Dire Dawa - Taiwan",
@@ -2515,8 +2515,8 @@
     "price": 16000,
     "region": "ድሬዳዋ ከተማ አስተዳደር",
     "city": "ድሬዳዋ - ታይዋን",
-    "neighborhood": "ገበያ ሰፈር",
-    "village": "መንደር 01",
-    "location": "መንደር 01, ገበያ ሰፈር, ድሬዳዋ - ታይዋን, ድሬዳዋ ከተማ አስተዳደር"
+    "neighborhood": "",
+    "village": "",
+    "location": "ድሬዳዋ - ታይዋን, ድሬዳዋ ከተማ አስተዳደር"
   }
 }
