@@ -736,8 +736,6 @@ function ListingsPage() {
         onSearchQueryChange={setSearchQuery}
         filters={filters}
         onFilterChange={setFilters}
-        activeCategory={categoryParam}
-        onCategoryChange={handleCategorySelect}
         onApplySearch={() => {
           setIsSearchPopupOpen(false);
           handleSearchSubmit();

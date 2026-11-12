@@ -789,8 +789,6 @@ function Home() {
         onSearchQueryChange={setSearchQuery}
         filters={filters}
         onFilterChange={setFilters}
-        activeCategory={activeCategory}
-        onCategoryChange={handleCategorySelect}
         onApplySearch={() => {
           setIsSearchPopupOpen(false);
           executeSearch(filters, searchQuery);

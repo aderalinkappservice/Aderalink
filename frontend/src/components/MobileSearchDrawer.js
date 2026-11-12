@@ -4,16 +4,7 @@ import {
   LuX,
   LuArrowLeft,
   LuMapPin,
-  LuBanknote,
-  LuTag,
-  LuLayoutGrid,
-  LuHouse,
-  LuWarehouse,
-  LuCar,
-  LuLandPlot,
-  LuBuilding2,
   LuCheck,
-  LuRotateCcw,
 } from 'react-icons/lu';
 import LocationSearchPicker from './LocationSearchPicker';
 import { useI18n } from '../i18n';
@@ -43,19 +34,19 @@ export default function MobileSearchDrawer({
   isOpen,
   onClose,
   filters = { location: '', minPrice: '', maxPrice: '', availability: 'any' },
-  onApplyFilters,
+  onFilterChange,
   searchQuery = '',
   onSearchQueryChange,
-  activeCategory = 'all',
-  onCategoryChange,
-  totalResultsCount,
+  onApplySearch,
+  onClearSearch,
+  isSearching = false,
+  resultCount,
 }) {
   const { t, language } = useI18n();
 
   // Local draft state so user can cancel or apply
   const [localQuery, setLocalQuery] = useState(searchQuery);
   const [localFilters, setLocalFilters] = useState(filters);
-  const [localCategory, setLocalCategory] = useState(activeCategory);
 
   const searchInputRef = useRef(null);
 
@@ -64,7 +55,6 @@ export default function MobileSearchDrawer({
     if (isOpen) {
       setLocalQuery(searchQuery || '');
       setLocalFilters(filters || { location: '', minPrice: '', maxPrice: '', availability: 'any' });
-      setLocalCategory(activeCategory || 'all');
       document.body.style.overflow = 'hidden';
 
       // Auto focus search input with slight delay
@@ -77,7 +67,7 @@ export default function MobileSearchDrawer({
     return () => {
       document.body.style.overflow = '';
     };
-  }, [isOpen, searchQuery, filters, activeCategory]);
+  }, [isOpen, searchQuery, filters]);
 
   if (!isOpen) return null;
 
@@ -104,19 +94,18 @@ export default function MobileSearchDrawer({
 
   const handleClearAll = () => {
     setLocalQuery('');
-    setLocalFilters({ location: '', minPrice: '', maxPrice: '', availability: 'any' });
-    setLocalCategory('all');
+    const emptyFilters = { location: '', minPrice: '', maxPrice: '', availability: 'any' };
+    setLocalFilters(emptyFilters);
+    if (onSearchQueryChange) onSearchQueryChange('');
+    if (onFilterChange) onFilterChange(emptyFilters);
+    if (onClearSearch) onClearSearch();
   };
 
   const handleApply = (e) => {
     if (e?.preventDefault) e.preventDefault();
     if (onSearchQueryChange) onSearchQueryChange(localQuery);
-    if (onCategoryChange && localCategory !== activeCategory) {
-      onCategoryChange(localCategory);
-    }
-    if (onApplyFilters) {
-      onApplyFilters(localFilters, localQuery, localCategory);
-    }
+    if (onFilterChange) onFilterChange(localFilters);
+    if (onApplySearch) onApplySearch(localFilters, localQuery);
     onClose();
   };
 
@@ -125,14 +114,13 @@ export default function MobileSearchDrawer({
       localFilters.location ||
       localFilters.minPrice ||
       localFilters.maxPrice ||
-      localFilters.availability !== 'any' ||
-      localCategory !== 'all'
+      localFilters.availability !== 'any'
   );
 
   return (
     <div className="mobile-search-sheet-overlay" role="dialog" aria-modal="true">
       <div className="mobile-search-sheet-card">
-        {/* Sheet Top Header */}
+        {/* Minimal Sheet Header */}
         <div className="mobile-sheet-header">
           <button
             type="button"
@@ -140,7 +128,7 @@ export default function MobileSearchDrawer({
             onClick={onClose}
             aria-label={t('Close search')}
           >
-            <LuArrowLeft size={22} />
+            <LuArrowLeft size={20} />
           </button>
 
           <span className="mobile-sheet-title">{t('Search & Filters')}</span>
@@ -151,24 +139,23 @@ export default function MobileSearchDrawer({
               className="mobile-sheet-reset-btn"
               onClick={handleClearAll}
             >
-              <LuRotateCcw size={14} />
-              <span>{t('Reset')}</span>
+              {t('Clear')}
             </button>
           ) : (
-            <div style={{ width: 40 }} />
+            <div style={{ width: 44 }} />
           )}
         </div>
 
-        {/* Scrollable Sheet Content */}
+        {/* Minimalist Sheet Content */}
         <div className="mobile-sheet-content">
-          {/* Hero Live Search Input Bar */}
+          {/* Hero Live Search Input */}
           <div className="mobile-sheet-hero-search">
             <LuSearch size={18} className="mobile-sheet-hero-icon" />
             <input
               ref={searchInputRef}
               type="text"
               className="mobile-sheet-hero-input"
-              placeholder={t('Search properties, keywords, cities...')}
+              placeholder={t('Search city, neighborhood, keyword...')}
               value={localQuery}
               onChange={(e) => setLocalQuery(e.target.value)}
               onKeyDown={(e) => {
@@ -187,21 +174,16 @@ export default function MobileSearchDrawer({
                 }}
                 aria-label={t('Clear search query')}
               >
-                <LuX size={16} />
+                <LuX size={15} />
               </button>
             )}
           </div>
 
-          {/* Popular Ethiopian Cities (Airbnb-inspired destination chips) */}
+          {/* Popular Cities */}
           <div className="mobile-sheet-section">
-            <div className="mobile-sheet-section-header">
-              <span className="mobile-sheet-section-title">
-                {t('Popular Destinations')}
-              </span>
-              <span className="mobile-sheet-section-subtitle">
-                {t('Tap to filter instantly')}
-              </span>
-            </div>
+            <span className="mobile-sheet-section-title">
+              {t('Popular Destinations')}
+            </span>
             <div className="mobile-sheet-cities-scroll">
               {POPULAR_CITIES.map((city) => {
                 const cityName = language === 'am' ? city.am : city.en;
@@ -217,56 +199,22 @@ export default function MobileSearchDrawer({
                     className={`mobile-city-chip ${isSelected ? 'is-selected' : ''}`}
                     onClick={() => handleCityQuickSelect(city)}
                   >
-                    <LuMapPin size={14} className="city-chip-icon" />
+                    <LuMapPin size={13} className="city-chip-icon" />
                     <span>{cityName}</span>
-                    {isSelected && <LuCheck size={13} className="city-chip-check" />}
+                    {isSelected && <LuCheck size={12} className="city-chip-check" />}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Category Quick Selector */}
+          {/* Minimalist Filters Group */}
           <div className="mobile-sheet-section">
-            <span className="mobile-sheet-section-title">{t('Category')}</span>
-            <div className="mobile-sheet-categories-grid">
-              {[
-                { id: 'all', label: t('All'), icon: LuLayoutGrid },
-                { id: 'homes', label: t('Homes'), icon: LuHouse },
-                { id: 'warehouses', label: t('Warehouse'), icon: LuWarehouse },
-                { id: 'cars', label: t('Cars'), icon: LuCar },
-                { id: 'land', label: t('Land & Plots'), icon: LuLandPlot },
-                { id: 'commercial', label: t('Commercial'), icon: LuBuilding2 },
-              ].map((cat) => {
-                const Icon = cat.icon;
-                const isCatSelected = localCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    className={`mobile-sheet-category-pill ${
-                      isCatSelected ? 'is-selected' : ''
-                    }`}
-                    onClick={() => setLocalCategory(cat.id)}
-                  >
-                    <Icon size={16} />
-                    <span>{cat.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+            <span className="mobile-sheet-section-title">{t('Filters')}</span>
 
-          {/* Detailed Filters: Location, Price, Availability */}
-          <div className="mobile-sheet-section">
-            <span className="mobile-sheet-section-title">{t('Filters & Details')}</span>
-
-            {/* Location Filter Card */}
-            <div className="mobile-filter-card">
-              <div className="mobile-filter-card-header">
-                <LuMapPin size={16} className="filter-card-icon" />
-                <span className="filter-card-label">{t('Location / Region')}</span>
-              </div>
+            {/* Location */}
+            <div className="mobile-minimal-field">
+              <label className="mobile-minimal-label">{t('Location / Region')}</label>
               <LocationSearchPicker
                 value={localFilters.location}
                 onChange={(val) => handleFilterChange('location', val)}
@@ -274,14 +222,9 @@ export default function MobileSearchDrawer({
               />
             </div>
 
-            {/* Price Filter Card */}
-            <div className="mobile-filter-card">
-              <div className="mobile-filter-card-header">
-                <LuBanknote size={16} className="filter-card-icon" />
-                <span className="filter-card-label">{t('Price Range (ETB / mo)')}</span>
-              </div>
-
-              {/* Quick Price Preset Chips */}
+            {/* Price Range */}
+            <div className="mobile-minimal-field">
+              <label className="mobile-minimal-label">{t('Price Range (ETB)')}</label>
               <div className="mobile-price-presets">
                 {PRICE_PRESETS.map((p) => {
                   const isActive =
@@ -324,16 +267,13 @@ export default function MobileSearchDrawer({
               </div>
             </div>
 
-            {/* Availability Filter Card */}
-            <div className="mobile-filter-card">
-              <div className="mobile-filter-card-header">
-                <LuTag size={16} className="filter-card-icon" />
-                <span className="filter-card-label">{t('Availability')}</span>
-              </div>
+            {/* Availability */}
+            <div className="mobile-minimal-field">
+              <label className="mobile-minimal-label">{t('Availability')}</label>
               <div className="mobile-availability-pills">
                 {[
-                  { value: 'any', label: t('Any Status') },
-                  { value: 'available', label: t('Available Only') },
+                  { value: 'any', label: t('Any') },
+                  { value: 'available', label: t('Available') },
                   { value: 'unavailable', label: t('Unavailable') },
                 ].map((s) => (
                   <button
@@ -352,7 +292,7 @@ export default function MobileSearchDrawer({
           </div>
         </div>
 
-        {/* Floating Sticky Bottom Bar */}
+        {/* Minimal Sticky Bottom Action Bar */}
         <div className="mobile-sheet-bottom-bar">
           <button
             type="button"
@@ -367,12 +307,15 @@ export default function MobileSearchDrawer({
             type="button"
             className="mobile-sheet-submit-btn"
             onClick={handleApply}
+            disabled={isSearching}
           >
-            <LuSearch size={17} />
+            <LuSearch size={16} />
             <span>
-              {totalResultsCount !== undefined
-                ? `${t('Show Results')} (${totalResultsCount})`
-                : t('Search Listings')}
+              {isSearching
+                ? t('Searching...')
+                : resultCount !== undefined
+                ? `${t('Show Results')} (${resultCount})`
+                : t('Search')}
             </span>
           </button>
         </div>
