@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { LuMapPin } from 'react-icons/lu';
+import { LuMapPin, LuCheck } from 'react-icons/lu';
 import PropertyCard from '../components/PropertyCard';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
@@ -209,18 +209,29 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
           />
         </label>
 
-        <label className="property-map-field">
-          <span>{t('Map Location')}</span>
-          <div className="map-action-row">
+        <div className="property-map-field">
+          <label style={{ fontWeight: 600, marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <LuMapPin size={16} />
+            <span>{t('Map Location')}</span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 'normal' }}>({t('Optional')})</span>
+          </label>
+          <div className="map-action-row" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
             <button
               type="button"
-              className="secondary-btn map-modal-trigger"
+              className="map-modal-trigger highlighted"
               onClick={() => setIsMapOpen(true)}
             >
-              {coordinates ? t('Edit Map Location') : t('Pick Location on Map')}
+              <LuMapPin size={17} className="map-btn-icon" />
+              <span>{coordinates ? t('Edit Map Location') : t('Pick Location on Map')}</span>
             </button>
+            {coordinates && (
+              <span className="map-coords-badge">
+                <LuCheck size={14} />
+                {t('Location Pinned')}: {Number(coordinates.lat).toFixed(4)}, {Number(coordinates.lng).toFixed(4)}
+              </span>
+            )}
           </div>
-        </label>
+        </div>
 
         <MapLocationModal
           open={isMapOpen}

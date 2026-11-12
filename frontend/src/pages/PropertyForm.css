@@ -53,6 +53,19 @@
   color: var(--text-secondary);
 }
 
+.property-map-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.property-optional-badge {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: normal;
+}
+
 .map-coordinates {
   display: grid;
   gap: 12px;
@@ -62,10 +75,87 @@
   width: fit-content;
 }
 
+.map-modal-trigger.highlighted {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  color: #ffffff;
+  border: 1px solid var(--accent-primary);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(75, 83, 65, 0.25);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  width: fit-content;
+}
+
+.map-modal-trigger.highlighted:hover {
+  background: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(75, 83, 65, 0.35);
+}
+
+.map-modal-trigger.highlighted:active {
+  transform: translateY(0);
+}
+
+.map-btn-icon {
+  flex-shrink: 0;
+  animation: mapPinBounce 2.4s infinite ease-in-out;
+}
+
+@keyframes mapPinBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.map-coords-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--badge-avail-bg);
+  color: var(--badge-avail-text);
+  border: 1px solid rgba(37, 70, 32, 0.2);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+body.dark .map-modal-trigger.highlighted {
+  background: var(--accent-primary);
+  color: #12140F;
+  border-color: var(--accent-primary);
+  box-shadow: 0 4px 18px rgba(158, 178, 143, 0.3);
+}
+
+body.dark .map-modal-trigger.highlighted:hover {
+  background: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+  box-shadow: 0 6px 24px rgba(158, 178, 143, 0.42);
+}
+
+body.dark .map-coords-badge {
+  background: rgba(33, 68, 28, 0.35);
+  color: #a3e635;
+  border-color: rgba(163, 230, 53, 0.3);
+}
+
 .map-action-row {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
 }
 
 .map-coordinates label {

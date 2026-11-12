@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
-import { LuMapPin } from 'react-icons/lu';
+import { LuMapPin, LuCheck } from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
@@ -277,15 +277,31 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
           required
         />
 
-        <label>{t('Map Location')}</label>
-        <div className="map-action-row">
-          <button
-            type="button"
-            className="secondary-btn map-modal-trigger"
-            onClick={() => setIsMapOpen(true)}
-          >
-            {coordinates ? t('Edit Map Location') : t('Pick Location on Map')}
-          </button>
+        <div className="property-map-section">
+          <label className="property-field-header-label">
+            <LuMapPin size={16} />
+            <span>{t('Map Location')}</span>
+            <span className="property-optional-badge">({t('Optional')})</span>
+          </label>
+          <p className="property-field-hint">
+            {t('Pinpoint your property on the map so renters can easily locate it.')}
+          </p>
+          <div className="map-action-row">
+            <button
+              type="button"
+              className="map-modal-trigger highlighted"
+              onClick={() => setIsMapOpen(true)}
+            >
+              <LuMapPin size={17} className="map-btn-icon" />
+              <span>{coordinates ? t('Edit Map Location') : t('Pick Location on Map')}</span>
+            </button>
+            {coordinates && (
+              <span className="map-coords-badge">
+                <LuCheck size={14} />
+                {t('Location Pinned')}: {Number(coordinates.lat).toFixed(4)}, {Number(coordinates.lng).toFixed(4)}
+              </span>
+            )}
+          </div>
         </div>
 
         <MapLocationModal
