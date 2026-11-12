@@ -7,7 +7,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315698/home-renting-app/cities/city_kutse_warehouses.jpg",
     "title": "የዕቃና ምርት ማከማቻ አስተማማኝ መጋዘን በቁፄ",
     "description": "በቁፄ (Kutse) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 38000
+    "price": 38000,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ቁፄ",
+    "neighborhood": "ቀበሌ 01 ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ቀበሌ 01 ሰፈር, ቁፄ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ቦትሬ": {
     "english": "Botre",
@@ -17,7 +22,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315698/home-renting-app/cities/city_botre_homes.jpg",
     "title": "ግቢ ያለው ቆንጆ ቤት በቦትሬ",
     "description": "በቦትሬ (Botre) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 9000
+    "price": 9000,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ቦትሬ",
+    "neighborhood": "መናኸሪያ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, መናኸሪያ ሰፈር, ቦትሬ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ቄራ": {
     "english": "Kera",
@@ -27,7 +37,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315699/home-renting-app/cities/city_kera_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በቄራ",
     "description": "በቄራ (Kera) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "ቄራ",
+    "neighborhood": "ሰሚት ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ሰሚት ሰፈር, ቄራ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "ያላ": {
     "english": "Yala",
@@ -37,7 +52,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315699/home-renting-app/cities/city_yala_cars.jpg",
     "title": "በያላ ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በያላ (Yala) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ያላ",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, አራዳ ሰፈር, ያላ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ጻምባ ጻላ": {
     "english": "Tsamba Tsala",
@@ -47,7 +67,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315706/home-renting-app/cities/city_tsamba_tsala_cars.jpg",
     "title": "ምቹ እና አነስተኛ ነዳጅ ቆጣቢ መኪና በጻምባ ጻላ",
     "description": "በጻምባ ጻላ (Tsamba Tsala) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "ትግራይ ክልል",
+    "city": "ጻምባ ጻላ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ቀበሌ 02 ሰፈር, ጻምባ ጻላ, ትግራይ ክልል"
   },
   "ሳዝጋ": {
     "english": "Sazga",
@@ -57,7 +82,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315706/home-renting-app/cities/city_sazga_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በሳዝጋ",
     "description": "በሳዝጋ (Sazga) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3500
+    "price": 3500,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ሳዝጋ",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ገበያ ሰፈር, ሳዝጋ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ዚርቆ": {
     "english": "Zirko",
@@ -67,7 +97,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315708/home-renting-app/cities/city_zirko_warehouses.jpg",
     "title": "ለተሽከርካሪ የሚመች መጋዘን በዚርቆ",
     "description": "በዚርቆ (Zirko) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 18000
+    "price": 18000,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ዚርቆ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ቀበሌ 02 ሰፈር, ዚርቆ, የደቡብ ኢትዮጵያ ክልል"
   },
   "መገናኛ": {
     "english": "Megenagna",
@@ -77,7 +112,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315708/home-renting-app/cities/city_megenagna_warehouses.jpg",
     "title": "የንግድ እና የሸቀጥ ማከማቻ መጋዘን በመገናኛ",
     "description": "በመገናኛ (Megenagna) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 22000
+    "price": 22000,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "መገናኛ",
+    "neighborhood": "ሲኤምሲ ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ሲኤምሲ ሰፈር, መገናኛ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "ኩስቲ": {
     "english": "Kusti",
@@ -87,7 +127,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315715/home-renting-app/cities/city_kusti_homes.jpg",
     "title": "ግቢ ያለው ቆንጆ ቤት በኩስቲ",
     "description": "በኩስቲ (Kusti) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 6500
+    "price": 6500,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ኩስቲ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ቀበሌ 02 ሰፈር, ኩስቲ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ቦላ": {
     "english": "Bola",
@@ -97,7 +142,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315715/home-renting-app/cities/city_bola_cars.jpg",
     "title": "ምቹ እና አነስተኛ ነዳጅ ቆጣቢ መኪና በቦላ",
     "description": "በቦላ (Bola) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3000
+    "price": 3000,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ቦላ",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ቀበሌ 03 ሰፈር, ቦላ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ጉራዴ": {
     "english": "Gurade",
@@ -107,7 +157,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315717/home-renting-app/cities/city_gurade_homes.jpg",
     "title": "በጉራዴ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በጉራዴ (Gurade) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 6500
+    "price": 6500,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ጉራዴ",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ገበያ ሰፈር, ጉራዴ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ጻላ": {
     "english": "Tsala",
@@ -117,7 +172,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315726/home-renting-app/cities/city_tsala_warehouses.jpg",
     "title": "ለተሽከርካሪ የሚመች መጋዘን በጻላ",
     "description": "በጻላ (Tsala) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 45000
+    "price": 45000,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ጻላ",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, አራዳ ሰፈር, ጻላ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ሱካ": {
     "english": "Suka",
@@ -127,7 +187,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315745/home-renting-app/cities/city_suka_warehouses.jpg",
     "title": "የዕቃና ምርት ማከማቻ አስተማማኝ መጋዘን በሱካ",
     "description": "በሱካ (Suka) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 26000
+    "price": 26000,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ሱካ",
+    "neighborhood": "መናኸሪያ ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, መናኸሪያ ሰፈር, ሱካ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ኣቢ ዓዲ": {
     "english": "Abi Adi",
@@ -137,7 +202,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315747/home-renting-app/cities/city_abi_adi_warehouses.jpg",
     "title": "ለተሽከርካሪ የሚመች መጋዘን በኣቢ ዓዲ",
     "description": "በኣቢ ዓዲ (Abi Adi) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 22000
+    "price": 22000,
+    "region": "ትግራይ ክልል",
+    "city": "ኣቢ ዓዲ",
+    "neighborhood": "ማዕከል ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ማዕከል ሰፈር, ኣቢ ዓዲ, ትግራይ ክልል"
   },
   "ሽሬ እንዳሥላሴ": {
     "english": "Shire Endasilasie",
@@ -147,7 +217,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315747/home-renting-app/cities/city_shire_endasilasie_cars.jpg",
     "title": "ምቹ እና አነስተኛ ነዳጅ ቆጣቢ መኪና በሽሬ እንዳሥላሴ",
     "description": "በሽሬ እንዳሥላሴ (Shire Endasilasie) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3200
+    "price": 3200,
+    "region": "ትግራይ ክልል",
+    "city": "ሽሬ እንዳሥላሴ",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ፒያሳ ሰፈር, ሽሬ እንዳሥላሴ, ትግራይ ክልል"
   },
   "መቐለ": {
     "english": "Mekelle",
@@ -157,7 +232,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315747/home-renting-app/cities/city_mekelle_homes.jpg",
     "title": "ግቢ ያለው ቆንጆ ቤት በመቐለ",
     "description": "በመቐለ (Mekelle) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 9000
+    "price": 9000,
+    "region": "ትግራይ ክልል",
+    "city": "መቐለ",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, አራዳ ሰፈር, መቐለ, ትግራይ ክልል"
   },
   "ሽራሮ": {
     "english": "Shiraro",
@@ -167,7 +247,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315748/home-renting-app/cities/city_shiraro_cars.jpg",
     "title": "ምቹ እና አነስተኛ ነዳጅ ቆጣቢ መኪና በሽራሮ",
     "description": "በሽራሮ (Shiraro) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3000
+    "price": 3000,
+    "region": "ትግራይ ክልል",
+    "city": "ሽራሮ",
+    "neighborhood": "ማዕከል ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ማዕከል ሰፈር, ሽራሮ, ትግራይ ክልል"
   },
   "ቱርጋ": {
     "english": "Turga",
@@ -177,7 +262,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315749/home-renting-app/cities/city_turga_homes.jpg",
     "title": "ለቤተሰብ የሚስማማ የመኖሪያ ቤት በቱርጋ",
     "description": "በቱርጋ (Turga) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 13500
+    "price": 13500,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ቱርጋ",
+    "neighborhood": "መናኸሪያ ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, መናኸሪያ ሰፈር, ቱርጋ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ቆረም": {
     "english": "Korem",
@@ -187,7 +277,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315750/home-renting-app/cities/city_korem_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በቆረም",
     "description": "በቆረም (Korem) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3000
+    "price": 3000,
+    "region": "ትግራይ ክልል",
+    "city": "ቆረም",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, አራዳ ሰፈር, ቆረም, ትግራይ ክልል"
   },
   "ዓዲግራት": {
     "english": "Adigrat",
@@ -197,7 +292,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315752/home-renting-app/cities/city_adigrat_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በዓዲግራት",
     "description": "በዓዲግራት (Adigrat) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3200
+    "price": 3200,
+    "region": "ትግራይ ክልል",
+    "city": "ዓዲግራት",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ቀበሌ 03 ሰፈር, ዓዲግራት, ትግራይ ክልል"
   },
   "ውቕሮ": {
     "english": "Wukro",
@@ -207,7 +307,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315752/home-renting-app/cities/city_wukro_homes.jpg",
     "title": "ባለ 2 መኝታ ምቹ የመኖሪያ ቤት በውቕሮ",
     "description": "በውቕሮ (Wukro) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 6500
+    "price": 6500,
+    "region": "ትግራይ ክልል",
+    "city": "ውቕሮ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ቀበሌ 02 ሰፈር, ውቕሮ, ትግራይ ክልል"
   },
   "ኣድዋ": {
     "english": "Adwa",
@@ -217,7 +322,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315754/home-renting-app/cities/city_adwa_cars.jpg",
     "title": "በኣድዋ ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በኣድዋ (Adwa) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "ትግራይ ክልል",
+    "city": "ኣድዋ",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ገበያ ሰፈር, ኣድዋ, ትግራይ ክልል"
   },
   "ማይጨው": {
     "english": "Maychew",
@@ -227,7 +337,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315754/home-renting-app/cities/city_maychew_homes.jpg",
     "title": "ለቤተሰብ የሚስማማ የመኖሪያ ቤት በማይጨው",
     "description": "በማይጨው (Maychew) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 7500
+    "price": 7500,
+    "region": "ትግራይ ክልል",
+    "city": "ማይጨው",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ገበያ ሰፈር, ማይጨው, ትግራይ ክልል"
   },
   "ኣኽሱም": {
     "english": "Axum",
@@ -237,7 +352,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315754/home-renting-app/cities/city_axum_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በኣኽሱም",
     "description": "በኣኽሱም (Axum) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2500
+    "price": 2500,
+    "region": "ትግራይ ክልል",
+    "city": "ኣኽሱም",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ቀበሌ 02 ሰፈር, ኣኽሱም, ትግራይ ክልል"
   },
   "ኣጽቢ": {
     "english": "Atsbi",
@@ -247,7 +367,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315756/home-renting-app/cities/city_atsbi_warehouses.jpg",
     "title": "የዕቃና ምርት ማከማቻ አስተማማኝ መጋዘን በኣጽቢ",
     "description": "በኣጽቢ (Atsbi) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 22000
+    "price": 22000,
+    "region": "ትግራይ ክልል",
+    "city": "ኣጽቢ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ቀበሌ 02 ሰፈር, ኣጽቢ, ትግራይ ክልል"
   },
   "ኣላማጣ": {
     "english": "Alamata",
@@ -257,7 +382,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315757/home-renting-app/cities/city_alamata_homes.jpg",
     "title": "ግቢ ያለው ቆንጆ ቤት በኣላማጣ",
     "description": "በኣላማጣ (Alamata) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 16000
+    "price": 16000,
+    "region": "ትግራይ ክልል",
+    "city": "ኣላማጣ",
+    "neighborhood": "መናኸሪያ ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, መናኸሪያ ሰፈር, ኣላማጣ, ትግራይ ክልል"
   },
   "እንቲቾ": {
     "english": "Enticho",
@@ -267,7 +397,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315757/home-renting-app/cities/city_enticho_homes.jpg",
     "title": "በእንቲቾ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በእንቲቾ (Enticho) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 13500
+    "price": 13500,
+    "region": "ትግራይ ክልል",
+    "city": "እንቲቾ",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ገበያ ሰፈር, እንቲቾ, ትግራይ ክልል"
   },
   "እንዳባጉና": {
     "english": "Endabaguna",
@@ -277,7 +412,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315757/home-renting-app/cities/city_endabaguna_homes.jpg",
     "title": "ባለ 2 መኝታ ምቹ የመኖሪያ ቤት በእንዳባጉና",
     "description": "በእንዳባጉና (Endabaguna) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 9000
+    "price": 9000,
+    "region": "ትግራይ ክልል",
+    "city": "እንዳባጉና",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ፒያሳ ሰፈር, እንዳባጉና, ትግራይ ክልል"
   },
   "ሑመራ": {
     "english": "Humera",
@@ -287,7 +427,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315757/home-renting-app/cities/city_humera_warehouses.jpg",
     "title": "በሑመራ የሚከራይ ሰፊ መጋዘን",
     "description": "በሑመራ (Humera) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 26000
+    "price": 26000,
+    "region": "ትግራይ ክልል",
+    "city": "ሑመራ",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ፒያሳ ሰፈር, ሑመራ, ትግራይ ክልል"
   },
   "ዳንሻ": {
     "english": "Dansha",
@@ -297,7 +442,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315757/home-renting-app/cities/city_dansha_warehouses.jpg",
     "title": "በዳንሻ የሚከራይ ሰፊ መጋዘን",
     "description": "በዳንሻ (Dansha) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 32000
+    "price": 32000,
+    "region": "ትግራይ ክልል",
+    "city": "ዳንሻ",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ገበያ ሰፈር, ዳንሻ, ትግራይ ክልል"
   },
   "ኣዲ ጉዶም": {
     "english": "Adi Gudom",
@@ -307,7 +457,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315765/home-renting-app/cities/city_adi_gudom_warehouses.jpg",
     "title": "የንግድ እና የሸቀጥ ማከማቻ መጋዘን በኣዲ ጉዶም",
     "description": "በኣዲ ጉዶም (Adi Gudom) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 32000
+    "price": 32000,
+    "region": "ትግራይ ክልል",
+    "city": "ኣዲ ጉዶም",
+    "neighborhood": "መናኸሪያ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, መናኸሪያ ሰፈር, ኣዲ ጉዶም, ትግራይ ክልል"
   },
   "ዛላ ኣንበሳ": {
     "english": "Zala Anbesa",
@@ -317,7 +472,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315768/home-renting-app/cities/city_zala_anbesa_warehouses.jpg",
     "title": "ለተሽከርካሪ የሚመች መጋዘን በዛላ ኣንበሳ",
     "description": "በዛላ ኣንበሳ (Zala Anbesa) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 38000
+    "price": 38000,
+    "region": "ትግራይ ክልል",
+    "city": "ዛላ ኣንበሳ",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ፒያሳ ሰፈር, ዛላ ኣንበሳ, ትግራይ ክልል"
   },
   "ሓገረ ሰላም": {
     "english": "Hagere Selam",
@@ -327,7 +487,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315768/home-renting-app/cities/city_hagere_selam_cars.jpg",
     "title": "ምቹ እና አነስተኛ ነዳጅ ቆጣቢ መኪና በሓገረ ሰላም",
     "description": "በሓገረ ሰላም (Hagere Selam) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3200
+    "price": 3200,
+    "region": "ትግራይ ክልል",
+    "city": "ሓገረ ሰላም",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ፒያሳ ሰፈር, ሓገረ ሰላም, ትግራይ ክልል"
   },
   "ሓውዜን": {
     "english": "Hawzen",
@@ -337,7 +502,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315768/home-renting-app/cities/city_hawzen_homes.jpg",
     "title": "ግቢ ያለው ቆንጆ ቤት በሓውዜን",
     "description": "በሓውዜን (Hawzen) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 11000
+    "price": 11000,
+    "region": "ትግራይ ክልል",
+    "city": "ሓውዜን",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ቀበሌ 03 ሰፈር, ሓውዜን, ትግራይ ክልል"
   },
   "ኤዳጋ ሓሙስ": {
     "english": "Edaga Hamus",
@@ -347,7 +517,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315768/home-renting-app/cities/city_edaga_hamus_homes.jpg",
     "title": "በኤዳጋ ሓሙስ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በኤዳጋ ሓሙስ (Edaga Hamus) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 16000
+    "price": 16000,
+    "region": "ትግራይ ክልል",
+    "city": "ኤዳጋ ሓሙስ",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, አራዳ ሰፈር, ኤዳጋ ሓሙስ, ትግራይ ክልል"
   },
   "ፍሬወይኒ": {
     "english": "Freweyni",
@@ -357,7 +532,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315768/home-renting-app/cities/city_freweyni_homes.jpg",
     "title": "በፍሬወይኒ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በፍሬወይኒ (Freweyni) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 16000
+    "price": 16000,
+    "region": "ትግራይ ክልል",
+    "city": "ፍሬወይኒ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ቀበሌ 02 ሰፈር, ፍሬወይኒ, ትግራይ ክልል"
   },
   "ዱብቲ": {
     "english": "Dubti",
@@ -367,7 +547,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315788/home-renting-app/cities/city_dubti_warehouses.jpg",
     "title": "በዱብቲ የሚከራይ ሰፊ መጋዘን",
     "description": "በዱብቲ (Dubti) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 38000
+    "price": 38000,
+    "region": "አፋር ክልል",
+    "city": "ዱብቲ",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ፒያሳ ሰፈር, ዱብቲ, አፋር ክልል"
   },
   "ቺፍራ": {
     "english": "Chifra",
@@ -377,7 +562,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315788/home-renting-app/cities/city_chifra_warehouses.jpg",
     "title": "በቺፍራ የሚከራይ ሰፊ መጋዘን",
     "description": "በቺፍራ (Chifra) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 26000
+    "price": 26000,
+    "region": "አፋር ክልል",
+    "city": "ቺፍራ",
+    "neighborhood": "ማዕከል ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ማዕከል ሰፈር, ቺፍራ, አፋር ክልል"
   },
   "አሳይታ": {
     "english": "Asayita",
@@ -387,7 +577,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315788/home-renting-app/cities/city_asayita_homes.jpg",
     "title": "ለቤተሰብ የሚስማማ የመኖሪያ ቤት በአሳይታ",
     "description": "በአሳይታ (Asayita) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 13500
+    "price": 13500,
+    "region": "አፋር ክልል",
+    "city": "አሳይታ",
+    "neighborhood": "ማዕከል ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ማዕከል ሰፈር, አሳይታ, አፋር ክልል"
   },
   "አሳማዱን": {
     "english": "Assamadun",
@@ -397,7 +592,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315788/home-renting-app/cities/city_assamadun_cars.jpg",
     "title": "ምቹ እና አነስተኛ ነዳጅ ቆጣቢ መኪና በአሳማዱን",
     "description": "በአሳማዱን (Assamadun) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "አፋር ክልል",
+    "city": "አሳማዱን",
+    "neighborhood": "መናኸሪያ ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, መናኸሪያ ሰፈር, አሳማዱን, አፋር ክልል"
   },
   "ሰመራ ሎጊያ": {
     "english": "Semera Logiya",
@@ -407,7 +607,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315789/home-renting-app/cities/city_semera_logiya_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በሰመራ ሎጊያ",
     "description": "በሰመራ ሎጊያ (Semera Logiya) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3500
+    "price": 3500,
+    "region": "አፋር ክልል",
+    "city": "ሰመራ ሎጊያ",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, አራዳ ሰፈር, ሰመራ ሎጊያ, አፋር ክልል"
   },
   "ሚሌ": {
     "english": "Mille",
@@ -417,7 +622,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315797/home-renting-app/cities/city_mille_homes.jpg",
     "title": "ግቢ ያለው ቆንጆ ቤት በሚሌ",
     "description": "በሚሌ (Mille) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 7500
+    "price": 7500,
+    "region": "አፋር ክልል",
+    "city": "ሚሌ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ቀበሌ 02 ሰፈር, ሚሌ, አፋር ክልል"
   },
   "አዋሽ": {
     "english": "Awash",
@@ -427,7 +637,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315803/home-renting-app/cities/city_awash_homes.jpg",
     "title": "በአዋሽ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በአዋሽ (Awash) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 7500
+    "price": 7500,
+    "region": "አፋር ክልል",
+    "city": "አዋሽ",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ቀበሌ 03 ሰፈር, አዋሽ, አፋር ክልል"
   },
   "ደብረ ብርሃን": {
     "english": "Debre Birhan",
@@ -437,7 +652,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315803/home-renting-app/cities/city_debre_birhan_cars.jpg",
     "title": "በደብረ ብርሃን ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በደብረ ብርሃን (Debre Birhan) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3200
+    "price": 3200,
+    "region": "አማራ ክልል",
+    "city": "ደብረ ብርሃን",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ቀበሌ 02 ሰፈር, ደብረ ብርሃን, አማራ ክልል"
   },
   "ወረር": {
     "english": "Werer",
@@ -447,7 +667,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315806/home-renting-app/cities/city_werer_homes.jpg",
     "title": "በወረር የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በወረር (Werer) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 9000
+    "price": 9000,
+    "region": "አፋር ክልል",
+    "city": "ወረር",
+    "neighborhood": "መናኸሪያ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, መናኸሪያ ሰፈር, ወረር, አፋር ክልል"
   },
   "ደሴ": {
     "english": "Dessie",
@@ -457,7 +682,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315805/home-renting-app/cities/city_dessie_homes.jpg",
     "title": "በደሴ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በደሴ (Dessie) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 6500
+    "price": 6500,
+    "region": "አማራ ክልል",
+    "city": "ደሴ",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ገበያ ሰፈር, ደሴ, አማራ ክልል"
   },
   "ጎንደር": {
     "english": "Gondar",
@@ -467,7 +697,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315807/home-renting-app/cities/city_gondar_warehouses.jpg",
     "title": "ለተሽከርካሪ የሚመች መጋዘን በጎንደር",
     "description": "በጎንደር (Gondar) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 45000
+    "price": 45000,
+    "region": "አማራ ክልል",
+    "city": "ጎንደር",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, አራዳ ሰፈር, ጎንደር, አማራ ክልል"
   },
   "ባሕር ዳር": {
     "english": "Bahir Dar",
@@ -477,7 +712,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315807/home-renting-app/cities/city_bahir_dar_homes.jpg",
     "title": "ለቤተሰብ የሚስማማ የመኖሪያ ቤት በባሕር ዳር",
     "description": "በባሕር ዳር (Bahir Dar) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 11000
+    "price": 11000,
+    "region": "አማራ ክልል",
+    "city": "ባሕር ዳር",
+    "neighborhood": "መናኸሪያ ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, መናኸሪያ ሰፈር, ባሕር ዳር, አማራ ክልል"
   },
   "ላሊበላ": {
     "english": "Lalibela",
@@ -487,7 +727,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315810/home-renting-app/cities/city_lalibela_warehouses.jpg",
     "title": "ለተሽከርካሪ የሚመች መጋዘን በላሊበላ",
     "description": "በላሊበላ (Lalibela) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 18000
+    "price": 18000,
+    "region": "አማራ ክልል",
+    "city": "ላሊበላ",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ቀበሌ 03 ሰፈር, ላሊበላ, አማራ ክልል"
   },
   "ደብረ ታቦር": {
     "english": "Debre Tabor",
@@ -497,7 +742,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315810/home-renting-app/cities/city_debre_tabor_cars.jpg",
     "title": "ምቹ እና አነስተኛ ነዳጅ ቆጣቢ መኪና በደብረ ታቦር",
     "description": "በደብረ ታቦር (Debre Tabor) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3500
+    "price": 3500,
+    "region": "አማራ ክልል",
+    "city": "ደብረ ታቦር",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ቀበሌ 03 ሰፈር, ደብረ ታቦር, አማራ ክልል"
   },
   "ደብረ ማርቆስ": {
     "english": "Debre Markos",
@@ -507,7 +757,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315810/home-renting-app/cities/city_debre_markos_homes.jpg",
     "title": "ግቢ ያለው ቆንጆ ቤት በደብረ ማርቆስ",
     "description": "በደብረ ማርቆስ (Debre Markos) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 16000
+    "price": 16000,
+    "region": "አማራ ክልል",
+    "city": "ደብረ ማርቆስ",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ፒያሳ ሰፈር, ደብረ ማርቆስ, አማራ ክልል"
   },
   "ሰቆጣ": {
     "english": "Sekota",
@@ -517,7 +772,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315810/home-renting-app/cities/city_sekota_homes.jpg",
     "title": "በሰቆጣ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በሰቆጣ (Sekota) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 7500
+    "price": 7500,
+    "region": "አማራ ክልል",
+    "city": "ሰቆጣ",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ፒያሳ ሰፈር, ሰቆጣ, አማራ ክልል"
   },
   "ወልድያ": {
     "english": "Woldia",
@@ -527,7 +787,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315810/home-renting-app/cities/city_woldia_homes.jpg",
     "title": "ለቤተሰብ የሚስማማ የመኖሪያ ቤት በወልድያ",
     "description": "በወልድያ (Woldia) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 6500
+    "price": 6500,
+    "region": "አማራ ክልል",
+    "city": "ወልድያ",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ቀበሌ 03 ሰፈር, ወልድያ, አማራ ክልል"
   },
   "ኮምቦልቻ": {
     "english": "Kombolcha",
@@ -537,7 +802,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315811/home-renting-app/cities/city_kombolcha_warehouses.jpg",
     "title": "በኮምቦልቻ የሚከራይ ሰፊ መጋዘን",
     "description": "በኮምቦልቻ (Kombolcha) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 38000
+    "price": 38000,
+    "region": "አማራ ክልል",
+    "city": "ኮምቦልቻ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ቀበሌ 02 ሰፈር, ኮምቦልቻ, አማራ ክልል"
   },
   "ሞጣ": {
     "english": "Mota",
@@ -547,7 +817,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315816/home-renting-app/cities/city_mota_warehouses.jpg",
     "title": "በሞጣ የሚከራይ ሰፊ መጋዘን",
     "description": "በሞጣ (Mota) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 22000
+    "price": 22000,
+    "region": "አማራ ክልል",
+    "city": "ሞጣ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ቀበሌ 02 ሰፈር, ሞጣ, አማራ ክልል"
   },
   "ፍኖተ ሰላም": {
     "english": "Finote Selam",
@@ -557,7 +832,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315816/home-renting-app/cities/city_finote_selam_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በፍኖተ ሰላም",
     "description": "በፍኖተ ሰላም (Finote Selam) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "አማራ ክልል",
+    "city": "ፍኖተ ሰላም",
+    "neighborhood": "ቀበሌ 01 ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ቀበሌ 01 ሰፈር, ፍኖተ ሰላም, አማራ ክልል"
   },
   "ቡሬ": {
     "english": "Bure",
@@ -567,7 +847,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315816/home-renting-app/cities/city_bure_homes.jpg",
     "title": "ለቤተሰብ የሚስማማ የመኖሪያ ቤት በቡሬ",
     "description": "በቡሬ (Bure) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 11000
+    "price": 11000,
+    "region": "አማራ ክልል",
+    "city": "ቡሬ",
+    "neighborhood": "ቀበሌ 01 ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ቀበሌ 01 ሰፈር, ቡሬ, አማራ ክልል"
   },
   "ከሚሴ": {
     "english": "Kemise",
@@ -577,7 +862,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315816/home-renting-app/cities/city_kemise_cars.jpg",
     "title": "ምቹ እና አነስተኛ ነዳጅ ቆጣቢ መኪና በከሚሴ",
     "description": "በከሚሴ (Kemise) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "አማራ ክልል",
+    "city": "ከሚሴ",
+    "neighborhood": "መናኸሪያ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, መናኸሪያ ሰፈር, ከሚሴ, አማራ ክልል"
   },
   "አዲስ ዘመን": {
     "english": "Addis Zemen",
@@ -587,7 +877,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315816/home-renting-app/cities/city_addis_zemen_warehouses.jpg",
     "title": "የዕቃና ምርት ማከማቻ አስተማማኝ መጋዘን በአዲስ ዘመን",
     "description": "በአዲስ ዘመን (Addis Zemen) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 45000
+    "price": 45000,
+    "region": "አማራ ክልል",
+    "city": "አዲስ ዘመን",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ገበያ ሰፈር, አዲስ ዘመን, አማራ ክልል"
   },
   "ዳንግላ": {
     "english": "Dangila",
@@ -597,7 +892,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315816/home-renting-app/cities/city_dangila_homes.jpg",
     "title": "በዳንግላ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በዳንግላ (Dangila) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 7500
+    "price": 7500,
+    "region": "አማራ ክልል",
+    "city": "ዳንግላ",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ቀበሌ 03 ሰፈር, ዳንግላ, አማራ ክልል"
   },
   "ሸዋ ሮቢት": {
     "english": "Shewa Robit",
@@ -607,7 +907,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315818/home-renting-app/cities/city_shewa_robit_cars.jpg",
     "title": "በሸዋ ሮቢት የሚከራይ የከተማ መኪና",
     "description": "በሸዋ ሮቢት (Shewa Robit) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "አማራ ክልል",
+    "city": "ሸዋ ሮቢት",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ቀበሌ 03 ሰፈር, ሸዋ ሮቢት, አማራ ክልል"
   },
   "አርጎባ": {
     "english": "Argoba",
@@ -617,7 +922,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315818/home-renting-app/cities/city_argoba_warehouses.jpg",
     "title": "የንግድ እና የሸቀጥ ማከማቻ መጋዘን በአርጎባ",
     "description": "በአርጎባ (Argoba) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 22000
+    "price": 22000,
+    "region": "አማራ ክልል",
+    "city": "አርጎባ",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ቀበሌ 03 ሰፈር, አርጎባ, አማራ ክልል"
   },
   "እንጅባራ": {
     "english": "Injibara",
@@ -627,7 +937,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315818/home-renting-app/cities/city_injibara_cars.jpg",
     "title": "በእንጅባራ የሚከራይ የከተማ መኪና",
     "description": "በእንጅባራ (Injibara) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "አማራ ክልል",
+    "city": "እንጅባራ",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ቀበሌ 03 ሰፈር, እንጅባራ, አማራ ክልል"
   },
   "ወረታ": {
     "english": "Wereta",
@@ -637,7 +952,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315818/home-renting-app/cities/city_wereta_homes.jpg",
     "title": "ባለ 2 መኝታ ምቹ የመኖሪያ ቤት በወረታ",
     "description": "በወረታ (Wereta) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 6500
+    "price": 6500,
+    "region": "አማራ ክልል",
+    "city": "ወረታ",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, አራዳ ሰፈር, ወረታ, አማራ ክልል"
   },
   "ባቲ": {
     "english": "Bati",
@@ -647,7 +967,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315819/home-renting-app/cities/city_bati_warehouses.jpg",
     "title": "የንግድ እና የሸቀጥ ማከማቻ መጋዘን በባቲ",
     "description": "በባቲ (Bati) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 26000
+    "price": 26000,
+    "region": "አማራ ክልል",
+    "city": "ባቲ",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, አራዳ ሰፈር, ባቲ, አማራ ክልል"
   },
   "መርአዊ": {
     "english": "Merawi",
@@ -657,7 +982,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315819/home-renting-app/cities/city_merawi_homes.jpg",
     "title": "በመርአዊ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በመርአዊ (Merawi) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 13500
+    "price": 13500,
+    "region": "አማራ ክልል",
+    "city": "መርአዊ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ቀበሌ 02 ሰፈር, መርአዊ, አማራ ክልል"
   },
   "ጅማ": {
     "english": "Jimma",
@@ -667,7 +997,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315822/home-renting-app/cities/city_jimma_homes.jpg",
     "title": "ለቤተሰብ የሚስማማ የመኖሪያ ቤት በጅማ",
     "description": "በጅማ (Jimma) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 13500
+    "price": 13500,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ጅማ",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, አራዳ ሰፈር, ጅማ, ኦሮሚያ ክልል"
   },
   "አዳማ": {
     "english": "Adama",
@@ -677,7 +1012,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315822/home-renting-app/cities/city_adama_homes.jpg",
     "title": "ለቤተሰብ የሚስማማ የመኖሪያ ቤት በአዳማ",
     "description": "በአዳማ (Adama) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 7500
+    "price": 7500,
+    "region": "ኦሮሚያ ክልል",
+    "city": "አዳማ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ቀበሌ 02 ሰፈር, አዳማ, ኦሮሚያ ክልል"
   },
   "ቡራዩ": {
     "english": "Burayu",
@@ -687,7 +1027,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315822/home-renting-app/cities/city_burayu_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በቡራዩ",
     "description": "በቡራዩ (Burayu) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2500
+    "price": 2500,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ቡራዩ",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ገበያ ሰፈር, ቡራዩ, ኦሮሚያ ክልል"
   },
   "አሰላ": {
     "english": "Asella",
@@ -697,7 +1042,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315822/home-renting-app/cities/city_asella_homes.jpg",
     "title": "ባለ 2 መኝታ ምቹ የመኖሪያ ቤት በአሰላ",
     "description": "በአሰላ (Asella) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 16000
+    "price": 16000,
+    "region": "ኦሮሚያ ክልል",
+    "city": "አሰላ",
+    "neighborhood": "ቀበሌ 01 ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ቀበሌ 01 ሰፈር, አሰላ, ኦሮሚያ ክልል"
   },
   "ቢሾፍቱ": {
     "english": "Bishoftu",
@@ -707,7 +1057,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315822/home-renting-app/cities/city_bishoftu_cars.jpg",
     "title": "በቢሾፍቱ ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በቢሾፍቱ (Bishoftu) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3500
+    "price": 3500,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ቢሾፍቱ",
+    "neighborhood": "ቀበሌ 01 ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ቀበሌ 01 ሰፈር, ቢሾፍቱ, ኦሮሚያ ክልል"
   },
   "ሻሸመኔ": {
     "english": "Shashemene",
@@ -717,7 +1072,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315822/home-renting-app/cities/city_shashemene_homes.jpg",
     "title": "ባለ 2 መኝታ ምቹ የመኖሪያ ቤት በሻሸመኔ",
     "description": "በሻሸመኔ (Shashemene) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 7500
+    "price": 7500,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ሻሸመኔ",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ፒያሳ ሰፈር, ሻሸመኔ, ኦሮሚያ ክልል"
   },
   "ባቱ": {
     "english": "Batu",
@@ -727,7 +1087,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315825/home-renting-app/cities/city_batu_cars.jpg",
     "title": "ምቹ እና አነስተኛ ነዳጅ ቆጣቢ መኪና በባቱ",
     "description": "በባቱ (Batu) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2500
+    "price": 2500,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ባቱ",
+    "neighborhood": "ማዕከል ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ማዕከል ሰፈር, ባቱ, ኦሮሚያ ክልል"
   },
   "ሆለታ": {
     "english": "Holeta",
@@ -737,7 +1102,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315825/home-renting-app/cities/city_holeta_homes.jpg",
     "title": "በሆለታ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በሆለታ (Holeta) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 16000
+    "price": 16000,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ሆለታ",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, አራዳ ሰፈር, ሆለታ, ኦሮሚያ ክልል"
   },
   "ሰበታ": {
     "english": "Sebeta",
@@ -747,7 +1117,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315825/home-renting-app/cities/city_sebeta_cars.jpg",
     "title": "ምቹ እና አነስተኛ ነዳጅ ቆጣቢ መኪና በሰበታ",
     "description": "በሰበታ (Sebeta) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2500
+    "price": 2500,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ሰበታ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ቀበሌ 02 ሰፈር, ሰበታ, ኦሮሚያ ክልል"
   },
   "አምቦ": {
     "english": "Ambo",
@@ -757,7 +1132,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315825/home-renting-app/cities/city_ambo_warehouses.jpg",
     "title": "ለተሽከርካሪ የሚመች መጋዘን በአምቦ",
     "description": "በአምቦ (Ambo) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 22000
+    "price": 22000,
+    "region": "ኦሮሚያ ክልል",
+    "city": "አምቦ",
+    "neighborhood": "ቀበሌ 01 ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ቀበሌ 01 ሰፈር, አምቦ, ኦሮሚያ ክልል"
   },
   "ሮቤ": {
     "english": "Robe",
@@ -767,7 +1147,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315825/home-renting-app/cities/city_robe_cars.jpg",
     "title": "በሮቤ ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በሮቤ (Robe) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ሮቤ",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ፒያሳ ሰፈር, ሮቤ, ኦሮሚያ ክልል"
   },
   "ነቀምት": {
     "english": "Nekemte",
@@ -777,7 +1162,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315825/home-renting-app/cities/city_nekemte_warehouses.jpg",
     "title": "በነቀምት የሚከራይ ሰፊ መጋዘን",
     "description": "በነቀምት (Nekemte) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 38000
+    "price": 38000,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ነቀምት",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ገበያ ሰፈር, ነቀምት, ኦሮሚያ ክልል"
   },
   "ደምቢ ዶሎ": {
     "english": "Dembi Dolo",
@@ -787,7 +1177,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315829/home-renting-app/cities/city_dembi_dolo_warehouses.jpg",
     "title": "የንግድ እና የሸቀጥ ማከማቻ መጋዘን በደምቢ ዶሎ",
     "description": "በደምቢ ዶሎ (Dembi Dolo) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 26000
+    "price": 26000,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ደምቢ ዶሎ",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ቀበሌ 03 ሰፈር, ደምቢ ዶሎ, ኦሮሚያ ክልል"
   },
   "ወሊሶ": {
     "english": "Woliso",
@@ -797,7 +1192,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315829/home-renting-app/cities/city_woliso_homes.jpg",
     "title": "ግቢ ያለው ቆንጆ ቤት በወሊሶ",
     "description": "በወሊሶ (Woliso) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 13500
+    "price": 13500,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ወሊሶ",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ፒያሳ ሰፈር, ወሊሶ, ኦሮሚያ ክልል"
   },
   "ጊምቢ": {
     "english": "Gimbi",
@@ -807,7 +1207,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315829/home-renting-app/cities/city_gimbi_homes.jpg",
     "title": "ለቤተሰብ የሚስማማ የመኖሪያ ቤት በጊምቢ",
     "description": "በጊምቢ (Gimbi) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 7500
+    "price": 7500,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ጊምቢ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ቀበሌ 02 ሰፈር, ጊምቢ, ኦሮሚያ ክልል"
   },
   "ፊንፊኔ ዙሪያ": {
     "english": "Finfinne Surrounding",
@@ -817,7 +1222,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315829/home-renting-app/cities/city_finfinne_surrounding_cars.jpg",
     "title": "በፊንፊኔ ዙሪያ ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በፊንፊኔ ዙሪያ (Finfinne Surrounding) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3000
+    "price": 3000,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ፊንፊኔ ዙሪያ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ቀበሌ 02 ሰፈር, ፊንፊኔ ዙሪያ, ኦሮሚያ ክልል"
   },
   "ጉደር": {
     "english": "Guder",
@@ -827,7 +1237,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315829/home-renting-app/cities/city_guder_homes.jpg",
     "title": "ግቢ ያለው ቆንጆ ቤት በጉደር",
     "description": "በጉደር (Guder) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 13500
+    "price": 13500,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ጉደር",
+    "neighborhood": "ማዕከል ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ማዕከል ሰፈር, ጉደር, ኦሮሚያ ክልል"
   },
   "ሻገር": {
     "english": "Shaggar",
@@ -837,7 +1252,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315829/home-renting-app/cities/city_shaggar_warehouses.jpg",
     "title": "ለተሽከርካሪ የሚመች መጋዘን በሻገር",
     "description": "በሻገር (Shaggar) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 32000
+    "price": 32000,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ሻገር",
+    "neighborhood": "ቀበሌ 01 ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ቀበሌ 01 ሰፈር, ሻገር, ኦሮሚያ ክልል"
   },
   "ነገሌ ቦረና": {
     "english": "Negele Borana",
@@ -847,7 +1267,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315833/home-renting-app/cities/city_negele_borana_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በነገሌ ቦረና",
     "description": "በነገሌ ቦረና (Negele Borana) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3500
+    "price": 3500,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ነገሌ ቦረና",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ገበያ ሰፈር, ነገሌ ቦረና, ኦሮሚያ ክልል"
   },
   "ሊሙ ገነት": {
     "english": "Limmu Genet",
@@ -857,7 +1282,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315833/home-renting-app/cities/city_limmu_genet_homes.jpg",
     "title": "በሊሙ ገነት የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በሊሙ ገነት (Limmu Genet) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 11000
+    "price": 11000,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ሊሙ ገነት",
+    "neighborhood": "ማዕከል ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ማዕከል ሰፈር, ሊሙ ገነት, ኦሮሚያ ክልል"
   },
   "በደሌ": {
     "english": "Bedele",
@@ -867,7 +1297,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315833/home-renting-app/cities/city_bedele_homes.jpg",
     "title": "ግቢ ያለው ቆንጆ ቤት በበደሌ",
     "description": "በበደሌ (Bedele) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 11000
+    "price": 11000,
+    "region": "ኦሮሚያ ክልል",
+    "city": "በደሌ",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ገበያ ሰፈር, በደሌ, ኦሮሚያ ክልል"
   },
   "ያቤሎ": {
     "english": "Yabelo",
@@ -877,7 +1312,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315833/home-renting-app/cities/city_yabelo_warehouses.jpg",
     "title": "የዕቃና ምርት ማከማቻ አስተማማኝ መጋዘን በያቤሎ",
     "description": "በያቤሎ (Yabelo) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 38000
+    "price": 38000,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ያቤሎ",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ገበያ ሰፈር, ያቤሎ, ኦሮሚያ ክልል"
   },
   "ዶዶላ": {
     "english": "Dodola",
@@ -887,7 +1327,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315833/home-renting-app/cities/city_dodola_warehouses.jpg",
     "title": "የዕቃና ምርት ማከማቻ አስተማማኝ መጋዘን በዶዶላ",
     "description": "በዶዶላ (Dodola) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 22000
+    "price": 22000,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ዶዶላ",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ገበያ ሰፈር, ዶዶላ, ኦሮሚያ ክልል"
   },
   "መቱ": {
     "english": "Metu",
@@ -897,7 +1342,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315833/home-renting-app/cities/city_metu_cars.jpg",
     "title": "በመቱ ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በመቱ (Metu) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3200
+    "price": 3200,
+    "region": "ኦሮሚያ ክልል",
+    "city": "መቱ",
+    "neighborhood": "ማዕከል ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ማዕከል ሰፈር, መቱ, ኦሮሚያ ክልል"
   },
   "ደደር": {
     "english": "Deder",
@@ -907,7 +1357,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315835/home-renting-app/cities/city_deder_warehouses.jpg",
     "title": "በደደር የሚከራይ ሰፊ መጋዘን",
     "description": "በደደር (Deder) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 18000
+    "price": 18000,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ደደር",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ፒያሳ ሰፈር, ደደር, ኦሮሚያ ክልል"
   },
   "ሻኪሶ": {
     "english": "Shakiso",
@@ -917,7 +1372,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315835/home-renting-app/cities/city_shakiso_warehouses.jpg",
     "title": "የንግድ እና የሸቀጥ ማከማቻ መጋዘን በሻኪሶ",
     "description": "በሻኪሶ (Shakiso) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 26000
+    "price": 26000,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ሻኪሶ",
+    "neighborhood": "መናኸሪያ ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, መናኸሪያ ሰፈር, ሻኪሶ, ኦሮሚያ ክልል"
   },
   "ሱሉልታ": {
     "english": "Sululta",
@@ -927,7 +1387,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315835/home-renting-app/cities/city_sululta_homes.jpg",
     "title": "በሱሉልታ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በሱሉልታ (Sululta) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 13500
+    "price": 13500,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ሱሉልታ",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ፒያሳ ሰፈር, ሱሉልታ, ኦሮሚያ ክልል"
   },
   "ሞጆ": {
     "english": "Mojo",
@@ -937,7 +1402,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315836/home-renting-app/cities/city_mojo_warehouses.jpg",
     "title": "ለተሽከርካሪ የሚመች መጋዘን በሞጆ",
     "description": "በሞጆ (Mojo) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 32000
+    "price": 32000,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ሞጆ",
+    "neighborhood": "ማዕከል ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ማዕከል ሰፈር, ሞጆ, ኦሮሚያ ክልል"
   },
   "ነገሌ አርሲ": {
     "english": "Negele Arsi",
@@ -947,7 +1417,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315836/home-renting-app/cities/city_negele_arsi_homes.jpg",
     "title": "ግቢ ያለው ቆንጆ ቤት በነገሌ አርሲ",
     "description": "በነገሌ አርሲ (Negele Arsi) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 7500
+    "price": 7500,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ነገሌ አርሲ",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ፒያሳ ሰፈር, ነገሌ አርሲ, ኦሮሚያ ክልል"
   },
   "ጭሮ": {
     "english": "Chiro",
@@ -957,7 +1432,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315836/home-renting-app/cities/city_chiro_cars.jpg",
     "title": "በጭሮ የሚከራይ የከተማ መኪና",
     "description": "በጭሮ (Chiro) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3500
+    "price": 3500,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ጭሮ",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ቀበሌ 03 ሰፈር, ጭሮ, ኦሮሚያ ክልል"
   },
   "ዱከም": {
     "english": "Dukem",
@@ -967,7 +1447,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315838/home-renting-app/cities/city_dukem_homes.jpg",
     "title": "ባለ 2 መኝታ ምቹ የመኖሪያ ቤት በዱከም",
     "description": "በዱከም (Dukem) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 11000
+    "price": 11000,
+    "region": "ኦሮሚያ ክልል",
+    "city": "ዱከም",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ቀበሌ 03 ሰፈር, ዱከም, ኦሮሚያ ክልል"
   },
   "ጎዴ": {
     "english": "Gode",
@@ -977,7 +1462,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315838/home-renting-app/cities/city_gode_warehouses.jpg",
     "title": "ለተሽከርካሪ የሚመች መጋዘን በጎዴ",
     "description": "በጎዴ (Gode) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 18000
+    "price": 18000,
+    "region": "ሶማሌ ክልል",
+    "city": "ጎዴ",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ገበያ ሰፈር, ጎዴ, ሶማሌ ክልል"
   },
   "ጅግጅጋ": {
     "english": "Jijiga",
@@ -987,7 +1477,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315838/home-renting-app/cities/city_jijiga_homes.jpg",
     "title": "ለቤተሰብ የሚስማማ የመኖሪያ ቤት በጅግጅጋ",
     "description": "በጅግጅጋ (Jijiga) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 6500
+    "price": 6500,
+    "region": "ሶማሌ ክልል",
+    "city": "ጅግጅጋ",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ፒያሳ ሰፈር, ጅግጅጋ, ሶማሌ ክልል"
   },
   "ደገሃቡር": {
     "english": "Degehabur",
@@ -997,7 +1492,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315838/home-renting-app/cities/city_degehabur_cars.jpg",
     "title": "በደገሃቡር ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በደገሃቡር (Degehabur) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3200
+    "price": 3200,
+    "region": "ሶማሌ ክልል",
+    "city": "ደገሃቡር",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ቀበሌ 03 ሰፈር, ደገሃቡር, ሶማሌ ክልል"
   },
   "ቀብሪደሃር": {
     "english": "Kebri Dahar",
@@ -1007,7 +1507,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315838/home-renting-app/cities/city_kebri_dahar_cars.jpg",
     "title": "በቀብሪደሃር የሚከራይ የከተማ መኪና",
     "description": "በቀብሪደሃር (Kebri Dahar) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3200
+    "price": 3200,
+    "region": "ሶማሌ ክልል",
+    "city": "ቀብሪደሃር",
+    "neighborhood": "ማዕከል ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ማዕከል ሰፈር, ቀብሪደሃር, ሶማሌ ክልል"
   },
   "ቶጎጫሌ": {
     "english": "Tog Wajaale",
@@ -1017,7 +1522,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315839/home-renting-app/cities/city_tog_wajaale_cars.jpg",
     "title": "በቶጎጫሌ ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በቶጎጫሌ (Tog Wajaale) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2500
+    "price": 2500,
+    "region": "ሶማሌ ክልል",
+    "city": "ቶጎጫሌ",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ቀበሌ 03 ሰፈር, ቶጎጫሌ, ሶማሌ ክልል"
   },
   "ጊልጌል በለስ": {
     "english": "Gilgel Beles",
@@ -1027,7 +1537,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315844/home-renting-app/cities/city_gilgel_beles_cars.jpg",
     "title": "በጊልጌል በለስ ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በጊልጌል በለስ (Gilgel Beles) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "የቤንሻንጉል-ጉሙዝ ክልል",
+    "city": "ጊልጌል በለስ",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ገበያ ሰፈር, ጊልጌል በለስ, የቤንሻንጉል-ጉሙዝ ክልል"
   },
   "አሶሳ": {
     "english": "Assosa",
@@ -1037,7 +1552,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315844/home-renting-app/cities/city_assosa_cars.jpg",
     "title": "በአሶሳ ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በአሶሳ (Assosa) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3000
+    "price": 3000,
+    "region": "የቤንሻንጉል-ጉሙዝ ክልል",
+    "city": "አሶሳ",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ቀበሌ 03 ሰፈር, አሶሳ, የቤንሻንጉል-ጉሙዝ ክልል"
   },
   "ቶንጎ": {
     "english": "Tongo",
@@ -1047,7 +1567,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315844/home-renting-app/cities/city_tongo_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በቶንጎ",
     "description": "በቶንጎ (Tongo) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3200
+    "price": 3200,
+    "region": "የቤንሻንጉል-ጉሙዝ ክልል",
+    "city": "ቶንጎ",
+    "neighborhood": "መናኸሪያ ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, መናኸሪያ ሰፈር, ቶንጎ, የቤንሻንጉል-ጉሙዝ ክልል"
   },
   "ፓዌ": {
     "english": "Pawe",
@@ -1057,7 +1582,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315844/home-renting-app/cities/city_pawe_warehouses.jpg",
     "title": "በፓዌ የሚከራይ ሰፊ መጋዘን",
     "description": "በፓዌ (Pawe) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 32000
+    "price": 32000,
+    "region": "የቤንሻንጉል-ጉሙዝ ክልል",
+    "city": "ፓዌ",
+    "neighborhood": "ማዕከል ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ማዕከል ሰፈር, ፓዌ, የቤንሻንጉል-ጉሙዝ ክልል"
   },
   "ቀብሪበያህ": {
     "english": "Kebri Beyah",
@@ -1067,7 +1597,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315844/home-renting-app/cities/city_kebri_beyah_warehouses.jpg",
     "title": "በቀብሪበያህ የሚከራይ ሰፊ መጋዘን",
     "description": "በቀብሪበያህ (Kebri Beyah) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 22000
+    "price": 22000,
+    "region": "ሶማሌ ክልል",
+    "city": "ቀብሪበያህ",
+    "neighborhood": "ቀበሌ 01 ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ቀበሌ 01 ሰፈር, ቀብሪበያህ, ሶማሌ ክልል"
   },
   "ካማሺ": {
     "english": "Kamashi",
@@ -1077,7 +1612,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315844/home-renting-app/cities/city_kamashi_cars.jpg",
     "title": "በካማሺ የሚከራይ የከተማ መኪና",
     "description": "በካማሺ (Kamashi) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3500
+    "price": 3500,
+    "region": "የቤንሻንጉል-ጉሙዝ ክልል",
+    "city": "ካማሺ",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ገበያ ሰፈር, ካማሺ, የቤንሻንጉል-ጉሙዝ ክልል"
   },
   "ቡታጅራ": {
     "english": "Butajira",
@@ -1087,7 +1627,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315847/home-renting-app/cities/city_butajira_warehouses.jpg",
     "title": "ለተሽከርካሪ የሚመች መጋዘን በቡታጅራ",
     "description": "በቡታጅራ (Butajira) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 45000
+    "price": 45000,
+    "region": "የማዕከላዊ ኢትዮጵያ ክልል",
+    "city": "ቡታጅራ",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ቀበሌ 03 ሰፈር, ቡታጅራ, የማዕከላዊ ኢትዮጵያ ክልል"
   },
   "ዱራሜ": {
     "english": "Durame",
@@ -1097,7 +1642,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315847/home-renting-app/cities/city_durame_warehouses.jpg",
     "title": "የንግድ እና የሸቀጥ ማከማቻ መጋዘን በዱራሜ",
     "description": "በዱራሜ (Durame) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 32000
+    "price": 32000,
+    "region": "የማዕከላዊ ኢትዮጵያ ክልል",
+    "city": "ዱራሜ",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ገበያ ሰፈር, ዱራሜ, የማዕከላዊ ኢትዮጵያ ክልል"
   },
   "ወራቤ": {
     "english": "Worabe",
@@ -1107,7 +1657,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315847/home-renting-app/cities/city_worabe_cars.jpg",
     "title": "በወራቤ ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በወራቤ (Worabe) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "የማዕከላዊ ኢትዮጵያ ክልል",
+    "city": "ወራቤ",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, አራዳ ሰፈር, ወራቤ, የማዕከላዊ ኢትዮጵያ ክልል"
   },
   "አላባ ቁሊቶ": {
     "english": "Alaba Kulito",
@@ -1117,7 +1672,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315847/home-renting-app/cities/city_alaba_kulito_homes.jpg",
     "title": "በአላባ ቁሊቶ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በአላባ ቁሊቶ (Alaba Kulito) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 6500
+    "price": 6500,
+    "region": "የማዕከላዊ ኢትዮጵያ ክልል",
+    "city": "አላባ ቁሊቶ",
+    "neighborhood": "መናኸሪያ ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, መናኸሪያ ሰፈር, አላባ ቁሊቶ, የማዕከላዊ ኢትዮጵያ ክልል"
   },
   "ሆሳዕና": {
     "english": "Hosanna",
@@ -1127,7 +1687,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315850/home-renting-app/cities/city_hosanna_homes.jpg",
     "title": "ግቢ ያለው ቆንጆ ቤት በሆሳዕና",
     "description": "በሆሳዕና (Hosanna) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 7500
+    "price": 7500,
+    "region": "የማዕከላዊ ኢትዮጵያ ክልል",
+    "city": "ሆሳዕና",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ቀበሌ 03 ሰፈር, ሆሳዕና, የማዕከላዊ ኢትዮጵያ ክልል"
   },
   "ወልቂጤ": {
     "english": "Wolkite",
@@ -1137,7 +1702,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315850/home-renting-app/cities/city_wolkite_warehouses.jpg",
     "title": "በወልቂጤ የሚከራይ ሰፊ መጋዘን",
     "description": "በወልቂጤ (Wolkite) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 32000
+    "price": 32000,
+    "region": "የማዕከላዊ ኢትዮጵያ ክልል",
+    "city": "ወልቂጤ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ቀበሌ 02 ሰፈር, ወልቂጤ, የማዕከላዊ ኢትዮጵያ ክልል"
   },
   "አርባ ምንጭ": {
     "english": "Arba Minch",
@@ -1147,7 +1717,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315855/home-renting-app/cities/city_arba_minch_warehouses.jpg",
     "title": "ለተሽከርካሪ የሚመች መጋዘን በአርባ ምንጭ",
     "description": "በአርባ ምንጭ (Arba Minch) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 38000
+    "price": 38000,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "አርባ ምንጭ",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ፒያሳ ሰፈር, አርባ ምንጭ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ጂንካ": {
     "english": "Jinka",
@@ -1157,7 +1732,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315855/home-renting-app/cities/city_jinka_warehouses.jpg",
     "title": "በጂንካ የሚከራይ ሰፊ መጋዘን",
     "description": "በጂንካ (Jinka) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 22000
+    "price": 22000,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ጂንካ",
+    "neighborhood": "መናኸሪያ ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, መናኸሪያ ሰፈር, ጂንካ, የደቡብ ኢትዮጵያ ክልል"
   },
   "አገና": {
     "english": "Agena",
@@ -1167,7 +1747,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315857/home-renting-app/cities/city_agena_cars.jpg",
     "title": "ምቹ እና አነስተኛ ነዳጅ ቆጣቢ መኪና በአገና",
     "description": "በአገና (Agena) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2500
+    "price": 2500,
+    "region": "የማዕከላዊ ኢትዮጵያ ክልል",
+    "city": "አገና",
+    "neighborhood": "ማዕከል ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ማዕከል ሰፈር, አገና, የማዕከላዊ ኢትዮጵያ ክልል"
   },
   "ወላይታ ሶዶ": {
     "english": "Wolaita Sodo",
@@ -1177,7 +1762,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315858/home-renting-app/cities/city_wolaita_sodo_warehouses.jpg",
     "title": "በወላይታ ሶዶ የሚከራይ ሰፊ መጋዘን",
     "description": "በወላይታ ሶዶ (Wolaita Sodo) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 45000
+    "price": 45000,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ወላይታ ሶዶ",
+    "neighborhood": "መናኸሪያ ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, መናኸሪያ ሰፈር, ወላይታ ሶዶ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ዲላ": {
     "english": "Dilla",
@@ -1187,7 +1777,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315858/home-renting-app/cities/city_dilla_warehouses.jpg",
     "title": "የንግድ እና የሸቀጥ ማከማቻ መጋዘን በዲላ",
     "description": "በዲላ (Dilla) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 32000
+    "price": 32000,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ዲላ",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ፒያሳ ሰፈር, ዲላ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ሳውላ": {
     "english": "Sawla",
@@ -1197,7 +1792,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315858/home-renting-app/cities/city_sawla_warehouses.jpg",
     "title": "በሳውላ የሚከራይ ሰፊ መጋዘን",
     "description": "በሳውላ (Sawla) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 26000
+    "price": 26000,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ሳውላ",
+    "neighborhood": "ማዕከል ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ማዕከል ሰፈር, ሳውላ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ቄራ (ሳውላ)": {
     "english": "Kera (Sawla)",
@@ -1207,7 +1807,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315861/home-renting-app/cities/city_kera_sawla_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በቄራ (ሳውላ)",
     "description": "በቄራ (ሳውላ) (Kera (Sawla)) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3500
+    "price": 3500,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ቄራ (ሳውላ)",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ገበያ ሰፈር, ቄራ (ሳውላ), የደቡብ ኢትዮጵያ ክልል"
   },
   "መገናኛ (ሳውላ)": {
     "english": "Megenagna (Sawla)",
@@ -1217,7 +1822,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315861/home-renting-app/cities/city_megenagna_sawla_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በመገናኛ (ሳውላ)",
     "description": "በመገናኛ (ሳውላ) (Megenagna (Sawla)) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "መገናኛ (ሳውላ)",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, አራዳ ሰፈር, መገናኛ (ሳውላ), የደቡብ ኢትዮጵያ ክልል"
   },
   "ቦዲቲ": {
     "english": "Boditi",
@@ -1227,7 +1837,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315862/home-renting-app/cities/city_boditi_homes.jpg",
     "title": "ግቢ ያለው ቆንጆ ቤት በቦዲቲ",
     "description": "በቦዲቲ (Boditi) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 6500
+    "price": 6500,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ቦዲቲ",
+    "neighborhood": "ቀበሌ 01 ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ቀበሌ 01 ሰፈር, ቦዲቲ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ጨንቻ": {
     "english": "Chencha",
@@ -1237,7 +1852,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315864/home-renting-app/cities/city_chencha_cars.jpg",
     "title": "ምቹ እና አነስተኛ ነዳጅ ቆጣቢ መኪና በጨንቻ",
     "description": "በጨንቻ (Chencha) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ጨንቻ",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ፒያሳ ሰፈር, ጨንቻ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ካራት": {
     "english": "Karat",
@@ -1247,7 +1867,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315865/home-renting-app/cities/city_karat_warehouses.jpg",
     "title": "ለተሽከርካሪ የሚመች መጋዘን በካራት",
     "description": "በካራት (Karat) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 32000
+    "price": 32000,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ካራት",
+    "neighborhood": "ማዕከል ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ማዕከል ሰፈር, ካራት, የደቡብ ኢትዮጵያ ክልል"
   },
   "ይርጋ ጨፌ": {
     "english": "Yirgachefe",
@@ -1257,7 +1882,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315865/home-renting-app/cities/city_yirgachefe_warehouses.jpg",
     "title": "ለተሽከርካሪ የሚመች መጋዘን በይርጋ ጨፌ",
     "description": "በይርጋ ጨፌ (Yirgachefe) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 26000
+    "price": 26000,
+    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "city": "ይርጋ ጨፌ",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ገበያ ሰፈር, ይርጋ ጨፌ, የደቡብ ኢትዮጵያ ክልል"
   },
   "ማሻ": {
     "english": "Masha",
@@ -1267,7 +1897,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315868/home-renting-app/cities/city_masha_homes.jpg",
     "title": "ባለ 2 መኝታ ምቹ የመኖሪያ ቤት በማሻ",
     "description": "በማሻ (Masha) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 16000
+    "price": 16000,
+    "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "city": "ማሻ",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ፒያሳ ሰፈር, ማሻ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ቴፒ": {
     "english": "Tepi",
@@ -1277,7 +1912,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315868/home-renting-app/cities/city_tepi_cars.jpg",
     "title": "በቴፒ የሚከራይ የከተማ መኪና",
     "description": "በቴፒ (Tepi) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "city": "ቴፒ",
+    "neighborhood": "ማዕከል ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ማዕከል ሰፈር, ቴፒ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ሚዛን አማን": {
     "english": "Mizan Aman",
@@ -1287,7 +1927,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315868/home-renting-app/cities/city_mizan_aman_homes.jpg",
     "title": "ባለ 2 መኝታ ምቹ የመኖሪያ ቤት በሚዛን አማን",
     "description": "በሚዛን አማን (Mizan Aman) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 7500
+    "price": 7500,
+    "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "city": "ሚዛን አማን",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ቀበሌ 03 ሰፈር, ሚዛን አማን, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ቦንጋ": {
     "english": "Bonga",
@@ -1297,7 +1942,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315868/home-renting-app/cities/city_bonga_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በቦንጋ",
     "description": "በቦንጋ (Bonga) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2500
+    "price": 2500,
+    "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "city": "ቦንጋ",
+    "neighborhood": "ቀበሌ 01 ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ቀበሌ 01 ሰፈር, ቦንጋ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ቱርጫ": {
     "english": "Turcha",
@@ -1307,7 +1957,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315869/home-renting-app/cities/city_turcha_warehouses.jpg",
     "title": "በቱርጫ የሚከራይ ሰፊ መጋዘን",
     "description": "በቱርጫ (Turcha) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 38000
+    "price": 38000,
+    "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "city": "ቱርጫ",
+    "neighborhood": "ቀበሌ 01 ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ቀበሌ 01 ሰፈር, ቱርጫ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ተርጫ": {
     "english": "Tercha",
@@ -1317,7 +1972,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315869/home-renting-app/cities/city_tercha_cars.jpg",
     "title": "በተርጫ ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በተርጫ (Tercha) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "city": "ተርጫ",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, አራዳ ሰፈር, ተርጫ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ማጂ": {
     "english": "Maji",
@@ -1327,7 +1987,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315871/home-renting-app/cities/city_maji_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በማጂ",
     "description": "በማጂ (Maji) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "city": "ማጂ",
+    "neighborhood": "መናኸሪያ ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, መናኸሪያ ሰፈር, ማጂ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ጊዶሌ": {
     "english": "Gidole",
@@ -1337,7 +2002,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315871/home-renting-app/cities/city_gidole_cars.jpg",
     "title": "በጊዶሌ የሚከራይ የከተማ መኪና",
     "description": "በጊዶሌ (Gidole) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3000
+    "price": 3000,
+    "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "city": "ጊዶሌ",
+    "neighborhood": "ቀበሌ 01 ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ቀበሌ 01 ሰፈር, ጊዶሌ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ይርጋለም": {
     "english": "Yirgalem",
@@ -1347,7 +2017,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315872/home-renting-app/cities/city_yirgalem_cars.jpg",
     "title": "በይርጋለም ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በይርጋለም (Yirgalem) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3000
+    "price": 3000,
+    "region": "የሲዳማ ክልል",
+    "city": "ይርጋለም",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ቀበሌ 02 ሰፈር, ይርጋለም, የሲዳማ ክልል"
   },
   "ሐረር": {
     "english": "Harar",
@@ -1357,7 +2032,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315872/home-renting-app/cities/city_harar_homes.jpg",
     "title": "ለቤተሰብ የሚስማማ የመኖሪያ ቤት በሐረር",
     "description": "በሐረር (Harar) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 11000
+    "price": 11000,
+    "region": "የሐረሪ ሕዝብ ክልል",
+    "city": "ሐረር",
+    "neighborhood": "ማዕከል ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ማዕከል ሰፈር, ሐረር, የሐረሪ ሕዝብ ክልል"
   },
   "ጋምቤላ": {
     "english": "Gambella",
@@ -1367,7 +2047,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315872/home-renting-app/cities/city_gambella_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በጋምቤላ",
     "description": "በጋምቤላ (Gambella) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2500
+    "price": 2500,
+    "region": "ጋምቤላ ክልል",
+    "city": "ጋምቤላ",
+    "neighborhood": "ቀበሌ 01 ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ቀበሌ 01 ሰፈር, ጋምቤላ, ጋምቤላ ክልል"
   },
   "ሀዋሳ": {
     "english": "Hawassa",
@@ -1377,7 +2062,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315872/home-renting-app/cities/city_hawassa_homes.jpg",
     "title": "ለቤተሰብ የሚስማማ የመኖሪያ ቤት በሀዋሳ",
     "description": "በሀዋሳ (Hawassa) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 9000
+    "price": 9000,
+    "region": "የሲዳማ ክልል",
+    "city": "ሀዋሳ",
+    "neighborhood": "ቀበሌ 01 ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ቀበሌ 01 ሰፈር, ሀዋሳ, የሲዳማ ክልል"
   },
   "አዲስ አበባ - ቂርቆስ": {
     "english": "Addis Ababa - Kirkos",
@@ -1387,7 +2077,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315875/home-renting-app/cities/city_addis_ababa_-_kirkos_homes.jpg",
     "title": "ባለ 2 መኝታ ምቹ የመኖሪያ ቤት በአዲስ አበባ - ቂርቆስ",
     "description": "በአዲስ አበባ - ቂርቆስ (Addis Ababa - Kirkos) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 13500
+    "price": 13500,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - ቂርቆስ",
+    "neighborhood": "ካዛንቺስ ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ካዛንቺስ ሰፈር, አዲስ አበባ - ቂርቆስ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - አራዳ": {
     "english": "Addis Ababa - Arada",
@@ -1397,7 +2092,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315875/home-renting-app/cities/city_addis_ababa_-_arada_homes.jpg",
     "title": "በአዲስ አበባ - አራዳ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በአዲስ አበባ - አራዳ (Addis Ababa - Arada) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 9000
+    "price": 9000,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - አራዳ",
+    "neighborhood": "አያት ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, አያት ሰፈር, አዲስ አበባ - አራዳ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - የካ": {
     "english": "Addis Ababa - Yeka",
@@ -1407,7 +2107,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315876/home-renting-app/cities/city_addis_ababa_-_yeka_homes.jpg",
     "title": "በአዲስ አበባ - የካ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በአዲስ አበባ - የካ (Addis Ababa - Yeka) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 16000
+    "price": 16000,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - የካ",
+    "neighborhood": "ሰሚት ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ሰሚት ሰፈር, አዲስ አበባ - የካ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ቦሌ": {
     "english": "Addis Ababa - Bole",
@@ -1417,7 +2122,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315876/home-renting-app/cities/city_addis_ababa_-_bole_cars.jpg",
     "title": "በአዲስ አበባ - ቦሌ የሚከራይ የከተማ መኪና",
     "description": "በአዲስ አበባ - ቦሌ (Addis Ababa - Bole) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3200
+    "price": 3200,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - ቦሌ",
+    "neighborhood": "ሳርቤት ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ሳርቤት ሰፈር, አዲስ አበባ - ቦሌ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አለታ ወንዶ": {
     "english": "Aleta Wondo",
@@ -1427,7 +2137,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315876/home-renting-app/cities/city_aleta_wondo_warehouses.jpg",
     "title": "የንግድ እና የሸቀጥ ማከማቻ መጋዘን በአለታ ወንዶ",
     "description": "በአለታ ወንዶ (Aleta Wondo) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 45000
+    "price": 45000,
+    "region": "የሲዳማ ክልል",
+    "city": "አለታ ወንዶ",
+    "neighborhood": "ቀበሌ 03 ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ቀበሌ 03 ሰፈር, አለታ ወንዶ, የሲዳማ ክልል"
   },
   "ሌኩ": {
     "english": "Leku",
@@ -1437,7 +2152,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315876/home-renting-app/cities/city_leku_cars.jpg",
     "title": "በሌኩ የሚከራይ የከተማ መኪና",
     "description": "በሌኩ (Leku) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3200
+    "price": 3200,
+    "region": "የሲዳማ ክልል",
+    "city": "ሌኩ",
+    "neighborhood": "ቀበሌ 01 ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ቀበሌ 01 ሰፈር, ሌኩ, የሲዳማ ክልል"
   },
   "አዲስ አበባ - ንፋስ ስልክ ላፍቶ": {
     "english": "Addis Ababa - Nifas Silk-Lafto",
@@ -1447,7 +2167,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315879/home-renting-app/cities/city_addis_ababa_-_nifas_silk-lafto_warehouses.jpg",
     "title": "ለተሽከርካሪ የሚመች መጋዘን በአዲስ አበባ - ንፋስ ስልክ ላፍቶ",
     "description": "በአዲስ አበባ - ንፋስ ስልክ ላፍቶ (Addis Ababa - Nifas Silk-Lafto) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 38000
+    "price": 38000,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - ንፋስ ስልክ ላፍቶ",
+    "neighborhood": "አያት ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, አያት ሰፈር, አዲስ አበባ - ንፋስ ስልክ ላፍቶ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - አቃቂ ቃሊቲ": {
     "english": "Addis Ababa - Akaky Kaliti",
@@ -1457,7 +2182,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315879/home-renting-app/cities/city_addis_ababa_-_akaky_kaliti_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በአዲስ አበባ - አቃቂ ቃሊቲ",
     "description": "በአዲስ አበባ - አቃቂ ቃሊቲ (Addis Ababa - Akaky Kaliti) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3500
+    "price": 3500,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - አቃቂ ቃሊቲ",
+    "neighborhood": "ሰሚት ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ሰሚት ሰፈር, አዲስ አበባ - አቃቂ ቃሊቲ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ልደታ": {
     "english": "Addis Ababa - Lideta",
@@ -1467,7 +2197,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315880/home-renting-app/cities/city_addis_ababa_-_lideta_warehouses.jpg",
     "title": "ለተሽከርካሪ የሚመች መጋዘን በአዲስ አበባ - ልደታ",
     "description": "በአዲስ አበባ - ልደታ (Addis Ababa - Lideta) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 45000
+    "price": 45000,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - ልደታ",
+    "neighborhood": "ካዛንቺስ ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ካዛንቺስ ሰፈር, አዲስ አበባ - ልደታ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ኮልፌ ቀራንዮ": {
     "english": "Addis Ababa - Kolfe Keranio",
@@ -1477,7 +2212,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315880/home-renting-app/cities/city_addis_ababa_-_kolfe_keranio_cars.jpg",
     "title": "በአዲስ አበባ - ኮልፌ ቀራንዮ የሚከራይ የከተማ መኪና",
     "description": "በአዲስ አበባ - ኮልፌ ቀራንዮ (Addis Ababa - Kolfe Keranio) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3500
+    "price": 3500,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - ኮልፌ ቀራንዮ",
+    "neighborhood": "ሰሚት ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ሰሚት ሰፈር, አዲስ አበባ - ኮልፌ ቀራንዮ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ጉለሌ": {
     "english": "Addis Ababa - Gullele",
@@ -1487,7 +2227,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315880/home-renting-app/cities/city_addis_ababa_-_gullele_warehouses.jpg",
     "title": "የዕቃና ምርት ማከማቻ አስተማማኝ መጋዘን በአዲስ አበባ - ጉለሌ",
     "description": "በአዲስ አበባ - ጉለሌ (Addis Ababa - Gullele) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 22000
+    "price": 22000,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - ጉለሌ",
+    "neighborhood": "ካዛንቺስ ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ካዛንቺስ ሰፈር, አዲስ አበባ - ጉለሌ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - አዲስ ከተማ": {
     "english": "Addis Ababa - Addis Ketema",
@@ -1497,7 +2242,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315880/home-renting-app/cities/city_addis_ababa_-_addis_ketema_warehouses.jpg",
     "title": "በአዲስ አበባ - አዲስ ከተማ የሚከራይ ሰፊ መጋዘን",
     "description": "በአዲስ አበባ - አዲስ ከተማ (Addis Ababa - Addis Ketema) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 38000
+    "price": 38000,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - አዲስ ከተማ",
+    "neighborhood": "ልደታ ሰፈር",
+    "village": "ሰላም መንደር",
+    "location": "ሰላም መንደር, ልደታ ሰፈር, አዲስ አበባ - አዲስ ከተማ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ፒያሳ": {
     "english": "Addis Ababa - Piassa",
@@ -1507,7 +2257,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315883/home-renting-app/cities/city_addis_ababa_-_piassa_warehouses.jpg",
     "title": "የንግድ እና የሸቀጥ ማከማቻ መጋዘን በአዲስ አበባ - ፒያሳ",
     "description": "በአዲስ አበባ - ፒያሳ (Addis Ababa - Piassa) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 32000
+    "price": 32000,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - ፒያሳ",
+    "neighborhood": "ካዛንቺስ ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ካዛንቺስ ሰፈር, አዲስ አበባ - ፒያሳ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ሳርቤት": {
     "english": "Addis Ababa - Sarbet",
@@ -1517,7 +2272,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315883/home-renting-app/cities/city_addis_ababa_-_sarbet_warehouses.jpg",
     "title": "የንግድ እና የሸቀጥ ማከማቻ መጋዘን በአዲስ አበባ - ሳርቤት",
     "description": "በአዲስ አበባ - ሳርቤት (Addis Ababa - Sarbet) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 45000
+    "price": 45000,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - ሳርቤት",
+    "neighborhood": "ፒያሳ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ፒያሳ ሰፈር, አዲስ አበባ - ሳርቤት, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ሲኤምሲ": {
     "english": "Addis Ababa - CMC",
@@ -1527,7 +2287,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315884/home-renting-app/cities/city_addis_ababa_-_cmc_homes.jpg",
     "title": "ግቢ ያለው ቆንጆ ቤት በአዲስ አበባ - ሲኤምሲ",
     "description": "በአዲስ አበባ - ሲኤምሲ (Addis Ababa - CMC) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 11000
+    "price": 11000,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - ሲኤምሲ",
+    "neighborhood": "መገናኛ ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, መገናኛ ሰፈር, አዲስ አበባ - ሲኤምሲ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ሰሚት": {
     "english": "Addis Ababa - Summit",
@@ -1537,7 +2302,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315884/home-renting-app/cities/city_addis_ababa_-_summit_cars.jpg",
     "title": "በአዲስ አበባ - ሰሚት ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በአዲስ አበባ - ሰሚት (Addis Ababa - Summit) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3000
+    "price": 3000,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - ሰሚት",
+    "neighborhood": "ልደታ ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ልደታ ሰፈር, አዲስ አበባ - ሰሚት, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ለሚ ኩራ": {
     "english": "Addis Ababa - Lemi Kura",
@@ -1547,7 +2317,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315884/home-renting-app/cities/city_addis_ababa_-_lemi_kura_warehouses.jpg",
     "title": "የንግድ እና የሸቀጥ ማከማቻ መጋዘን በአዲስ አበባ - ለሚ ኩራ",
     "description": "በአዲስ አበባ - ለሚ ኩራ (Addis Ababa - Lemi Kura) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 18000
+    "price": 18000,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - ለሚ ኩራ",
+    "neighborhood": "ካዛንቺስ ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, ካዛንቺስ ሰፈር, አዲስ አበባ - ለሚ ኩራ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - መገናኛ": {
     "english": "Addis Ababa - Megenagna",
@@ -1557,7 +2332,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315884/home-renting-app/cities/city_addis_ababa_-_megenagna_homes.jpg",
     "title": "ባለ 2 መኝታ ምቹ የመኖሪያ ቤት በአዲስ አበባ - መገናኛ",
     "description": "በአዲስ አበባ - መገናኛ (Addis Ababa - Megenagna) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 13500
+    "price": 13500,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - መገናኛ",
+    "neighborhood": "ሳርቤት ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ሳርቤት ሰፈር, አዲስ አበባ - መገናኛ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - አሸዋ": {
     "english": "Dire Dawa - Ashewa",
@@ -1567,7 +2347,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315891/home-renting-app/cities/city_dire_dawa_-_ashewa_homes.jpg",
     "title": "በድሬዳዋ - አሸዋ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በድሬዳዋ - አሸዋ (Dire Dawa - Ashewa) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 6500
+    "price": 6500,
+    "region": "ድሬዳዋ ከተማ አስተዳደር",
+    "city": "ድሬዳዋ - አሸዋ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ቀበሌ 02 ሰፈር, ድሬዳዋ - አሸዋ, ድሬዳዋ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ጃክሮስ": {
     "english": "Addis Ababa - Jacros",
@@ -1577,7 +2362,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315891/home-renting-app/cities/city_addis_ababa_-_jacros_cars.jpg",
     "title": "ምቹ እና አነስተኛ ነዳጅ ቆጣቢ መኪና በአዲስ አበባ - ጃክሮስ",
     "description": "በአዲስ አበባ - ጃክሮስ (Addis Ababa - Jacros) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2800
+    "price": 2800,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - ጃክሮስ",
+    "neighborhood": "ልደታ ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ልደታ ሰፈር, አዲስ አበባ - ጃክሮስ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - መጋላ": {
     "english": "Dire Dawa - Megala",
@@ -1587,7 +2377,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315891/home-renting-app/cities/city_dire_dawa_-_megala_warehouses.jpg",
     "title": "የዕቃና ምርት ማከማቻ አስተማማኝ መጋዘን በድሬዳዋ - መጋላ",
     "description": "በድሬዳዋ - መጋላ (Dire Dawa - Megala) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 38000
+    "price": 38000,
+    "region": "ድሬዳዋ ከተማ አስተዳደር",
+    "city": "ድሬዳዋ - መጋላ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "ልማት መንደር",
+    "location": "ልማት መንደር, ቀበሌ 02 ሰፈር, ድሬዳዋ - መጋላ, ድሬዳዋ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - አያት": {
     "english": "Addis Ababa - Ayat",
@@ -1597,7 +2392,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315892/home-renting-app/cities/city_addis_ababa_-_ayat_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በአዲስ አበባ - አያት",
     "description": "በአዲስ አበባ - አያት (Addis Ababa - Ayat) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 3500
+    "price": 3500,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - አያት",
+    "neighborhood": "ልደታ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, ልደታ ሰፈር, አዲስ አበባ - አያት, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ገርጂ": {
     "english": "Addis Ababa - Gerji",
@@ -1607,7 +2407,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315892/home-renting-app/cities/city_addis_ababa_-_gerji_homes.jpg",
     "title": "በአዲስ አበባ - ገርጂ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በአዲስ አበባ - ገርጂ (Addis Ababa - Gerji) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 7500
+    "price": 7500,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - ገርጂ",
+    "neighborhood": "አያት ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, አያት ሰፈር, አዲስ አበባ - ገርጂ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ካዛንችስ": {
     "english": "Addis Ababa - Kazanchis",
@@ -1617,7 +2422,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315892/home-renting-app/cities/city_addis_ababa_-_kazanchis_warehouses.jpg",
     "title": "የዕቃና ምርት ማከማቻ አስተማማኝ መጋዘን በአዲስ አበባ - ካዛንችስ",
     "description": "በአዲስ አበባ - ካዛንችስ (Addis Ababa - Kazanchis) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 45000
+    "price": 45000,
+    "region": "የአዲስ አበባ ከተማ አስተዳደር",
+    "city": "አዲስ አበባ - ካዛንችስ",
+    "neighborhood": "ሲኤምሲ ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ሲኤምሲ ሰፈር, አዲስ አበባ - ካዛንችስ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - መልካ ጀብዱ": {
     "english": "Dire Dawa - Melka Jebdu",
@@ -1627,7 +2437,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315895/home-renting-app/cities/city_dire_dawa_-_melka_jebdu_warehouses.jpg",
     "title": "በድሬዳዋ - መልካ ጀብዱ የሚከራይ ሰፊ መጋዘን",
     "description": "በድሬዳዋ - መልካ ጀብዱ (Dire Dawa - Melka Jebdu) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 18000
+    "price": 18000,
+    "region": "ድሬዳዋ ከተማ አስተዳደር",
+    "city": "ድሬዳዋ - መልካ ጀብዱ",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, አራዳ ሰፈር, ድሬዳዋ - መልካ ጀብዱ, ድሬዳዋ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - ከፊራ": {
     "english": "Dire Dawa - Kefira",
@@ -1637,7 +2452,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315895/home-renting-app/cities/city_dire_dawa_-_kefira_warehouses.jpg",
     "title": "የዕቃና ምርት ማከማቻ አስተማማኝ መጋዘን በድሬዳዋ - ከፊራ",
     "description": "በድሬዳዋ - ከፊራ (Dire Dawa - Kefira) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 26000
+    "price": 26000,
+    "region": "ድሬዳዋ ከተማ አስተዳደር",
+    "city": "ድሬዳዋ - ከፊራ",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "መንደር 04",
+    "location": "መንደር 04, አራዳ ሰፈር, ድሬዳዋ - ከፊራ, ድሬዳዋ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - ግንደቆር": {
     "english": "Dire Dawa - Gendakor",
@@ -1647,7 +2467,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315896/home-renting-app/cities/city_dire_dawa_-_gendakor_warehouses.jpg",
     "title": "የዕቃና ምርት ማከማቻ አስተማማኝ መጋዘን በድሬዳዋ - ግንደቆር",
     "description": "በድሬዳዋ - ግንደቆር (Dire Dawa - Gendakor) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
-    "price": 26000
+    "price": 26000,
+    "region": "ድሬዳዋ ከተማ አስተዳደር",
+    "city": "ድሬዳዋ - ግንደቆር",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "መንደር 02",
+    "location": "መንደር 02, ቀበሌ 02 ሰፈር, ድሬዳዋ - ግንደቆር, ድሬዳዋ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - ደቻቱ": {
     "english": "Dire Dawa - Dechatu",
@@ -1657,7 +2482,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315896/home-renting-app/cities/city_dire_dawa_-_dechatu_homes.jpg",
     "title": "ባለ 2 መኝታ ምቹ የመኖሪያ ቤት በድሬዳዋ - ደቻቱ",
     "description": "በድሬዳዋ - ደቻቱ (Dire Dawa - Dechatu) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 6500
+    "price": 6500,
+    "region": "ድሬዳዋ ከተማ አስተዳደር",
+    "city": "ድሬዳዋ - ደቻቱ",
+    "neighborhood": "ቀበሌ 02 ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ቀበሌ 02 ሰፈር, ድሬዳዋ - ደቻቱ, ድሬዳዋ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - ሳቢያን": {
     "english": "Dire Dawa - Sabiyan",
@@ -1667,7 +2497,12 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315896/home-renting-app/cities/city_dire_dawa_-_sabiyan_cars.jpg",
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በድሬዳዋ - ሳቢያን",
     "description": "በድሬዳዋ - ሳቢያን (Dire Dawa - Sabiyan) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
-    "price": 2500
+    "price": 2500,
+    "region": "ድሬዳዋ ከተማ አስተዳደር",
+    "city": "ድሬዳዋ - ሳቢያን",
+    "neighborhood": "አራዳ ሰፈር",
+    "village": "መንደር 03",
+    "location": "መንደር 03, አራዳ ሰፈር, ድሬዳዋ - ሳቢያን, ድሬዳዋ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - ታይዋን": {
     "english": "Dire Dawa - Taiwan",
@@ -1677,6 +2512,11 @@
     "imageUrl": "https://res.cloudinary.com/en0ftehy/image/upload/v1794315896/home-renting-app/cities/city_dire_dawa_-_taiwan_homes.jpg",
     "title": "በድሬዳዋ - ታይዋን የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በድሬዳዋ - ታይዋን (Dire Dawa - Taiwan) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
-    "price": 16000
+    "price": 16000,
+    "region": "ድሬዳዋ ከተማ አስተዳደር",
+    "city": "ድሬዳዋ - ታይዋን",
+    "neighborhood": "ገበያ ሰፈር",
+    "village": "መንደር 01",
+    "location": "መንደር 01, ገበያ ሰፈር, ድሬዳዋ - ታይዋን, ድሬዳዋ ከተማ አስተዳደር"
   }
 }

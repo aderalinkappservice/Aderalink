@@ -85,18 +85,29 @@ const updateUserProfile = async (req, res) => {
       if (typeof location === "object" && location !== null) {
         user.location = {
           region: String(location.region || "").trim(),
-          zone: String(location.zone || "").trim(),
           city: String(location.city || "").trim(),
+          neighborhood: String(location.neighborhood || location.zone || "").trim(),
+          village: String(location.village || "").trim(),
+          zone: String(location.zone || location.neighborhood || "").trim(),
           formatted: String(
             location.formatted ||
-              [location.city, location.zone, location.region].filter(Boolean).join(", ")
+              [
+                location.village,
+                location.neighborhood || location.zone,
+                location.city,
+                location.region,
+              ]
+                .filter(Boolean)
+                .join(", ")
           ).trim(),
         };
       } else if (typeof location === "string") {
         user.location = {
           region: "",
-          zone: "",
           city: "",
+          neighborhood: "",
+          village: "",
+          zone: "",
           formatted: location.trim(),
         };
       }

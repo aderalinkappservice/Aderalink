@@ -1,10 +1,13 @@
 import { useState, useEffect, useMemo } from 'react';
 import {
   ETHIOPIA_REGIONS,
+  DEFAULT_VILLAGES,
   OTHER_OPTION_VALUE,
   getLocalizedName,
   findRegion,
-  findWoreda,
+  findCity,
+  getNeighborhoodsForCity,
+  parseLocationString,
 } from '../constants/ethiopiaHierarchy';
 import { useI18n } from '../i18n';
 import './LocationSetter.css';
@@ -20,32 +23,29 @@ export default function LocationSetter({
 
   // Normalize initial value
   const initialLocation = useMemo(() => {
-    if (!value) return { region: '', zone: '', city: '' };
+    if (!value) return { region: '', city: '', neighborhood: '', village: '' };
     if (typeof value === 'string') {
-      const parts = value.split(',').map((p) => p.trim());
-      if (parts.length >= 3) {
-        return { city: parts[0], zone: parts[1], region: parts[2] };
-      }
-      return { city: value, zone: '', region: '' };
+      return parseLocationString(value);
     }
     return {
       region: value.region || '',
-      zone: value.zone || '',
       city: value.city || '',
+      neighborhood: value.neighborhood || value.zone || '',
+      village: value.village || '',
     };
   }, [value]);
 
-  // Find matching matched items in hierarchy
+  // Find matching initial region & city
   const initialMatchedRegion = useMemo(
     () => findRegion(initialLocation.region),
     [initialLocation.region]
   );
-  const initialMatchedWoreda = useMemo(
-    () => findWoreda(initialMatchedRegion, initialLocation.zone),
-    [initialMatchedRegion, initialLocation.zone]
+  const initialMatchedCity = useMemo(
+    () => findCity(initialMatchedRegion, initialLocation.city),
+    [initialMatchedRegion, initialLocation.city]
   );
 
-  // Region State
+  // Region State (Heading 1)
   const [selectedRegionId, setSelectedRegionId] = useState(
     initialMatchedRegion
       ? initialMatchedRegion.id
@@ -57,63 +57,75 @@ export default function LocationSetter({
     initialMatchedRegion ? '' : initialLocation.region || ''
   );
 
-  // Woreda / Zone State
-  const [selectedWoredaId, setSelectedWoredaId] = useState(
-    initialMatchedWoreda
-      ? initialMatchedWoreda.id
-      : initialLocation.zone
-      ? OTHER_OPTION_VALUE
-      : ''
-  );
-  const [customZone, setCustomZone] = useState(
-    initialMatchedWoreda ? '' : initialLocation.zone || ''
-  );
-
-  // City State
+  // City State (Heading 2)
   const [selectedCityName, setSelectedCityName] = useState(() => {
-    if (!initialLocation.city) return '';
-    if (initialMatchedWoreda) {
-      const foundCity = initialMatchedWoreda.cities.find(
-        (c) =>
-          c.nameAm.toLowerCase() === initialLocation.city.toLowerCase() ||
-          c.nameEn.toLowerCase() === initialLocation.city.toLowerCase()
-      );
-      if (foundCity) return foundCity.nameAm;
-    }
-    return OTHER_OPTION_VALUE;
+    if (initialMatchedCity) return initialMatchedCity.nameAm;
+    if (initialLocation.city) return OTHER_OPTION_VALUE;
+    return '';
   });
-  const [customCity, setCustomCity] = useState(() => {
-    if (!initialLocation.city) return '';
-    if (initialMatchedWoreda) {
-      const foundCity = initialMatchedWoreda.cities.find(
-        (c) =>
-          c.nameAm.toLowerCase() === initialLocation.city.toLowerCase() ||
-          c.nameEn.toLowerCase() === initialLocation.city.toLowerCase()
-      );
-      if (foundCity) return '';
-    }
-    return initialLocation.city;
-  });
+  const [customCity, setCustomCity] = useState(
+    initialMatchedCity ? '' : initialLocation.city || ''
+  );
 
-  // Current active region & woredas list
+  // Active Region & Cities list
   const currentRegion = useMemo(() => {
     if (!selectedRegionId || selectedRegionId === OTHER_OPTION_VALUE) return null;
     return ETHIOPIA_REGIONS.find((r) => r.id === selectedRegionId) || null;
   }, [selectedRegionId]);
 
-  const currentWoredas = useMemo(() => {
-    return currentRegion?.woredas || [];
+  const currentCities = useMemo(() => {
+    return currentRegion?.cities || [];
   }, [currentRegion]);
 
-  // Current active woreda & cities list
-  const currentWoreda = useMemo(() => {
-    if (!selectedWoredaId || selectedWoredaId === OTHER_OPTION_VALUE) return null;
-    return currentWoredas.find((w) => w.id === selectedWoredaId) || null;
-  }, [selectedWoredaId, currentWoredas]);
+  // Neighborhood State (Heading 3)
+  const activeCityNameForNeighborhoods =
+    selectedCityName === OTHER_OPTION_VALUE ? customCity : selectedCityName;
+  const currentNeighborhoods = useMemo(() => {
+    return getNeighborhoodsForCity(activeCityNameForNeighborhoods);
+  }, [activeCityNameForNeighborhoods]);
 
-  const currentCities = useMemo(() => {
-    return currentWoreda?.cities || [];
-  }, [currentWoreda]);
+  const [selectedNeighborhood, setSelectedNeighborhood] = useState(() => {
+    if (!initialLocation.neighborhood) return '';
+    const found = currentNeighborhoods.find(
+      (n) =>
+        n.am === initialLocation.neighborhood ||
+        n.en.toLowerCase() === initialLocation.neighborhood.toLowerCase() ||
+        initialLocation.neighborhood.includes(n.am)
+    );
+    return found ? found.am : OTHER_OPTION_VALUE;
+  });
+  const [customNeighborhood, setCustomNeighborhood] = useState(() => {
+    if (!initialLocation.neighborhood) return '';
+    const found = currentNeighborhoods.find(
+      (n) =>
+        n.am === initialLocation.neighborhood ||
+        n.en.toLowerCase() === initialLocation.neighborhood.toLowerCase() ||
+        initialLocation.neighborhood.includes(n.am)
+    );
+    return found ? '' : initialLocation.neighborhood;
+  });
+
+  // Village State (Heading 4)
+  const [selectedVillage, setSelectedVillage] = useState(() => {
+    if (!initialLocation.village) return '';
+    const found = DEFAULT_VILLAGES.find(
+      (v) =>
+        v.am === initialLocation.village ||
+        v.en.toLowerCase() === initialLocation.village.toLowerCase() ||
+        initialLocation.village.includes(v.am)
+    );
+    return found ? found.am : OTHER_OPTION_VALUE;
+  });
+  const [customVillage, setCustomVillage] = useState(() => {
+    if (!initialLocation.village) return '';
+    const found = DEFAULT_VILLAGES.find(
+      (v) =>
+        v.am === initialLocation.village ||
+        v.en.toLowerCase() === initialLocation.village.toLowerCase() ||
+        initialLocation.village.includes(v.am)
+    );
+    return found ? '' : initialLocation.village;
+  });
 
   // Sync to parent onChange whenever values change
   useEffect(() => {
@@ -126,18 +138,11 @@ export default function LocationSetter({
       regionVal = lang === 'en' ? currentRegion.nameEn : currentRegion.nameAm;
     }
 
-    let zoneVal = '';
-    if (selectedWoredaId === OTHER_OPTION_VALUE) {
-      zoneVal = customZone.trim();
-    } else if (currentWoreda) {
-      zoneVal = lang === 'en' ? currentWoreda.nameEn : currentWoreda.nameAm;
-    }
-
     let cityVal = '';
     if (selectedCityName === OTHER_OPTION_VALUE) {
       cityVal = customCity.trim();
-    } else if (selectedCityName && currentWoreda) {
-      const found = currentWoreda.cities.find((c) => c.nameAm === selectedCityName);
+    } else if (selectedCityName && currentRegion) {
+      const found = currentCities.find((c) => c.nameAm === selectedCityName);
       if (found) {
         cityVal = lang === 'en' ? found.nameEn : found.nameAm;
       } else {
@@ -145,25 +150,54 @@ export default function LocationSetter({
       }
     }
 
-    const formatted = [cityVal, zoneVal, regionVal]
+    let neighborhoodVal = '';
+    if (selectedNeighborhood === OTHER_OPTION_VALUE) {
+      neighborhoodVal = customNeighborhood.trim();
+    } else if (selectedNeighborhood) {
+      const found = currentNeighborhoods.find((n) => n.am === selectedNeighborhood);
+      if (found) {
+        neighborhoodVal = lang === 'en' ? found.en : found.am;
+      } else {
+        neighborhoodVal = selectedNeighborhood;
+      }
+    }
+
+    let villageVal = '';
+    if (selectedVillage === OTHER_OPTION_VALUE) {
+      villageVal = customVillage.trim();
+    } else if (selectedVillage) {
+      const found = DEFAULT_VILLAGES.find((v) => v.am === selectedVillage);
+      if (found) {
+        villageVal = lang === 'en' ? found.en : found.am;
+      } else {
+        villageVal = selectedVillage;
+      }
+    }
+
+    // Standard 4-tier hierarchy display: [Village, Neighborhood, City, Region]
+    const formatted = [villageVal, neighborhoodVal, cityVal, regionVal]
       .filter((part) => Boolean(part && part.trim()))
       .join(', ');
 
     onChange({
       region: regionVal,
-      zone: zoneVal,
       city: cityVal,
+      neighborhood: neighborhoodVal,
+      village: villageVal,
       formatted,
     });
   }, [
     selectedRegionId,
     customRegion,
     currentRegion,
-    selectedWoredaId,
-    customZone,
-    currentWoreda,
     selectedCityName,
     customCity,
+    currentCities,
+    selectedNeighborhood,
+    customNeighborhood,
+    currentNeighborhoods,
+    selectedVillage,
+    customVillage,
     lang,
     onChange,
   ]);
@@ -176,21 +210,12 @@ export default function LocationSetter({
       setCustomRegion('');
     }
     // Reset lower levels
-    setSelectedWoredaId('');
-    setCustomZone('');
     setSelectedCityName('');
     setCustomCity('');
-  };
-
-  const handleWoredaChange = (e) => {
-    const val = e.target.value;
-    setSelectedWoredaId(val);
-    if (val !== OTHER_OPTION_VALUE) {
-      setCustomZone('');
-    }
-    // Reset city level
-    setSelectedCityName('');
-    setCustomCity('');
+    setSelectedNeighborhood('');
+    setCustomNeighborhood('');
+    setSelectedVillage('');
+    setCustomVillage('');
   };
 
   const handleCityChange = (e) => {
@@ -199,21 +224,38 @@ export default function LocationSetter({
     if (val !== OTHER_OPTION_VALUE) {
       setCustomCity('');
     }
+    // Reset lower levels
+    setSelectedNeighborhood('');
+    setCustomNeighborhood('');
+    setSelectedVillage('');
+    setCustomVillage('');
   };
 
-  // Formatted preview string
+  const handleNeighborhoodChange = (e) => {
+    const val = e.target.value;
+    setSelectedNeighborhood(val);
+    if (val !== OTHER_OPTION_VALUE) {
+      setCustomNeighborhood('');
+    }
+    // Reset village
+    setSelectedVillage('');
+    setCustomVillage('');
+  };
+
+  const handleVillageChange = (e) => {
+    const val = e.target.value;
+    setSelectedVillage(val);
+    if (val !== OTHER_OPTION_VALUE) {
+      setCustomVillage('');
+    }
+  };
+
+  // Display strings for summary
   const activeRegionDisplay =
     selectedRegionId === OTHER_OPTION_VALUE
       ? customRegion
       : currentRegion
       ? getLocalizedName(currentRegion, lang)
-      : '';
-
-  const activeZoneDisplay =
-    selectedWoredaId === OTHER_OPTION_VALUE
-      ? customZone
-      : currentWoreda
-      ? getLocalizedName(currentWoreda, lang)
       : '';
 
   const activeCityDisplay =
@@ -226,7 +268,32 @@ export default function LocationSetter({
         })()
       : '';
 
-  const summaryString = [activeCityDisplay, activeZoneDisplay, activeRegionDisplay]
+  const activeNeighborhoodDisplay =
+    selectedNeighborhood === OTHER_OPTION_VALUE
+      ? customNeighborhood
+      : selectedNeighborhood
+      ? (() => {
+          const found = currentNeighborhoods.find((n) => n.am === selectedNeighborhood);
+          return found ? getLocalizedName(found, lang) : selectedNeighborhood;
+        })()
+      : '';
+
+  const activeVillageDisplay =
+    selectedVillage === OTHER_OPTION_VALUE
+      ? customVillage
+      : selectedVillage
+      ? (() => {
+          const found = DEFAULT_VILLAGES.find((v) => v.am === selectedVillage);
+          return found ? getLocalizedName(found, lang) : selectedVillage;
+        })()
+      : '';
+
+  const summaryString = [
+    activeVillageDisplay,
+    activeNeighborhoodDisplay,
+    activeCityDisplay,
+    activeRegionDisplay,
+  ]
     .filter(Boolean)
     .join(', ');
 
@@ -263,7 +330,7 @@ export default function LocationSetter({
             <input
               type="text"
               className="location-setter-input"
-              placeholder={t('Enter Region name (የክልሉን ስም ያስገቡ)')}
+              placeholder={t('Enter Region name')}
               value={customRegion}
               onChange={(e) => setCustomRegion(e.target.value)}
               disabled={disabled}
@@ -272,54 +339,11 @@ export default function LocationSetter({
           )}
         </div>
 
-        {/* Column 2: Heading 2 - Woreda / Zone (ወረዳ / ዞን) */}
-        <div className="location-setter-col">
-          <label className="location-setter-label" htmlFor="location-woreda-select">
-            <span className="location-heading-title">{t('Woreda / Zone')}</span>
-            <span className="location-heading-sub">({t('ወረዳ / ዞን')})</span>
-          </label>
-          <div className="location-setter-select-wrap">
-            <select
-              id="location-woreda-select"
-              className="location-setter-select"
-              value={selectedWoredaId}
-              onChange={handleWoredaChange}
-              disabled={disabled || (!selectedRegionId && !customRegion)}
-            >
-              <option value="">
-                {!selectedRegionId
-                  ? `-- ${t('Select Region first')} --`
-                  : `-- ${t('Select Woreda / Zone')} --`}
-              </option>
-              {currentWoredas.map((w) => (
-                <option key={w.id} value={w.id}>
-                  {getLocalizedName(w, lang)}
-                </option>
-              ))}
-              <option value={OTHER_OPTION_VALUE}>
-                {t('Other')} ({t('ሌላ ወረዳ / ዞን')})
-              </option>
-            </select>
-          </div>
-
-          {selectedWoredaId === OTHER_OPTION_VALUE && (
-            <input
-              type="text"
-              className="location-setter-input"
-              placeholder={t('Enter Woreda or Zone (የወረዳውን ወይም ዞኑን ስም ያስገቡ)')}
-              value={customZone}
-              onChange={(e) => setCustomZone(e.target.value)}
-              disabled={disabled}
-              autoFocus
-            />
-          )}
-        </div>
-
-        {/* Column 3: Heading 3 - City / Sub-city / Kebele (ከተማ / አካባቢ) */}
+        {/* Column 2: Heading 2 - City / Town (ከተማ) */}
         <div className="location-setter-col">
           <label className="location-setter-label" htmlFor="location-city-select">
-            <span className="location-heading-title">{t('City')}</span>
-            <span className="location-heading-sub">({t('ከተማ / ቀበሌ')})</span>
+            <span className="location-heading-title">{t('City / Town')}</span>
+            <span className="location-heading-sub">({t('ከተማ')})</span>
           </label>
           <div className="location-setter-select-wrap">
             <select
@@ -327,16 +351,12 @@ export default function LocationSetter({
               className="location-setter-select"
               value={selectedCityName}
               onChange={handleCityChange}
-              disabled={
-                disabled ||
-                (!selectedWoredaId && !customZone) ||
-                (selectedWoredaId === OTHER_OPTION_VALUE && !customZone)
-              }
+              disabled={disabled || (!selectedRegionId && !customRegion)}
             >
               <option value="">
-                {!selectedWoredaId && !customZone
-                  ? `-- ${t('Select Woreda first')} --`
-                  : `-- ${t('Select City')} --`}
+                {!selectedRegionId && !customRegion
+                  ? `-- ${t('Select Region first')} --`
+                  : `-- ${t('Select City / Town')} --`}
               </option>
               {currentCities.map((c) => (
                 <option key={c.id} value={c.nameAm}>
@@ -344,7 +364,7 @@ export default function LocationSetter({
                 </option>
               ))}
               <option value={OTHER_OPTION_VALUE}>
-                {t('Other')} ({t('ሌላ ከተማ / አካባቢ')})
+                {t('Other')} ({t('ሌላ ከተማ')})
               </option>
             </select>
           </div>
@@ -353,9 +373,98 @@ export default function LocationSetter({
             <input
               type="text"
               className="location-setter-input"
-              placeholder={t('Enter City or Kebele (የከተማውን ወይም የቀበሌውን ስም ያስገቡ)')}
+              placeholder={t('Enter City or Town name')}
               value={customCity}
               onChange={(e) => setCustomCity(e.target.value)}
+              disabled={disabled}
+              autoFocus
+            />
+          )}
+        </div>
+
+        {/* Column 3: Heading 3 - Neighborhood (ሰፈር) */}
+        <div className="location-setter-col">
+          <label className="location-setter-label" htmlFor="location-neighborhood-select">
+            <span className="location-heading-title">{t('Neighborhood')}</span>
+            <span className="location-heading-sub">({t('ሰፈር')})</span>
+          </label>
+          <div className="location-setter-select-wrap">
+            <select
+              id="location-neighborhood-select"
+              className="location-setter-select"
+              value={selectedNeighborhood}
+              onChange={handleNeighborhoodChange}
+              disabled={
+                disabled ||
+                (!selectedCityName && !customCity)
+              }
+            >
+              <option value="">
+                {!selectedCityName && !customCity
+                  ? `-- ${t('Select City / Town first')} --`
+                  : `-- ${t('Select Neighborhood')} --`}
+              </option>
+              {currentNeighborhoods.map((n, idx) => (
+                <option key={idx} value={n.am}>
+                  {getLocalizedName(n, lang)}
+                </option>
+              ))}
+              <option value={OTHER_OPTION_VALUE}>
+                {t('Other')} ({t('ሌላ ሰፈር')})
+              </option>
+            </select>
+          </div>
+
+          {selectedNeighborhood === OTHER_OPTION_VALUE && (
+            <input
+              type="text"
+              className="location-setter-input"
+              placeholder={t('Enter Neighborhood name')}
+              value={customNeighborhood}
+              onChange={(e) => setCustomNeighborhood(e.target.value)}
+              disabled={disabled}
+              autoFocus
+            />
+          )}
+        </div>
+
+        {/* Column 4: Heading 4 - Village (መንደር) */}
+        <div className="location-setter-col">
+          <label className="location-setter-label" htmlFor="location-village-select">
+            <span className="location-heading-title">{t('Village')}</span>
+            <span className="location-heading-sub">({t('መንደር')})</span>
+          </label>
+          <div className="location-setter-select-wrap">
+            <select
+              id="location-village-select"
+              className="location-setter-select"
+              value={selectedVillage}
+              onChange={handleVillageChange}
+              disabled={disabled || (!selectedNeighborhood && !customNeighborhood)}
+            >
+              <option value="">
+                {!selectedNeighborhood && !customNeighborhood
+                  ? `-- ${t('Select Neighborhood first')} --`
+                  : `-- ${t('Select Village')} --`}
+              </option>
+              {DEFAULT_VILLAGES.map((v, idx) => (
+                <option key={idx} value={v.am}>
+                  {getLocalizedName(v, lang)}
+                </option>
+              ))}
+              <option value={OTHER_OPTION_VALUE}>
+                {t('Other')} ({t('ሌላ መንደር')})
+              </option>
+            </select>
+          </div>
+
+          {selectedVillage === OTHER_OPTION_VALUE && (
+            <input
+              type="text"
+              className="location-setter-input"
+              placeholder={t('Enter Village name')}
+              value={customVillage}
+              onChange={(e) => setCustomVillage(e.target.value)}
               disabled={disabled}
               autoFocus
             />

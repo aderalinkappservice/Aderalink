@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import PropertyCard from '../components/PropertyCard';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
-import locationOptions, { regionalLocations } from '../constants/locationOptions';
+import LocationSetter from '../components/LocationSetter';
 import MapLocationModal from '../components/MapLocationModal';
 import Modal from '../components/Modal';
 import MultiImageUploader from '../components/MultiImageUploader';
@@ -14,8 +14,7 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
   const [title, setTitle] = useState(property?.title || '');
   const [description, setDescription] = useState(property?.description || '');
   const [location, setLocation] = useState(property?.location || '');
-  const [isCustomLocation, setIsCustomLocation] = useState(false);
-  const [customLocationText, setCustomLocationText] = useState('');
+  const [locationDetails, setLocationDetails] = useState(property?.locationDetails || null);
   const [category, setCategory] = useState(property?.category || 'Homes');
   const [isCustomCategory, setIsCustomCategory] = useState(false);
   const [customCategoryText, setCustomCategoryText] = useState('');
@@ -34,27 +33,13 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
   );
   const [error, setError] = useState('');
   const [isSaving, setIsSaving] = useState(false);
-  const { t, language } = useI18n();
+  const { t } = useI18n();
 
   useEffect(() => {
     setTitle(property?.title || '');
     setDescription(property?.description || '');
-    const initialLoc = property?.location || '';
-    if (initialLoc) {
-      if (locationOptions.includes(initialLoc)) {
-        setLocation(initialLoc);
-        setIsCustomLocation(false);
-        setCustomLocationText('');
-      } else {
-        setLocation(initialLoc);
-        setIsCustomLocation(true);
-        setCustomLocationText(initialLoc);
-      }
-    } else {
-      setLocation('');
-      setIsCustomLocation(false);
-      setCustomLocationText('');
-    }
+    setLocation(property?.location || '');
+    setLocationDetails(property?.locationDetails || null);
     setCoordinates(property?.coordinates || null);
     const initialCat = property?.category || 'Homes';
     if (['Homes', 'Warehouse', 'Cars', 'Land', 'Commercial'].includes(initialCat)) {
@@ -94,6 +79,7 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
         title: title.trim() || undefined,
         description: description.trim() || undefined,
         location: location.trim() || undefined,
+        locationDetails: locationDetails || undefined,
         category: effectiveCategory,
         coordinates: coordinates || undefined,
         price: price !== '' ? Number(price) : undefined,
@@ -134,54 +120,19 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
           />
         </label>
 
-        <label>
-          {t('Location')}
-          <select
-            value={isCustomLocation ? 'Other' : location}
-            onChange={(e) => {
-              const val = e.target.value;
-              if (val === 'Other') {
-                setIsCustomLocation(true);
-                setLocation(customLocationText.trim());
-              } else {
-                setIsCustomLocation(false);
-                setLocation(val);
-              }
+        <div className="dashboard-location-field" style={{ margin: '14px 0' }}>
+          <label style={{ fontWeight: 600, marginBottom: '6px', display: 'block' }}>
+            {t('Location')}
+          </label>
+          <LocationSetter
+            value={locationDetails || location}
+            onChange={(locObj) => {
+              setLocation(locObj.formatted || '');
+              setLocationDetails(locObj);
             }}
-          >
-            <option value="" disabled>
-              {t('Select Location')}
-            </option>
-            {regionalLocations.map((group) => (
-              <optgroup
-                key={group.regionAm}
-                label={language === 'en' ? group.regionEn : group.regionAm}
-              >
-                {group.cities.map((city) => (
-                  <option key={city.am} value={city.am}>
-                    {language === 'en' ? city.en : city.am}
-                  </option>
-                ))}
-              </optgroup>
-            ))}
-            <option value="Other">✨ {t('Other')}</option>
-          </select>
-          {isCustomLocation && (
-            <input
-              type="text"
-              value={customLocationText}
-              onChange={(e) => {
-                const val = e.target.value;
-                setCustomLocationText(val);
-                setLocation(val);
-              }}
-              placeholder={t('Enter city or town name')}
-              required
-              style={{ marginTop: '8px' }}
-              autoFocus
-            />
-          )}
-        </label>
+            showSummary={true}
+          />
+        </div>
 
         <label>
           {t('Category')}

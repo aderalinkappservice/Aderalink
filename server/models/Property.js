@@ -18,6 +18,28 @@ const propertySchema = new mongoose.Schema(
       type: String,
       required: [true, "Please add a location"],
     },
+    locationDetails: {
+      region: {
+        type: String,
+        default: "",
+      },
+      city: {
+        type: String,
+        default: "",
+      },
+      neighborhood: {
+        type: String,
+        default: "",
+      },
+      village: {
+        type: String,
+        default: "",
+      },
+      formatted: {
+        type: String,
+        default: "",
+      },
+    },
     category: {
       type: String,
       trim: true,

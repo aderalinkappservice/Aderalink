@@ -73,7 +73,7 @@ function Settings({ user, token, onUpdateUser }) {
     setAvatar(user?.avatar || '');
     setAvatarPreview(user?.avatar || '');
     setLocation(
-      user?.location || { region: '', zone: '', city: '', formatted: '' }
+      user?.location || { region: '', city: '', neighborhood: '', village: '', formatted: '' }
     );
     setVerification(user?.verification || { status: 'unverified' });
     setIsIdentityVerified(Boolean(user?.isIdentityVerified));
@@ -310,7 +310,7 @@ function Settings({ user, token, onUpdateUser }) {
           </label>
           <p className="settings-field-hint">
             {t(
-              'Set your region, woreda/zone, and city so neighbors and tenants know where you are located.'
+              'Set your region, city/town, neighborhood, and village so neighbors and tenants know where you are located.'
             )}
           </p>
           <LocationSetter

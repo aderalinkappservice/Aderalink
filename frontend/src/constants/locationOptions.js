@@ -1093,10 +1093,44 @@ export const getLocationLabel = (loc, lang = 'am') => {
   if (!loc) return '';
   const trimmed = String(loc).trim();
 
+  // If compound location separated by commas (e.g. Village, Neighborhood, City, Region)
+  if (trimmed.includes(',')) {
+    return trimmed
+      .split(',')
+      .map((part) => getLocationLabel(part.trim(), lang))
+      .filter(Boolean)
+      .join(', ');
+  }
+
+  // Handle Village translations (e.g. መንደር 01 <-> Village 01)
+  const villageMatchAm = trimmed.match(/^መንደር\s*(\d+)$/);
+  if (villageMatchAm) {
+    return lang === 'en' ? `Village ${villageMatchAm[1]}` : trimmed;
+  }
+  const villageMatchEn = trimmed.match(/^Village\s*(\d+)$/i);
+  if (villageMatchEn) {
+    return lang === 'am' ? `መንደር ${villageMatchEn[1]}` : trimmed;
+  }
+
+  // Check regional locations for region translation
+  const matchedRegion = regionalLocations.find(
+    (r) =>
+      r.regionAm.toLowerCase() === trimmed.toLowerCase() ||
+      r.regionEn.toLowerCase() === trimmed.toLowerCase()
+  );
+  if (matchedRegion) {
+    return lang === 'en' ? matchedRegion.regionEn : matchedRegion.regionAm;
+  }
+
   // If language is English, return English translation if available
   if (lang === 'en') {
     if (locationTranslations[trimmed]) {
       return locationTranslations[trimmed];
+    }
+    if (trimmed.endsWith(' ሰፈር')) {
+      const base = trimmed.replace(/ ሰፈር$/, '');
+      const translatedBase = locationTranslations[base] || base;
+      return `${translatedBase} Sefer`;
     }
     return trimmed;
   }

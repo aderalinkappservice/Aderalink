@@ -32,6 +32,7 @@ const createProperty = async (req, res) => {
       description,
       price,
       location,
+      locationDetails,
       category,
       images,
       coordinates,
@@ -92,6 +93,7 @@ const createProperty = async (req, res) => {
       description: sanitizeString(description),
       price: parsedPrice,
       location: sanitizeString(location),
+      locationDetails: locationDetails || undefined,
       category: sanitizeString(category) || "Homes",
       coordinates: coordinates || undefined,
       images: sanitizedImages,
@@ -254,6 +256,7 @@ const updateProperty = async (req, res) => {
       description,
       price,
       location,
+      locationDetails,
       category,
       images,
       isAvailable,
@@ -271,6 +274,7 @@ const updateProperty = async (req, res) => {
       property.price = parsedPrice;
     }
     if (location !== undefined) property.location = sanitizeString(location);
+    if (locationDetails !== undefined) property.locationDetails = locationDetails;
     if (images !== undefined) {
       if (Array.isArray(images)) {
         property.images = images

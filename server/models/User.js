@@ -52,11 +52,19 @@ const userSchema = new mongoose.Schema(
         type: String,
         default: "",
       },
-      zone: {
+      city: {
         type: String,
         default: "",
       },
-      city: {
+      neighborhood: {
+        type: String,
+        default: "",
+      },
+      village: {
+        type: String,
+        default: "",
+      },
+      zone: {
         type: String,
         default: "",
       },
