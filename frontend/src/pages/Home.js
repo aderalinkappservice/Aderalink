@@ -256,8 +256,281 @@ function Home() {
 
   const renderSearchControls = () => (
     <>
-      {/* Search & Category Controls */}
-      {renderSearchControls()}
+      {/* Desktop Streamlined Integrated Search Bar */}
+      <form
+        className="search-panel desktop-search-panel"
+        onSubmit={handleSearch}
+      >
+        {isDesktopTextInputActive ? (
+          <div className="search-bar-inner text-search-mode">
+            <div className="search-text-input-wrap">
+              <LuSearch size={18} className="search-text-icon" />
+              <input
+                ref={desktopSearchInputRef}
+                type="text"
+                className="search-text-input"
+                placeholder={t('Search by city, neighborhood, keyword, or title...')}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                autoFocus
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="search-text-clear-btn"
+                  onClick={() => {
+                    setSearchQuery('');
+                    if (desktopSearchInputRef.current) desktopSearchInputRef.current.focus();
+                  }}
+                  aria-label={t('Clear search text')}
+                >
+                  <LuX size={15} />
+                </button>
+              )}
+            </div>
+            <button
+              type="button"
+              className={`search-filter-toggle-btn ${hasActiveFilters ? 'active' : ''}`}
+              onClick={() => setIsDesktopTextInputActive(false)}
+              title={t('Show detailed filters')}
+            >
+              <LuSlidersHorizontal size={15} />
+              <span>{t('Filters')}</span>
+              {getActiveFilterCount() > (searchQuery ? 1 : 0) && (
+                <span className="filter-badge-count">
+                  {getActiveFilterCount() - (searchQuery ? 1 : 0)}
+                </span>
+              )}
+            </button>
+            <button
+              type="submit"
+              className="search-submit-pill-btn"
+              disabled={isSearching}
+              aria-label={t('Search')}
+            >
+              <LuSearch size={16} />
+              <span>{isSearching ? t('Searching...') : t('Search')}</span>
+            </button>
+          </div>
+        ) : (
+          <div className="search-bar-inner">
+            {/* Location Segment */}
+            <div className="search-segment search-segment-location">
+              <div className="search-segment-icon">
+                <LuMapPin size={18} />
+              </div>
+              <div className="search-segment-body">
+                <span className="search-segment-label">{t('Location')}</span>
+                <LocationSearchPicker
+                  value={filters.location}
+                  onChange={(val) =>
+                    setFilters((prev) => ({ ...prev, location: val }))
+                  }
+                  placeholder={t('All Locations')}
+                />
+              </div>
+            </div>
+
+            <div className="search-bar-divider" />
+
+            {/* Price Range Segment */}
+            <div className="search-segment search-segment-price">
+              <div className="search-segment-icon">
+                <LuBanknote size={18} />
+              </div>
+              <div className="search-segment-body">
+                <span className="search-segment-label">{t('Price (ETB)')}</span>
+                <div className="search-price-inputs">
+                  <input
+                    type="number"
+                    name="minPrice"
+                    value={filters.minPrice}
+                    onChange={handleFilterChange}
+                    placeholder={t('Min')}
+                    min="0"
+                    className="search-range-input"
+                    aria-label={t('Min Price')}
+                  />
+                  <span className="search-range-sep">–</span>
+                  <input
+                    type="number"
+                    name="maxPrice"
+                    value={filters.maxPrice}
+                    onChange={handleFilterChange}
+                    placeholder={t('Max')}
+                    min="0"
+                    className="search-range-input"
+                    aria-label={t('Max Price')}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="search-bar-divider" />
+
+            {/* Availability Segment */}
+            <div className="search-segment search-segment-status">
+              <div className="search-segment-icon">
+                <LuTag size={18} />
+              </div>
+              <div className="search-segment-body">
+                <span className="search-segment-label">{t('Availability')}</span>
+                <select
+                  name="availability"
+                  value={filters.availability}
+                  onChange={handleFilterChange}
+                  className="search-segment-select"
+                  aria-label={t('Availability')}
+                >
+                  <option value="any">{t('Any')}</option>
+                  <option value="available">{t('Available Only')}</option>
+                  <option value="unavailable">{t('Unavailable')}</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Integrated Actions */}
+            <div className="search-bar-actions">
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  className="search-clear-pill-btn"
+                  onClick={handleClear}
+                  title={t('Clear')}
+                  aria-label={t('Clear')}
+                >
+                  <LuX size={15} />
+                  <span>{t('Clear')}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                className="search-submit-pill-btn"
+                onClick={() => {
+                  executeSearch(filters, searchQuery);
+                  setIsDesktopTextInputActive(true);
+                  setTimeout(() => desktopSearchInputRef.current?.focus(), 50);
+                }}
+                disabled={isSearching}
+                aria-label={t('Search')}
+              >
+                <LuSearch size={16} />
+                <span>{isSearching ? t('Searching...') : t('Search')}</span>
+              </button>
+            </div>
+          </div>
+        )}
+      </form>
+
+      {/* Mobile One-Line Search Bar Trigger */}
+      <div
+        className="mobile-search-bar"
+        onClick={() => setIsSearchPopupOpen(true)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setIsSearchPopupOpen(true);
+          }
+        }}
+        aria-label={t('Open search filters')}
+      >
+        <div className="mobile-search-icon">
+          <LuSearch size={18} />
+        </div>
+        <div className="mobile-search-text">
+          <span className="mobile-search-main">{getMobileFilterTitle()}</span>
+          <span className="mobile-search-sub">{getMobileFilterSummary()}</span>
+        </div>
+        <div
+          className={`mobile-search-pill ${
+            hasActiveFilters ? 'is-active' : ''
+          }`}
+          title={t('Filters')}
+        >
+          <LuSlidersHorizontal size={16} />
+          {hasActiveFilters && (
+            <span className="filter-badge-count">{getActiveFilterCount()}</span>
+          )}
+        </div>
+      </div>
+
+      {/* Mobile Horizontal Category Bar (Below Search Bar) */}
+      <div className="mobile-category-bar" role="tablist" aria-label={t('Categories')}>
+        <button
+          type="button"
+          className={`mobile-category-pill ${activeCategory === 'all' ? 'active' : ''}`}
+          onClick={() => handleCategorySelect('all')}
+          role="tab"
+          aria-selected={activeCategory === 'all'}
+        >
+          <LuLayoutGrid size={15} />
+          <span>{t('All')}</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-category-pill ${
+            activeCategory === 'homes' || activeCategory === 'home' ? 'active' : ''
+          }`}
+          onClick={() => handleCategorySelect('homes')}
+          role="tab"
+          aria-selected={activeCategory === 'homes' || activeCategory === 'home'}
+        >
+          <LuHouse size={15} />
+          <span>{t('Homes')}</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-category-pill ${
+            activeCategory === 'warehouses' || activeCategory === 'warehouse'
+              ? 'active'
+              : ''
+          }`}
+          onClick={() => handleCategorySelect('warehouses')}
+          role="tab"
+          aria-selected={
+            activeCategory === 'warehouses' || activeCategory === 'warehouse'
+          }
+        >
+          <LuWarehouse size={15} />
+          <span>{t('Warehouse')}</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-category-pill ${
+            activeCategory === 'cars' || activeCategory === 'car' ? 'active' : ''
+          }`}
+          onClick={() => handleCategorySelect('cars')}
+          role="tab"
+          aria-selected={activeCategory === 'cars' || activeCategory === 'car'}
+        >
+          <LuCar size={15} />
+          <span>{t('Cars')}</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-category-pill ${activeCategory === 'land' ? 'active' : ''}`}
+          onClick={() => handleCategorySelect('land')}
+          role="tab"
+          aria-selected={activeCategory === 'land'}
+        >
+          <LuLandPlot size={15} />
+          <span>{t('Land & Plots')}</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-category-pill ${
+            activeCategory === 'commercial' ? 'active' : ''
+          }`}
+          onClick={() => handleCategorySelect('commercial')}
+          role="tab"
+          aria-selected={activeCategory === 'commercial'}
+        >
+          <LuBuilding2 size={15} />
+          <span>{t('Commercial')}</span>
+        </button>
+      </div>
     </>
   );
 
@@ -571,281 +844,8 @@ function Home() {
         </div>
       </div>
 
-      {/* Desktop Streamlined Integrated Search Bar */}
-      <form
-        className="search-panel desktop-search-panel"
-        onSubmit={handleSearch}
-      >
-        {isDesktopTextInputActive ? (
-          <div className="search-bar-inner text-search-mode">
-            <div className="search-text-input-wrap">
-              <LuSearch size={18} className="search-text-icon" />
-              <input
-                ref={desktopSearchInputRef}
-                type="text"
-                className="search-text-input"
-                placeholder={t('Search by city, neighborhood, keyword, or title...')}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                autoFocus
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  className="search-text-clear-btn"
-                  onClick={() => {
-                    setSearchQuery('');
-                    if (desktopSearchInputRef.current) desktopSearchInputRef.current.focus();
-                  }}
-                  aria-label={t('Clear search text')}
-                >
-                  <LuX size={15} />
-                </button>
-              )}
-            </div>
-            <button
-              type="button"
-              className={`search-filter-toggle-btn ${hasActiveFilters ? 'active' : ''}`}
-              onClick={() => setIsDesktopTextInputActive(false)}
-              title={t('Show detailed filters')}
-            >
-              <LuSlidersHorizontal size={15} />
-              <span>{t('Filters')}</span>
-              {getActiveFilterCount() > (searchQuery ? 1 : 0) && (
-                <span className="filter-badge-count">
-                  {getActiveFilterCount() - (searchQuery ? 1 : 0)}
-                </span>
-              )}
-            </button>
-            <button
-              type="submit"
-              className="search-submit-pill-btn"
-              disabled={isSearching}
-              aria-label={t('Search')}
-            >
-              <LuSearch size={16} />
-              <span>{isSearching ? t('Searching...') : t('Search')}</span>
-            </button>
-          </div>
-        ) : (
-          <div className="search-bar-inner">
-            {/* Location Segment */}
-            <div className="search-segment search-segment-location">
-              <div className="search-segment-icon">
-                <LuMapPin size={18} />
-              </div>
-              <div className="search-segment-body">
-                <span className="search-segment-label">{t('Location')}</span>
-                <LocationSearchPicker
-                  value={filters.location}
-                  onChange={(val) =>
-                    setFilters((prev) => ({ ...prev, location: val }))
-                  }
-                  placeholder={t('All Locations')}
-                />
-              </div>
-            </div>
-
-            <div className="search-bar-divider" />
-
-            {/* Price Range Segment */}
-            <div className="search-segment search-segment-price">
-              <div className="search-segment-icon">
-                <LuBanknote size={18} />
-              </div>
-              <div className="search-segment-body">
-                <span className="search-segment-label">{t('Price (ETB)')}</span>
-                <div className="search-price-inputs">
-                  <input
-                    type="number"
-                    name="minPrice"
-                    value={filters.minPrice}
-                    onChange={handleFilterChange}
-                    placeholder={t('Min')}
-                    min="0"
-                    className="search-range-input"
-                    aria-label={t('Min Price')}
-                  />
-                  <span className="search-range-sep">–</span>
-                  <input
-                    type="number"
-                    name="maxPrice"
-                    value={filters.maxPrice}
-                    onChange={handleFilterChange}
-                    placeholder={t('Max')}
-                    min="0"
-                    className="search-range-input"
-                    aria-label={t('Max Price')}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="search-bar-divider" />
-
-            {/* Availability Segment */}
-            <div className="search-segment search-segment-status">
-              <div className="search-segment-icon">
-                <LuTag size={18} />
-              </div>
-              <div className="search-segment-body">
-                <span className="search-segment-label">{t('Availability')}</span>
-                <select
-                  name="availability"
-                  value={filters.availability}
-                  onChange={handleFilterChange}
-                  className="search-segment-select"
-                  aria-label={t('Availability')}
-                >
-                  <option value="any">{t('Any')}</option>
-                  <option value="available">{t('Available Only')}</option>
-                  <option value="unavailable">{t('Unavailable')}</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Integrated Actions */}
-            <div className="search-bar-actions">
-              {hasActiveFilters && (
-                <button
-                  type="button"
-                  className="search-clear-pill-btn"
-                  onClick={handleClear}
-                  title={t('Clear')}
-                  aria-label={t('Clear')}
-                >
-                  <LuX size={15} />
-                  <span>{t('Clear')}</span>
-                </button>
-              )}
-              <button
-                type="button"
-                className="search-submit-pill-btn"
-                onClick={() => {
-                  executeSearch(filters, searchQuery);
-                  setIsDesktopTextInputActive(true);
-                  setTimeout(() => desktopSearchInputRef.current?.focus(), 50);
-                }}
-                disabled={isSearching}
-                aria-label={t('Search')}
-              >
-                <LuSearch size={16} />
-                <span>{isSearching ? t('Searching...') : t('Search')}</span>
-              </button>
-            </div>
-          </div>
-        )}
-      </form>
-
-      {/* Mobile One-Line Search Bar Trigger */}
-      <div
-        className="mobile-search-bar"
-        onClick={() => setIsSearchPopupOpen(true)}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            setIsSearchPopupOpen(true);
-          }
-        }}
-        aria-label={t('Open search filters')}
-      >
-        <div className="mobile-search-icon">
-          <LuSearch size={18} />
-        </div>
-        <div className="mobile-search-text">
-          <span className="mobile-search-main">{getMobileFilterTitle()}</span>
-          <span className="mobile-search-sub">{getMobileFilterSummary()}</span>
-        </div>
-        <div
-          className={`mobile-search-pill ${
-            hasActiveFilters ? 'is-active' : ''
-          }`}
-          title={t('Filters')}
-        >
-          <LuSlidersHorizontal size={16} />
-          {hasActiveFilters && (
-            <span className="filter-badge-count">{getActiveFilterCount()}</span>
-          )}
-        </div>
-      </div>
-
-      {/* Mobile Horizontal Category Bar (Below Search Bar) */}
-      <div className="mobile-category-bar" role="tablist" aria-label={t('Categories')}>
-        <button
-          type="button"
-          className={`mobile-category-pill ${activeCategory === 'all' ? 'active' : ''}`}
-          onClick={() => handleCategorySelect('all')}
-          role="tab"
-          aria-selected={activeCategory === 'all'}
-        >
-          <LuLayoutGrid size={15} />
-          <span>{t('All')}</span>
-        </button>
-        <button
-          type="button"
-          className={`mobile-category-pill ${
-            activeCategory === 'homes' || activeCategory === 'home' ? 'active' : ''
-          }`}
-          onClick={() => handleCategorySelect('homes')}
-          role="tab"
-          aria-selected={activeCategory === 'homes' || activeCategory === 'home'}
-        >
-          <LuHouse size={15} />
-          <span>{t('Homes')}</span>
-        </button>
-        <button
-          type="button"
-          className={`mobile-category-pill ${
-            activeCategory === 'warehouses' || activeCategory === 'warehouse'
-              ? 'active'
-              : ''
-          }`}
-          onClick={() => handleCategorySelect('warehouses')}
-          role="tab"
-          aria-selected={
-            activeCategory === 'warehouses' || activeCategory === 'warehouse'
-          }
-        >
-          <LuWarehouse size={15} />
-          <span>{t('Warehouse')}</span>
-        </button>
-        <button
-          type="button"
-          className={`mobile-category-pill ${
-            activeCategory === 'cars' || activeCategory === 'car' ? 'active' : ''
-          }`}
-          onClick={() => handleCategorySelect('cars')}
-          role="tab"
-          aria-selected={activeCategory === 'cars' || activeCategory === 'car'}
-        >
-          <LuCar size={15} />
-          <span>{t('Cars')}</span>
-        </button>
-        <button
-          type="button"
-          className={`mobile-category-pill ${activeCategory === 'land' ? 'active' : ''}`}
-          onClick={() => handleCategorySelect('land')}
-          role="tab"
-          aria-selected={activeCategory === 'land'}
-        >
-          <LuLandPlot size={15} />
-          <span>{t('Land & Plots')}</span>
-        </button>
-        <button
-          type="button"
-          className={`mobile-category-pill ${
-            activeCategory === 'commercial' ? 'active' : ''
-          }`}
-          onClick={() => handleCategorySelect('commercial')}
-          role="tab"
-          aria-selected={activeCategory === 'commercial'}
-        >
-          <LuBuilding2 size={15} />
-          <span>{t('Commercial')}</span>
-        </button>
-      </div>
+      {/* Search & Category Controls */}
+      {renderSearchControls()}
 
       {/* Mobile Creative Search Drawer (Shorter height, floating card) */}
       <MobileSearchDrawer

@@ -908,7 +908,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
       {showCategoryTabs && isScrolled && isExpandedSearchOpen && (
         <div className="navbar-expanded-search-container">
           <form
-            className="search-panel navbar-expanded-search-panel"
+            className="search-panel navbar-expanded-search-panel desktop-search-panel"
             onSubmit={handleExpandedSearchSubmit}
           >
             <div className="search-bar-inner">
