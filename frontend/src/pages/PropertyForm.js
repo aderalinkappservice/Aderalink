@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
+import { LuMapPin } from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 import LocationSetter from '../components/LocationSetter';
+import LuxurySelect from '../components/LuxurySelect';
 import MapLocationModal from '../components/MapLocationModal';
 import MultiImageUploader from '../components/MultiImageUploader';
 import './PropertyForm.css';
@@ -160,6 +162,18 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
     }
   };
 
+  const categoryOptions = useMemo(
+    () => [
+      { value: 'Homes', label: t('Homes') },
+      { value: 'Warehouse', label: t('Warehouse') },
+      { value: 'Cars', label: t('Cars') },
+      { value: 'Land', label: t('Land & Plots') },
+      { value: 'Commercial', label: t('Commercial & Shops') },
+      { value: 'Other', label: `✨ ${t('Other (Write your own)')}` },
+    ],
+    [t]
+  );
+
   return (
     <section className="property-form-wrapper">
       <h3>{t(heading)}</h3>
@@ -192,42 +206,49 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
           />
         </div>
 
-        <label>
-          {t('Location')} <span className="required-star">*</span>
-        </label>
-        <LocationSetter
-          value={locationDetails || location}
-          onChange={(locObj) => {
-            setLocation(locObj.formatted || '');
-            setLocationDetails(locObj);
-          }}
-          showSummary={true}
-        />
+        <div className="property-location-field" id="location">
+          <label className="property-field-header-label">
+            <LuMapPin size={16} />
+            <span>{t('Property Location')}</span>
+            <span className="required-star">*</span>
+          </label>
+          <p className="property-field-hint">
+            {t(
+              'Select Region, City/Town, Neighborhood (ሰፈር), and Village (መንደር) for your listing.'
+            )}
+          </p>
+          <LocationSetter
+            value={locationDetails || location}
+            onChange={(locObj) => {
+              setLocation(locObj.formatted || '');
+              setLocationDetails(locObj);
+            }}
+            showSummary={true}
+          />
+        </div>
 
-        <label>
-          {t('Category')} <span className="required-star">*</span>
-        </label>
-        <select
-          value={isCustomCategory ? 'Other' : category}
-          onChange={(e) => {
-            const val = e.target.value;
-            if (val === 'Other') {
-              setIsCustomCategory(true);
-              setCategory(customCategoryText.trim() || 'Other');
-            } else {
-              setIsCustomCategory(false);
-              setCategory(val);
-            }
-          }}
-          required={!isCustomCategory}
-        >
-          <option value="Homes">{t('Homes')}</option>
-          <option value="Warehouse">{t('Warehouse')}</option>
-          <option value="Cars">{t('Cars')}</option>
-          <option value="Land">{t('Land & Plots')}</option>
-          <option value="Commercial">{t('Commercial & Shops')}</option>
-          <option value="Other">✨ {t('Other (Write your own)')}</option>
-        </select>
+        <div className="property-category-field">
+          <label className="property-category-label" htmlFor="property-category-select">
+            <span>{t('Category')}</span>
+            <span className="required-star">*</span>
+          </label>
+          <LuxurySelect
+            id="property-category-select"
+            value={isCustomCategory ? 'Other' : category}
+            onChange={(e) => {
+              const val = e.target.value;
+              if (val === 'Other') {
+                setIsCustomCategory(true);
+                setCategory(customCategoryText.trim() || 'Other');
+              } else {
+                setIsCustomCategory(false);
+                setCategory(val);
+              }
+            }}
+            options={categoryOptions}
+            enableSearch={false}
+          />
+        </div>
 
         {isCustomCategory && (
           <div style={{ marginTop: '8px' }}>

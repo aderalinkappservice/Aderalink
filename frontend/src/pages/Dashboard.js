@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { LuMapPin } from 'react-icons/lu';
 import PropertyCard from '../components/PropertyCard';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
 import LocationSetter from '../components/LocationSetter';
+import LuxurySelect from '../components/LuxurySelect';
 import MapLocationModal from '../components/MapLocationModal';
 import Modal from '../components/Modal';
 import MultiImageUploader from '../components/MultiImageUploader';
@@ -108,6 +110,18 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
     }
   };
 
+  const categoryOptions = useMemo(
+    () => [
+      { value: 'Homes', label: t('Homes') },
+      { value: 'Warehouse', label: t('Warehouse') },
+      { value: 'Cars', label: t('Cars') },
+      { value: 'Land', label: t('Land & Plots') },
+      { value: 'Commercial', label: t('Commercial & Shops') },
+      { value: 'Other', label: `✨ ${t('Other (Write your own)')}` },
+    ],
+    [t]
+  );
+
   return (
     <form className="property-edit-form" onSubmit={handleSubmit}>
       <div className="property-edit-grid">
@@ -121,8 +135,9 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
         </label>
 
         <div className="dashboard-location-field" style={{ margin: '14px 0' }}>
-          <label style={{ fontWeight: 600, marginBottom: '6px', display: 'block' }}>
-            {t('Location')}
+          <label style={{ fontWeight: 600, marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <LuMapPin size={16} />
+            <span>{t('Property Location')}</span>
           </label>
           <LocationSetter
             value={locationDetails || location}
@@ -134,9 +149,12 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
           />
         </div>
 
-        <label>
-          {t('Category')}
-          <select
+        <div className="dashboard-category-field" style={{ marginBottom: '14px' }}>
+          <label style={{ fontWeight: 600, marginBottom: '6px', display: 'block' }} htmlFor="dashboard-category-select">
+            {t('Category')}
+          </label>
+          <LuxurySelect
+            id="dashboard-category-select"
             value={isCustomCategory ? 'Other' : category}
             onChange={(e) => {
               const val = e.target.value;
@@ -148,14 +166,9 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
                 setCategory(val);
               }
             }}
-          >
-            <option value="Homes">{t('Homes')}</option>
-            <option value="Warehouse">{t('Warehouse')}</option>
-            <option value="Cars">{t('Cars')}</option>
-            <option value="Land">{t('Land & Plots')}</option>
-            <option value="Commercial">{t('Commercial & Shops')}</option>
-            <option value="Other">✨ {t('Other (Write your own)')}</option>
-          </select>
+            options={categoryOptions}
+            enableSearch={false}
+          />
           {isCustomCategory && (
             <input
               type="text"
@@ -170,7 +183,7 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
               required
             />
           )}
-        </label>
+        </div>
 
         <label>
           {t('Monthly Price')}
