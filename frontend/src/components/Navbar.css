@@ -799,9 +799,10 @@ body.dark .navbar-expanded-search-panel {
 @media (max-width: 880px) {
   .navbar-inner {
     justify-content: flex-start;
-    padding: 8px 16px;
+    padding: 12px 16px;
+    padding-top: max(12px, env(safe-area-inset-top));
     gap: 12px;
-    min-height: 58px;
+    min-height: 70px;
     box-sizing: border-box;
   }
 
@@ -812,15 +813,15 @@ body.dark .navbar-expanded-search-panel {
   .navbar-mobile-search-trigger {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     flex: 1;
     min-width: 0;
-    height: 42px;
+    height: 48px;
     background: #FFFFFF;
     border: 1px solid rgba(28, 30, 23, 0.12);
     border-radius: 999px;
-    padding: 0 10px 0 14px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    padding: 0 12px 0 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
@@ -830,7 +831,7 @@ body.dark .navbar-expanded-search-panel {
   body.dark .navbar-mobile-search-trigger {
     background: #25281e;
     border-color: rgba(255, 255, 255, 0.14);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
   }
 
   .navbar-mobile-search-trigger:active {
@@ -854,13 +855,13 @@ body.dark .navbar-expanded-search-panel {
     flex-direction: column;
     min-width: 0;
     flex: 1;
-    line-height: 1.15;
+    line-height: 1.2;
   }
 
   .navbar-mobile-search-title {
     font-family: var(--font-body);
     font-weight: 600;
-    font-size: 0.82rem;
+    font-size: 0.86rem;
     color: #1C1E17;
     white-space: nowrap;
     overflow: hidden;
@@ -873,7 +874,7 @@ body.dark .navbar-expanded-search-panel {
 
   .navbar-mobile-search-sub {
     font-family: var(--font-body);
-    font-size: 0.72rem;
+    font-size: 0.74rem;
     color: rgba(28, 30, 23, 0.65);
     white-space: nowrap;
     overflow: hidden;
@@ -886,8 +887,8 @@ body.dark .navbar-expanded-search-panel {
   }
 
   .navbar-mobile-filter-badge {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     border: 1px solid rgba(28, 30, 23, 0.15);
     display: flex;
@@ -910,8 +911,8 @@ body.dark .navbar-expanded-search-panel {
   }
 
   .navbar-logo {
-    height: 32px;
-    max-width: 130px;
+    height: 36px;
+    max-width: 140px;
   }
 
   .navbar-links,
@@ -925,6 +926,8 @@ body.dark .navbar-expanded-search-panel {
 
   .navbar-toggle {
     display: inline-flex;
+    width: 42px;
+    height: 42px;
   }
 
   .navbar-mobile-actions {
