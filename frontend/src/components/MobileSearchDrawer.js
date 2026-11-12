@@ -2,7 +2,6 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import {
   LuSearch,
   LuX,
-  LuArrowLeft,
   LuMapPin,
   LuCheck,
 } from 'react-icons/lu';
@@ -146,7 +145,7 @@ export default function MobileSearchDrawer({
             onClick={onClose}
             aria-label={t('Close search')}
           >
-            <LuArrowLeft size={19} />
+            <LuX size={18} />
           </button>
 
           <span className="mobile-sheet-title">{t('Search & Filters')}</span>
