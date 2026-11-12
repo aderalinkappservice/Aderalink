@@ -6,7 +6,8 @@ dns.setDefaultResultOrder('ipv4first');
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
 const mongoose = require('mongoose');
 
-// Import regional locations
+// Load ethiopiaHierarchy.json
+const hierarchyData = require('../../frontend/src/constants/ethiopiaHierarchy.json');
 const regionalLocationsData = require('../../frontend/src/constants/locationOptions.js');
 const regionalLocations = regionalLocationsData.regionalLocations;
 
@@ -14,133 +15,73 @@ const regionalLocations = regionalLocationsData.regionalLocations;
 const cityImagesPath = path.join(__dirname, '../constants/cityPropertyImages.json');
 const cityImages = JSON.parse(fs.readFileSync(cityImagesPath, 'utf8'));
 
-// Authentic Neighborhoods dictionary for major metropolitan cities ONLY
-const MAJOR_CITY_NEIGHBORHOODS = {
-  'አዲስ አበባ': [
-    'ቦሌ ሰፈር',
-    'ካዛንቺስ ሰፈር',
-    'ፒያሳ ሰፈር',
-    'ሳርቤት ሰፈር',
-    'መገናኛ ሰፈር',
-    'ሲኤምሲ ሰፈር',
-    'ሰሚት ሰፈር',
-    'ገርጂ ሰፈር',
-    'አያት ሰፈር',
-    'ጃክሮስ ሰፈር',
-    'ጎፋ ሰፈር',
-    'ቂርቆስ ሰፈር',
-    'ልደታ ሰፈር',
-    'አራዳ ሰፈር',
-    'ቄራ ሰፈር',
-    'ሜክሲኮ ሰፈር',
-    'ኮተቤ ሰፈር',
-    'ቃሊቲ ሰፈር',
-    'አቃቂ ሰፈር',
-    'ጀሞ ሰፈር',
-    'ለቡ ሰፈር',
-    'ላፍቶ ሰፈር',
-    'አየር ጤና ሰፈር',
-    'ጉለሌ ሰፈር',
-    'ሽሮሜዳ ሰፈር',
-    'ፈረንሳይ ሰፈር',
-    'አስኮ ሰፈር',
-    'ቤተል ሰፈር',
-  ],
-  'ድሬዳዋ': [
-    'ሳቢያን ሰፈር',
-    'መጋላ ሰፈር',
-    'አሸዋ ሰፈር',
-    'ግንደቆር ሰፈር',
-    'ደቻቱ ሰፈር',
-    'ከፊራ ሰፈር',
-    'ታይዋን ሰፈር',
-    'መልካ ጀብዱ ሰፈር',
-  ],
-  'ሀዋሳ': [
-    'ፒያሳ ሰፈር',
-    'ታቦር ሰፈር',
-    'መናኸሪያ ሰፈር',
-    'ገበያ ሰፈር',
-    'ዳቶ ሰፈር',
-    'አዲስ ከተማ ሰፈር',
-  ],
-  'ባሕር ዳር': [
-    'ቀበሌ 01 ሰፈር',
-    'ቀበሌ 04 ሰፈር',
-    'ቀበሌ 08 ሰፈር',
-    'ቀበሌ 14 ሰፈር',
-    'ጊዮርጊስ ሰፈር',
-    'ዲፖ ሰፈር',
-    'አባይ ማዶ ሰፈር',
-  ],
-  'አዳማ': [
-    'ቦሌ ሰፈር',
-    'ደሜካ ሰፈር',
-    'መናኸሪያ ሰፈር',
-    'ፖስታ ቤት ሰፈር',
-    'ፍራንኮ ሰፈር',
-  ],
-  'መቐለ': [
-    'ቀበሌ 16 ሰፈር',
-    'ቀበሌ 18 ሰፈር',
-    'ሓወልቲ ሰፈር',
-    'ሰሜን ሰፈር',
-    'ዓዲ ሓቂ ሰፈር',
-    'ዓይደር ሰፈር',
-  ],
-  'ጎንደር': [
-    'አራዳ ሰፈር',
-    'ፒያሳ ሰፈር',
-    'አዘዞ ሰፈር',
-    'ማራኪ ሰፈር',
-    'ቸቸላ ሰፈር',
-  ],
-  'ደሴ': [
-    'ፒያሳ ሰፈር',
-    'ሮቢት ሰፈር',
-    'ሆቴል ሰፈር',
-    'መናኸሪያ ሰፈር',
-  ],
-  'ጅማ': [
-    'አራዳ ሰፈር',
-    'መንደራ ሰፈር',
-    'አባ ጅፋር ሰፈር',
-    'ጂንጆ ሰፈር',
-    'ሂርማታ ሰፈር',
-  ],
-  'ቢሾፍቱ': [
-    'ሆራ ሰፈር',
-    'ባቦጋያ ሰፈር',
-    'ኩሪፍቱ ሰፈር',
-    'ካጂማ ሰፈር',
-  ],
-  'ሐረር': [
-    'ጁጎል ሰፈር',
-    'አራተኛ ሰፈር',
-    'ሸንኮር ሰፈር',
-  ],
-};
+// Build lookup map from ethiopiaHierarchy.json
+const cityMap = {};
 
-// Map of all cities to their official Region
-const cityToRegion = {
-  'ቄራ': { regionAm: 'የአዲስ አበባ ከተማ አስተዳደር', regionEn: 'Addis Ababa City Administration' },
-  'መገናኛ': { regionAm: 'የአዲስ አበባ ከተማ አስተዳደር', regionEn: 'Addis Ababa City Administration' },
-  'ጻምባ ጻላ': { regionAm: 'ትግራይ ክልል', regionEn: 'Tigray Region' },
-};
+hierarchyData.forEach((region) => {
+  (region.woredas || []).forEach((woreda) => {
+    const isSingleSelf =
+      woreda.cities &&
+      woreda.cities.length === 1 &&
+      (woreda.cities[0].nameAm.trim() === woreda.nameAm.trim() ||
+        woreda.cities[0].nameEn.trim().toLowerCase() === woreda.nameEn.trim().toLowerCase());
 
-regionalLocations.forEach((reg) => {
-  reg.cities.forEach((c) => {
-    cityToRegion[c.am] = {
-      regionAm: reg.regionAm,
-      regionEn: reg.regionEn,
-      cityAm: c.am,
-      cityEn: c.en,
+    const neighborhoods = isSingleSelf || !woreda.cities ? [] : woreda.cities;
+
+    const entry = {
+      regionAm: region.nameAm.trim(),
+      regionEn: region.nameEn.trim(),
+      cityAm: woreda.nameAm.trim(),
+      cityEn: woreda.nameEn.trim(),
+      subNumber: woreda.subNumber || '',
+      neighborhoods: neighborhoods,
     };
+
+    cityMap[woreda.nameAm.trim()] = entry;
+    cityMap[woreda.nameEn.trim().toLowerCase()] = entry;
+
+    // Index each neighborhood pointing to this woreda/city
+    neighborhoods.forEach((n) => {
+      cityMap[n.nameAm.trim()] = {
+        ...entry,
+        matchedNeighborhood: n.nameAm.trim(),
+      };
+      cityMap[n.nameEn.trim().toLowerCase()] = {
+        ...entry,
+        matchedNeighborhood: n.nameAm.trim(),
+      };
+    });
   });
 });
 
+// Map any supplemental regional towns from locationOptions.js
+regionalLocations.forEach((reg) => {
+  (reg.cities || []).forEach((c) => {
+    if (!cityMap[c.am.trim()]) {
+      cityMap[c.am.trim()] = {
+        regionAm: reg.regionAm.trim(),
+        regionEn: reg.regionEn.trim(),
+        cityAm: c.am.trim(),
+        cityEn: c.en.trim(),
+        subNumber: '',
+        neighborhoods: [],
+      };
+    }
+  });
+});
+
+// Explicit fix for ጻምባ ጻላ (Tigray)
+cityMap['ጻምባ ጻላ'] = {
+  regionAm: 'ትግራይ ክልል',
+  regionEn: 'Tigray Region',
+  cityAm: 'ጻምባ ጻላ',
+  cityEn: 'Tsamba Tsala',
+  subNumber: '',
+  neighborhoods: [],
+};
+
 // Deterministic PRNG
-function createRng(seed = 543210987) {
+function createRng(seed = 135792468) {
   let s = seed;
   return function () {
     s = (s * 1664525 + 1013904223) % 4294967296;
@@ -149,81 +90,56 @@ function createRng(seed = 543210987) {
 }
 
 /**
- * Resolves proper 4-tier location for any city key.
- * Only major metropolitan cities get authentic neighborhoods.
- * Small towns do not have fake neighborhoods.
+ * Resolves location based strictly on ethiopiaHierarchy.json:
+ * - Level 1: Region
+ * - Level 2: City / Town (e.g. 1.1 Shire, 1.2 Shiraro, 1.5 Axum...)
+ * - Level 3: Neighborhood (only if woreda has distinct sub-items, like 1.5.1 Hawelti, 1.5.2 Kindya...)
+ *            Otherwise, empty string ""!
+ * - Level 4: Village (always empty string "" as instructed)
  */
-function resolveLocationForCity(rawCityKey, rng) {
-  const trimmed = rawCityKey.trim();
-  const regMatch = cityToRegion[trimmed] || {
-    regionAm: 'የኢትዮጵያ ክልል',
-    regionEn: 'Ethiopia Region',
-  };
+function resolveLocation(key, englishName, rng) {
+  const kTrim = key.trim();
+  const enLower = (englishName || '').trim().toLowerCase();
 
-  const isAddis = regMatch.regionAm.includes('አዲስ አበባ');
+  const match = cityMap[kTrim] || cityMap[enLower] || cityMap['አዲስ አበባ'];
 
-  // Case 1: Addis Ababa sub-city/neighborhood listed as the city key
-  // e.g. "መገናኛ", "ቄራ", "ቦሌ", "ካዛንቺስ", "ፒያሳ"
-  if (isAddis) {
-    let neighborhoodName = '';
-    let cityName = 'አዲስ አበባ';
+  const region = match.regionAm;
+  const city = match.cityAm;
+  let neighborhood = '';
 
-    if (trimmed === 'አዲስ አበባ') {
-      const pool = MAJOR_CITY_NEIGHBORHOODS['አዲስ አበባ'];
-      neighborhoodName = pool[Math.floor(rng() * pool.length)];
-    } else {
-      // The key is the neighborhood itself!
-      neighborhoodName = trimmed.endsWith(' ሰፈር') ? trimmed : `${trimmed} ሰፈር`;
-    }
-
-    const formatted = `${neighborhoodName}, ${cityName}, ${regMatch.regionAm}`;
-    return {
-      region: regMatch.regionAm,
-      city: cityName,
-      neighborhood: neighborhoodName,
-      village: '',
-      formatted,
-    };
+  if (match.matchedNeighborhood) {
+    neighborhood = match.matchedNeighborhood;
+  } else if (match.neighborhoods && match.neighborhoods.length > 0) {
+    const picked = match.neighborhoods[Math.floor(rng() * match.neighborhoods.length)];
+    neighborhood = picked.nameAm.trim();
   }
 
-  // Case 2: Other Major Cities that have known neighborhoods
-  if (MAJOR_CITY_NEIGHBORHOODS[trimmed]) {
-    const pool = MAJOR_CITY_NEIGHBORHOODS[trimmed];
-    const neighborhoodName = pool[Math.floor(rng() * pool.length)];
-    const formatted = `${neighborhoodName}, ${trimmed}, ${regMatch.regionAm}`;
-    return {
-      region: regMatch.regionAm,
-      city: trimmed,
-      neighborhood: neighborhoodName,
-      village: '',
-      formatted,
-    };
-  }
+  const village = ''; // Village is left blank
 
-  // Case 3: Smaller regional towns (Dansha, Kutse, Sazga, Yala, etc.)
-  // These towns do NOT have metropolitan neighborhoods!
-  const formatted = `${trimmed}, ${regMatch.regionAm}`;
+  // Formatted: if neighborhood exists -> "neighborhood, city, region"
+  // If no neighborhood -> "city, region"
+  const formatted = [neighborhood, city, region].filter(Boolean).join(', ');
+
   return {
-    region: regMatch.regionAm,
-    city: trimmed,
-    neighborhood: '',
-    village: '',
+    region,
+    city,
+    neighborhood,
+    village,
     formatted,
   };
 }
 
 async function migrate() {
   const rng = createRng();
-  console.log('--- Starting Realistic Location Hierarchy Migration ---');
-  console.log('Rules: Major cities have authentic neighborhoods. Small towns have NO fake neighborhoods.');
+  console.log('--- Starting ethiopiaHierarchy-based Location Migration ---');
+
+  let withNeighborhoodCount = 0;
+  let withoutNeighborhoodCount = 0;
 
   // 1. Update cityPropertyImages.json
   console.log('Updating cityPropertyImages.json...');
-  let majorCount = 0;
-  let smallTownCount = 0;
-
   for (const [cityName, info] of Object.entries(cityImages)) {
-    const loc = resolveLocationForCity(cityName, rng);
+    const loc = resolveLocation(cityName, info.english, rng);
     info.region = loc.region;
     info.city = loc.city;
     info.neighborhood = loc.neighborhood;
@@ -231,16 +147,16 @@ async function migrate() {
     info.location = loc.formatted;
 
     if (loc.neighborhood) {
-      majorCount++;
+      withNeighborhoodCount++;
     } else {
-      smallTownCount++;
+      withoutNeighborhoodCount++;
     }
   }
 
   fs.writeFileSync(cityImagesPath, JSON.stringify(cityImages, null, 2), 'utf8');
-  console.log(`Saved updated cityPropertyImages.json with ${Object.keys(cityImages).length} entries.`);
-  console.log(`-> Major city listings with authentic neighborhoods: ${majorCount}`);
-  console.log(`-> Small town listings without fake neighborhoods: ${smallTownCount}`);
+  console.log(`Saved updated cityPropertyImages.json (${Object.keys(cityImages).length} total).`);
+  console.log(`-> Listings with sub-neighborhoods (e.g. 1.5 Axum, Adigrat, Addis Ababa...): ${withNeighborhoodCount}`);
+  console.log(`-> Listings without neighborhoods (e.g. 1.1 Shire, 1.2 Shiraro, 1.3 Abi Adi...): ${withoutNeighborhoodCount}`);
 
   // 2. Connect to MongoDB Atlas and update all Property listings
   console.log('Connecting to MongoDB Atlas...');
@@ -254,24 +170,23 @@ async function migrate() {
   let updatedCount = 0;
   for (const prop of properties) {
     const rawLoc = prop.location || '';
-    // Look up in cityPropertyImages by matching any city key
-    let matchedCityKey = Object.keys(cityImages).find((k) => rawLoc.includes(k));
+    let matchedKey = Object.keys(cityImages).find((k) => rawLoc.includes(k));
 
-    if (!matchedCityKey) {
-      matchedCityKey = Object.keys(cityImages).find(
+    if (!matchedKey) {
+      matchedKey = Object.keys(cityImages).find(
         (k) => prop.title.includes(k) || prop.description.includes(k)
       );
     }
 
-    if (!matchedCityKey) {
-      matchedCityKey = Object.keys(cityToRegion).find((k) => rawLoc.includes(k));
+    if (!matchedKey) {
+      matchedKey = Object.keys(cityMap).find((k) => rawLoc.includes(k));
     }
 
-    if (!matchedCityKey) {
-      matchedCityKey = 'አዲስ አበባ';
+    if (!matchedKey) {
+      matchedKey = 'አዲስ አበባ';
     }
 
-    const loc = resolveLocationForCity(matchedCityKey, rng);
+    const loc = resolveLocation(matchedKey, '', rng);
 
     prop.location = loc.formatted;
     prop.locationDetails = {
@@ -291,22 +206,16 @@ async function migrate() {
 
   console.log(`--- Migration Complete: ${updatedCount} properties updated successfully ---`);
 
-  // Verify sample properties
+  // Verification samples
   console.log('\n--- Verification Samples ---');
-  const addisSample = await Property.findOne({ 'locationDetails.region': { $regex: 'አዲስ አበባ' } });
-  console.log('Addis Ababa Sample:');
-  console.log('Title:', addisSample?.title);
-  console.log('Location:', addisSample?.location);
-  console.log('LocationDetails:', addisSample?.locationDetails);
+  const axumProp = await Property.findOne({ 'locationDetails.city': 'ኣኽሱም' });
+  console.log('Axum (1.5 with neighborhood):', axumProp?.location, axumProp?.locationDetails);
 
-  const townSample = await Property.findOne({
-    'locationDetails.region': { $not: { $regex: 'አዲስ አበባ' } },
-    'locationDetails.neighborhood': '',
-  });
-  console.log('\nRegional Small Town Sample:');
-  console.log('Title:', townSample?.title);
-  console.log('Location:', townSample?.location);
-  console.log('LocationDetails:', townSample?.locationDetails);
+  const shireProp = await Property.findOne({ 'locationDetails.city': 'ሽሬ እንዳሥላሴ' });
+  console.log('Shire (1.1 without neighborhood):', shireProp?.location, shireProp?.locationDetails);
+
+  const shiraroProp = await Property.findOne({ 'locationDetails.city': 'ሽራሮ' });
+  console.log('Shiraro (1.2 without neighborhood):', shiraroProp?.location, shiraroProp?.locationDetails);
 
   await mongoose.disconnect();
   console.log('\nDisconnected from MongoDB.');

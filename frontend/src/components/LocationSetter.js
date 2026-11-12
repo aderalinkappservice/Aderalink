@@ -1,12 +1,10 @@
 import { useState, useEffect, useMemo } from 'react';
 import {
   ETHIOPIA_REGIONS,
-  DEFAULT_VILLAGES,
   OTHER_OPTION_VALUE,
   getLocalizedName,
   findRegion,
   findCity,
-  getNeighborhoodsForCity,
   parseLocationString,
 } from '../constants/ethiopiaHierarchy';
 import { useI18n } from '../i18n';
@@ -57,16 +55,6 @@ export default function LocationSetter({
     initialMatchedRegion ? '' : initialLocation.region || ''
   );
 
-  // City State (Heading 2)
-  const [selectedCityName, setSelectedCityName] = useState(() => {
-    if (initialMatchedCity) return initialMatchedCity.nameAm;
-    if (initialLocation.city) return OTHER_OPTION_VALUE;
-    return '';
-  });
-  const [customCity, setCustomCity] = useState(
-    initialMatchedCity ? '' : initialLocation.city || ''
-  );
-
   // Active Region & Cities list
   const currentRegion = useMemo(() => {
     if (!selectedRegionId || selectedRegionId === OTHER_OPTION_VALUE) return null;
@@ -77,55 +65,60 @@ export default function LocationSetter({
     return currentRegion?.cities || [];
   }, [currentRegion]);
 
-  // Neighborhood State (Heading 3)
-  const activeCityNameForNeighborhoods =
-    selectedCityName === OTHER_OPTION_VALUE ? customCity : selectedCityName;
+  // City State (Heading 2)
+  const [selectedCityName, setSelectedCityName] = useState(() => {
+    if (initialMatchedCity) return initialMatchedCity.nameAm;
+    if (initialLocation.city) return OTHER_OPTION_VALUE;
+    return '';
+  });
+  const [customCity, setCustomCity] = useState(
+    initialMatchedCity ? '' : initialLocation.city || ''
+  );
+
+  // Current selected city object
+  const currentCity = useMemo(() => {
+    if (!selectedCityName || selectedCityName === OTHER_OPTION_VALUE) return null;
+    return (
+      currentCities.find(
+        (c) =>
+          c.nameAm === selectedCityName ||
+          c.nameEn.toLowerCase() === selectedCityName.toLowerCase() ||
+          c.id === selectedCityName
+      ) || null
+    );
+  }, [selectedCityName, currentCities]);
+
+  // Neighborhoods under this city (Heading 3)
+  // Only cities with sub-items (like 1.5 Axum -> 1.5.1 Hawelti, 1.5.2 Kindya...) have neighborhoods
+  // Cities like 1.1 Shire, 1.2 Shiraro, 1.3 Abi Adi, 1.4 Adwa have empty neighborhoods []
   const currentNeighborhoods = useMemo(() => {
-    return getNeighborhoodsForCity(activeCityNameForNeighborhoods);
-  }, [activeCityNameForNeighborhoods]);
+    return currentCity?.neighborhoods || [];
+  }, [currentCity]);
 
   const [selectedNeighborhood, setSelectedNeighborhood] = useState(() => {
     if (!initialLocation.neighborhood) return '';
     const found = currentNeighborhoods.find(
       (n) =>
-        n.am === initialLocation.neighborhood ||
-        n.en.toLowerCase() === initialLocation.neighborhood.toLowerCase() ||
-        initialLocation.neighborhood.includes(n.am)
+        n.nameAm === initialLocation.neighborhood ||
+        n.nameEn.toLowerCase() === initialLocation.neighborhood.toLowerCase() ||
+        initialLocation.neighborhood.includes(n.nameAm)
     );
-    return found ? found.am : OTHER_OPTION_VALUE;
+    return found ? found.nameAm : OTHER_OPTION_VALUE;
   });
   const [customNeighborhood, setCustomNeighborhood] = useState(() => {
     if (!initialLocation.neighborhood) return '';
     const found = currentNeighborhoods.find(
       (n) =>
-        n.am === initialLocation.neighborhood ||
-        n.en.toLowerCase() === initialLocation.neighborhood.toLowerCase() ||
-        initialLocation.neighborhood.includes(n.am)
+        n.nameAm === initialLocation.neighborhood ||
+        n.nameEn.toLowerCase() === initialLocation.neighborhood.toLowerCase() ||
+        initialLocation.neighborhood.includes(n.nameAm)
     );
     return found ? '' : initialLocation.neighborhood;
   });
 
-  // Village State (Heading 4)
-  const [selectedVillage, setSelectedVillage] = useState(() => {
-    if (!initialLocation.village) return '';
-    const found = DEFAULT_VILLAGES.find(
-      (v) =>
-        v.am === initialLocation.village ||
-        v.en.toLowerCase() === initialLocation.village.toLowerCase() ||
-        initialLocation.village.includes(v.am)
-    );
-    return found ? found.am : OTHER_OPTION_VALUE;
-  });
-  const [customVillage, setCustomVillage] = useState(() => {
-    if (!initialLocation.village) return '';
-    const found = DEFAULT_VILLAGES.find(
-      (v) =>
-        v.am === initialLocation.village ||
-        v.en.toLowerCase() === initialLocation.village.toLowerCase() ||
-        initialLocation.village.includes(v.am)
-    );
-    return found ? '' : initialLocation.village;
-  });
+  // Village State (Heading 4) - Optional / Blank when none exists
+  const [selectedVillage, setSelectedVillage] = useState(initialLocation.village || '');
+  const [customVillage, setCustomVillage] = useState(initialLocation.village || '');
 
   // Sync to parent onChange whenever values change
   useEffect(() => {
@@ -141,22 +134,21 @@ export default function LocationSetter({
     let cityVal = '';
     if (selectedCityName === OTHER_OPTION_VALUE) {
       cityVal = customCity.trim();
-    } else if (selectedCityName && currentRegion) {
-      const found = currentCities.find((c) => c.nameAm === selectedCityName);
-      if (found) {
-        cityVal = lang === 'en' ? found.nameEn : found.nameAm;
-      } else {
-        cityVal = selectedCityName;
-      }
+    } else if (selectedCityName && currentCity) {
+      cityVal = lang === 'en' ? currentCity.nameEn : currentCity.nameAm;
+    } else if (selectedCityName) {
+      cityVal = selectedCityName;
     }
 
     let neighborhoodVal = '';
     if (selectedNeighborhood === OTHER_OPTION_VALUE) {
       neighborhoodVal = customNeighborhood.trim();
-    } else if (selectedNeighborhood) {
-      const found = currentNeighborhoods.find((n) => n.am === selectedNeighborhood);
+    } else if (selectedNeighborhood && currentNeighborhoods.length > 0) {
+      const found = currentNeighborhoods.find(
+        (n) => n.nameAm === selectedNeighborhood || n.id === selectedNeighborhood
+      );
       if (found) {
-        neighborhoodVal = lang === 'en' ? found.en : found.am;
+        neighborhoodVal = lang === 'en' ? found.nameEn : found.nameAm;
       } else {
         neighborhoodVal = selectedNeighborhood;
       }
@@ -166,12 +158,7 @@ export default function LocationSetter({
     if (selectedVillage === OTHER_OPTION_VALUE) {
       villageVal = customVillage.trim();
     } else if (selectedVillage) {
-      const found = DEFAULT_VILLAGES.find((v) => v.am === selectedVillage);
-      if (found) {
-        villageVal = lang === 'en' ? found.en : found.am;
-      } else {
-        villageVal = selectedVillage;
-      }
+      villageVal = selectedVillage.trim();
     }
 
     // Standard hierarchy display: [Village, Neighborhood, City, Region] (omits empty levels)
@@ -192,7 +179,7 @@ export default function LocationSetter({
     currentRegion,
     selectedCityName,
     customCity,
-    currentCities,
+    currentCity,
     selectedNeighborhood,
     customNeighborhood,
     currentNeighborhoods,
@@ -237,9 +224,6 @@ export default function LocationSetter({
     if (val !== OTHER_OPTION_VALUE) {
       setCustomNeighborhood('');
     }
-    // Reset village
-    setSelectedVillage('');
-    setCustomVillage('');
   };
 
   const handleVillageChange = (e) => {
@@ -261,32 +245,22 @@ export default function LocationSetter({
   const activeCityDisplay =
     selectedCityName === OTHER_OPTION_VALUE
       ? customCity
-      : selectedCityName
-      ? (() => {
-          const found = currentCities.find((c) => c.nameAm === selectedCityName);
-          return found ? getLocalizedName(found, lang) : selectedCityName;
-        })()
-      : '';
+      : currentCity
+      ? getLocalizedName(currentCity, lang)
+      : selectedCityName || '';
 
   const activeNeighborhoodDisplay =
     selectedNeighborhood === OTHER_OPTION_VALUE
       ? customNeighborhood
       : selectedNeighborhood
       ? (() => {
-          const found = currentNeighborhoods.find((n) => n.am === selectedNeighborhood);
+          const found = currentNeighborhoods.find((n) => n.nameAm === selectedNeighborhood);
           return found ? getLocalizedName(found, lang) : selectedNeighborhood;
         })()
       : '';
 
   const activeVillageDisplay =
-    selectedVillage === OTHER_OPTION_VALUE
-      ? customVillage
-      : selectedVillage
-      ? (() => {
-          const found = DEFAULT_VILLAGES.find((v) => v.am === selectedVillage);
-          return found ? getLocalizedName(found, lang) : selectedVillage;
-        })()
-      : '';
+    selectedVillage === OTHER_OPTION_VALUE ? customVillage : selectedVillage || '';
 
   const summaryString = [
     activeVillageDisplay,
@@ -319,6 +293,7 @@ export default function LocationSetter({
               <option value="">-- {t('Select Region')} --</option>
               {ETHIOPIA_REGIONS.map((reg) => (
                 <option key={reg.id} value={reg.id}>
+                  {reg.index ? `${reg.index}. ` : ''}
                   {getLocalizedName(reg, lang)}
                 </option>
               ))}
@@ -362,6 +337,7 @@ export default function LocationSetter({
               </option>
               {currentCities.map((c) => (
                 <option key={c.id} value={c.nameAm}>
+                  {c.subNumber ? `${c.subNumber} ` : ''}
                   {getLocalizedName(c, lang)}
                 </option>
               ))}
@@ -411,7 +387,8 @@ export default function LocationSetter({
                   : `-- ${t('No Neighborhood / None (ሰፈር የለም)')} --`}
               </option>
               {currentNeighborhoods.map((n, idx) => (
-                <option key={idx} value={n.am}>
+                <option key={n.id || idx} value={n.nameAm}>
+                  {currentCity?.subNumber ? `${currentCity.subNumber}.${idx + 1} ` : ''}
                   {getLocalizedName(n, lang)}
                 </option>
               ))}
@@ -453,11 +430,6 @@ export default function LocationSetter({
                   ? `-- ${t('Select City / Town first')} --`
                   : `-- ${t('No Village / None (መንደር የለም)')} --`}
               </option>
-              {DEFAULT_VILLAGES.map((v, idx) => (
-                <option key={idx} value={v.am}>
-                  {getLocalizedName(v, lang)}
-                </option>
-              ))}
               <option value={OTHER_OPTION_VALUE}>
                 {t('Other')} ({t('ሌላ መንደር')})
               </option>

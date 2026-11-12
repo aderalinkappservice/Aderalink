@@ -1,3 +1,4 @@
+import ethiopiaHierarchyData from './ethiopiaHierarchy.json';
 import { regionalLocations } from './locationOptions';
 
 export const OTHER_OPTION_VALUE = '__other__';
@@ -13,157 +14,74 @@ function slugify(text) {
 }
 
 /**
- * 14 Ethiopian Administrative Regions with their respective cities
+ * 14 Ethiopian Administrative Regions built from official ethiopiaHierarchy.json
+ * Hierarchy structure:
+ * Level 1: Region (e.g. 1 ትግራይ ክልል / Tigray Region)
+ * Level 2: City / Town / Administration (e.g. 1.1 Shire, 1.2 Shiraro, 1.5 Axum, 1.6 Adigrat...)
+ * Level 3: Neighborhood / ሰፈር (e.g. 1.5.1 Hawelti, 1.5.2 Kindya, 1.5.3 Hayelom, 1.5.4 Meabel under 1.5 Axum)
+ *          Cities like 1.1, 1.2, 1.3, 1.4 have no sub-neighborhoods and leave this blank.
+ * Level 4: Village / መንደር (left blank when none exists)
  */
-export const ETHIOPIA_REGIONS = regionalLocations.map((reg, idx) => ({
-  id: slugify(reg.regionEn) || `region_${idx + 1}`,
-  index: idx + 1,
-  nameAm: reg.regionAm,
-  nameEn: reg.regionEn,
-  cities: (reg.cities || []).map((c, cIdx) => ({
-    id: `${slugify(reg.regionEn)}_${slugify(c.en) || cIdx + 1}`,
-    nameAm: c.am,
-    nameEn: c.en,
-  })),
-}));
+export const ETHIOPIA_REGIONS = ethiopiaHierarchyData.map((reg) => {
+  const cities = (reg.woredas || []).map((w) => {
+    // Determine if woreda has distinct sub-neighborhoods
+    const isSingleSelf =
+      w.cities &&
+      w.cities.length === 1 &&
+      (w.cities[0].nameAm.trim() === w.nameAm.trim() ||
+        w.cities[0].nameEn.trim().toLowerCase() === w.nameEn.trim().toLowerCase());
 
-/**
- * Authentic neighborhood lists for major Ethiopian cities only.
- * Smaller towns in Ethiopia do not have distinct metropolitan neighborhoods.
- */
-export const NEIGHBORHOODS_BY_CITY = {
-  // Addis Ababa Sub-cities & Neighborhoods (ሰፈር)
-  'አዲስ አበባ': [
-    { am: 'ቦሌ ሰፈር', en: 'Bole' },
-    { am: 'ካዛንቺስ ሰፈር', en: 'Kazanchis' },
-    { am: 'ፒያሳ ሰፈር', en: 'Piassa' },
-    { am: 'ሳርቤት ሰፈር', en: 'Sarbet' },
-    { am: 'መገናኛ ሰፈር', en: 'Megenagna' },
-    { am: 'ሲኤምሲ ሰፈር', en: 'CMC' },
-    { am: 'ሰሚት ሰፈር', en: 'Summit' },
-    { am: 'ገርጂ ሰፈር', en: 'Gerji' },
-    { am: 'አያት ሰፈር', en: 'Ayat' },
-    { am: 'ጃክሮስ ሰፈር', en: 'Jackros' },
-    { am: 'ጎፋ ሰፈር', en: 'Gofa' },
-    { am: 'ቂርቆስ ሰፈር', en: 'Kirkos' },
-    { am: 'ልደታ ሰፈር', en: 'Lideta' },
-    { am: 'አራዳ ሰፈር', en: 'Arada' },
-    { am: 'ቄራ ሰፈር', en: 'Kera' },
-    { am: 'ሜክሲኮ ሰፈር', en: 'Mexico' },
-    { am: 'ጦር ኃይሎች ሰፈር', en: 'Tor Hailoch' },
-    { am: 'ኮተቤ ሰፈር', en: 'Kotebe' },
-    { am: 'ቃሊቲ ሰፈር', en: 'Kaliti' },
-    { am: 'አቃቂ ሰፈር', en: 'Akaki' },
-    { am: 'ጀሞ ሰፈር', en: 'Jemo' },
-    { am: 'ለቡ ሰፈር', en: 'Lebu' },
-    { am: 'ላፍቶ ሰፈር', en: 'Lafto' },
-    { am: 'አየር ጤና ሰፈር', en: 'Ayer Tena' },
-    { am: 'ጉለሌ ሰፈር', en: 'Gulele' },
-    { am: 'ሽሮሜዳ ሰፈር', en: 'Shiromeda' },
-    { am: 'ፈረንሳይ ሰፈር', en: 'Ferensay' },
-    { am: 'አስኮ ሰፈር', en: 'Asko' },
-    { am: 'ቤተል ሰፈር', en: 'Bethel' },
-  ],
-  // Dire Dawa Neighborhoods (ሰፈር)
-  'ድሬዳዋ': [
-    { am: 'ሳቢያን ሰፈር', en: 'Sabiyan' },
-    { am: 'መጋላ ሰፈር', en: 'Megala' },
-    { am: 'አሸዋ ሰፈር', en: 'Ashewa' },
-    { am: 'ግንደቆር ሰፈር', en: 'Gendakor' },
-    { am: 'ደቻቱ ሰፈር', en: 'Dechatu' },
-    { am: 'ከፊራ ሰፈር', en: 'Kefira' },
-    { am: 'ታይዋን ሰፈር', en: 'Taiwan' },
-    { am: 'መልካ ጀብዱ ሰፈር', en: 'Melka Jebdu' },
-  ],
-  // Hawassa Neighborhoods (ሰፈር)
-  'ሀዋሳ': [
-    { am: 'ፒያሳ ሰፈር', en: 'Piassa' },
-    { am: 'ታቦር ሰፈር', en: 'Tabor' },
-    { am: 'መናኸሪያ ሰፈር', en: 'Menahariya' },
-    { am: 'ገበያ ሰፈር', en: 'Gebeya' },
-    { am: 'ዳቶ ሰፈር', en: 'Dato' },
-    { am: 'አዲስ ከተማ ሰፈር', en: 'Addis Ketema' },
-  ],
-  // Bahir Dar Neighborhoods (ሰፈር)
-  'ባሕር ዳር': [
-    { am: 'ቀበሌ 01 ሰፈር', en: 'Kebele 01' },
-    { am: 'ቀበሌ 04 ሰፈር', en: 'Kebele 04' },
-    { am: 'ቀበሌ 08 ሰፈር', en: 'Kebele 08' },
-    { am: 'ቀበሌ 14 ሰፈር', en: 'Kebele 14' },
-    { am: 'ጊዮርጊስ ሰፈር', en: 'Giyorgis' },
-    { am: 'ዲፖ ሰፈር', en: 'Dipo' },
-    { am: 'አባይ ማዶ ሰፈር', en: 'Abay Mado' },
-  ],
-  // Adama / Nazret Neighborhoods (ሰፈር)
-  'አዳማ': [
-    { am: 'ቦሌ ሰፈር', en: 'Bole' },
-    { am: 'ደሜካ ሰፈር', en: 'Demeka' },
-    { am: 'መናኸሪያ ሰፈር', en: 'Menahariya' },
-    { am: 'ፖስታ ቤት ሰፈር', en: 'Post Office' },
-    { am: 'ፍራንኮ ሰፈር', en: 'Franko' },
-  ],
-  // Mekelle Neighborhoods (ሰፈር)
-  'መቐለ': [
-    { am: 'ቀበሌ 16 ሰፈር', en: 'Kebele 16' },
-    { am: 'ቀበሌ 18 ሰፈር', en: 'Kebele 18' },
-    { am: 'ሓወልቲ ሰፈር', en: 'Hawelti' },
-    { am: 'ሰሜን ሰፈር', en: 'Semen' },
-    { am: 'ዓዲ ሓቂ ሰፈር', en: 'Adi Haki' },
-    { am: 'ዓይደር ሰፈር', en: 'Ayder' },
-  ],
-  // Gondar Neighborhoods (ሰፈር)
-  'ጎንደር': [
-    { am: 'አራዳ ሰፈር', en: 'Arada' },
-    { am: 'ፒያሳ ሰፈር', en: 'Piassa' },
-    { am: 'አዘዞ ሰፈር', en: 'Azezo' },
-    { am: 'ማራኪ ሰፈር', en: 'Maraki' },
-    { am: 'ቸቸላ ሰፈር', en: 'Chechela' },
-  ],
-  // Dessie Neighborhoods (ሰፈር)
-  'ደሴ': [
-    { am: 'ፒያሳ ሰፈር', en: 'Piassa' },
-    { am: 'ሮቢት ሰፈር', en: 'Robit' },
-    { am: 'ሆቴል ሰፈር', en: 'Hotel Sefer' },
-    { am: 'መናኸሪያ ሰፈር', en: 'Menahariya' },
-  ],
-  // Jimma Neighborhoods (ሰፈር)
-  'ጅማ': [
-    { am: 'አራዳ ሰፈር', en: 'Arada' },
-    { am: 'መንደራ ሰፈር', en: 'Mendera' },
-    { am: 'አባ ጅፋር ሰፈር', en: 'Aba Jifar' },
-    { am: 'ጂንጆ ሰፈር', en: 'Ginjo' },
-    { am: 'ሂርማታ ሰፈር', en: 'Hirmata' },
-  ],
-  // Bishoftu Neighborhoods (ሰፈር)
-  'ቢሾፍቱ': [
-    { am: 'ሆራ ሰፈር', en: 'Hora' },
-    { am: 'ባቦጋያ ሰፈር', en: 'Babogaya' },
-    { am: 'ኩሪፍቱ ሰፈር', en: 'Kuriftu' },
-    { am: 'ካጂማ ሰፈር', en: 'Kajima' },
-  ],
-  // Harar Neighborhoods (ሰፈር)
-  'ሐረር': [
-    { am: 'ጁጎል ሰፈር', en: 'Jugol' },
-    { am: 'አራተኛ ሰፈር', en: 'Arategna' },
-    { am: 'ሸንኮር ሰፈር', en: 'Shenkor' },
-  ],
-};
+    const neighborhoods = isSingleSelf || !w.cities
+      ? []
+      : w.cities.map((c) => ({
+          id: c.id,
+          nameAm: c.nameAm.trim(),
+          nameEn: c.nameEn.trim(),
+        }));
 
-/**
- * Standard Ethiopian Village options (መንደር) - Optional
- */
-export const DEFAULT_VILLAGES = [
-  { am: 'መንደር 01', en: 'Village 01' },
-  { am: 'መንደር 02', en: 'Village 02' },
-  { am: 'መንደር 03', en: 'Village 03' },
-  { am: 'መንደር 04', en: 'Village 04' },
-  { am: 'መንደር 05', en: 'Village 05' },
-  { am: 'ሰላም መንደር', en: 'Selam Village' },
-  { am: 'ልማት መንደር', en: 'Limat Village' },
-  { am: 'ብርሃን መንደር', en: 'Birhan Village' },
-  { am: 'ፀሐይ መንደር', en: 'Tsehay Village' },
-  { am: 'አዲስ መንደር', en: 'Addis Village' },
-];
+    return {
+      id: w.id || slugify(w.nameEn),
+      subNumber: w.subNumber || '',
+      nameAm: w.nameAm.trim(),
+      nameEn: w.nameEn.trim(),
+      neighborhoods,
+    };
+  });
+
+  // Also include any supplemental towns from regionalLocations for completeness
+  const matchingRegOptions = regionalLocations.find(
+    (r) =>
+      r.regionAm.trim() === reg.nameAm.trim() ||
+      r.regionEn.trim().toLowerCase() === reg.nameEn.trim().toLowerCase()
+  );
+
+  if (matchingRegOptions && Array.isArray(matchingRegOptions.cities)) {
+    matchingRegOptions.cities.forEach((c) => {
+      const exists = cities.some(
+        (existing) =>
+          existing.nameAm === c.am.trim() ||
+          existing.nameEn.toLowerCase() === c.en.trim().toLowerCase()
+      );
+      if (!exists) {
+        cities.push({
+          id: `${reg.id}_${slugify(c.en)}`,
+          subNumber: '',
+          nameAm: c.am.trim(),
+          nameEn: c.en.trim(),
+          neighborhoods: [],
+        });
+      }
+    });
+  }
+
+  return {
+    id: reg.id || slugify(reg.nameEn),
+    index: reg.index,
+    nameAm: reg.nameAm.trim(),
+    nameEn: reg.nameEn.trim(),
+    cities,
+  };
+});
 
 /**
  * Returns localized name for an item or string
@@ -189,8 +107,14 @@ export function findRegion(query) {
   return (
     ETHIOPIA_REGIONS.find((r) => {
       const idMatch = r.id.toLowerCase() === q;
-      const enMatch = r.nameEn.toLowerCase() === q || r.nameEn.toLowerCase().includes(q) || q.includes(r.nameEn.toLowerCase());
-      const amMatch = r.nameAm.toLowerCase() === q || r.nameAm.includes(query) || query.includes(r.nameAm);
+      const enMatch =
+        r.nameEn.toLowerCase() === q ||
+        r.nameEn.toLowerCase().includes(q) ||
+        q.includes(r.nameEn.toLowerCase());
+      const amMatch =
+        r.nameAm.toLowerCase() === q ||
+        r.nameAm.includes(query) ||
+        query.includes(r.nameAm);
       return idMatch || enMatch || amMatch;
     }) || null
   );
@@ -203,49 +127,47 @@ export function findCity(region, query) {
   if (!query) return null;
   const q = String(query).trim().toLowerCase();
 
-  const cityPool = region && region.cities ? region.cities : ETHIOPIA_REGIONS.flatMap((r) => r.cities);
+  const cityPool =
+    region && region.cities ? region.cities : ETHIOPIA_REGIONS.flatMap((r) => r.cities);
   return (
     cityPool.find((c) => {
-      const idMatch = c.id.toLowerCase() === q;
+      const idMatch = c.id && c.id.toLowerCase() === q;
+      const subMatch = c.subNumber && c.subNumber.toLowerCase() === q;
       const amMatch = c.nameAm.toLowerCase() === q || c.nameAm === query;
       const enMatch = c.nameEn.toLowerCase() === q;
-      return idMatch || amMatch || enMatch;
+      return idMatch || subMatch || amMatch || enMatch;
     }) || null
   );
 }
 
 /**
- * Retrieves neighborhoods for a given city.
- * Returns an array of neighborhoods if the city is a major metropolitan center.
- * Returns an empty array [] if the town is a regular/small town that has no separate neighborhoods.
+ * Retrieves neighborhoods for a given city object or name
+ * If the city has sub-items (e.g. 1.5 Axum -> 1.5.1 Hawelti, 1.5.2 Kindya...), returns them.
+ * If the city has no sub-items (e.g. 1.1 Shire, 1.2 Shiraro, 1.3 Abi Adi, 1.4 Adwa...), returns [].
  */
-export function getNeighborhoodsForCity(cityName) {
-  if (!cityName) return [];
-  const trimmed = String(cityName).trim();
+export function getNeighborhoodsForCity(region, cityIdentifier) {
+  if (!cityIdentifier) return [];
 
-  // Direct match
-  if (NEIGHBORHOODS_BY_CITY[trimmed]) {
-    return NEIGHBORHOODS_BY_CITY[trimmed];
-  }
-
-  // Partial match (e.g. "Addis Ababa" or "አዲስ አበባ")
-  for (const [key, list] of Object.entries(NEIGHBORHOODS_BY_CITY)) {
-    if (trimmed.includes(key) || key.includes(trimmed)) {
-      return list;
+  let matchedCity = null;
+  if (typeof cityIdentifier === 'object' && cityIdentifier !== null) {
+    if (Array.isArray(cityIdentifier.neighborhoods)) {
+      return cityIdentifier.neighborhoods;
     }
+    matchedCity = cityIdentifier;
+  } else {
+    matchedCity = findCity(region, cityIdentifier);
   }
 
-  // Small towns do NOT have predefined metropolitan neighborhoods!
+  if (matchedCity && Array.isArray(matchedCity.neighborhoods)) {
+    return matchedCity.neighborhoods;
+  }
+
   return [];
 }
 
 /**
- * Parses a comma-separated location string into a location object:
- * Supports:
- * - 4 parts: [village, neighborhood, city, region]
- * - 3 parts: [neighborhood, city, region]
- * - 2 parts: [city, region]
- * - 1 part: [city]
+ * Parses a comma-separated location string into a 4-tier location object:
+ * [village, neighborhood, city, region] or [neighborhood, city, region] or [city, region]
  */
 export function parseLocationString(str) {
   if (!str || typeof str !== 'string') {
@@ -292,8 +214,10 @@ export function parseLocationString(str) {
 /**
  * Formats a location object into a clean display string:
  * [village, neighborhood, city, region].filter(Boolean).join(', ')
- * If neighborhood or village are absent (as in small towns), formats cleanly as:
- * e.g. "ዳንሻ, ትግራይ ክልል" or "ቦሌ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+ * If village is blank and neighborhood is blank:
+ * returns "city, region" (e.g. "ሽሬ እንዳሥላሴ, ትግራይ ክልል")
+ * If neighborhood exists:
+ * returns "neighborhood, city, region" (e.g. "ሓወልቲ, ኣኽሱም, ትግራይ ክልል")
  */
 export function formatLocationDisplay(location, lang = 'am') {
   if (!location) return '';

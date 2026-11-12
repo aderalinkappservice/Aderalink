@@ -23,11 +23,11 @@
     "title": "ግቢ ያለው ቆንጆ ቤት በቦትሬ",
     "description": "በቦትሬ (Botre) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 9000,
-    "region": "የደቡብ ኢትዮጵያ ክልል",
-    "city": "ቦትሬ",
-    "neighborhood": "",
+    "region": "ደቡብ ኢትዮጵያ ክልል",
+    "city": "ሳውላ",
+    "neighborhood": "ቦትሬ",
     "village": "",
-    "location": "ቦትሬ, የደቡብ ኢትዮጵያ ክልል"
+    "location": "ቦትሬ, ሳውላ, ደቡብ ኢትዮጵያ ክልል"
   },
   "ቄራ": {
     "english": "Kera",
@@ -38,11 +38,11 @@
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በቄራ",
     "description": "በቄራ (Kera) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 2800,
-    "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "ቄራ ሰፈር",
+    "region": "ሲዳማ ክልል",
+    "city": "ሀዋሳ",
+    "neighborhood": "ቄራ",
     "village": "",
-    "location": "ቄራ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "ቄራ, ሀዋሳ, ሲዳማ ክልል"
   },
   "ያላ": {
     "english": "Yala",
@@ -53,11 +53,11 @@
     "title": "በያላ ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በያላ (Yala) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 2800,
-    "region": "የደቡብ ኢትዮጵያ ክልል",
-    "city": "ያላ",
-    "neighborhood": "",
+    "region": "ደቡብ ኢትዮጵያ ክልል",
+    "city": "ሳውላ",
+    "neighborhood": "ያላ",
     "village": "",
-    "location": "ያላ, የደቡብ ኢትዮጵያ ክልል"
+    "location": "ያላ, ሳውላ, ደቡብ ኢትዮጵያ ክልል"
   },
   "ጻምባ ጻላ": {
     "english": "Tsamba Tsala",
@@ -83,11 +83,11 @@
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በሳዝጋ",
     "description": "በሳዝጋ (Sazga) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 3500,
-    "region": "የደቡብ ኢትዮጵያ ክልል",
-    "city": "ሳዝጋ",
-    "neighborhood": "",
+    "region": "ደቡብ ኢትዮጵያ ክልል",
+    "city": "ሳውላ",
+    "neighborhood": "ሳዝጋ",
     "village": "",
-    "location": "ሳዝጋ, የደቡብ ኢትዮጵያ ክልል"
+    "location": "ሳዝጋ, ሳውላ, ደቡብ ኢትዮጵያ ክልል"
   },
   "ዚርቆ": {
     "english": "Zirko",
@@ -98,11 +98,11 @@
     "title": "ለተሽከርካሪ የሚመች መጋዘን በዚርቆ",
     "description": "በዚርቆ (Zirko) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 18000,
-    "region": "የደቡብ ኢትዮጵያ ክልል",
-    "city": "ዚርቆ",
-    "neighborhood": "",
+    "region": "ደቡብ ኢትዮጵያ ክልል",
+    "city": "ሳውላ",
+    "neighborhood": "ዚርቆ",
     "village": "",
-    "location": "ዚርቆ, የደቡብ ኢትዮጵያ ክልል"
+    "location": "ዚርቆ, ሳውላ, ደቡብ ኢትዮጵያ ክልል"
   },
   "መገናኛ": {
     "english": "Megenagna",
@@ -113,11 +113,11 @@
     "title": "የንግድ እና የሸቀጥ ማከማቻ መጋዘን በመገናኛ",
     "description": "በመገናኛ (Megenagna) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 22000,
-    "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "መገናኛ ሰፈር",
+    "region": "አዲስ አበባ ከተማ አስተዳደር",
+    "city": "የካ",
+    "neighborhood": "መገናኛ",
     "village": "",
-    "location": "መገናኛ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "መገናኛ, የካ, አዲስ አበባ ከተማ አስተዳደር"
   },
   "ኩስቲ": {
     "english": "Kusti",
@@ -128,11 +128,11 @@
     "title": "ግቢ ያለው ቆንጆ ቤት በኩስቲ",
     "description": "በኩስቲ (Kusti) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 6500,
-    "region": "የደቡብ ኢትዮጵያ ክልል",
-    "city": "ኩስቲ",
-    "neighborhood": "",
+    "region": "ደቡብ ኢትዮጵያ ክልል",
+    "city": "ሳውላ",
+    "neighborhood": "ኩስቲ",
     "village": "",
-    "location": "ኩስቲ, የደቡብ ኢትዮጵያ ክልል"
+    "location": "ኩስቲ, ሳውላ, ደቡብ ኢትዮጵያ ክልል"
   },
   "ቦላ": {
     "english": "Bola",
@@ -158,11 +158,11 @@
     "title": "በጉራዴ የሚከራይ ምቹ የመኖሪያ ቤት",
     "description": "በጉራዴ (Gurade) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 6500,
-    "region": "የደቡብ ኢትዮጵያ ክልል",
-    "city": "ጉራዴ",
-    "neighborhood": "",
+    "region": "ደቡብ ኢትዮጵያ ክልል",
+    "city": "ሳውላ",
+    "neighborhood": "ጉራዴ",
     "village": "",
-    "location": "ጉራዴ, የደቡብ ኢትዮጵያ ክልል"
+    "location": "ጉራዴ, ሳውላ, ደቡብ ኢትዮጵያ ክልል"
   },
   "ጻላ": {
     "english": "Tsala",
@@ -173,11 +173,11 @@
     "title": "ለተሽከርካሪ የሚመች መጋዘን በጻላ",
     "description": "በጻላ (Tsala) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 45000,
-    "region": "የደቡብ ኢትዮጵያ ክልል",
-    "city": "ጻላ",
-    "neighborhood": "",
+    "region": "ደቡብ ኢትዮጵያ ክልል",
+    "city": "ሳውላ",
+    "neighborhood": "ጻላ",
     "village": "",
-    "location": "ጻላ, የደቡብ ኢትዮጵያ ክልል"
+    "location": "ጻላ, ሳውላ, ደቡብ ኢትዮጵያ ክልል"
   },
   "ሱካ": {
     "english": "Suka",
@@ -188,11 +188,11 @@
     "title": "የዕቃና ምርት ማከማቻ አስተማማኝ መጋዘን በሱካ",
     "description": "በሱካ (Suka) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 26000,
-    "region": "የደቡብ ኢትዮጵያ ክልል",
-    "city": "ሱካ",
-    "neighborhood": "",
+    "region": "ደቡብ ኢትዮጵያ ክልል",
+    "city": "ሳውላ",
+    "neighborhood": "ሱካ",
     "village": "",
-    "location": "ሱካ, የደቡብ ኢትዮጵያ ክልል"
+    "location": "ሱካ, ሳውላ, ደቡብ ኢትዮጵያ ክልል"
   },
   "ኣቢ ዓዲ": {
     "english": "Abi Adi",
@@ -235,9 +235,9 @@
     "price": 9000,
     "region": "ትግራይ ክልል",
     "city": "መቐለ",
-    "neighborhood": "ዓይደር ሰፈር",
+    "neighborhood": "ሮማናት",
     "village": "",
-    "location": "ዓይደር ሰፈር, መቐለ, ትግራይ ክልል"
+    "location": "ሮማናት, መቐለ, ትግራይ ክልል"
   },
   "ሽራሮ": {
     "english": "Shiraro",
@@ -263,11 +263,11 @@
     "title": "ለቤተሰብ የሚስማማ የመኖሪያ ቤት በቱርጋ",
     "description": "በቱርጋ (Turga) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 13500,
-    "region": "የደቡብ ኢትዮጵያ ክልል",
-    "city": "ቱርጋ",
-    "neighborhood": "",
+    "region": "ደቡብ ኢትዮጵያ ክልል",
+    "city": "ሳውላ",
+    "neighborhood": "ቱርጋ",
     "village": "",
-    "location": "ቱርጋ, የደቡብ ኢትዮጵያ ክልል"
+    "location": "ቱርጋ, ሳውላ, ደቡብ ኢትዮጵያ ክልል"
   },
   "ቆረም": {
     "english": "Korem",
@@ -280,9 +280,9 @@
     "price": 3000,
     "region": "ትግራይ ክልል",
     "city": "ቆረም",
-    "neighborhood": "",
+    "neighborhood": "ሙሰን ሰላም",
     "village": "",
-    "location": "ቆረም, ትግራይ ክልል"
+    "location": "ሙሰን ሰላም, ቆረም, ትግራይ ክልል"
   },
   "ዓዲግራት": {
     "english": "Adigrat",
@@ -295,9 +295,9 @@
     "price": 3200,
     "region": "ትግራይ ክልል",
     "city": "ዓዲግራት",
-    "neighborhood": "",
+    "neighborhood": "አቡነ አረጋዊ–ገላሞ",
     "village": "",
-    "location": "ዓዲግራት, ትግራይ ክልል"
+    "location": "አቡነ አረጋዊ–ገላሞ, ዓዲግራት, ትግራይ ክልል"
   },
   "ውቕሮ": {
     "english": "Wukro",
@@ -310,9 +310,9 @@
     "price": 6500,
     "region": "ትግራይ ክልል",
     "city": "ውቕሮ",
-    "neighborhood": "",
+    "neighborhood": "ደደቢት",
     "village": "",
-    "location": "ውቕሮ, ትግራይ ክልል"
+    "location": "ደደቢት, ውቕሮ, ትግራይ ክልል"
   },
   "ኣድዋ": {
     "english": "Adwa",
@@ -340,9 +340,9 @@
     "price": 7500,
     "region": "ትግራይ ክልል",
     "city": "ማይጨው",
-    "neighborhood": "",
+    "neighborhood": "የካቲት",
     "village": "",
-    "location": "ማይጨው, ትግራይ ክልል"
+    "location": "የካቲት, ማይጨው, ትግራይ ክልል"
   },
   "ኣኽሱም": {
     "english": "Axum",
@@ -355,9 +355,9 @@
     "price": 2500,
     "region": "ትግራይ ክልል",
     "city": "ኣኽሱም",
-    "neighborhood": "",
+    "neighborhood": "ሃይሎም",
     "village": "",
-    "location": "ኣኽሱም, ትግራይ ክልል"
+    "location": "ሃይሎም, ኣኽሱም, ትግራይ ክልል"
   },
   "ኣጽቢ": {
     "english": "Atsbi",
@@ -370,9 +370,9 @@
     "price": 22000,
     "region": "ትግራይ ክልል",
     "city": "ኣጽቢ",
-    "neighborhood": "",
+    "neighborhood": "ፊናርዋ",
     "village": "",
-    "location": "ኣጽቢ, ትግራይ ክልል"
+    "location": "ፊናርዋ, ኣጽቢ, ትግራይ ክልል"
   },
   "ኣላማጣ": {
     "english": "Alamata",
@@ -385,9 +385,9 @@
     "price": 16000,
     "region": "ትግራይ ክልል",
     "city": "ኣላማጣ",
-    "neighborhood": "",
+    "neighborhood": "ወንጭፍ አደባባይ",
     "village": "",
-    "location": "ኣላማጣ, ትግራይ ክልል"
+    "location": "ወንጭፍ አደባባይ, ኣላማጣ, ትግራይ ክልል"
   },
   "እንቲቾ": {
     "english": "Enticho",
@@ -400,9 +400,9 @@
     "price": 13500,
     "region": "ትግራይ ክልል",
     "city": "እንቲቾ",
-    "neighborhood": "",
+    "neighborhood": "ላህላሃ",
     "village": "",
-    "location": "እንቲቾ, ትግራይ ክልል"
+    "location": "ላህላሃ, እንቲቾ, ትግራይ ክልል"
   },
   "እንዳባጉና": {
     "english": "Endabaguna",
@@ -415,9 +415,9 @@
     "price": 9000,
     "region": "ትግራይ ክልል",
     "city": "እንዳባጉና",
-    "neighborhood": "",
+    "neighborhood": "አሳር",
     "village": "",
-    "location": "እንዳባጉና, ትግራይ ክልል"
+    "location": "አሳር, እንዳባጉና, ትግራይ ክልል"
   },
   "ሑመራ": {
     "english": "Humera",
@@ -430,9 +430,9 @@
     "price": 26000,
     "region": "ትግራይ ክልል",
     "city": "ሑመራ",
-    "neighborhood": "",
+    "neighborhood": "ሑመራ",
     "village": "",
-    "location": "ሑመራ, ትግራይ ክልል"
+    "location": "ሑመራ, ሑመራ, ትግራይ ክልል"
   },
   "ዳንሻ": {
     "english": "Dansha",
@@ -445,9 +445,9 @@
     "price": 32000,
     "region": "ትግራይ ክልል",
     "city": "ዳንሻ",
-    "neighborhood": "",
+    "neighborhood": "ደደቢት",
     "village": "",
-    "location": "ዳንሻ, ትግራይ ክልል"
+    "location": "ደደቢት, ዳንሻ, ትግራይ ክልል"
   },
   "ኣዲ ጉዶም": {
     "english": "Adi Gudom",
@@ -460,9 +460,9 @@
     "price": 32000,
     "region": "ትግራይ ክልል",
     "city": "ኣዲ ጉዶም",
-    "neighborhood": "",
+    "neighborhood": "ዓዲ ጉደብ",
     "village": "",
-    "location": "ኣዲ ጉዶም, ትግራይ ክልል"
+    "location": "ዓዲ ጉደብ, ኣዲ ጉዶም, ትግራይ ክልል"
   },
   "ዛላ ኣንበሳ": {
     "english": "Zala Anbesa",
@@ -475,9 +475,9 @@
     "price": 38000,
     "region": "ትግራይ ክልል",
     "city": "ዛላ ኣንበሳ",
-    "neighborhood": "",
+    "neighborhood": "ኣድ ረፋዒ",
     "village": "",
-    "location": "ዛላ ኣንበሳ, ትግራይ ክልል"
+    "location": "ኣድ ረፋዒ, ዛላ ኣንበሳ, ትግራይ ክልል"
   },
   "ሓገረ ሰላም": {
     "english": "Hagere Selam",
@@ -490,9 +490,9 @@
     "price": 3200,
     "region": "ትግራይ ክልል",
     "city": "ሓገረ ሰላም",
-    "neighborhood": "",
+    "neighborhood": "መልፋ",
     "village": "",
-    "location": "ሓገረ ሰላም, ትግራይ ክልል"
+    "location": "መልፋ, ሓገረ ሰላም, ትግራይ ክልል"
   },
   "ሓውዜን": {
     "english": "Hawzen",
@@ -505,9 +505,9 @@
     "price": 11000,
     "region": "ትግራይ ክልል",
     "city": "ሓውዜን",
-    "neighborhood": "",
+    "neighborhood": "ቆራሮ",
     "village": "",
-    "location": "ሓውዜን, ትግራይ ክልል"
+    "location": "ቆራሮ, ሓውዜን, ትግራይ ክልል"
   },
   "ኤዳጋ ሓሙስ": {
     "english": "Edaga Hamus",
@@ -520,9 +520,9 @@
     "price": 16000,
     "region": "ትግራይ ክልል",
     "city": "ኤዳጋ ሓሙስ",
-    "neighborhood": "",
+    "neighborhood": "ዕዳጋ ሓሙስ",
     "village": "",
-    "location": "ኤዳጋ ሓሙስ, ትግራይ ክልል"
+    "location": "ዕዳጋ ሓሙስ, ኤዳጋ ሓሙስ, ትግራይ ክልል"
   },
   "ፍሬወይኒ": {
     "english": "Freweyni",
@@ -535,9 +535,9 @@
     "price": 16000,
     "region": "ትግራይ ክልል",
     "city": "ፍሬወይኒ",
-    "neighborhood": "",
+    "neighborhood": "ብርጉዶ",
     "village": "",
-    "location": "ፍሬወይኒ, ትግራይ ክልል"
+    "location": "ብርጉዶ, ፍሬወይኒ, ትግራይ ክልል"
   },
   "ዱብቲ": {
     "english": "Dubti",
@@ -550,9 +550,9 @@
     "price": 38000,
     "region": "አፋር ክልል",
     "city": "ዱብቲ",
-    "neighborhood": "",
+    "neighborhood": "ባለአምባ ራስ ሁመድ",
     "village": "",
-    "location": "ዱብቲ, አፋር ክልል"
+    "location": "ባለአምባ ራስ ሁመድ, ዱብቲ, አፋር ክልል"
   },
   "ቺፍራ": {
     "english": "Chifra",
@@ -580,9 +580,9 @@
     "price": 13500,
     "region": "አፋር ክልል",
     "city": "አሳይታ",
-    "neighborhood": "",
+    "neighborhood": "ፉርዚ",
     "village": "",
-    "location": "አሳይታ, አፋር ክልል"
+    "location": "ፉርዚ, አሳይታ, አፋር ክልል"
   },
   "አሳማዱን": {
     "english": "Assamadun",
@@ -594,10 +594,10 @@
     "description": "በአሳማዱን (Assamadun) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 2800,
     "region": "አፋር ክልል",
-    "city": "አሳማዱን",
-    "neighborhood": "",
+    "city": "አሳይታ",
+    "neighborhood": "አሳማዱን",
     "village": "",
-    "location": "አሳማዱን, አፋር ክልል"
+    "location": "አሳማዱን, አሳይታ, አፋር ክልል"
   },
   "ሰመራ ሎጊያ": {
     "english": "Semera Logiya",
@@ -610,9 +610,9 @@
     "price": 3500,
     "region": "አፋር ክልል",
     "city": "ሰመራ ሎጊያ",
-    "neighborhood": "",
+    "neighborhood": "ቀበሌ 03",
     "village": "",
-    "location": "ሰመራ ሎጊያ, አፋር ክልል"
+    "location": "ቀበሌ 03, ሰመራ ሎጊያ, አፋር ክልል"
   },
   "ሚሌ": {
     "english": "Mille",
@@ -685,9 +685,9 @@
     "price": 6500,
     "region": "አማራ ክልል",
     "city": "ደሴ",
-    "neighborhood": "ፒያሳ ሰፈር",
+    "neighborhood": "",
     "village": "",
-    "location": "ፒያሳ ሰፈር, ደሴ, አማራ ክልል"
+    "location": "ደሴ, አማራ ክልል"
   },
   "ጎንደር": {
     "english": "Gondar",
@@ -700,9 +700,9 @@
     "price": 45000,
     "region": "አማራ ክልል",
     "city": "ጎንደር",
-    "neighborhood": "ፒያሳ ሰፈር",
+    "neighborhood": "ቀበሌ 19",
     "village": "",
-    "location": "ፒያሳ ሰፈር, ጎንደር, አማራ ክልል"
+    "location": "ቀበሌ 19, ጎንደር, አማራ ክልል"
   },
   "ባሕር ዳር": {
     "english": "Bahir Dar",
@@ -715,9 +715,9 @@
     "price": 11000,
     "region": "አማራ ክልል",
     "city": "ባሕር ዳር",
-    "neighborhood": "ቀበሌ 08 ሰፈር",
+    "neighborhood": "የግንድ ዘሞቻ",
     "village": "",
-    "location": "ቀበሌ 08 ሰፈር, ባሕር ዳር, አማራ ክልል"
+    "location": "የግንድ ዘሞቻ, ባሕር ዳር, አማራ ክልል"
   },
   "ላሊበላ": {
     "english": "Lalibela",
@@ -760,9 +760,9 @@
     "price": 16000,
     "region": "አማራ ክልል",
     "city": "ደብረ ማርቆስ",
-    "neighborhood": "",
+    "neighborhood": "ቦሌ",
     "village": "",
-    "location": "ደብረ ማርቆስ, አማራ ክልል"
+    "location": "ቦሌ, ደብረ ማርቆስ, አማራ ክልል"
   },
   "ሰቆጣ": {
     "english": "Sekota",
@@ -803,11 +803,11 @@
     "title": "በኮምቦልቻ የሚከራይ ሰፊ መጋዘን",
     "description": "በኮምቦልቻ (Kombolcha) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 38000,
-    "region": "አማራ ክልል",
-    "city": "ኮምቦልቻ",
-    "neighborhood": "",
+    "region": "ኦሮሚያ ክልል",
+    "city": "አሰላ",
+    "neighborhood": "ኮምቦልቻ",
     "village": "",
-    "location": "ኮምቦልቻ, አማራ ክልል"
+    "location": "ኮምቦልቻ, አሰላ, ኦሮሚያ ክልል"
   },
   "ሞጣ": {
     "english": "Mota",
@@ -1000,9 +1000,9 @@
     "price": 13500,
     "region": "ኦሮሚያ ክልል",
     "city": "ጅማ",
-    "neighborhood": "አራዳ ሰፈር",
+    "neighborhood": "ማትሪክ ሰፈር",
     "village": "",
-    "location": "አራዳ ሰፈር, ጅማ, ኦሮሚያ ክልል"
+    "location": "ማትሪክ ሰፈር, ጅማ, ኦሮሚያ ክልል"
   },
   "አዳማ": {
     "english": "Adama",
@@ -1015,9 +1015,9 @@
     "price": 7500,
     "region": "ኦሮሚያ ክልል",
     "city": "አዳማ",
-    "neighborhood": "ፖስታ ቤት ሰፈር",
+    "neighborhood": "",
     "village": "",
-    "location": "ፖስታ ቤት ሰፈር, አዳማ, ኦሮሚያ ክልል"
+    "location": "አዳማ, ኦሮሚያ ክልል"
   },
   "ቡራዩ": {
     "english": "Burayu",
@@ -1030,9 +1030,9 @@
     "price": 2500,
     "region": "ኦሮሚያ ክልል",
     "city": "ቡራዩ",
-    "neighborhood": "",
+    "neighborhood": "ቶልቻ",
     "village": "",
-    "location": "ቡራዩ, ኦሮሚያ ክልል"
+    "location": "ቶልቻ, ቡራዩ, ኦሮሚያ ክልል"
   },
   "አሰላ": {
     "english": "Asella",
@@ -1045,9 +1045,9 @@
     "price": 16000,
     "region": "ኦሮሚያ ክልል",
     "city": "አሰላ",
-    "neighborhood": "",
+    "neighborhood": "ሃንቁ",
     "village": "",
-    "location": "አሰላ, ኦሮሚያ ክልል"
+    "location": "ሃንቁ, አሰላ, ኦሮሚያ ክልል"
   },
   "ቢሾፍቱ": {
     "english": "Bishoftu",
@@ -1060,9 +1060,9 @@
     "price": 3500,
     "region": "ኦሮሚያ ክልል",
     "city": "ቢሾፍቱ",
-    "neighborhood": "ሆራ ሰፈር",
+    "neighborhood": "",
     "village": "",
-    "location": "ሆራ ሰፈር, ቢሾፍቱ, ኦሮሚያ ክልል"
+    "location": "ቢሾፍቱ, ኦሮሚያ ክልል"
   },
   "ሻሸመኔ": {
     "english": "Shashemene",
@@ -1075,9 +1075,9 @@
     "price": 7500,
     "region": "ኦሮሚያ ክልል",
     "city": "ሻሸመኔ",
-    "neighborhood": "",
+    "neighborhood": "ቡሌ ፊሊቻ",
     "village": "",
-    "location": "ሻሸመኔ, ኦሮሚያ ክልል"
+    "location": "ቡሌ ፊሊቻ, ሻሸመኔ, ኦሮሚያ ክልል"
   },
   "ባቱ": {
     "english": "Batu",
@@ -1090,9 +1090,9 @@
     "price": 2500,
     "region": "ኦሮሚያ ክልል",
     "city": "ባቱ",
-    "neighborhood": "",
+    "neighborhood": "መልካ ሻሎ",
     "village": "",
-    "location": "ባቱ, ኦሮሚያ ክልል"
+    "location": "መልካ ሻሎ, ባቱ, ኦሮሚያ ክልል"
   },
   "ሆለታ": {
     "english": "Holeta",
@@ -1105,9 +1105,9 @@
     "price": 16000,
     "region": "ኦሮሚያ ክልል",
     "city": "ሆለታ",
-    "neighborhood": "",
+    "neighborhood": "ቱሉ ሀርቡ",
     "village": "",
-    "location": "ሆለታ, ኦሮሚያ ክልል"
+    "location": "ቱሉ ሀርቡ, ሆለታ, ኦሮሚያ ክልል"
   },
   "ሰበታ": {
     "english": "Sebeta",
@@ -1120,9 +1120,9 @@
     "price": 2500,
     "region": "ኦሮሚያ ክልል",
     "city": "ሰበታ",
-    "neighborhood": "",
+    "neighborhood": "ወለቴ",
     "village": "",
-    "location": "ሰበታ, ኦሮሚያ ክልል"
+    "location": "ወለቴ, ሰበታ, ኦሮሚያ ክልል"
   },
   "አምቦ": {
     "english": "Ambo",
@@ -1135,9 +1135,9 @@
     "price": 22000,
     "region": "ኦሮሚያ ክልል",
     "city": "አምቦ",
-    "neighborhood": "",
+    "neighborhood": "አቦ ሆስፒታል አካባቢ",
     "village": "",
-    "location": "አምቦ, ኦሮሚያ ክልል"
+    "location": "አቦ ሆስፒታል አካባቢ, አምቦ, ኦሮሚያ ክልል"
   },
   "ሮቤ": {
     "english": "Robe",
@@ -1150,9 +1150,9 @@
     "price": 2800,
     "region": "ኦሮሚያ ክልል",
     "city": "ሮቤ",
-    "neighborhood": "",
+    "neighborhood": "ኦዳ ሮቤ",
     "village": "",
-    "location": "ሮቤ, ኦሮሚያ ክልል"
+    "location": "ኦዳ ሮቤ, ሮቤ, ኦሮሚያ ክልል"
   },
   "ነቀምት": {
     "english": "Nekemte",
@@ -1165,9 +1165,9 @@
     "price": 38000,
     "region": "ኦሮሚያ ክልል",
     "city": "ነቀምት",
-    "neighborhood": "",
+    "neighborhood": "በቄ ጃማ",
     "village": "",
-    "location": "ነቀምት, ኦሮሚያ ክልል"
+    "location": "በቄ ጃማ, ነቀምት, ኦሮሚያ ክልል"
   },
   "ደምቢ ዶሎ": {
     "english": "Dembi Dolo",
@@ -1180,9 +1180,9 @@
     "price": 26000,
     "region": "ኦሮሚያ ክልል",
     "city": "ደምቢ ዶሎ",
-    "neighborhood": "",
+    "neighborhood": "ካሽ ኢንዴ በቆሎ",
     "village": "",
-    "location": "ደምቢ ዶሎ, ኦሮሚያ ክልል"
+    "location": "ካሽ ኢንዴ በቆሎ, ደምቢ ዶሎ, ኦሮሚያ ክልል"
   },
   "ወሊሶ": {
     "english": "Woliso",
@@ -1195,9 +1195,9 @@
     "price": 13500,
     "region": "ኦሮሚያ ክልል",
     "city": "ወሊሶ",
-    "neighborhood": "",
+    "neighborhood": "ቡርቃ ጉዲና",
     "village": "",
-    "location": "ወሊሶ, ኦሮሚያ ክልል"
+    "location": "ቡርቃ ጉዲና, ወሊሶ, ኦሮሚያ ክልል"
   },
   "ጊምቢ": {
     "english": "Gimbi",
@@ -1315,9 +1315,9 @@
     "price": 38000,
     "region": "ኦሮሚያ ክልል",
     "city": "ያቤሎ",
-    "neighborhood": "",
+    "neighborhood": "አሌክስና አብዱ",
     "village": "",
-    "location": "ያቤሎ, ኦሮሚያ ክልል"
+    "location": "አሌክስና አብዱ, ያቤሎ, ኦሮሚያ ክልል"
   },
   "ዶዶላ": {
     "english": "Dodola",
@@ -1345,9 +1345,9 @@
     "price": 3200,
     "region": "ኦሮሚያ ክልል",
     "city": "መቱ",
-    "neighborhood": "",
+    "neighborhood": "ፔኒያል",
     "village": "",
-    "location": "መቱ, ኦሮሚያ ክልል"
+    "location": "ፔኒያል, መቱ, ኦሮሚያ ክልል"
   },
   "ደደር": {
     "english": "Deder",
@@ -1375,9 +1375,9 @@
     "price": 26000,
     "region": "ኦሮሚያ ክልል",
     "city": "ሻኪሶ",
-    "neighborhood": "",
+    "neighborhood": "ቀበሌ 03",
     "village": "",
-    "location": "ሻኪሶ, ኦሮሚያ ክልል"
+    "location": "ቀበሌ 03, ሻኪሶ, ኦሮሚያ ክልል"
   },
   "ሱሉልታ": {
     "english": "Sululta",
@@ -1420,9 +1420,9 @@
     "price": 7500,
     "region": "ኦሮሚያ ክልል",
     "city": "ነገሌ አርሲ",
-    "neighborhood": "",
+    "neighborhood": "ሜታ ሰፈር",
     "village": "",
-    "location": "ነገሌ አርሲ, ኦሮሚያ ክልል"
+    "location": "ሜታ ሰፈር, ነገሌ አርሲ, ኦሮሚያ ክልል"
   },
   "ጭሮ": {
     "english": "Chiro",
@@ -1465,9 +1465,9 @@
     "price": 18000,
     "region": "ሶማሌ ክልል",
     "city": "ጎዴ",
-    "neighborhood": "",
+    "neighborhood": "አሮጌው ገበያ",
     "village": "",
-    "location": "ጎዴ, ሶማሌ ክልል"
+    "location": "አሮጌው ገበያ, ጎዴ, ሶማሌ ክልል"
   },
   "ጅግጅጋ": {
     "english": "Jijiga",
@@ -1480,9 +1480,9 @@
     "price": 6500,
     "region": "ሶማሌ ክልል",
     "city": "ጅግጅጋ",
-    "neighborhood": "",
+    "neighborhood": "ሸፋዳ ቢኬሪ",
     "village": "",
-    "location": "ጅግጅጋ, ሶማሌ ክልል"
+    "location": "ሸፋዳ ቢኬሪ, ጅግጅጋ, ሶማሌ ክልል"
   },
   "ደገሃቡር": {
     "english": "Degehabur",
@@ -1510,9 +1510,9 @@
     "price": 3200,
     "region": "ሶማሌ ክልል",
     "city": "ቀብሪደሃር",
-    "neighborhood": "",
+    "neighborhood": "ዳዲን",
     "village": "",
-    "location": "ቀብሪደሃር, ሶማሌ ክልል"
+    "location": "ዳዲን, ቀብሪደሃር, ሶማሌ ክልል"
   },
   "ቶጎጫሌ": {
     "english": "Tog Wajaale",
@@ -1538,11 +1538,11 @@
     "title": "በጊልጌል በለስ ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በጊልጌል በለስ (Gilgel Beles) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 2800,
-    "region": "የቤንሻንጉል-ጉሙዝ ክልል",
+    "region": "ቤንሻንጉል ጉሙዝ ክልል",
     "city": "ጊልጌል በለስ",
     "neighborhood": "",
     "village": "",
-    "location": "ጊልጌል በለስ, የቤንሻንጉል-ጉሙዝ ክልል"
+    "location": "ጊልጌል በለስ, ቤንሻንጉል ጉሙዝ ክልል"
   },
   "አሶሳ": {
     "english": "Assosa",
@@ -1553,11 +1553,11 @@
     "title": "በአሶሳ ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በአሶሳ (Assosa) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 3000,
-    "region": "የቤንሻንጉል-ጉሙዝ ክልል",
+    "region": "ቤንሻንጉል ጉሙዝ ክልል",
     "city": "አሶሳ",
-    "neighborhood": "",
+    "neighborhood": "መሃሲን ባበኪር",
     "village": "",
-    "location": "አሶሳ, የቤንሻንጉል-ጉሙዝ ክልል"
+    "location": "መሃሲን ባበኪር, አሶሳ, ቤንሻንጉል ጉሙዝ ክልል"
   },
   "ቶንጎ": {
     "english": "Tongo",
@@ -1568,11 +1568,11 @@
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በቶንጎ",
     "description": "በቶንጎ (Tongo) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 3200,
-    "region": "የቤንሻንጉል-ጉሙዝ ክልል",
+    "region": "ቤንሻንጉል ጉሙዝ ክልል",
     "city": "ቶንጎ",
     "neighborhood": "",
     "village": "",
-    "location": "ቶንጎ, የቤንሻንጉል-ጉሙዝ ክልል"
+    "location": "ቶንጎ, ቤንሻንጉል ጉሙዝ ክልል"
   },
   "ፓዌ": {
     "english": "Pawe",
@@ -1583,11 +1583,11 @@
     "title": "በፓዌ የሚከራይ ሰፊ መጋዘን",
     "description": "በፓዌ (Pawe) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 32000,
-    "region": "የቤንሻንጉል-ጉሙዝ ክልል",
+    "region": "ቤንሻንጉል ጉሙዝ ክልል",
     "city": "ፓዌ",
     "neighborhood": "",
     "village": "",
-    "location": "ፓዌ, የቤንሻንጉል-ጉሙዝ ክልል"
+    "location": "ፓዌ, ቤንሻንጉል ጉሙዝ ክልል"
   },
   "ቀብሪበያህ": {
     "english": "Kebri Beyah",
@@ -1613,11 +1613,11 @@
     "title": "በካማሺ የሚከራይ የከተማ መኪና",
     "description": "በካማሺ (Kamashi) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 3500,
-    "region": "የቤንሻንጉል-ጉሙዝ ክልል",
+    "region": "ቤንሻንጉል ጉሙዝ ክልል",
     "city": "ካማሺ",
     "neighborhood": "",
     "village": "",
-    "location": "ካማሺ, የቤንሻንጉል-ጉሙዝ ክልል"
+    "location": "ካማሺ, ቤንሻንጉል ጉሙዝ ክልል"
   },
   "ቡታጅራ": {
     "english": "Butajira",
@@ -1628,11 +1628,11 @@
     "title": "ለተሽከርካሪ የሚመች መጋዘን በቡታጅራ",
     "description": "በቡታጅራ (Butajira) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 45000,
-    "region": "የማዕከላዊ ኢትዮጵያ ክልል",
+    "region": "ማዕከላዊ ኢትዮጵያ ክልል",
     "city": "ቡታጅራ",
-    "neighborhood": "",
+    "neighborhood": "ሰፈረ ሰላም",
     "village": "",
-    "location": "ቡታጅራ, የማዕከላዊ ኢትዮጵያ ክልል"
+    "location": "ሰፈረ ሰላም, ቡታጅራ, ማዕከላዊ ኢትዮጵያ ክልል"
   },
   "ዱራሜ": {
     "english": "Durame",
@@ -1643,11 +1643,11 @@
     "title": "የንግድ እና የሸቀጥ ማከማቻ መጋዘን በዱራሜ",
     "description": "በዱራሜ (Durame) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 32000,
-    "region": "የማዕከላዊ ኢትዮጵያ ክልል",
+    "region": "ማዕከላዊ ኢትዮጵያ ክልል",
     "city": "ዱራሜ",
-    "neighborhood": "",
+    "neighborhood": "ወሮ ጠቆራ",
     "village": "",
-    "location": "ዱራሜ, የማዕከላዊ ኢትዮጵያ ክልል"
+    "location": "ወሮ ጠቆራ, ዱራሜ, ማዕከላዊ ኢትዮጵያ ክልል"
   },
   "ወራቤ": {
     "english": "Worabe",
@@ -1658,11 +1658,11 @@
     "title": "በወራቤ ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በወራቤ (Worabe) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 2800,
-    "region": "የማዕከላዊ ኢትዮጵያ ክልል",
+    "region": "ማዕከላዊ ኢትዮጵያ ክልል",
     "city": "ወራቤ",
-    "neighborhood": "",
+    "neighborhood": "ድሌዳቴ",
     "village": "",
-    "location": "ወራቤ, የማዕከላዊ ኢትዮጵያ ክልል"
+    "location": "ድሌዳቴ, ወራቤ, ማዕከላዊ ኢትዮጵያ ክልል"
   },
   "አላባ ቁሊቶ": {
     "english": "Alaba Kulito",
@@ -1688,11 +1688,11 @@
     "title": "ግቢ ያለው ቆንጆ ቤት በሆሳዕና",
     "description": "በሆሳዕና (Hosanna) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 7500,
-    "region": "የማዕከላዊ ኢትዮጵያ ክልል",
+    "region": "ማዕከላዊ ኢትዮጵያ ክልል",
     "city": "ሆሳዕና",
-    "neighborhood": "",
+    "neighborhood": "ጎሚስታ",
     "village": "",
-    "location": "ሆሳዕና, የማዕከላዊ ኢትዮጵያ ክልል"
+    "location": "ጎሚስታ, ሆሳዕና, ማዕከላዊ ኢትዮጵያ ክልል"
   },
   "ወልቂጤ": {
     "english": "Wolkite",
@@ -1703,11 +1703,11 @@
     "title": "በወልቂጤ የሚከራይ ሰፊ መጋዘን",
     "description": "በወልቂጤ (Wolkite) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 32000,
-    "region": "የማዕከላዊ ኢትዮጵያ ክልል",
+    "region": "ማዕከላዊ ኢትዮጵያ ክልል",
     "city": "ወልቂጤ",
-    "neighborhood": "",
+    "neighborhood": "ካምፕ ሰፈር",
     "village": "",
-    "location": "ወልቂጤ, የማዕከላዊ ኢትዮጵያ ክልል"
+    "location": "ካምፕ ሰፈር, ወልቂጤ, ማዕከላዊ ኢትዮጵያ ክልል"
   },
   "አርባ ምንጭ": {
     "english": "Arba Minch",
@@ -1718,11 +1718,11 @@
     "title": "ለተሽከርካሪ የሚመች መጋዘን በአርባ ምንጭ",
     "description": "በአርባ ምንጭ (Arba Minch) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 38000,
-    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "region": "ደቡብ ኢትዮጵያ ክልል",
     "city": "አርባ ምንጭ",
-    "neighborhood": "",
+    "neighborhood": "ዉሃና ፍሳሽ",
     "village": "",
-    "location": "አርባ ምንጭ, የደቡብ ኢትዮጵያ ክልል"
+    "location": "ዉሃና ፍሳሽ, አርባ ምንጭ, ደቡብ ኢትዮጵያ ክልል"
   },
   "ጂንካ": {
     "english": "Jinka",
@@ -1733,11 +1733,11 @@
     "title": "በጂንካ የሚከራይ ሰፊ መጋዘን",
     "description": "በጂንካ (Jinka) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 22000,
-    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "region": "ደቡብ ኢትዮጵያ ክልል",
     "city": "ጂንካ",
-    "neighborhood": "",
+    "neighborhood": "አየር መዳ/ሜሪ ማርያም",
     "village": "",
-    "location": "ጂንካ, የደቡብ ኢትዮጵያ ክልል"
+    "location": "አየር መዳ/ሜሪ ማርያም, ጂንካ, ደቡብ ኢትዮጵያ ክልል"
   },
   "አገና": {
     "english": "Agena",
@@ -1748,11 +1748,11 @@
     "title": "ምቹ እና አነስተኛ ነዳጅ ቆጣቢ መኪና በአገና",
     "description": "በአገና (Agena) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 2500,
-    "region": "የማዕከላዊ ኢትዮጵያ ክልል",
+    "region": "ማዕከላዊ ኢትዮጵያ ክልል",
     "city": "አገና",
     "neighborhood": "",
     "village": "",
-    "location": "አገና, የማዕከላዊ ኢትዮጵያ ክልል"
+    "location": "አገና, ማዕከላዊ ኢትዮጵያ ክልል"
   },
   "ወላይታ ሶዶ": {
     "english": "Wolaita Sodo",
@@ -1763,11 +1763,11 @@
     "title": "በወላይታ ሶዶ የሚከራይ ሰፊ መጋዘን",
     "description": "በወላይታ ሶዶ (Wolaita Sodo) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 45000,
-    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "region": "ደቡብ ኢትዮጵያ ክልል",
     "city": "ወላይታ ሶዶ",
-    "neighborhood": "",
+    "neighborhood": "ሰላም ሰፍር",
     "village": "",
-    "location": "ወላይታ ሶዶ, የደቡብ ኢትዮጵያ ክልል"
+    "location": "ሰላም ሰፍር, ወላይታ ሶዶ, ደቡብ ኢትዮጵያ ክልል"
   },
   "ዲላ": {
     "english": "Dilla",
@@ -1778,11 +1778,11 @@
     "title": "የንግድ እና የሸቀጥ ማከማቻ መጋዘን በዲላ",
     "description": "በዲላ (Dilla) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 32000,
-    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "region": "ደቡብ ኢትዮጵያ ክልል",
     "city": "ዲላ",
     "neighborhood": "",
     "village": "",
-    "location": "ዲላ, የደቡብ ኢትዮጵያ ክልል"
+    "location": "ዲላ, ደቡብ ኢትዮጵያ ክልል"
   },
   "ሳውላ": {
     "english": "Sawla",
@@ -1793,11 +1793,11 @@
     "title": "በሳውላ የሚከራይ ሰፊ መጋዘን",
     "description": "በሳውላ (Sawla) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 26000,
-    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "region": "ደቡብ ኢትዮጵያ ክልል",
     "city": "ሳውላ",
-    "neighborhood": "",
+    "neighborhood": "ዉሃ ልማት",
     "village": "",
-    "location": "ሳውላ, የደቡብ ኢትዮጵያ ክልል"
+    "location": "ዉሃ ልማት, ሳውላ, ደቡብ ኢትዮጵያ ክልል"
   },
   "ቄራ (ሳውላ)": {
     "english": "Kera (Sawla)",
@@ -1868,11 +1868,11 @@
     "title": "ለተሽከርካሪ የሚመች መጋዘን በካራት",
     "description": "በካራት (Karat) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 32000,
-    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "region": "ደቡብ ኢትዮጵያ ክልል",
     "city": "ካራት",
-    "neighborhood": "",
+    "neighborhood": "ዶካቱ",
     "village": "",
-    "location": "ካራት, የደቡብ ኢትዮጵያ ክልል"
+    "location": "ዶካቱ, ካራት, ደቡብ ኢትዮጵያ ክልል"
   },
   "ይርጋ ጨፌ": {
     "english": "Yirgachefe",
@@ -1883,11 +1883,11 @@
     "title": "ለተሽከርካሪ የሚመች መጋዘን በይርጋ ጨፌ",
     "description": "በይርጋ ጨፌ (Yirgachefe) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 26000,
-    "region": "የደቡብ ኢትዮጵያ ክልል",
+    "region": "ደቡብ ኢትዮጵያ ክልል",
     "city": "ይርጋ ጨፌ",
-    "neighborhood": "",
+    "neighborhood": "ጆሲ ቤት",
     "village": "",
-    "location": "ይርጋ ጨፌ, የደቡብ ኢትዮጵያ ክልል"
+    "location": "ጆሲ ቤት, ይርጋ ጨፌ, ደቡብ ኢትዮጵያ ክልል"
   },
   "ማሻ": {
     "english": "Masha",
@@ -1898,11 +1898,11 @@
     "title": "ባለ 2 መኝታ ምቹ የመኖሪያ ቤት በማሻ",
     "description": "በማሻ (Masha) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 16000,
-    "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "region": "ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
     "city": "ማሻ",
     "neighborhood": "",
     "village": "",
-    "location": "ማሻ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
+    "location": "ማሻ, ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ቴፒ": {
     "english": "Tepi",
@@ -1913,11 +1913,11 @@
     "title": "በቴፒ የሚከራይ የከተማ መኪና",
     "description": "በቴፒ (Tepi) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 2800,
-    "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "region": "ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
     "city": "ቴፒ",
     "neighborhood": "",
     "village": "",
-    "location": "ቴፒ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
+    "location": "ቴፒ, ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ሚዛን አማን": {
     "english": "Mizan Aman",
@@ -1928,11 +1928,11 @@
     "title": "ባለ 2 መኝታ ምቹ የመኖሪያ ቤት በሚዛን አማን",
     "description": "በሚዛን አማን (Mizan Aman) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 7500,
-    "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "region": "ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
     "city": "ሚዛን አማን",
     "neighborhood": "",
     "village": "",
-    "location": "ሚዛን አማን, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
+    "location": "ሚዛን አማን, ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ቦንጋ": {
     "english": "Bonga",
@@ -1943,11 +1943,11 @@
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በቦንጋ",
     "description": "በቦንጋ (Bonga) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 2500,
-    "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "region": "ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
     "city": "ቦንጋ",
     "neighborhood": "",
     "village": "",
-    "location": "ቦንጋ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
+    "location": "ቦንጋ, ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ቱርጫ": {
     "english": "Turcha",
@@ -1958,11 +1958,11 @@
     "title": "በቱርጫ የሚከራይ ሰፊ መጋዘን",
     "description": "በቱርጫ (Turcha) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 38000,
-    "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "region": "ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
     "city": "ቱርጫ",
     "neighborhood": "",
     "village": "",
-    "location": "ቱርጫ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
+    "location": "ቱርጫ, ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ተርጫ": {
     "english": "Tercha",
@@ -1973,11 +1973,11 @@
     "title": "በተርጫ ለኪራይ የቀረበ መኪና (Toyota Corolla / Vitz)",
     "description": "በተርጫ (Tercha) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 2800,
-    "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "region": "ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
     "city": "ተርጫ",
     "neighborhood": "",
     "village": "",
-    "location": "ተርጫ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
+    "location": "ተርጫ, ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ማጂ": {
     "english": "Maji",
@@ -1988,11 +1988,11 @@
     "title": "ለቀን እና ለወር ኪራይ የሚሆን መኪና በማጂ",
     "description": "በማጂ (Maji) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 2800,
-    "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "region": "ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
     "city": "ማጂ",
     "neighborhood": "",
     "village": "",
-    "location": "ማጂ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
+    "location": "ማጂ, ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ጊዶሌ": {
     "english": "Gidole",
@@ -2003,11 +2003,11 @@
     "title": "በጊዶሌ የሚከራይ የከተማ መኪና",
     "description": "በጊዶሌ (Gidole) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 3000,
-    "region": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "region": "ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
     "city": "ጊዶሌ",
     "neighborhood": "",
     "village": "",
-    "location": "ጊዶሌ, የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
+    "location": "ጊዶሌ, ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል"
   },
   "ይርጋለም": {
     "english": "Yirgalem",
@@ -2033,11 +2033,11 @@
     "title": "ለቤተሰብ የሚስማማ የመኖሪያ ቤት በሐረር",
     "description": "በሐረር (Harar) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 11000,
-    "region": "የሐረሪ ሕዝብ ክልል",
+    "region": "ሐረሪ ክልል",
     "city": "ሐረር",
-    "neighborhood": "ጁጎል ሰፈር",
+    "neighborhood": "ኤረር በር",
     "village": "",
-    "location": "ጁጎል ሰፈር, ሐረር, የሐረሪ ሕዝብ ክልል"
+    "location": "ኤረር በር, ሐረር, ሐረሪ ክልል"
   },
   "ጋምቤላ": {
     "english": "Gambella",
@@ -2050,9 +2050,9 @@
     "price": 2500,
     "region": "ጋምቤላ ክልል",
     "city": "ጋምቤላ",
-    "neighborhood": "",
+    "neighborhood": "ቀበሌ 04",
     "village": "",
-    "location": "ጋምቤላ, ጋምቤላ ክልል"
+    "location": "ቀበሌ 04, ጋምቤላ, ጋምቤላ ክልል"
   },
   "ሀዋሳ": {
     "english": "Hawassa",
@@ -2063,11 +2063,11 @@
     "title": "ለቤተሰብ የሚስማማ የመኖሪያ ቤት በሀዋሳ",
     "description": "በሀዋሳ (Hawassa) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 9000,
-    "region": "የሲዳማ ክልል",
+    "region": "ሲዳማ ክልል",
     "city": "ሀዋሳ",
-    "neighborhood": "ታቦር ሰፈር",
+    "neighborhood": "ሪፌርያል",
     "village": "",
-    "location": "ታቦር ሰፈር, ሀዋሳ, የሲዳማ ክልል"
+    "location": "ሪፌርያል, ሀዋሳ, ሲዳማ ክልል"
   },
   "አዲስ አበባ - ቂርቆስ": {
     "english": "Addis Ababa - Kirkos",
@@ -2079,10 +2079,10 @@
     "description": "በአዲስ አበባ - ቂርቆስ (Addis Ababa - Kirkos) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 13500,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - ቂርቆስ ሰፈር",
+    "city": "አዲስ አበባ - ቂርቆስ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - ቂርቆስ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - ቂርቆስ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - አራዳ": {
     "english": "Addis Ababa - Arada",
@@ -2094,10 +2094,10 @@
     "description": "በአዲስ አበባ - አራዳ (Addis Ababa - Arada) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 9000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - አራዳ ሰፈር",
+    "city": "አዲስ አበባ - አራዳ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - አራዳ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - አራዳ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - የካ": {
     "english": "Addis Ababa - Yeka",
@@ -2109,10 +2109,10 @@
     "description": "በአዲስ አበባ - የካ (Addis Ababa - Yeka) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 16000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - የካ ሰፈር",
+    "city": "አዲስ አበባ - የካ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - የካ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - የካ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ቦሌ": {
     "english": "Addis Ababa - Bole",
@@ -2124,10 +2124,10 @@
     "description": "በአዲስ አበባ - ቦሌ (Addis Ababa - Bole) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 3200,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - ቦሌ ሰፈር",
+    "city": "አዲስ አበባ - ቦሌ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - ቦሌ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - ቦሌ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አለታ ወንዶ": {
     "english": "Aleta Wondo",
@@ -2169,10 +2169,10 @@
     "description": "በአዲስ አበባ - ንፋስ ስልክ ላፍቶ (Addis Ababa - Nifas Silk-Lafto) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 38000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - ንፋስ ስልክ ላፍቶ ሰፈር",
+    "city": "አዲስ አበባ - ንፋስ ስልክ ላፍቶ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - ንፋስ ስልክ ላፍቶ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - ንፋስ ስልክ ላፍቶ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - አቃቂ ቃሊቲ": {
     "english": "Addis Ababa - Akaky Kaliti",
@@ -2184,10 +2184,10 @@
     "description": "በአዲስ አበባ - አቃቂ ቃሊቲ (Addis Ababa - Akaky Kaliti) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 3500,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - አቃቂ ቃሊቲ ሰፈር",
+    "city": "አዲስ አበባ - አቃቂ ቃሊቲ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - አቃቂ ቃሊቲ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - አቃቂ ቃሊቲ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ልደታ": {
     "english": "Addis Ababa - Lideta",
@@ -2199,10 +2199,10 @@
     "description": "በአዲስ አበባ - ልደታ (Addis Ababa - Lideta) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 45000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - ልደታ ሰፈር",
+    "city": "አዲስ አበባ - ልደታ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - ልደታ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - ልደታ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ኮልፌ ቀራንዮ": {
     "english": "Addis Ababa - Kolfe Keranio",
@@ -2214,10 +2214,10 @@
     "description": "በአዲስ አበባ - ኮልፌ ቀራንዮ (Addis Ababa - Kolfe Keranio) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 3500,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - ኮልፌ ቀራንዮ ሰፈር",
+    "city": "አዲስ አበባ - ኮልፌ ቀራንዮ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - ኮልፌ ቀራንዮ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - ኮልፌ ቀራንዮ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ጉለሌ": {
     "english": "Addis Ababa - Gullele",
@@ -2229,10 +2229,10 @@
     "description": "በአዲስ አበባ - ጉለሌ (Addis Ababa - Gullele) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 22000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - ጉለሌ ሰፈር",
+    "city": "አዲስ አበባ - ጉለሌ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - ጉለሌ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - ጉለሌ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - አዲስ ከተማ": {
     "english": "Addis Ababa - Addis Ketema",
@@ -2244,10 +2244,10 @@
     "description": "በአዲስ አበባ - አዲስ ከተማ (Addis Ababa - Addis Ketema) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 38000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - አዲስ ከተማ ሰፈር",
+    "city": "አዲስ አበባ - አዲስ ከተማ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - አዲስ ከተማ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - አዲስ ከተማ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ፒያሳ": {
     "english": "Addis Ababa - Piassa",
@@ -2259,10 +2259,10 @@
     "description": "በአዲስ አበባ - ፒያሳ (Addis Ababa - Piassa) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 32000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - ፒያሳ ሰፈር",
+    "city": "አዲስ አበባ - ፒያሳ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - ፒያሳ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - ፒያሳ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ሳርቤት": {
     "english": "Addis Ababa - Sarbet",
@@ -2274,10 +2274,10 @@
     "description": "በአዲስ አበባ - ሳርቤት (Addis Ababa - Sarbet) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 45000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - ሳርቤት ሰፈር",
+    "city": "አዲስ አበባ - ሳርቤት",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - ሳርቤት ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - ሳርቤት, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ሲኤምሲ": {
     "english": "Addis Ababa - CMC",
@@ -2289,10 +2289,10 @@
     "description": "በአዲስ አበባ - ሲኤምሲ (Addis Ababa - CMC) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 11000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - ሲኤምሲ ሰፈር",
+    "city": "አዲስ አበባ - ሲኤምሲ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - ሲኤምሲ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - ሲኤምሲ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ሰሚት": {
     "english": "Addis Ababa - Summit",
@@ -2304,10 +2304,10 @@
     "description": "በአዲስ አበባ - ሰሚት (Addis Ababa - Summit) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 3000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - ሰሚት ሰፈር",
+    "city": "አዲስ አበባ - ሰሚት",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - ሰሚት ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - ሰሚት, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ለሚ ኩራ": {
     "english": "Addis Ababa - Lemi Kura",
@@ -2319,10 +2319,10 @@
     "description": "በአዲስ አበባ - ለሚ ኩራ (Addis Ababa - Lemi Kura) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 18000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - ለሚ ኩራ ሰፈር",
+    "city": "አዲስ አበባ - ለሚ ኩራ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - ለሚ ኩራ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - ለሚ ኩራ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - መገናኛ": {
     "english": "Addis Ababa - Megenagna",
@@ -2334,10 +2334,10 @@
     "description": "በአዲስ አበባ - መገናኛ (Addis Ababa - Megenagna) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 13500,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - መገናኛ ሰፈር",
+    "city": "አዲስ አበባ - መገናኛ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - መገናኛ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - መገናኛ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - አሸዋ": {
     "english": "Dire Dawa - Ashewa",
@@ -2364,10 +2364,10 @@
     "description": "በአዲስ አበባ - ጃክሮስ (Addis Ababa - Jacros) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 2800,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - ጃክሮስ ሰፈር",
+    "city": "አዲስ አበባ - ጃክሮስ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - ጃክሮስ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - ጃክሮስ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - መጋላ": {
     "english": "Dire Dawa - Megala",
@@ -2394,10 +2394,10 @@
     "description": "በአዲስ አበባ - አያት (Addis Ababa - Ayat) ለዕለታዊ ወይም ለወርሃዊ ኪራይ የቀረበ ንጹህ እና አስተማማኝ የኢትዮጵያ መደበኛ መኪና (Toyota Corolla / Vitz / Minibus)። ለከተማ ውስጥ እና ለጉዞ ምቹ።",
     "price": 3500,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - አያት ሰፈር",
+    "city": "አዲስ አበባ - አያት",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - አያት ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - አያት, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ገርጂ": {
     "english": "Addis Ababa - Gerji",
@@ -2409,10 +2409,10 @@
     "description": "በአዲስ አበባ - ገርጂ (Addis Ababa - Gerji) ሰፈር ውስጥ የሚገኝ፣ ቆርቆሮ ጣሪያ እና ግቢ ያለው ምቹ የኢትዮጵያ መደበኛ የመኖሪያ ቤት። ውሃ እና መብራት የተሟላለት፣ ለመኖሪያ ምቹ አካባቢ።",
     "price": 7500,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - ገርጂ ሰፈር",
+    "city": "አዲስ አበባ - ገርጂ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - ገርጂ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - ገርጂ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "አዲስ አበባ - ካዛንችስ": {
     "english": "Addis Ababa - Kazanchis",
@@ -2424,10 +2424,10 @@
     "description": "በአዲስ አበባ - ካዛንችስ (Addis Ababa - Kazanchis) የንግድ ቀጠና ውስጥ የሚገኝ ጠንካራ የቆርቆሮ እና ሲሚንቶ መጋዘን (Warehouse)። ለጅምላ ንግድ፣ ለእህልና ለተለያዩ ዕቃዎች ማከማቻ ምቹ፣ የመኪና መጫኛና ማውረጃ ያለው።",
     "price": 45000,
     "region": "የአዲስ አበባ ከተማ አስተዳደር",
-    "city": "አዲስ አበባ",
-    "neighborhood": "አዲስ አበባ - ካዛንችስ ሰፈር",
+    "city": "አዲስ አበባ - ካዛንችስ",
+    "neighborhood": "",
     "village": "",
-    "location": "አዲስ አበባ - ካዛንችስ ሰፈር, አዲስ አበባ, የአዲስ አበባ ከተማ አስተዳደር"
+    "location": "አዲስ አበባ - ካዛንችስ, የአዲስ አበባ ከተማ አስተዳደር"
   },
   "ድሬዳዋ - መልካ ጀብዱ": {
     "english": "Dire Dawa - Melka Jebdu",
