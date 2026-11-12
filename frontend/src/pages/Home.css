@@ -1431,11 +1431,16 @@ body.dark .landing-feature-icon {
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     position: sticky;
-    top: 58px;
+    top: 73px;
+    top: calc(61px + max(12px, env(safe-area-inset-top, 0px)));
     z-index: 950;
     background: #F7F5EE;
     border-bottom: 1px solid rgba(28, 30, 23, 0.08);
-    padding: 10px 16px;
+    padding: 10px 20px;
+    padding-left: max(20px, calc(16px + env(safe-area-inset-left, 0px)));
+    padding-right: max(20px, calc(16px + env(safe-area-inset-right, 0px)));
+    scroll-padding-left: max(20px, calc(16px + env(safe-area-inset-left, 0px)));
+    scroll-padding-inline-start: max(20px, calc(16px + env(safe-area-inset-left, 0px)));
     margin: 0 -16px 14px -16px;
     width: calc(100% + 32px);
     box-sizing: border-box;
@@ -1469,6 +1474,14 @@ body.dark .landing-feature-icon {
     scroll-snap-align: start;
     transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-category-bar .mobile-category-pill:first-child {
+    margin-left: 2px;
+  }
+
+  .mobile-category-bar .mobile-category-pill:last-child {
+    margin-right: 6px;
   }
 
   body.dark .mobile-category-pill {
