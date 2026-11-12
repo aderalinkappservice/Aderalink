@@ -1,7 +1,12 @@
+/* ============================================================
+   LOCATION SETTER STYLES
+   Harmonized with luxury organic linen & earthy olive aesthetic
+============================================================ */
+
 .location-setter-container {
   width: 100%;
   margin-top: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .location-setter-row {
@@ -22,10 +27,11 @@
   display: flex;
   align-items: baseline;
   gap: 6px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--text-secondary);
   user-select: none;
+  font-family: var(--font-body);
 }
 
 .location-heading-title {
@@ -34,7 +40,7 @@
 }
 
 .location-heading-sub {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
   font-weight: normal;
 }
@@ -42,24 +48,35 @@
 .location-setter-select-wrap {
   position: relative;
   width: 100%;
+  display: flex;
+  align-items: center;
 }
 
 .location-setter-select {
   width: 100%;
-  padding: 11px 12px;
-  border-radius: 4px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding: 11px 36px 11px 13px;
+  border-radius: 6px;
   border: 1px solid var(--border-color);
-  background: var(--bg-main);
+  background: var(--bg-card);
   color: var(--text-primary);
   font-family: var(--font-body);
-  font-size: 0.92rem;
+  font-size: 0.91rem;
+  font-weight: 500;
   outline: none;
   cursor: pointer;
-  transition: border 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   box-sizing: border-box;
+  box-shadow: 0 1px 2px rgba(28, 30, 23, 0.03);
+}
+
+.location-setter-select:hover:not(:disabled) {
+  border-color: var(--accent-secondary);
 }
 
 .location-setter-select:focus {
@@ -74,27 +91,48 @@
   background: var(--bg-surface-subtle);
   color: var(--text-muted);
   border-color: var(--border-subtle);
+  box-shadow: none;
 }
 
 .location-setter-select option {
   background-color: var(--bg-card);
   color: var(--text-primary);
-  padding: 8px 12px;
+  padding: 9px 12px;
+}
+
+.location-setter-chevron {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--text-muted);
+  transition: color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.location-setter-select:focus ~ .location-setter-chevron {
+  color: var(--accent-primary);
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.location-setter-select:disabled ~ .location-setter-chevron {
+  opacity: 0.4;
 }
 
 .location-setter-input {
   width: 100%;
-  padding: 10px 12px;
-  border-radius: 4px;
+  padding: 10px 13px;
+  border-radius: 6px;
   border: 1px solid var(--border-color);
-  background: var(--bg-main);
+  background: var(--bg-card);
   color: var(--text-primary);
   font-family: var(--font-body);
-  font-size: 0.92rem;
+  font-size: 0.91rem;
   outline: none;
   box-sizing: border-box;
   animation: fadeInDown 0.2s ease forwards;
-  transition: border 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 1px 2px rgba(28, 30, 23, 0.03);
 }
 
 .location-setter-input:focus {
@@ -103,27 +141,43 @@
   box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
+.location-setter-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+/* Luxury Pill Summary Badge */
 .location-setter-summary {
-  margin-top: 12px;
-  padding: 10px 14px;
-  border-radius: 4px;
+  margin-top: 14px;
+  padding: 7px 16px;
+  border-radius: 999px;
   background: var(--bg-surface-subtle);
   border: 1px solid var(--border-color);
+  box-shadow: 0 2px 8px rgba(28, 30, 23, 0.04);
   font-size: 0.88rem;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.location-summary-icon {
+  color: var(--accent-primary);
+  flex-shrink: 0;
 }
 
 .location-summary-badge {
   font-weight: 600;
   color: var(--accent-primary);
+  font-size: 0.84rem;
+  letter-spacing: 0.01em;
 }
 
 .location-summary-text {
   color: var(--text-primary);
   font-weight: 500;
+  font-size: 0.88rem;
 }
 
 @keyframes fadeInDown {
@@ -150,5 +204,11 @@
   .location-setter-row {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+
+  .location-setter-summary {
+    border-radius: 8px;
+    width: 100%;
+    box-sizing: border-box;
   }
 }

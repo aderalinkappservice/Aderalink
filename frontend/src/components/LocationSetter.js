@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import { LuMapPin, LuChevronDown } from 'react-icons/lu';
 import {
   ETHIOPIA_REGIONS,
   OTHER_OPTION_VALUE,
@@ -300,6 +301,7 @@ export default function LocationSetter({
                 {t('Other')} ({t('ሌላ ክልል')})
               </option>
             </select>
+            <LuChevronDown className="location-setter-chevron" size={16} />
           </div>
 
           {selectedRegionId === OTHER_OPTION_VALUE && (
@@ -343,6 +345,7 @@ export default function LocationSetter({
                 {t('Other')} ({t('ሌላ ከተማ')})
               </option>
             </select>
+            <LuChevronDown className="location-setter-chevron" size={16} />
           </div>
 
           {selectedCityName === OTHER_OPTION_VALUE && (
@@ -393,6 +396,7 @@ export default function LocationSetter({
                 {t('Other')} ({t('ሌላ ሰፈር')})
               </option>
             </select>
+            <LuChevronDown className="location-setter-chevron" size={16} />
           </div>
 
           {selectedNeighborhood === OTHER_OPTION_VALUE && (
@@ -431,6 +435,7 @@ export default function LocationSetter({
                 {t('Other')} ({t('ሌላ መንደር')})
               </option>
             </select>
+            <LuChevronDown className="location-setter-chevron" size={16} />
           </div>
 
           {selectedVillage === OTHER_OPTION_VALUE && (
@@ -449,6 +454,7 @@ export default function LocationSetter({
 
       {showSummary && summaryString && (
         <div className="location-setter-summary">
+          <LuMapPin className="location-summary-icon" size={16} />
           <span className="location-summary-badge">{t('Selected Location')}:</span>
           <span className="location-summary-text">{summaryString}</span>
         </div>
