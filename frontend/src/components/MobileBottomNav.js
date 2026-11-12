@@ -5,7 +5,7 @@ import {
   LuBookmark,
   LuPlus,
   LuMessageSquare,
-  LuUser,
+  LuHouse,
 } from 'react-icons/lu';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
@@ -65,11 +65,7 @@ export default function MobileBottomNav() {
   const isExploreActive =
     location.pathname === '/' || location.pathname === '/listings';
 
-  const isProfileActive =
-    location.pathname === '/dashboard' ||
-    location.pathname === '/settings' ||
-    location.pathname.startsWith('/user/') ||
-    (!user && (location.pathname === '/login' || location.pathname === '/register'));
+  const isMyPropertiesActive = location.pathname === '/dashboard';
 
   const handleExploreClick = (e) => {
     if (location.pathname === '/') {
@@ -147,25 +143,15 @@ export default function MobileBottomNav() {
           <span className="mobile-nav-label">{t('Messages')}</span>
         </NavLink>
 
-        {/* 5. Profile / Account */}
+        {/* 5. My Properties */}
         <NavLink
-          to={user ? '/dashboard' : '/login'}
-          className={`mobile-nav-tab ${isProfileActive ? 'is-active' : ''}`}
+          to={user ? '/dashboard' : '/login?redirect=/dashboard'}
+          className={`mobile-nav-tab ${isMyPropertiesActive ? 'is-active' : ''}`}
         >
           <div className="mobile-nav-icon-wrap">
-            {user && user.avatar ? (
-              <img
-                src={user.avatar}
-                alt=""
-                className="mobile-nav-avatar-img"
-              />
-            ) : (
-              <LuUser size={21} />
-            )}
+            <LuHouse size={21} />
           </div>
-          <span className="mobile-nav-label">
-            {user ? (user.name ? user.name.split(' ')[0] : t('Profile')) : t('Profile')}
-          </span>
+          <span className="mobile-nav-label">{t('My Properties')}</span>
         </NavLink>
       </div>
     </nav>
