@@ -1,0 +1,287 @@
+/* ============================================================
+   LUXURY SELECT / LIST PICKER COMPONENT
+   Harmonized with luxury organic linen & earthy olive aesthetic
+============================================================ */
+
+.lux-select-container {
+  position: relative;
+  width: 100%;
+  font-family: var(--font-body);
+}
+
+/* Trigger Button */
+.lux-select-trigger {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.91rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  box-shadow: 0 1px 2px rgba(28, 30, 23, 0.03);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  user-select: none;
+}
+
+.lux-select-trigger:hover:not(:disabled) {
+  border-color: var(--accent-secondary);
+}
+
+.lux-select-container.is-open .lux-select-trigger,
+.lux-select-trigger:focus-visible {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.lux-select-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: var(--bg-surface-subtle);
+  color: var(--text-muted);
+  border-color: var(--border-subtle);
+  box-shadow: none;
+}
+
+.lux-select-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.lux-select-trigger.is-placeholder .lux-select-label {
+  color: var(--text-muted);
+  font-weight: normal;
+}
+
+.lux-select-chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+}
+
+.lux-select-container.is-open .lux-select-chevron,
+.lux-select-chevron.rotated {
+  transform: rotate(180deg);
+  color: var(--accent-primary);
+}
+
+/* Floating Popover Menu */
+.lux-select-popover {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgba(28, 30, 23, 0.14);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: luxSelectFade 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.lux-select-popover.open-downward {
+  top: calc(100% + 5px);
+}
+
+.lux-select-popover.open-upward {
+  bottom: calc(100% + 5px);
+}
+
+@keyframes luxSelectFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Search Box */
+.lux-select-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg-surface-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.lux-select-search-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.lux-select-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  padding: 2px 0;
+}
+
+.lux-select-search-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+.lux-select-search-clear {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border-radius: 50%;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.lux-select-search-clear:hover {
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* Scrollable Options List */
+.lux-select-list {
+  max-height: 230px;
+  overflow-y: auto;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+.lux-select-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.lux-select-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lux-select-list::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 4px;
+}
+
+/* Individual Option Button */
+.lux-select-option {
+  width: 100%;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  border-radius: 5px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.89rem;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lux-select-option:hover,
+.lux-select-option.is-highlighted {
+  background: var(--bg-surface-subtle);
+  color: var(--accent-primary);
+}
+
+.lux-select-option.is-selected {
+  background: rgba(75, 83, 65, 0.09);
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.lux-select-option.is-default-opt {
+  color: var(--text-muted);
+  font-weight: normal;
+  border-bottom: 1px dashed var(--border-subtle);
+  border-radius: 0;
+  margin-bottom: 2px;
+}
+
+.lux-select-option.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.lux-option-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.lux-option-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lux-option-sublabel {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.lux-option-check {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+/* Empty search state */
+.lux-select-empty {
+  padding: 18px 12px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* Dark mode enhancements */
+body.dark .lux-select-popover {
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+}
+
+body.dark .lux-select-option:hover,
+body.dark .lux-select-option.is-highlighted {
+  background: var(--bg-surface-subtle);
+  color: var(--accent-primary);
+}
+
+body.dark .lux-select-option.is-selected {
+  background: rgba(158, 178, 143, 0.16);
+  color: var(--accent-primary);
+}
+
+body.dark .lux-select-search-clear:hover {
+  background: rgba(255, 255, 255, 0.1);
+}

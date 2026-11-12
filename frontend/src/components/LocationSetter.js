@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
-import { LuMapPin, LuChevronDown } from 'react-icons/lu';
+import { LuMapPin } from 'react-icons/lu';
+import LuxurySelect from './LuxurySelect';
 import {
   ETHIOPIA_REGIONS,
   OTHER_OPTION_VALUE,
@@ -90,8 +91,6 @@ export default function LocationSetter({
   }, [selectedCityName, currentCities]);
 
   // Neighborhoods under this city (Heading 3)
-  // Only cities with sub-items (like 1.5 Axum -> 1.5.1 Hawelti, 1.5.2 Kindya...) have neighborhoods
-  // Cities like 1.1 Shire, 1.2 Shiraro, 1.3 Abi Adi, 1.4 Adwa have empty neighborhoods []
   const currentNeighborhoods = useMemo(() => {
     return currentCity?.neighborhoods || [];
   }, [currentCity]);
@@ -235,6 +234,76 @@ export default function LocationSetter({
     }
   };
 
+  const hasPredefinedNeighborhoods = currentNeighborhoods.length > 0;
+
+  // Options for LuxurySelect Pickers
+  const regionOptions = useMemo(() => {
+    return [
+      { value: '', label: `-- ${t('Select Region')} --` },
+      ...ETHIOPIA_REGIONS.map((reg) => ({
+        value: reg.id,
+        label: getLocalizedName(reg, lang),
+        searchTerms: `${reg.nameEn} ${reg.nameAm}`,
+      })),
+      { value: OTHER_OPTION_VALUE, label: `${t('Other')} (${t('ሌላ ክልል')})` },
+    ];
+  }, [lang, t]);
+
+  const cityOptions = useMemo(() => {
+    const defaultPlaceholder =
+      !selectedRegionId && !customRegion
+        ? `-- ${t('Select Region first')} --`
+        : `-- ${t('Select City / Town')} --`;
+
+    return [
+      { value: '', label: defaultPlaceholder },
+      ...currentCities.map((c) => ({
+        value: c.nameAm,
+        label: getLocalizedName(c, lang),
+        searchTerms: `${c.nameEn} ${c.nameAm}`,
+      })),
+      { value: OTHER_OPTION_VALUE, label: `${t('Other')} (${t('ሌላ ከተማ')})` },
+    ];
+  }, [currentCities, selectedRegionId, customRegion, lang, t]);
+
+  const neighborhoodOptions = useMemo(() => {
+    const defaultPlaceholder =
+      !selectedCityName && !customCity
+        ? `-- ${t('Select City / Town first')} --`
+        : hasPredefinedNeighborhoods
+        ? `-- ${t('Select Neighborhood (Optional)')} --`
+        : `-- ${t('No Neighborhood / None (ሰፈር የለም)')} --`;
+
+    return [
+      { value: '', label: defaultPlaceholder },
+      ...currentNeighborhoods.map((n, idx) => ({
+        value: n.nameAm,
+        label: getLocalizedName(n, lang),
+        searchTerms: `${n.nameEn} ${n.nameAm}`,
+      })),
+      { value: OTHER_OPTION_VALUE, label: `${t('Other')} (${t('ሌላ ሰፈር')})` },
+    ];
+  }, [
+    currentNeighborhoods,
+    hasPredefinedNeighborhoods,
+    selectedCityName,
+    customCity,
+    lang,
+    t,
+  ]);
+
+  const villageOptions = useMemo(() => {
+    const defaultPlaceholder =
+      !selectedCityName && !customCity
+        ? `-- ${t('Select City / Town first')} --`
+        : `-- ${t('No Village / None (መንደር የለም)')} --`;
+
+    return [
+      { value: '', label: defaultPlaceholder },
+      { value: OTHER_OPTION_VALUE, label: `${t('Other')} (${t('ሌላ መንደር')})` },
+    ];
+  }, [selectedCityName, customCity, t]);
+
   // Display strings for summary
   const activeRegionDisplay =
     selectedRegionId === OTHER_OPTION_VALUE
@@ -272,8 +341,6 @@ export default function LocationSetter({
     .filter(Boolean)
     .join(', ');
 
-  const hasPredefinedNeighborhoods = currentNeighborhoods.length > 0;
-
   return (
     <div className={`location-setter-container ${className}`}>
       <div className="location-setter-row">
@@ -283,26 +350,16 @@ export default function LocationSetter({
             <span className="location-heading-title">{t('Region')}</span>
             <span className="location-heading-sub">({t('ክልል')})</span>
           </label>
-          <div className="location-setter-select-wrap">
-            <select
-              id="location-region-select"
-              className="location-setter-select"
-              value={selectedRegionId}
-              onChange={handleRegionChange}
-              disabled={disabled}
-            >
-              <option value="">-- {t('Select Region')} --</option>
-              {ETHIOPIA_REGIONS.map((reg) => (
-                <option key={reg.id} value={reg.id}>
-                  {getLocalizedName(reg, lang)}
-                </option>
-              ))}
-              <option value={OTHER_OPTION_VALUE}>
-                {t('Other')} ({t('ሌላ ክልል')})
-              </option>
-            </select>
-            <LuChevronDown className="location-setter-chevron" size={16} />
-          </div>
+          <LuxurySelect
+            id="location-region-select"
+            value={selectedRegionId}
+            onChange={handleRegionChange}
+            options={regionOptions}
+            disabled={disabled}
+            placeholder={`-- ${t('Select Region')} --`}
+            searchPlaceholder={t('Search region...')}
+            noResultsText={t('No region found')}
+          />
 
           {selectedRegionId === OTHER_OPTION_VALUE && (
             <input
@@ -323,30 +380,20 @@ export default function LocationSetter({
             <span className="location-heading-title">{t('City / Town')}</span>
             <span className="location-heading-sub">({t('ከተማ')})</span>
           </label>
-          <div className="location-setter-select-wrap">
-            <select
-              id="location-city-select"
-              className="location-setter-select"
-              value={selectedCityName}
-              onChange={handleCityChange}
-              disabled={disabled || (!selectedRegionId && !customRegion)}
-            >
-              <option value="">
-                {!selectedRegionId && !customRegion
-                  ? `-- ${t('Select Region first')} --`
-                  : `-- ${t('Select City / Town')} --`}
-              </option>
-              {currentCities.map((c) => (
-                <option key={c.id} value={c.nameAm}>
-                  {getLocalizedName(c, lang)}
-                </option>
-              ))}
-              <option value={OTHER_OPTION_VALUE}>
-                {t('Other')} ({t('ሌላ ከተማ')})
-              </option>
-            </select>
-            <LuChevronDown className="location-setter-chevron" size={16} />
-          </div>
+          <LuxurySelect
+            id="location-city-select"
+            value={selectedCityName}
+            onChange={handleCityChange}
+            options={cityOptions}
+            disabled={disabled || (!selectedRegionId && !customRegion)}
+            placeholder={
+              !selectedRegionId && !customRegion
+                ? `-- ${t('Select Region first')} --`
+                : `-- ${t('Select City / Town')} --`
+            }
+            searchPlaceholder={t('Search city / town...')}
+            noResultsText={t('No city found')}
+          />
 
           {selectedCityName === OTHER_OPTION_VALUE && (
             <input
@@ -369,35 +416,22 @@ export default function LocationSetter({
               ({hasPredefinedNeighborhoods ? t('ሰፈር') : t('ከተፈለገ / ሰፈር')})
             </span>
           </label>
-          <div className="location-setter-select-wrap">
-            <select
-              id="location-neighborhood-select"
-              className="location-setter-select"
-              value={selectedNeighborhood}
-              onChange={handleNeighborhoodChange}
-              disabled={
-                disabled ||
-                (!selectedCityName && !customCity)
-              }
-            >
-              <option value="">
-                {!selectedCityName && !customCity
-                  ? `-- ${t('Select City / Town first')} --`
-                  : hasPredefinedNeighborhoods
-                  ? `-- ${t('Select Neighborhood (Optional)')} --`
-                  : `-- ${t('No Neighborhood / None (ሰፈር የለም)')} --`}
-              </option>
-              {currentNeighborhoods.map((n, idx) => (
-                <option key={n.id || idx} value={n.nameAm}>
-                  {getLocalizedName(n, lang)}
-                </option>
-              ))}
-              <option value={OTHER_OPTION_VALUE}>
-                {t('Other')} ({t('ሌላ ሰፈር')})
-              </option>
-            </select>
-            <LuChevronDown className="location-setter-chevron" size={16} />
-          </div>
+          <LuxurySelect
+            id="location-neighborhood-select"
+            value={selectedNeighborhood}
+            onChange={handleNeighborhoodChange}
+            options={neighborhoodOptions}
+            disabled={disabled || (!selectedCityName && !customCity)}
+            placeholder={
+              !selectedCityName && !customCity
+                ? `-- ${t('Select City / Town first')} --`
+                : hasPredefinedNeighborhoods
+                ? `-- ${t('Select Neighborhood (Optional)')} --`
+                : `-- ${t('No Neighborhood / None (ሰፈር የለም)')} --`
+            }
+            searchPlaceholder={t('Search neighborhood...')}
+            noResultsText={t('No neighborhood found')}
+          />
 
           {selectedNeighborhood === OTHER_OPTION_VALUE && (
             <input
@@ -418,25 +452,19 @@ export default function LocationSetter({
             <span className="location-heading-title">{t('Village')}</span>
             <span className="location-heading-sub">({t('ከተፈለገ / መንደር')})</span>
           </label>
-          <div className="location-setter-select-wrap">
-            <select
-              id="location-village-select"
-              className="location-setter-select"
-              value={selectedVillage}
-              onChange={handleVillageChange}
-              disabled={disabled || (!selectedCityName && !customCity)}
-            >
-              <option value="">
-                {!selectedCityName && !customCity
-                  ? `-- ${t('Select City / Town first')} --`
-                  : `-- ${t('No Village / None (መንደር የለም)')} --`}
-              </option>
-              <option value={OTHER_OPTION_VALUE}>
-                {t('Other')} ({t('ሌላ መንደር')})
-              </option>
-            </select>
-            <LuChevronDown className="location-setter-chevron" size={16} />
-          </div>
+          <LuxurySelect
+            id="location-village-select"
+            value={selectedVillage}
+            onChange={handleVillageChange}
+            options={villageOptions}
+            disabled={disabled || (!selectedCityName && !customCity)}
+            placeholder={
+              !selectedCityName && !customCity
+                ? `-- ${t('Select City / Town first')} --`
+                : `-- ${t('No Village / None (መንደር የለም)')} --`
+            }
+            enableSearch={false}
+          />
 
           {selectedVillage === OTHER_OPTION_VALUE && (
             <input
