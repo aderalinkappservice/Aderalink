@@ -101,11 +101,41 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
   }, []);
 
   const [isExpandedSearchOpen, setIsExpandedSearchOpen] = useState(false);
+  const [activeExpandedSegment, setActiveExpandedSegment] = useState('location');
+
+  const expandedLocationPickerRef = useRef(null);
+  const expandedMinPriceRef = useRef(null);
+  const expandedAvailabilityRef = useRef(null);
 
   // When clicking compact pill in navbar: expand in-place without scrolling to top!
-  const handleOpenExpandedSearch = () => {
+  const handleOpenExpandedSearch = (segment = 'location') => {
+    setActiveExpandedSegment(segment);
     setIsExpandedSearchOpen(true);
   };
+
+  // When expanded search opens, auto-trigger the clicked segment's popup / focus
+  useEffect(() => {
+    if (!isExpandedSearchOpen) return;
+    if (activeExpandedSegment === 'location') {
+      setTimeout(() => {
+        expandedLocationPickerRef.current?.open();
+      }, 50);
+    } else if (activeExpandedSegment === 'price') {
+      setTimeout(() => {
+        expandedMinPriceRef.current?.focus();
+        expandedMinPriceRef.current?.select?.();
+      }, 50);
+    } else if (activeExpandedSegment === 'availability') {
+      setTimeout(() => {
+        expandedAvailabilityRef.current?.focus();
+        try {
+          expandedAvailabilityRef.current?.showPicker?.();
+        } catch (e) {
+          // ignore if showPicker requires direct user gesture in some browsers
+        }
+      }, 50);
+    }
+  }, [isExpandedSearchOpen, activeExpandedSegment]);
 
   // Close expanded search on Escape key
   useEffect(() => {
@@ -475,13 +505,13 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
               className={`navbar-compact-search ${
                 isScrolled && !isExpandedSearchOpen ? 'is-visible' : ''
               }`}
-              onClick={handleOpenExpandedSearch}
+              onClick={() => handleOpenExpandedSearch('location')}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  handleOpenExpandedSearch();
+                  handleOpenExpandedSearch('location');
                 }
               }}
               aria-label={t('Search')}
@@ -491,7 +521,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                 className="compact-search-segment"
                 onClick={(e) => {
                   e.stopPropagation();
-                  handleOpenExpandedSearch();
+                  handleOpenExpandedSearch('location');
                 }}
               >
                 <span className="compact-search-text">
@@ -508,7 +538,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                 className="compact-search-segment"
                 onClick={(e) => {
                   e.stopPropagation();
-                  handleOpenExpandedSearch();
+                  handleOpenExpandedSearch('price');
                 }}
               >
                 <span className="compact-search-text">
@@ -529,7 +559,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                 className="compact-search-segment"
                 onClick={(e) => {
                   e.stopPropagation();
-                  handleOpenExpandedSearch();
+                  handleOpenExpandedSearch('availability');
                 }}
               >
                 <span className="compact-search-text">
@@ -541,7 +571,14 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                 </span>
               </button>
 
-              <div className="compact-search-btn-icon" aria-hidden="true">
+              <div
+                className="compact-search-btn-icon"
+                aria-hidden="true"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleOpenExpandedSearch('location');
+                }}
+              >
                 <LuSearch size={14} />
               </div>
             </div>
@@ -913,13 +950,18 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
           >
             <div className="search-bar-inner">
               {/* Location Segment */}
-              <div className="search-segment search-segment-location">
+              <div
+                className="search-segment search-segment-location"
+                onClick={() => expandedLocationPickerRef.current?.open()}
+              >
                 <div className="search-segment-icon">
                   <LuMapPin size={18} />
                 </div>
                 <div className="search-segment-body">
                   <span className="search-segment-label">{t('Location')}</span>
                   <LocationSearchPicker
+                    ref={expandedLocationPickerRef}
+                    autoOpen={activeExpandedSegment === 'location'}
                     value={navbarFilters.location}
                     onChange={handleExpandedLocationChange}
                     placeholder={t('All Locations')}
@@ -930,7 +972,10 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
               <div className="search-bar-divider" />
 
               {/* Price Range Segment */}
-              <div className="search-segment search-segment-price">
+              <div
+                className="search-segment search-segment-price"
+                onClick={() => expandedMinPriceRef.current?.focus()}
+              >
                 <div className="search-segment-icon">
                   <LuBanknote size={18} />
                 </div>
@@ -938,6 +983,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                   <span className="search-segment-label">{t('Price (ETB)')}</span>
                   <div className="search-price-inputs">
                     <input
+                      ref={expandedMinPriceRef}
                       type="number"
                       name="minPrice"
                       value={navbarFilters.minPrice}
@@ -965,13 +1011,22 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
               <div className="search-bar-divider" />
 
               {/* Availability Segment */}
-              <div className="search-segment search-segment-status">
+              <div
+                className="search-segment search-segment-status"
+                onClick={() => {
+                  expandedAvailabilityRef.current?.focus();
+                  try {
+                    expandedAvailabilityRef.current?.showPicker?.();
+                  } catch (e) {}
+                }}
+              >
                 <div className="search-segment-icon">
                   <LuTag size={18} />
                 </div>
                 <div className="search-segment-body">
                   <span className="search-segment-label">{t('Availability')}</span>
                   <select
+                    ref={expandedAvailabilityRef}
                     name="availability"
                     value={navbarFilters.availability}
                     onChange={handleExpandedFilterChange}

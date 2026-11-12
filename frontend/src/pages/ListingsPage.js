@@ -44,6 +44,9 @@ function ListingsPage() {
   const [searchQuery, setSearchQuery] = useState(qParam);
   const [isDesktopTextInputActive, setIsDesktopTextInputActive] = useState(Boolean(qParam));
   const desktopSearchInputRef = useRef(null);
+  const desktopLocationPickerRef = useRef(null);
+  const desktopMinPriceRef = useRef(null);
+  const desktopAvailabilityRef = useRef(null);
 
   const locationParam = searchParams.get('location') || '';
   const categoryParam = searchParams.get('category') || 'all';
@@ -423,13 +426,17 @@ function ListingsPage() {
         ) : (
           <div className="search-bar-inner">
             {/* Location Segment */}
-            <div className="search-segment search-segment-location">
+            <div
+              className="search-segment search-segment-location"
+              onClick={() => desktopLocationPickerRef.current?.open()}
+            >
               <div className="search-segment-icon">
                 <LuMapPin size={18} />
               </div>
               <div className="search-segment-body">
                 <span className="search-segment-label">{t('Location')}</span>
                 <LocationSearchPicker
+                  ref={desktopLocationPickerRef}
                   value={filters.location}
                   onChange={(val) =>
                     setFilters((prev) => ({ ...prev, location: val }))
@@ -442,7 +449,10 @@ function ListingsPage() {
             <div className="search-bar-divider" />
 
             {/* Price Range Segment */}
-            <div className="search-segment search-segment-price">
+            <div
+              className="search-segment search-segment-price"
+              onClick={() => desktopMinPriceRef.current?.focus()}
+            >
               <div className="search-segment-icon">
                 <LuBanknote size={18} />
               </div>
@@ -450,6 +460,7 @@ function ListingsPage() {
                 <span className="search-segment-label">{t('Price (ETB)')}</span>
                 <div className="search-price-inputs">
                   <input
+                    ref={desktopMinPriceRef}
                     type="number"
                     name="minPrice"
                     value={filters.minPrice}
@@ -477,13 +488,22 @@ function ListingsPage() {
             <div className="search-bar-divider" />
 
             {/* Availability Segment */}
-            <div className="search-segment search-segment-status">
+            <div
+              className="search-segment search-segment-status"
+              onClick={() => {
+                desktopAvailabilityRef.current?.focus();
+                try {
+                  desktopAvailabilityRef.current?.showPicker?.();
+                } catch (e) {}
+              }}
+            >
               <div className="search-segment-icon">
                 <LuTag size={18} />
               </div>
               <div className="search-segment-body">
                 <span className="search-segment-label">{t('Availability')}</span>
                 <select
+                  ref={desktopAvailabilityRef}
                   name="availability"
                   value={filters.availability}
                   onChange={handleFilterChange}

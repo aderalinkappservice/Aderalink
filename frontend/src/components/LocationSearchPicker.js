@@ -1,20 +1,51 @@
-import { useState, useRef, useEffect, useMemo } from 'react';
+import { useState, useRef, useEffect, useMemo, forwardRef, useImperativeHandle } from 'react';
 import { LuMapPin, LuChevronDown, LuX, LuCheck } from 'react-icons/lu';
 import { regionalLocations } from '../constants/locationOptions';
 import { useI18n } from '../i18n';
 import './LocationSearchPicker.css';
 
-export default function LocationSearchPicker({
-  value = '',
-  onChange,
-  placeholder,
-  autoFocus = false,
-  className = '',
-}) {
+const LocationSearchPicker = forwardRef(function LocationSearchPicker(
+  {
+    value = '',
+    onChange,
+    placeholder,
+    autoFocus = false,
+    autoOpen = false,
+    className = '',
+  },
+  ref
+) {
   const { language, t } = useI18n();
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(Boolean(autoOpen || autoFocus));
   const containerRef = useRef(null);
   const inputRef = useRef(null);
+
+  useEffect(() => {
+    if (autoOpen) {
+      setIsOpen(true);
+      setTimeout(() => {
+        inputRef.current?.focus();
+      }, 50);
+    }
+  }, [autoOpen]);
+
+  useImperativeHandle(ref, () => ({
+    open: () => {
+      setIsOpen(true);
+      setTimeout(() => {
+        inputRef.current?.focus();
+      }, 20);
+    },
+    close: () => {
+      setIsOpen(false);
+    },
+    toggle: () => {
+      setIsOpen((prev) => !prev);
+    },
+    focus: () => {
+      inputRef.current?.focus();
+    },
+  }));
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -216,4 +247,6 @@ export default function LocationSearchPicker({
       )}
     </div>
   );
-}
+});
+
+export default LocationSearchPicker;
