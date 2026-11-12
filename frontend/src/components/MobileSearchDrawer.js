@@ -58,11 +58,6 @@ export default function MobileSearchDrawer({
       setLocalQuery(searchQuery || '');
       setLocalFilters(filters || { location: '', minPrice: '', maxPrice: '', availability: 'any' });
       document.body.style.overflow = 'hidden';
-
-      // Auto focus search input with slight delay
-      setTimeout(() => {
-        searchInputRef.current?.focus();
-      }, 150);
     } else {
       document.body.style.overflow = '';
     }
@@ -193,7 +188,6 @@ export default function MobileSearchDrawer({
                 className="mobile-sheet-clear-input"
                 onClick={() => {
                   setLocalQuery('');
-                  searchInputRef.current?.focus();
                 }}
                 aria-label={t('Clear search query')}
               >
