@@ -27,6 +27,7 @@ import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 import { getLocationLabel } from '../constants/locationOptions';
 import { groupPropertiesByRegion } from '../utils/regionUtils';
+import { filterProperties } from '../utils/flexibleSearch';
 import './Home.css';
 
 function Home() {
@@ -78,63 +79,16 @@ function Home() {
     }
   }, [searchParams]);
 
-  const getPropertyCategory = useCallback((p) => {
-    if (p.category) {
-      const c = p.category.toLowerCase().trim();
-      if (c === 'homes' || c === 'home') return 'homes';
-      if (c === 'warehouse' || c === 'warehouses') return 'warehouses';
-      if (c === 'cars' || c === 'car') return 'cars';
-      if (c === 'land') return 'land';
-      if (c === 'commercial') return 'commercial';
-      return c;
-    }
-    const title = (p.title || '').toLowerCase();
-    if (title.match(/መጋዘን|warehouse/)) return 'warehouses';
-    if (title.match(/መኪና|car|vitz|corolla|vehicle/)) return 'cars';
-    if (title.match(/መሬት|land|ቦታ/)) return 'land';
-    if (title.match(/ሱቅ|ንግድ|commercial/)) return 'commercial';
-    return 'homes';
-  }, []);
-
   const displayedProperties = useMemo(() => {
-    let list = properties;
-    if (activeCategory && activeCategory !== 'all') {
-      const q = activeCategory.toLowerCase().trim();
-      list = list.filter((p) => {
-        const propCat = getPropertyCategory(p);
-        if (q === 'homes' || q === 'home') return propCat === 'homes';
-        if (q === 'warehouses' || q === 'warehouse') return propCat === 'warehouses';
-        if (q === 'cars' || q === 'car') return propCat === 'cars';
-        if (q === 'land') return propCat === 'land';
-        if (q === 'commercial') return propCat === 'commercial';
-        return propCat === q || (p.title || '').toLowerCase().includes(q);
-      });
-    }
-
-    if (searchQuery && searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
-      list = list.filter((p) => {
-        const title = (p.title || '').toLowerCase();
-        const desc = (p.description || '').toLowerCase();
-        const loc = (p.location || '').toLowerCase();
-        const cat = (p.category || '').toLowerCase();
-        const city = (p.locationDetails?.city || '').toLowerCase();
-        const neighborhood = (p.locationDetails?.neighborhood || '').toLowerCase();
-        const region = (p.locationDetails?.region || '').toLowerCase();
-        return (
-          title.includes(q) ||
-          desc.includes(q) ||
-          loc.includes(q) ||
-          cat.includes(q) ||
-          city.includes(q) ||
-          neighborhood.includes(q) ||
-          region.includes(q)
-        );
-      });
-    }
-
-    return list;
-  }, [properties, activeCategory, searchQuery, getPropertyCategory]);
+    return filterProperties(properties, {
+      query: searchQuery,
+      location: filters.location,
+      minPrice: filters.minPrice,
+      maxPrice: filters.maxPrice,
+      availability: filters.availability,
+      category: activeCategory,
+    });
+  }, [properties, activeCategory, searchQuery, filters]);
 
   const regionalGroups = useMemo(() => {
     return groupPropertiesByRegion(displayedProperties);
@@ -781,7 +735,7 @@ function Home() {
         </button>
       </div>
 
-      {/* Mobile Creative Search Drawer (Airbnb / Zillow inspired bottom sheet) */}
+      {/* Mobile Creative Search Drawer (Shorter height, floating card) */}
       <MobileSearchDrawer
         isOpen={isSearchPopupOpen}
         onClose={() => setIsSearchPopupOpen(false)}
@@ -789,9 +743,10 @@ function Home() {
         onSearchQueryChange={setSearchQuery}
         filters={filters}
         onFilterChange={setFilters}
-        onApplySearch={() => {
+        properties={properties}
+        onApplySearch={(appliedFilters, appliedQuery) => {
           setIsSearchPopupOpen(false);
-          executeSearch(filters, searchQuery);
+          executeSearch(appliedFilters || filters, appliedQuery !== undefined ? appliedQuery : searchQuery);
         }}
         onClearSearch={() => {
           handleClear();

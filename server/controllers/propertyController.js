@@ -356,25 +356,6 @@ const searchProperties = async (req, res) => {
 
     const query = {};
 
-    if (q && typeof q === "string" && q.trim()) {
-      const qClean = q.trim();
-      const qRegex = new RegExp(escapeRegex(qClean), "i");
-      query.$or = [
-        { title: qRegex },
-        { description: qRegex },
-        { location: qRegex },
-        { category: qRegex },
-        { "locationDetails.region": qRegex },
-        { "locationDetails.city": qRegex },
-        { "locationDetails.neighborhood": qRegex },
-        { "locationDetails.village": qRegex },
-      ];
-    }
-
-    if (category && typeof category === "string" && category.trim() && category.toLowerCase() !== "all") {
-      query.category = new RegExp(`^${escapeRegex(category.trim())}$`, "i");
-    }
-
     let locationTranslations = {};
     try {
       locationTranslations = require("../constants/locationTranslations.json");
@@ -382,7 +363,80 @@ const searchProperties = async (req, res) => {
       // fallback
     }
 
-    if (location && typeof location === "string" && location.trim()) {
+    const REGION_MAP = [
+      {
+        keys: ["orom", "oromia", "oromiya", "ኦሮሚያ"],
+        names: ["orom", "oromia", "ኦሮሚያ", "adama", "አዳማ", "bishoftu", "ቢሾፍቱ", "jimma", "ጅማ", "shashemene", "ሻሸመኔ", "ambo", "አምቦ", "batu", "ባቱ", "nekemte", "ነቀምት", "asella", "አሰላ", "burayu", "ቡራዩ", "sebeta", "ሰበታ"],
+      },
+      {
+        keys: ["tigr", "tigray", "ትግራይ"],
+        names: ["tigr", "tigray", "ትግራይ", "mekelle", "መቐለ", "shire", "ሽሬ", "shiraro", "ሽራሮ", "axum", "ኣኽሱም", "አክሱም", "adwa", "ኣድዋ", "adigrat", "ዓዲግራት", "wukro", "ውቕሮ", "maychew", "ማይጨው"],
+      },
+      {
+        keys: ["amhar", "amhara", "አማራ"],
+        names: ["amhar", "amhara", "አማራ", "bahir dar", "ባሕር ዳር", "ባህር ዳር", "gondar", "ጎንደር", "dessie", "ደሴ", "debre birhan", "ደብረ ብርሃን", "debre markos", "ደብረ ማርቆስ", "kombolcha", "ኮምቦልቻ", "lalibela", "ላሊበላ"],
+      },
+      {
+        keys: ["addis", "አዲስ", "bole", "ቦሌ"],
+        names: ["addis", "አዲስ", "bole", "ቦሌ", "yeka", "የካ", "kirkos", "ቂርቆስ", "arada", "አራዳ", "sarbet", "cmc", "summit", "piassa", "gerji", "ayat", "kazanchis"],
+      },
+      {
+        keys: ["sidam", "sidama", "ሲዳማ", "hawassa", "ሐዋሳ", "ሀዋሳ"],
+        names: ["sidama", "ሲዳማ", "hawassa", "ሐዋሳ", "ሀዋሳ", "yirgalem"],
+      },
+      {
+        keys: ["dire", "ድሬዳዋ"],
+        names: ["dire", "dire dawa", "ድሬዳዋ", "ድሬ ዳዋ"],
+      },
+    ];
+
+    let hasQ = false;
+    let isQLocation = false;
+
+    if (q && typeof q === "string" && q.trim()) {
+      hasQ = true;
+      const qClean = q.trim();
+      const qLower = qClean.toLowerCase();
+      const qPatterns = [escapeRegex(qClean)];
+
+      // Check regional keywords
+      for (const r of REGION_MAP) {
+        if (r.keys.some((k) => qLower.includes(k) || k.includes(qLower))) {
+          isQLocation = true;
+          r.names.forEach((n) => qPatterns.push(escapeRegex(n)));
+        }
+      }
+
+      // Check translations
+      for (const [am, en] of Object.entries(locationTranslations)) {
+        if (en.toLowerCase().includes(qLower) || qLower.includes(en.toLowerCase())) {
+          qPatterns.push(escapeRegex(am), escapeRegex(en));
+        } else if (am.includes(qClean)) {
+          qPatterns.push(escapeRegex(am), escapeRegex(en));
+        }
+      }
+
+      const uniquePatterns = [...new Set(qPatterns)];
+      const combinedRegex = new RegExp(uniquePatterns.join("|"), "i");
+
+      query.$or = [
+        { title: combinedRegex },
+        { description: combinedRegex },
+        { location: combinedRegex },
+        { category: combinedRegex },
+        { "locationDetails.region": combinedRegex },
+        { "locationDetails.city": combinedRegex },
+        { "locationDetails.neighborhood": combinedRegex },
+        { "locationDetails.village": combinedRegex },
+      ];
+    }
+
+    if (category && typeof category === "string" && category.trim() && category.toLowerCase() !== "all") {
+      query.category = new RegExp(`^${escapeRegex(category.trim())}$`, "i");
+    }
+
+    // Only apply location filter if q was not provided, or if q is not a conflicting location query
+    if (location && typeof location === "string" && location.trim() && (!hasQ || !isQLocation)) {
       const loc = location.trim();
       const variants = [loc];
       for (const [am, en] of Object.entries(locationTranslations)) {

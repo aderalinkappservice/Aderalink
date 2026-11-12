@@ -21,8 +21,8 @@ import MobileSearchDrawer from '../components/MobileSearchDrawer';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
 import { getLocationLabel } from '../constants/locationOptions';
-import { detectRegion } from '../utils/regionUtils';
 import BackToListings from '../components/BackToListings';
+import { filterProperties } from '../utils/flexibleSearch';
 import './Home.css';
 import './ListingsPage.css';
 
@@ -112,109 +112,16 @@ function ListingsPage() {
     loadProperties();
   }, [loadProperties]);
 
-  const getPropertyCategory = useCallback((p) => {
-    if (p.category) {
-      const c = p.category.toLowerCase().trim();
-      if (c === 'homes' || c === 'home') return 'homes';
-      if (c === 'warehouse' || c === 'warehouses') return 'warehouses';
-      if (c === 'cars' || c === 'car') return 'cars';
-      if (c === 'land') return 'land';
-      if (c === 'commercial') return 'commercial';
-      return c;
-    }
-    const title = (p.title || '').toLowerCase();
-    if (title.match(/መጋዘን|warehouse/)) return 'warehouses';
-    if (title.match(/መኪና|car|vitz|corolla|vehicle/)) return 'cars';
-    if (title.match(/መሬት|land|ቦታ/)) return 'land';
-    if (title.match(/ሱቅ|ንግድ|commercial/)) return 'commercial';
-    return 'homes';
-  }, []);
-
   const filteredProperties = useMemo(() => {
-    let list = properties;
-
-    // Filter by Category
-    if (categoryParam && categoryParam !== 'all') {
-      const q = categoryParam.toLowerCase().trim();
-      list = list.filter((p) => {
-        const propCat = getPropertyCategory(p);
-        if (q === 'homes' || q === 'home') return propCat === 'homes';
-        if (q === 'warehouses' || q === 'warehouse') return propCat === 'warehouses';
-        if (q === 'cars' || q === 'car') return propCat === 'cars';
-        if (q === 'land') return propCat === 'land';
-        if (q === 'commercial') return propCat === 'commercial';
-        return propCat === q || (p.title || '').toLowerCase().includes(q);
-      });
-    }
-
-    // Filter by Location / Region
-    if (locationParam && locationParam.trim()) {
-      const targetLoc = locationParam.trim().toLowerCase();
-      list = list.filter((p) => {
-        const propLoc = (p.location || '').toLowerCase();
-        if (propLoc.includes(targetLoc) || targetLoc.includes(propLoc)) {
-          return true;
-        }
-        const region = detectRegion(p.location);
-        if (
-          region.nameEn.toLowerCase().includes(targetLoc) ||
-          targetLoc.includes(region.nameEn.toLowerCase()) ||
-          region.nameAm.includes(targetLoc)
-        ) {
-          return true;
-        }
-        return false;
-      });
-    }
-
-    // Filter by Min Price
-    if (filters.minPrice) {
-      const min = Number(filters.minPrice);
-      if (Number.isFinite(min)) {
-        list = list.filter((p) => Number(p.price) >= min);
-      }
-    }
-
-    // Filter by Max Price
-    if (filters.maxPrice) {
-      const max = Number(filters.maxPrice);
-      if (Number.isFinite(max)) {
-        list = list.filter((p) => Number(p.price) <= max);
-      }
-    }
-
-    // Filter by Availability
-    if (filters.availability === 'available') {
-      list = list.filter((p) => p.isAvailable !== false);
-    } else if (filters.availability === 'unavailable') {
-      list = list.filter((p) => p.isAvailable === false);
-    }
-
-    // Filter by Keyword / Text Search
-    if (searchQuery && searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
-      list = list.filter((p) => {
-        const title = (p.title || '').toLowerCase();
-        const desc = (p.description || '').toLowerCase();
-        const loc = (p.location || '').toLowerCase();
-        const cat = (p.category || '').toLowerCase();
-        const city = (p.locationDetails?.city || '').toLowerCase();
-        const neighborhood = (p.locationDetails?.neighborhood || '').toLowerCase();
-        const region = (p.locationDetails?.region || '').toLowerCase();
-        return (
-          title.includes(q) ||
-          desc.includes(q) ||
-          loc.includes(q) ||
-          cat.includes(q) ||
-          city.includes(q) ||
-          neighborhood.includes(q) ||
-          region.includes(q)
-        );
-      });
-    }
-
-    return list;
-  }, [properties, categoryParam, locationParam, searchQuery, filters, getPropertyCategory]);
+    return filterProperties(properties, {
+      query: searchQuery,
+      location: locationParam || filters.location,
+      minPrice: filters.minPrice,
+      maxPrice: filters.maxPrice,
+      availability: filters.availability,
+      category: categoryParam,
+    });
+  }, [properties, categoryParam, locationParam, searchQuery, filters]);
 
   const handleFilterChange = (e) => {
     const { name, value } = e.target;
@@ -302,31 +209,34 @@ function ListingsPage() {
       window.removeEventListener('aderalink:trigger-search', handleTriggerSearch);
   }, [searchParams, setSearchParams]);
 
-  const handleSearchSubmit = (e) => {
+  const handleSearchSubmit = (e, appliedFilters = filters, appliedQuery = searchQuery) => {
     if (e?.preventDefault) e.preventDefault();
     const newParams = new URLSearchParams(searchParams);
-    if (searchQuery && searchQuery.trim()) {
-      newParams.set('q', searchQuery.trim());
+    const activeQ = appliedQuery !== undefined ? appliedQuery : searchQuery;
+    const activeFilters = appliedFilters || filters;
+
+    if (activeQ && activeQ.trim()) {
+      newParams.set('q', activeQ.trim());
     } else {
       newParams.delete('q');
     }
-    if (filters.location.trim()) {
-      newParams.set('location', filters.location.trim());
+    if (activeFilters.location && activeFilters.location.trim()) {
+      newParams.set('location', activeFilters.location.trim());
     } else {
       newParams.delete('location');
     }
-    if (filters.minPrice) {
-      newParams.set('minPrice', filters.minPrice);
+    if (activeFilters.minPrice) {
+      newParams.set('minPrice', activeFilters.minPrice);
     } else {
       newParams.delete('minPrice');
     }
-    if (filters.maxPrice) {
-      newParams.set('maxPrice', filters.maxPrice);
+    if (activeFilters.maxPrice) {
+      newParams.set('maxPrice', activeFilters.maxPrice);
     } else {
       newParams.delete('maxPrice');
     }
-    if (filters.availability !== 'any') {
-      newParams.set('isAvailable', filters.availability);
+    if (activeFilters.availability && activeFilters.availability !== 'any') {
+      newParams.set('isAvailable', activeFilters.availability);
     } else {
       newParams.delete('isAvailable');
     }
@@ -728,7 +638,7 @@ function ListingsPage() {
         </button>
       </div>
 
-      {/* Mobile Creative Search Drawer (Airbnb / Zillow inspired bottom sheet) */}
+      {/* Mobile Creative Search Drawer (Shorter height, floating card) */}
       <MobileSearchDrawer
         isOpen={isSearchPopupOpen}
         onClose={() => setIsSearchPopupOpen(false)}
@@ -736,9 +646,10 @@ function ListingsPage() {
         onSearchQueryChange={setSearchQuery}
         filters={filters}
         onFilterChange={setFilters}
-        onApplySearch={() => {
+        properties={properties}
+        onApplySearch={(appliedFilters, appliedQuery) => {
           setIsSearchPopupOpen(false);
-          handleSearchSubmit();
+          handleSearchSubmit(undefined, appliedFilters, appliedQuery);
         }}
         onClearSearch={() => {
           handleClearFilters();

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import {
   LuSearch,
   LuX,
@@ -8,6 +8,7 @@ import {
 } from 'react-icons/lu';
 import LocationSearchPicker from './LocationSearchPicker';
 import { useI18n } from '../i18n';
+import { filterProperties } from '../utils/flexibleSearch';
 import './MobileSearchDrawer.css';
 
 const POPULAR_CITIES = [
@@ -40,6 +41,7 @@ export default function MobileSearchDrawer({
   onApplySearch,
   onClearSearch,
   isSearching = false,
+  properties = [],
   resultCount,
 }) {
   const { t, language } = useI18n();
@@ -68,6 +70,20 @@ export default function MobileSearchDrawer({
       document.body.style.overflow = '';
     };
   }, [isOpen, searchQuery, filters]);
+
+  // Compute real-time flexible matched count based on localQuery + localFilters
+  const computedCount = useMemo(() => {
+    if (!properties || properties.length === 0) return 0;
+    return filterProperties(properties, {
+      query: localQuery,
+      location: localFilters.location,
+      minPrice: localFilters.minPrice,
+      maxPrice: localFilters.maxPrice,
+      availability: localFilters.availability,
+    }).length;
+  }, [properties, localQuery, localFilters]);
+
+  const displayCount = computedCount !== undefined ? computedCount : resultCount;
 
   if (!isOpen) return null;
 
@@ -118,7 +134,14 @@ export default function MobileSearchDrawer({
   );
 
   return (
-    <div className="mobile-search-sheet-overlay" role="dialog" aria-modal="true">
+    <div
+      className="mobile-search-sheet-overlay"
+      role="dialog"
+      aria-modal="true"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div className="mobile-search-sheet-card">
         {/* Minimal Sheet Header */}
         <div className="mobile-sheet-header">
@@ -128,7 +151,7 @@ export default function MobileSearchDrawer({
             onClick={onClose}
             aria-label={t('Close search')}
           >
-            <LuArrowLeft size={20} />
+            <LuArrowLeft size={19} />
           </button>
 
           <span className="mobile-sheet-title">{t('Search & Filters')}</span>
@@ -150,7 +173,7 @@ export default function MobileSearchDrawer({
         <div className="mobile-sheet-content">
           {/* Hero Live Search Input */}
           <div className="mobile-sheet-hero-search">
-            <LuSearch size={18} className="mobile-sheet-hero-icon" />
+            <LuSearch size={17} className="mobile-sheet-hero-icon" />
             <input
               ref={searchInputRef}
               type="text"
@@ -179,7 +202,7 @@ export default function MobileSearchDrawer({
             )}
           </div>
 
-          {/* Popular Cities */}
+          {/* Popular Destinations */}
           <div className="mobile-sheet-section">
             <span className="mobile-sheet-section-title">
               {t('Popular Destinations')}
@@ -199,9 +222,9 @@ export default function MobileSearchDrawer({
                     className={`mobile-city-chip ${isSelected ? 'is-selected' : ''}`}
                     onClick={() => handleCityQuickSelect(city)}
                   >
-                    <LuMapPin size={13} className="city-chip-icon" />
+                    <LuMapPin size={12} className="city-chip-icon" />
                     <span>{cityName}</span>
-                    {isSelected && <LuCheck size={12} className="city-chip-check" />}
+                    {isSelected && <LuCheck size={11} className="city-chip-check" />}
                   </button>
                 );
               })}
@@ -309,12 +332,12 @@ export default function MobileSearchDrawer({
             onClick={handleApply}
             disabled={isSearching}
           >
-            <LuSearch size={16} />
+            <LuSearch size={15} />
             <span>
               {isSearching
                 ? t('Searching...')
-                : resultCount !== undefined
-                ? `${t('Show Results')} (${resultCount})`
+                : displayCount !== undefined
+                ? `${t('Show Results')} (${displayCount})`
                 : t('Search')}
             </span>
           </button>
