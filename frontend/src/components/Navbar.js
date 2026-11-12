@@ -20,6 +20,7 @@ import {
   LuTag,
   LuX,
   LuSlidersHorizontal,
+  LuPlus,
 } from 'react-icons/lu';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
@@ -609,6 +610,16 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
             </div>
           ) : (
             <>
+              {/* Add Property Button just to the left of the language toggle */}
+              <Link
+                to={user ? '/create-listing' : '/login?redirect=/create-listing'}
+                className="nav-add-property-btn"
+                title={t('Add Property')}
+              >
+                <LuPlus size={15} className="nav-add-property-icon" />
+                <span>{t('Add Property')}</span>
+              </Link>
+
               {/* Vertical divider as shown in sketch */}
               <div className="navbar-vertical-divider" />
 
@@ -674,6 +685,15 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                       </div>
 
                       <div className="nav-profile-dropdown-divider" />
+
+                      <NavLink
+                        to="/create-listing"
+                        className="nav-dropdown-item"
+                        onClick={() => setIsProfileOpen(false)}
+                      >
+                        <LuPlus size={16} />
+                        <span>{t('Add Property')}</span>
+                      </NavLink>
 
                       <NavLink
                         to="/dashboard"
@@ -815,6 +835,15 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
           {user ? (
             <>
               <NavLink
+                to="/create-listing"
+                className="nav-dropdown-item"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <LuPlus size={16} />
+                <span>{t('Add Property')}</span>
+              </NavLink>
+
+              <NavLink
                 to="/dashboard"
                 className="nav-dropdown-item"
                 onClick={() => setIsMenuOpen(false)}
@@ -904,6 +933,15 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
             </>
           ) : (
             <>
+              <NavLink
+                to="/login?redirect=/create-listing"
+                className="nav-dropdown-item"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <LuPlus size={16} />
+                <span>{t('Add Property')}</span>
+              </NavLink>
+
               <NavLink
                 to="/login"
                 className="nav-dropdown-item"

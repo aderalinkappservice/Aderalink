@@ -739,6 +739,49 @@ body.dark .navbar-expanded-search-panel {
   transform: translateY(-1px);
 }
 
+/* Add Property Button (just to the left of language toggle) */
+.nav-add-property-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  height: 34px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #F7F5EE;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-add-property-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.nav-add-property-btn:active {
+  transform: scale(0.97);
+}
+
+.nav-add-property-icon {
+  color: var(--accent-primary, #C5A880);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.nav-add-property-btn:hover .nav-add-property-icon {
+  transform: rotate(90deg);
+  color: #FFFFFF;
+}
+
 .language-toggle {
   width: auto;
   border-radius: 999px;
