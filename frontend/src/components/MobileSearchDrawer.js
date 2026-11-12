@@ -145,7 +145,7 @@ export default function MobileSearchDrawer({
             onClick={onClose}
             aria-label={t('Close search')}
           >
-            <LuX size={18} />
+            <LuX size={20} />
           </button>
 
           <span className="mobile-sheet-title">{t('Search & Filters')}</span>
@@ -163,147 +163,146 @@ export default function MobileSearchDrawer({
           )}
         </div>
 
-        {/* Minimalist Sheet Content */}
+        {/* Sheet Content */}
         <div className="mobile-sheet-content">
-          {/* Hero Live Search Input */}
-          <div className="mobile-sheet-hero-search">
-            <LuSearch size={17} className="mobile-sheet-hero-icon" />
-            <input
-              ref={searchInputRef}
-              type="text"
-              className="mobile-sheet-hero-input"
-              placeholder={t('Search city, neighborhood, keyword...')}
-              value={localQuery}
-              onChange={(e) => setLocalQuery(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  handleApply(e);
-                }
-              }}
-            />
-            {localQuery && (
-              <button
-                type="button"
-                className="mobile-sheet-clear-input"
-                onClick={() => {
-                  setLocalQuery('');
+          {/* Top Search Card (Airbnb "Where?" card) */}
+          <div className="mobile-sheet-card-box mobile-hero-search-card">
+            <h2 className="mobile-sheet-hero-heading">{t('Where to?')}</h2>
+
+            <div className="mobile-sheet-hero-search">
+              <LuSearch size={20} className="mobile-sheet-hero-icon" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                className="mobile-sheet-hero-input"
+                placeholder={t('Search city, neighborhood, keyword...')}
+                value={localQuery}
+                onChange={(e) => setLocalQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    handleApply(e);
+                  }
                 }}
-                aria-label={t('Clear search query')}
-              >
-                <LuX size={15} />
-              </button>
-            )}
-          </div>
-
-          {/* Popular Destinations */}
-          <div className="mobile-sheet-section">
-            <span className="mobile-sheet-section-title">
-              {t('Popular Destinations')}
-            </span>
-            <div className="mobile-sheet-cities-scroll">
-              {POPULAR_CITIES.map((city) => {
-                const cityName = language === 'am' ? city.am : city.en;
-                const isSelected =
-                  localFilters.location &&
-                  (localFilters.location.toLowerCase() === city.en.toLowerCase() ||
-                    localFilters.location === city.am);
-
-                return (
-                  <button
-                    key={city.en}
-                    type="button"
-                    className={`mobile-city-chip ${isSelected ? 'is-selected' : ''}`}
-                    onClick={() => handleCityQuickSelect(city)}
-                  >
-                    <LuMapPin size={12} className="city-chip-icon" />
-                    <span>{cityName}</span>
-                    {isSelected && <LuCheck size={11} className="city-chip-check" />}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Minimalist Filters Group */}
-          <div className="mobile-sheet-section">
-            <span className="mobile-sheet-section-title">{t('Filters')}</span>
-
-            {/* Location */}
-            <div className="mobile-minimal-field">
-              <label className="mobile-minimal-label">{t('Location / Region')}</label>
-              <LocationSearchPicker
-                value={localFilters.location}
-                onChange={(val) => handleFilterChange('location', val)}
-                placeholder={t('All Locations')}
               />
+              {localQuery && (
+                <button
+                  type="button"
+                  className="mobile-sheet-clear-input"
+                  onClick={() => {
+                    setLocalQuery('');
+                  }}
+                  aria-label={t('Clear search query')}
+                >
+                  <LuX size={16} />
+                </button>
+              )}
             </div>
 
-            {/* Price Range */}
-            <div className="mobile-minimal-field">
-              <label className="mobile-minimal-label">{t('Price Range (ETB)')}</label>
-              <div className="mobile-price-presets">
-                {PRICE_PRESETS.map((p) => {
-                  const isActive =
-                    localFilters.minPrice === p.min && localFilters.maxPrice === p.max;
+            {/* Popular Destinations */}
+            <div className="mobile-hero-destinations-block">
+              <span className="mobile-sheet-section-title">
+                {t('Popular Destinations')}
+              </span>
+              <div className="mobile-sheet-cities-scroll">
+                {POPULAR_CITIES.map((city) => {
+                  const cityName = language === 'am' ? city.am : city.en;
+                  const isSelected =
+                    localFilters.location &&
+                    (localFilters.location.toLowerCase() === city.en.toLowerCase() ||
+                      localFilters.location === city.am);
+
                   return (
                     <button
-                      key={p.label}
+                      key={city.en}
                       type="button"
-                      className={`mobile-price-preset-chip ${isActive ? 'is-active' : ''}`}
-                      onClick={() => handlePricePresetSelect(p)}
+                      className={`mobile-city-chip ${isSelected ? 'is-selected' : ''}`}
+                      onClick={() => handleCityQuickSelect(city)}
                     >
-                      {p.label}
+                      <LuMapPin size={14} className="city-chip-icon" />
+                      <span>{cityName}</span>
+                      {isSelected && <LuCheck size={13} className="city-chip-check" />}
                     </button>
                   );
                 })}
               </div>
+            </div>
+          </div>
 
-              <div className="mobile-price-inputs-row">
-                <div className="mobile-price-field">
-                  <span className="price-field-tag">{t('Min')}</span>
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    placeholder="0"
-                    value={localFilters.minPrice}
-                    onChange={(e) => handleFilterChange('minPrice', e.target.value)}
-                  />
-                </div>
-                <span className="price-field-divider">–</span>
-                <div className="mobile-price-field">
-                  <span className="price-field-tag">{t('Max')}</span>
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    placeholder="Any"
-                    value={localFilters.maxPrice}
-                    onChange={(e) => handleFilterChange('maxPrice', e.target.value)}
-                  />
-                </div>
-              </div>
+          {/* Location Box */}
+          <div className="mobile-sheet-card-box">
+            <label className="mobile-card-box-label">{t('Location / Region')}</label>
+            <LocationSearchPicker
+              value={localFilters.location}
+              onChange={(val) => handleFilterChange('location', val)}
+              placeholder={t('All Locations')}
+            />
+          </div>
+
+          {/* Price Range Box */}
+          <div className="mobile-sheet-card-box">
+            <label className="mobile-card-box-label">{t('Price Range (ETB)')}</label>
+            <div className="mobile-price-presets">
+              {PRICE_PRESETS.map((p) => {
+                const isActive =
+                  localFilters.minPrice === p.min && localFilters.maxPrice === p.max;
+                return (
+                  <button
+                    key={p.label}
+                    type="button"
+                    className={`mobile-price-preset-chip ${isActive ? 'is-active' : ''}`}
+                    onClick={() => handlePricePresetSelect(p)}
+                  >
+                    {p.label}
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Availability */}
-            <div className="mobile-minimal-field">
-              <label className="mobile-minimal-label">{t('Availability')}</label>
-              <div className="mobile-availability-pills">
-                {[
-                  { value: 'any', label: t('Any') },
-                  { value: 'available', label: t('Available') },
-                  { value: 'unavailable', label: t('Unavailable') },
-                ].map((s) => (
-                  <button
-                    key={s.value}
-                    type="button"
-                    className={`mobile-avail-btn ${
-                      localFilters.availability === s.value ? 'is-selected' : ''
-                    }`}
-                    onClick={() => handleFilterChange('availability', s.value)}
-                  >
-                    {s.label}
-                  </button>
-                ))}
+            <div className="mobile-price-inputs-row">
+              <div className="mobile-price-field">
+                <span className="price-field-tag">{t('Min')}</span>
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  placeholder="0"
+                  value={localFilters.minPrice}
+                  onChange={(e) => handleFilterChange('minPrice', e.target.value)}
+                />
               </div>
+              <span className="price-field-divider">–</span>
+              <div className="mobile-price-field">
+                <span className="price-field-tag">{t('Max')}</span>
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  placeholder="Any"
+                  value={localFilters.maxPrice}
+                  onChange={(e) => handleFilterChange('maxPrice', e.target.value)}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Availability Box */}
+          <div className="mobile-sheet-card-box">
+            <label className="mobile-card-box-label">{t('Availability')}</label>
+            <div className="mobile-availability-pills">
+              {[
+                { value: 'any', label: t('Any') },
+                { value: 'available', label: t('Available') },
+                { value: 'unavailable', label: t('Unavailable') },
+              ].map((s) => (
+                <button
+                  key={s.value}
+                  type="button"
+                  className={`mobile-avail-btn ${
+                    localFilters.availability === s.value ? 'is-selected' : ''
+                  }`}
+                  onClick={() => handleFilterChange('availability', s.value)}
+                >
+                  {s.label}
+                </button>
+              ))}
             </div>
           </div>
         </div>
