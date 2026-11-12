@@ -21,6 +21,8 @@ import {
   LuX,
   LuSlidersHorizontal,
   LuPlus,
+  LuPhoneCall,
+  LuUserPlus,
 } from 'react-icons/lu';
 import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
@@ -835,47 +837,6 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
           {user ? (
             <>
               <NavLink
-                to="/create-listing"
-                className="nav-dropdown-item"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <LuPlus size={16} />
-                <span>{t('Add Property')}</span>
-              </NavLink>
-
-              <NavLink
-                to="/dashboard"
-                className="nav-dropdown-item"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <LuHouse size={16} />
-                <span>{t('My Properties')}</span>
-              </NavLink>
-
-              <NavLink
-                to="/messages"
-                className="nav-dropdown-item"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <LuMessageSquare size={16} />
-                <span>{t('Messages')}</span>
-                {unreadChatCount > 0 && (
-                  <span className="nav-dropdown-badge">
-                    {unreadChatCount > 99 ? '99+' : unreadChatCount}
-                  </span>
-                )}
-              </NavLink>
-
-              <NavLink
-                to="/bookmarks"
-                className="nav-dropdown-item"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <LuBookmark size={16} />
-                <span>{t('Bookmarks')}</span>
-              </NavLink>
-
-              <NavLink
                 to={`/user/${user._id || user.id}`}
                 className="nav-dropdown-item"
                 onClick={() => setIsMenuOpen(false)}
@@ -894,6 +855,15 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
               </NavLink>
 
               <div className="nav-profile-dropdown-divider" />
+
+              <NavLink
+                to="/contact"
+                className="nav-dropdown-item"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <LuPhoneCall size={16} />
+                <span>{t('Contact Us')}</span>
+              </NavLink>
 
               <button
                 type="button"
@@ -934,15 +904,6 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
           ) : (
             <>
               <NavLink
-                to="/login?redirect=/create-listing"
-                className="nav-dropdown-item"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <LuPlus size={16} />
-                <span>{t('Add Property')}</span>
-              </NavLink>
-
-              <NavLink
                 to="/login"
                 className="nav-dropdown-item"
                 onClick={() => setIsMenuOpen(false)}
@@ -951,7 +912,25 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                 <span>{t('Login')}</span>
               </NavLink>
 
+              <NavLink
+                to="/register"
+                className="nav-dropdown-item"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <LuUserPlus size={16} />
+                <span>{t('Create Account')}</span>
+              </NavLink>
+
               <div className="nav-profile-dropdown-divider" />
+
+              <NavLink
+                to="/contact"
+                className="nav-dropdown-item"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <LuPhoneCall size={16} />
+                <span>{t('Contact Us')}</span>
+              </NavLink>
 
               <button
                 type="button"
