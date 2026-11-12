@@ -135,9 +135,8 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
         </label>
 
         <div className="dashboard-location-field" style={{ margin: '14px 0' }}>
-          <label style={{ fontWeight: 600, marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <LuMapPin size={16} />
-            <span>{t('Property Location')}</span>
+          <label style={{ fontWeight: 600, marginBottom: '6px', display: 'block' }}>
+            {t('Property Location')}
           </label>
           <LocationSetter
             value={locationDetails || location}
@@ -147,7 +146,35 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
             }}
             showSummary={true}
           />
+
+          <div className="property-map-field" style={{ marginTop: '12px' }}>
+            <div className="map-action-row" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="map-modal-trigger highlighted"
+                onClick={() => setIsMapOpen(true)}
+              >
+                <LuMapPin size={17} className="map-btn-icon" />
+                <span>{coordinates ? t('Edit Map Location') : t('Pick Location on Map')}</span>
+              </button>
+              {coordinates && (
+                <span className="map-coords-badge">
+                  <LuCheck size={14} />
+                  {t('Location Pinned')}: {Number(coordinates.lat).toFixed(4)}, {Number(coordinates.lng).toFixed(4)}
+                </span>
+              )}
+            </div>
+          </div>
         </div>
+
+        <MapLocationModal
+          open={isMapOpen}
+          onClose={() => setIsMapOpen(false)}
+          title="Select Property Location"
+          value={coordinates}
+          onSave={setCoordinates}
+          onError={setError}
+        />
 
         <div className="dashboard-category-field" style={{ marginBottom: '14px' }}>
           <label style={{ fontWeight: 600, marginBottom: '6px', display: 'block' }} htmlFor="dashboard-category-select">
@@ -208,39 +235,6 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
             onChange={(e) => setIsAvailable(e.target.checked)}
           />
         </label>
-
-        <div className="property-map-field">
-          <label style={{ fontWeight: 600, marginBottom: '6px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <LuMapPin size={16} />
-            <span>{t('Map Location')}</span>
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 'normal' }}>({t('Optional')})</span>
-          </label>
-          <div className="map-action-row" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className="map-modal-trigger highlighted"
-              onClick={() => setIsMapOpen(true)}
-            >
-              <LuMapPin size={17} className="map-btn-icon" />
-              <span>{coordinates ? t('Edit Map Location') : t('Pick Location on Map')}</span>
-            </button>
-            {coordinates && (
-              <span className="map-coords-badge">
-                <LuCheck size={14} />
-                {t('Location Pinned')}: {Number(coordinates.lat).toFixed(4)}, {Number(coordinates.lng).toFixed(4)}
-              </span>
-            )}
-          </div>
-        </div>
-
-        <MapLocationModal
-          open={isMapOpen}
-          onClose={() => setIsMapOpen(false)}
-          title="Select Property Location"
-          value={coordinates}
-          onSave={setCoordinates}
-          onError={setError}
-        />
 
         <div className="property-full-width">
           <MultiImageUploader

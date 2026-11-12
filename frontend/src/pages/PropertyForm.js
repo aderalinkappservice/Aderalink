@@ -208,7 +208,6 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
 
         <div className="property-location-field" id="location">
           <label className="property-field-header-label">
-            <LuMapPin size={16} />
             <span>{t('Property Location')}</span>
             <span className="required-star">*</span>
           </label>
@@ -225,7 +224,35 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
             }}
             showSummary={true}
           />
+
+          <div className="property-map-section">
+            <div className="map-action-row">
+              <button
+                type="button"
+                className="map-modal-trigger highlighted"
+                onClick={() => setIsMapOpen(true)}
+              >
+                <LuMapPin size={17} className="map-btn-icon" />
+                <span>{coordinates ? t('Edit Map Location') : t('Pick Location on Map')}</span>
+              </button>
+              {coordinates && (
+                <span className="map-coords-badge">
+                  <LuCheck size={14} />
+                  {t('Location Pinned')}: {Number(coordinates.lat).toFixed(4)}, {Number(coordinates.lng).toFixed(4)}
+                </span>
+              )}
+            </div>
+          </div>
         </div>
+
+        <MapLocationModal
+          open={isMapOpen}
+          onClose={() => setIsMapOpen(false)}
+          title="Select Property Location"
+          value={coordinates}
+          onSave={setCoordinates}
+          onError={setError}
+        />
 
         <div className="property-category-field">
           <label className="property-category-label" htmlFor="property-category-select">
@@ -275,42 +302,6 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           required
-        />
-
-        <div className="property-map-section">
-          <label className="property-field-header-label">
-            <LuMapPin size={16} />
-            <span>{t('Map Location')}</span>
-            <span className="property-optional-badge">({t('Optional')})</span>
-          </label>
-          <p className="property-field-hint">
-            {t('Pinpoint your property on the map so renters can easily locate it.')}
-          </p>
-          <div className="map-action-row">
-            <button
-              type="button"
-              className="map-modal-trigger highlighted"
-              onClick={() => setIsMapOpen(true)}
-            >
-              <LuMapPin size={17} className="map-btn-icon" />
-              <span>{coordinates ? t('Edit Map Location') : t('Pick Location on Map')}</span>
-            </button>
-            {coordinates && (
-              <span className="map-coords-badge">
-                <LuCheck size={14} />
-                {t('Location Pinned')}: {Number(coordinates.lat).toFixed(4)}, {Number(coordinates.lng).toFixed(4)}
-              </span>
-            )}
-          </div>
-        </div>
-
-        <MapLocationModal
-          open={isMapOpen}
-          onClose={() => setIsMapOpen(false)}
-          title="Select Property Location"
-          value={coordinates}
-          onSave={setCoordinates}
-          onError={setError}
         />
 
         <label>
