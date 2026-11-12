@@ -438,20 +438,42 @@ const searchProperties = async (req, res) => {
     // Only apply location filter if q was not provided, or if q is not a conflicting location query
     if (location && typeof location === "string" && location.trim() && (!hasQ || !isQLocation)) {
       const loc = location.trim();
-      const variants = [loc];
+      const locClean = loc.toLowerCase();
+      const variants = new Set([loc, locClean]);
+
       for (const [am, en] of Object.entries(locationTranslations)) {
-        if (am === loc || en.toLowerCase() === loc.toLowerCase()) {
-          variants.push(am, en);
-          break;
+        if (am === loc || en.toLowerCase() === locClean || en.toLowerCase().includes(locClean) || locClean.includes(en.toLowerCase())) {
+          variants.add(am);
+          variants.add(en);
         }
       }
-      const uniqueVariants = [...new Set(variants)];
-      if (uniqueVariants.length > 1) {
-        query.location = {
-          $in: uniqueVariants.map((v) => new RegExp(escapeRegex(v), "i")),
-        };
+
+      for (const r of REGION_MAP) {
+        if (r.keys.some((k) => locClean.includes(k) || k.includes(locClean))) {
+          r.names.forEach((n) => variants.add(n));
+        }
+      }
+
+      const locPatterns = Array.from(variants).map((v) => escapeRegex(v));
+      const locRegex = new RegExp(locPatterns.join("|"), "i");
+
+      const locConditions = [
+        { location: locRegex },
+        { "locationDetails.city": locRegex },
+        { "locationDetails.neighborhood": locRegex },
+        { "locationDetails.region": locRegex },
+        { title: locRegex },
+        { description: locRegex },
+      ];
+
+      if (query.$or) {
+        query.$and = [
+          { $or: query.$or },
+          { $or: locConditions },
+        ];
+        delete query.$or;
       } else {
-        query.location = { $regex: escapeRegex(loc), $options: "i" };
+        query.$or = locConditions;
       }
     }
     if (isAvailable !== undefined && isAvailable !== "any") {

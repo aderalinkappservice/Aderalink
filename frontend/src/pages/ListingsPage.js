@@ -515,9 +515,11 @@ function ListingsPage() {
                 type="button"
                 className="search-submit-pill-btn"
                 onClick={() => {
+                  handleSearchSubmit();
                   setIsDesktopTextInputActive(true);
                   setTimeout(() => desktopSearchInputRef.current?.focus(), 50);
                 }}
+                disabled={isLoading}
                 aria-label={t('Search')}
               >
                 <LuSearch size={16} />

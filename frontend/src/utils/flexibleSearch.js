@@ -1,5 +1,222 @@
 import { detectRegion } from './regionUtils';
 import { regionalLocations } from '../constants/locationOptions';
+import ethiopiaHierarchy from '../constants/ethiopiaHierarchy.json';
+
+// Built-in location translation dictionary for Ethiopian cities
+const locationTranslations = {
+  "ጻምባ ጻላ": "Tsamba Tsala",
+  "ሳዝጋ": "Sazga",
+  "ያላ": "Yala",
+  "ቦትሬ": "Botre",
+  "ቁፄ": "Kutse",
+  "ቄራ": "Kera",
+  "መገናኛ": "Megenagna",
+  "ዚርቆ": "Zirko",
+  "ቦላ": "Bola",
+  "ኩስቲ": "Kusti",
+  "ጻላ": "Tsala",
+  "ጉራዴ": "Gurade",
+  "ሱካ": "Suka",
+  "ቱርጋ": "Turga",
+  "መቐለ": "Mekelle",
+  "ሽሬ እንዳሥላሴ": "Shire Endasilasie",
+  "ሽራሮ": "Shiraro",
+  "ኣቢ ዓዲ": "Abi Adi",
+  "ኣድዋ": "Adwa",
+  "ኣኽሱም": "Axum",
+  "ዓዲግራት": "Adigrat",
+  "ውቕሮ": "Wukro",
+  "ማይጨው": "Maychew",
+  "ቆረም": "Korem",
+  "ኣላማጣ": "Alamata",
+  "ሑመራ": "Humera",
+  "ዳንሻ": "Dansha",
+  "እንዳባጉና": "Endabaguna",
+  "እንቲቾ": "Enticho",
+  "ኣጽቢ": "Atsbi",
+  "ኤዳጋ ሓሙስ": "Edaga Hamus",
+  "ዕዳጋ ሓሙስ": "Edaga Hamus",
+  "ዛላ ኣንበሳ": "Zala Anbesa",
+  "ሓውዜን": "Hawzen",
+  "ፍሬወይኒ": "Freweyni",
+  "ሓገረ ሰላም": "Hagere Selam",
+  "ኣዲ ጉዶም": "Adi Gudom",
+  "ሰመራ ሎጊያ": "Semera Logiya",
+  "አሳይታ": "Asayita",
+  "አሳማዱን": "Assamadun",
+  "ዱብቲ": "Dubti",
+  "ቺፍራ": "Chifra",
+  "ሚሌ": "Mille",
+  "አዋሽ": "Awash",
+  "ወረር": "Werer",
+  "ባሕር ዳር": "Bahir Dar",
+  "ባህር ዳር": "Bahir Dar",
+  "ጎንደር": "Gondar",
+  "ደሴ": "Dessie",
+  "ደብረ ብርሃን": "Debre Birhan",
+  "ደብረ ማርቆስ": "Debre Markos",
+  "ኮምቦልቻ": "Kombolcha",
+  "ወልድያ": "Woldia",
+  "ደብረ ታቦር": "Debre Tabor",
+  "ላሊበላ": "Lalibela",
+  "ሰቆጣ": "Sekota",
+  "ዳንግላ": "Dangila",
+  "ቡሬ": "Bure",
+  "ፍኖተ ሰላም": "Finote Selam",
+  "ከሚሴ": "Kemise",
+  "ሞጣ": "Mota",
+  "አዲስ ዘመን": "Addis Zemen",
+  "ባቲ": "Bati",
+  "እንጅባራ": "Injibara",
+  "መርአዊ": "Merawi",
+  "ሸዋ ሮቢት": "Shewa Robit",
+  "ወረታ": "Wereta",
+  "አርጎባ": "Argoba",
+  "አዳማ": "Adama",
+  "ቢሾፍቱ": "Bishoftu",
+  "ጅማ": "Jimma",
+  "ሻሸመኔ": "Shashemene",
+  "አሰላ": "Asella",
+  "ቡራዩ": "Burayu",
+  "ሰበታ": "Sebeta",
+  "አምቦ": "Ambo",
+  "ሮቤ": "Robe",
+  "ባቱ": "Batu",
+  "ነቀምት": "Nekemte",
+  "ሆለታ": "Holeta",
+  "ጉደር": "Guder",
+  "ወሊሶ": "Woliso",
+  "ፊንፊኔ ዙሪያ": "Finfinne Surrounding",
+  "ሻገር": "Shaggar",
+  "ጊምቢ": "Gimbi",
+  "ደምቢ ዶሎ": "Dembi Dolo",
+  "መቱ": "Metu",
+  "በደሌ": "Bedele",
+  "ሊሙ ገነት": "Limmu Genet",
+  "ያቤሎ": "Yabelo",
+  "ዶዶላ": "Dodola",
+  "ነገሌ ቦረና": "Negele Borana",
+  "ነገሌ አርሲ": "Negele Arsi",
+  "ሻኪሶ": "Shakiso",
+  "ደደር": "Deder",
+  "ጭሮ": "Chiro",
+  "ሞጆ": "Mojo",
+  "ሱሉልታ": "Sululta",
+  "ዱከም": "Dukem",
+  "ጅግጅጋ": "Jijiga",
+  "ቶጎጫሌ": "Tog Wajaale",
+  "ደገሃቡር": "Degehabur",
+  "ቀብሪደሃር": "Kebri Dahar",
+  "ጎዴ": "Gode",
+  "ቀብሪበያህ": "Kebri Beyah",
+  "አሶሳ": "Assosa",
+  "ጊልጌል በለስ": "Gilgel Beles",
+  "ካማሺ": "Kamashi",
+  "ፓዌ": "Pawe",
+  "ቶንጎ": "Tongo",
+  "ወልቂጤ": "Wolkite",
+  "ሆሳዕና": "Hosanna",
+  "ቡታጅራ": "Butajira",
+  "ዱራሜ": "Durame",
+  "ወራቤ": "Worabe",
+  "አላባ ቁሊቶ": "Alaba Kulito",
+  "አገና": "Agena",
+  "ወላይታ ሶዶ": "Wolaita Sodo",
+  "አርባ ምንጭ": "Arba Minch",
+  "ሳውላ": "Sawla",
+  "ዲላ": "Dilla",
+  "ጂንካ": "Jinka",
+  "ካራት": "Karat",
+  "ይርጋ ጨፌ": "Yirgachefe",
+  "ቦዲቲ": "Boditi",
+  "ጨንቻ": "Chencha",
+  "ሚዛን አማን": "Mizan Aman",
+  "ቦንጋ": "Bonga",
+  "ቴፒ": "Tepi",
+  "ማሻ": "Masha",
+  "ተርጫ": "Tercha",
+  "ቱርጫ": "Turcha",
+  "ማጂ": "Maji",
+  "ጊዶሌ": "Gidole",
+  "ጋምቤላ": "Gambella",
+  "ሐረር": "Harar",
+  "ሀዋሳ": "Hawassa",
+  "ሐዋሳ": "Hawassa",
+  "ይርጋለም": "Yirgalem",
+  "አለታ ወንዶ": "Aleta Wondo",
+  "ሌኩ": "Leku",
+  "አዲስ አበባ": "Addis Ababa",
+  "ቦሌ": "Bole",
+  "የካ": "Yeka",
+  "ቂርቆስ": "Kirkos",
+  "አራዳ": "Arada",
+  "አዲስ ከተማ": "Addis Ketema",
+  "ጉለሌ": "Gullele",
+  "ልደታ": "Lideta",
+  "ኮልፌ ቀራንዮ": "Kolfe Keranio",
+  "ንፋስ ስልክ ላፍቶ": "Nifas Silk-Lafto",
+  "አቃቂ ቃሊቲ": "Akaky Kaliti",
+  "ለሚ ኩራ": "Lemi Kura",
+  "ሲኤምሲ": "CMC",
+  "ሰሚት": "Summit",
+  "ሳርቤት": "Sarbet",
+  "ፒያሳ": "Piassa",
+  "ካዛንችስ": "Kazanchis",
+  "ገርጂ": "Gerji",
+  "አያት": "Ayat",
+  "ጃክሮስ": "Jacros",
+  "ድሬዳዋ": "Dire Dawa",
+  "ድሬ ዳዋ": "Dire Dawa",
+};
+
+// Fast lookup map for all location pairs
+const locMap = new Map();
+
+function registerPair(a, b) {
+  if (!a || !b) return;
+  const aClean = a.trim().toLowerCase();
+  const bClean = b.trim().toLowerCase();
+
+  if (!locMap.has(aClean)) locMap.set(aClean, new Set());
+  locMap.get(aClean).add(a.trim());
+  locMap.get(aClean).add(b.trim());
+  locMap.get(aClean).add(bClean);
+
+  if (!locMap.has(bClean)) locMap.set(bClean, new Set());
+  locMap.get(bClean).add(a.trim());
+  locMap.get(bClean).add(b.trim());
+  locMap.get(bClean).add(aClean);
+}
+
+// Populate from locationTranslations
+for (const [am, en] of Object.entries(locationTranslations)) {
+  registerPair(am, en);
+}
+
+// Populate from regionalLocations
+if (Array.isArray(regionalLocations)) {
+  regionalLocations.forEach((reg) => {
+    registerPair(reg.regionAm, reg.regionEn);
+    (reg.cities || []).forEach((c) => {
+      registerPair(c.am, c.en);
+    });
+  });
+}
+
+// Populate from ethiopiaHierarchy
+if (Array.isArray(ethiopiaHierarchy)) {
+  ethiopiaHierarchy.forEach((reg) => {
+    registerPair(reg.nameAm, reg.nameEn);
+    (reg.woredas || []).forEach((w) => {
+      registerPair(w.nameAm, w.nameEn);
+      (w.cities || []).forEach((c) => {
+        registerPair(c.nameAm, c.nameEn);
+        registerPair(w.nameAm, c.nameAm);
+        registerPair(w.nameEn, c.nameEn);
+      });
+    });
+  });
+}
 
 // Region keyword expansion table for Ethiopia
 const REGION_EXPANSIONS = [
@@ -27,6 +244,7 @@ const REGION_EXPANSIONS = [
       'adigrat', 'ዓዲግራት', 'wukro', 'ውቕሮ', 'maychew', 'ማይጨው',
       'korem', 'ቆረም', 'alamata', 'ኣላማጣ', 'humera', 'ሑመራ',
       'dansha', 'ዳንሻ', 'endabaguna', 'እንዳባጉና', 'abi adi', 'ኣቢ ዓዲ',
+      'edaga hamus', 'ኤዳጋ ሓሙስ', 'ዕዳጋ ሓሙስ',
     ],
   },
   {
@@ -80,46 +298,80 @@ const REGION_EXPANSIONS = [
     keys: ['benishangul', 'ቤንሻንጉል'],
     names: ['benishangul', 'ቤንሻንጉል', 'assosa', 'አሶሳ'],
   },
-  {
-    keys: ['central', 'ማዕከላዊ'],
-    names: ['central', 'ማዕከላዊ', 'wolkite', 'ወልቂጤ', 'hosanna', 'ሆሳዕና', 'butajira', 'ቡታጅራ'],
-  },
-  {
-    keys: ['south', 'ደቡብ'],
-    names: ['south', 'ደቡብ', 'wolaita', 'ወላይታ', 'arba minch', 'አርባ ምንጭ', 'dilla', 'ዲላ', 'jinka', 'ጂንካ'],
-  },
 ];
 
-// Build city translation pairs from regionalLocations
-const CITY_TRANSLATIONS = [];
-if (Array.isArray(regionalLocations)) {
-  regionalLocations.forEach((reg) => {
-    (reg.cities || []).forEach((c) => {
-      if (c.en && c.am) {
-        CITY_TRANSLATIONS.push({ en: c.en.toLowerCase(), am: c.am });
-      }
-    });
-  });
+/**
+ * Returns all possible linguistic variants (English, Amharic, regional sub-names)
+ * for a given location search string.
+ */
+export function getLocationVariants(locStr) {
+  if (!locStr || typeof locStr !== 'string') return [];
+  const clean = locStr.trim().toLowerCase();
+  const variants = new Set([locStr.trim(), clean]);
+
+  // Check direct lookup
+  if (locMap.has(clean)) {
+    for (const v of locMap.get(clean)) variants.add(v);
+  }
+
+  // Check substring matches in lookup
+  for (const [key, set] of locMap.entries()) {
+    if (key.includes(clean) || clean.includes(key)) {
+      variants.add(key);
+      for (const v of set) variants.add(v);
+    }
+  }
+
+  // Check regional expansions
+  for (const r of REGION_EXPANSIONS) {
+    if (r.keys.some((k) => clean.includes(k) || k.includes(clean))) {
+      r.names.forEach((n) => variants.add(n));
+    }
+  }
+
+  return Array.from(variants);
 }
 
 /**
- * Checks if a string query looks like a regional/location search.
+ * Checks if a property matches a location string accurately across languages.
  */
-export function isLocationQuery(query) {
-  if (!query || typeof query !== 'string') return false;
-  const q = query.toLowerCase().trim();
-  for (const reg of REGION_EXPANSIONS) {
-    if (reg.keys.some((k) => q.includes(k) || k.includes(q))) return true;
+export function propertyMatchesLocation(property, locationStr) {
+  if (!locationStr || typeof locationStr !== 'string' || !locationStr.trim()) {
+    return true;
   }
-  for (const c of CITY_TRANSLATIONS) {
-    if (c.en.includes(q) || q.includes(c.en) || c.am.includes(q)) return true;
+  if (!property) return false;
+
+  const variants = getLocationVariants(locationStr);
+  const pSearchable = [
+    property.location,
+    property.locationDetails?.city,
+    property.locationDetails?.neighborhood,
+    property.locationDetails?.region,
+    property.locationDetails?.village,
+    property.title,
+    property.description,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+
+  // 1. Direct or variant substring match
+  if (variants.some((v) => pSearchable.includes(v.toLowerCase()))) {
+    return true;
   }
+
+  // 2. Region detection match
+  const detected = detectRegion(property.location || '');
+  const detectedSearchable = `${detected.nameEn} ${detected.nameAm} ${detected.id}`.toLowerCase();
+  if (variants.some((v) => detectedSearchable.includes(v.toLowerCase()))) {
+    return true;
+  }
+
   return false;
 }
 
 /**
- * Checks if a property matches any given keyword query flexibly across:
- * Title, Description, Location, Category, Region, City, Neighborhood, Village.
+ * Checks if a property matches any given keyword query flexibly across all fields.
  */
 export function propertyMatchesQuery(property, query) {
   if (!query || typeof query !== 'string' || !query.trim()) {
@@ -129,92 +381,59 @@ export function propertyMatchesQuery(property, query) {
 
   const q = query.toLowerCase().trim();
 
-  // 1. Direct text field matches
-  const title = (property.title || '').toLowerCase();
-  const desc = (property.description || '').toLowerCase();
-  const loc = (property.location || '').toLowerCase();
-  const cat = (property.category || '').toLowerCase();
-  const propType = (property.propertyType || '').toLowerCase();
-  const city = (property.locationDetails?.city || '').toLowerCase();
-  const neighborhood = (property.locationDetails?.neighborhood || '').toLowerCase();
-  const region = (property.locationDetails?.region || '').toLowerCase();
-  const village = (property.locationDetails?.village || '').toLowerCase();
+  // 1. Direct field matches
+  const searchable = [
+    property.title,
+    property.description,
+    property.location,
+    property.category,
+    property.propertyType,
+    property.locationDetails?.city,
+    property.locationDetails?.neighborhood,
+    property.locationDetails?.region,
+    property.locationDetails?.village,
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
 
-  if (
-    title.includes(q) ||
-    desc.includes(q) ||
-    loc.includes(q) ||
-    cat.includes(q) ||
-    propType.includes(q) ||
-    city.includes(q) ||
-    neighborhood.includes(q) ||
-    region.includes(q) ||
-    village.includes(q)
-  ) {
+  if (searchable.includes(q)) {
     return true;
   }
 
-  // 2. Region detection
-  const reg = detectRegion(property.location || '');
-  if (
-    reg.nameEn.toLowerCase().includes(q) ||
-    q.includes(reg.nameEn.toLowerCase()) ||
-    reg.nameAm.includes(q) ||
-    reg.id.includes(q)
-  ) {
+  // 2. Location & Region variants check
+  if (propertyMatchesLocation(property, query)) {
     return true;
   }
 
-  // 3. Ethiopian Region expansion (e.g. typing "orom" matches all Oromia cities & properties)
-  for (const r of REGION_EXPANSIONS) {
-    const queryMatchesRegion = r.keys.some((k) => q.includes(k) || k.includes(q));
-    if (queryMatchesRegion) {
-      // Check if property is located in this region
-      const propLocationLower = `${loc} ${region} ${city} ${neighborhood} ${reg.nameEn.toLowerCase()} ${reg.nameAm}`;
-      if (r.names.some((name) => propLocationLower.includes(name))) {
-        return true;
-      }
-    }
-  }
-
-  // 4. City translation pairs (e.g. typing "shiraro" matches "ሽራሮ")
-  for (const c of CITY_TRANSLATIONS) {
-    if (q.includes(c.en) || c.en.includes(q)) {
-      if (loc.includes(c.am) || city.includes(c.am)) return true;
-    }
-    if (q.includes(c.am) || c.am.includes(q)) {
-      if (loc.includes(c.en) || city.includes(c.en)) return true;
-    }
-  }
-
-  // 5. Category synonyms
+  // 3. Category synonyms
   if (
     (q.includes('car') || q.includes('መኪና') || q.includes('vitz') || q.includes('corolla')) &&
-    (cat === 'cars' || title.match(/car|መኪና|vitz|corolla|vehicle/i))
+    ((property.category || '').toLowerCase() === 'cars' || (property.title || '').match(/car|መኪና|vitz|corolla|vehicle/i))
   ) {
     return true;
   }
   if (
     (q.includes('warehouse') || q.includes('መጋዘን') || q.includes('storage') || q.includes('depot')) &&
-    (cat === 'warehouses' || title.match(/warehouse|መጋዘን|storage/i))
+    ((property.category || '').toLowerCase() === 'warehouses' || (property.title || '').match(/warehouse|መጋዘን|storage/i))
   ) {
     return true;
   }
   if (
     (q.includes('home') || q.includes('house') || q.includes('villa') || q.includes('apartment') || q.includes('ቤት') || q.includes('condo')) &&
-    (cat === 'homes' || title.match(/home|house|villa|apartment|ቤት|condo/i))
+    ((property.category || '').toLowerCase() === 'homes' || (property.title || '').match(/home|house|villa|apartment|ቤት|condo/i))
   ) {
     return true;
   }
   if (
     (q.includes('land') || q.includes('plot') || q.includes('መሬት') || q.includes('ቦታ')) &&
-    (cat === 'land' || title.match(/land|plot|መሬት|ቦታ/i))
+    ((property.category || '').toLowerCase() === 'land' || (property.title || '').match(/land|plot|መሬት|ቦታ/i))
   ) {
     return true;
   }
   if (
     (q.includes('commercial') || q.includes('shop') || q.includes('office') || q.includes('ሱቅ') || q.includes('ንግድ')) &&
-    (cat === 'commercial' || title.match(/commercial|shop|office|ሱቅ|ንግድ/i))
+    ((property.category || '').toLowerCase() === 'commercial' || (property.title || '').match(/commercial|shop|office|ሱቅ|ንግድ/i))
   ) {
     return true;
   }
@@ -280,32 +499,17 @@ export function filterProperties(properties = [], filters = {}) {
       }
     }
 
-    // 5. Location filter (only applies if no query, or if query aligns with location)
+    // 5. Location filter
     if (location && location.trim()) {
-      const locTarget = location.trim().toLowerCase();
-      // If user typed a search query that matches this property, but location was an old filter from elsewhere,
-      // allow query to lead so user doesn't get zero results due to stale location dropdown.
-      if (hasQuery && isLocationQuery(query)) {
-        // Query itself is location-based and already matched this property!
+      // If user typed a query that already matches this property, don't let a conflicting location filter drop it
+      if (hasQuery && propertyMatchesQuery(p, query)) {
+        // Query takes lead
         return true;
       }
 
-      const pLoc = (p.location || '').toLowerCase();
-      const pCity = (p.locationDetails?.city || '').toLowerCase();
-      const pReg = (p.locationDetails?.region || '').toLowerCase();
-      const detected = detectRegion(p.location || '');
-
-      const matchesLoc =
-        pLoc.includes(locTarget) ||
-        locTarget.includes(pLoc) ||
-        pCity.includes(locTarget) ||
-        locTarget.includes(pCity) ||
-        pReg.includes(locTarget) ||
-        locTarget.includes(pReg) ||
-        detected.nameEn.toLowerCase().includes(locTarget) ||
-        detected.nameAm.includes(location.trim());
-
-      if (!matchesLoc) return false;
+      if (!propertyMatchesLocation(p, location)) {
+        return false;
+      }
     }
 
     return true;

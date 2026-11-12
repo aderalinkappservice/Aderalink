@@ -612,9 +612,11 @@ function Home() {
                 type="button"
                 className="search-submit-pill-btn"
                 onClick={() => {
+                  executeSearch(filters, searchQuery);
                   setIsDesktopTextInputActive(true);
                   setTimeout(() => desktopSearchInputRef.current?.focus(), 50);
                 }}
+                disabled={isSearching}
                 aria-label={t('Search')}
               >
                 <LuSearch size={16} />
