@@ -293,7 +293,6 @@ export default function LocationSetter({
               <option value="">-- {t('Select Region')} --</option>
               {ETHIOPIA_REGIONS.map((reg) => (
                 <option key={reg.id} value={reg.id}>
-                  {reg.index ? `${reg.index}. ` : ''}
                   {getLocalizedName(reg, lang)}
                 </option>
               ))}
@@ -337,7 +336,6 @@ export default function LocationSetter({
               </option>
               {currentCities.map((c) => (
                 <option key={c.id} value={c.nameAm}>
-                  {c.subNumber ? `${c.subNumber} ` : ''}
                   {getLocalizedName(c, lang)}
                 </option>
               ))}
@@ -388,7 +386,6 @@ export default function LocationSetter({
               </option>
               {currentNeighborhoods.map((n, idx) => (
                 <option key={n.id || idx} value={n.nameAm}>
-                  {currentCity?.subNumber ? `${currentCity.subNumber}.${idx + 1} ` : ''}
                   {getLocalizedName(n, lang)}
                 </option>
               ))}
