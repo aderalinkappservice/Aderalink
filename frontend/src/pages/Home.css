@@ -995,6 +995,10 @@ body.dark .properties-loading-spinner {
   padding-bottom: 60px;
 }
 
+.landing-search-section {
+  width: 100%;
+}
+
 /* 1. Landing Hero */
 .landing-hero {
   display: flex;

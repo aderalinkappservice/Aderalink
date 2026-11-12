@@ -51,7 +51,6 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
   const isOtherActive = ['land', 'commercial', 'machinery', 'services'].includes(categoryParam);
   const showCategoryTabs =
     !isAdminPortal &&
-    !!user &&
     (location.pathname === '/' || location.pathname === '/listings');
 
   const [navbarFilters, setNavbarFilters] = useState(() => ({

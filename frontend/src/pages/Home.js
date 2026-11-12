@@ -254,6 +254,13 @@ function Home() {
     setIsLoginModalOpen(true);
   };
 
+  const renderSearchControls = () => (
+    <>
+      {/* Search & Category Controls */}
+      {renderSearchControls()}
+    </>
+  );
+
   // Unauthenticated visitors: render the public Landing Page
   if (!isAuthenticated) {
     return (
@@ -286,17 +293,49 @@ function Home() {
           </div>
         </section>
 
+        {/* Search & Category Filter Section on Landing Page */}
+        <div className="landing-search-section">
+          {renderSearchControls()}
+        </div>
+
         {/* Explore by Region Rows on Landing Page */}
-        {regionalGroups.length > 0 && (
-          <section className="landing-regional-section">
-            <div className="landing-section-header">
-              <h2>{t('Explore Properties by Region')}</h2>
-              <p className="landing-section-sub">
-                {t(
-                  'Browse listings across major Ethiopian cities and regional states.'
-                )}
-              </p>
+        <section className="landing-regional-section">
+          <div className="landing-section-header">
+            <h2>
+              {activeCategory === 'homes' || activeCategory === 'home'
+                ? t('Available Homes')
+                : activeCategory === 'warehouses' || activeCategory === 'warehouse'
+                ? t('Available Warehouses')
+                : activeCategory === 'cars' || activeCategory === 'car'
+                ? t('Available Cars')
+                : activeCategory === 'land'
+                ? t('Available Land & Plots')
+                : activeCategory === 'commercial'
+                ? t('Commercial Spaces')
+                : t('Explore Properties by Region')}
+            </h2>
+            <p className="landing-section-sub">
+              {displayedProperties.length} {t('listings available for rent')}
+            </p>
+          </div>
+
+          {isLoading || isSearching ? (
+            <div className="properties-loading-state">
+              <div className="properties-loading-spinner" />
+              <p className="properties-loading-msg">{t('Loading properties...')}</p>
             </div>
+          ) : error ? (
+            <div className="properties-error-state">
+              <p className="properties-error-msg">{error}</p>
+              <button
+                type="button"
+                className="primary-btn retry-btn"
+                onClick={loadProperties}
+              >
+                {t('Try Again')}
+              </button>
+            </div>
+          ) : regionalGroups.length > 0 ? (
             <div className="regional-rows-wrapper">
               {regionalGroups.map((region) => (
                 <RegionalListingsRow
@@ -308,8 +347,24 @@ function Home() {
                 />
               ))}
             </div>
-          </section>
-        )}
+          ) : (
+            <div className="properties-empty-state">
+              <p className="properties-empty-msg">
+                {activeCategory === 'homes' || activeCategory === 'home'
+                  ? t('No homes listed yet.')
+                  : activeCategory === 'warehouses' || activeCategory === 'warehouse'
+                  ? t('No warehouses listed yet.')
+                  : activeCategory === 'cars' || activeCategory === 'car'
+                  ? t('No car rentals listed yet. Check back soon!')
+                  : activeCategory === 'land'
+                  ? t('No land or plots listed yet.')
+                  : activeCategory === 'commercial'
+                  ? t('No commercial spaces listed yet.')
+                  : t('No properties found.')}
+              </p>
+            </div>
+          )}
+        </section>
 
         {/* Features / Why Choose AderaLink */}
         <section className="landing-section">
@@ -433,6 +488,61 @@ function Home() {
             </button>
           </div>
         </section>
+
+        {/* Mobile Creative Search Drawer */}
+        <MobileSearchDrawer
+          isOpen={isSearchPopupOpen}
+          onClose={() => setIsSearchPopupOpen(false)}
+          searchQuery={searchQuery}
+          onSearchQueryChange={setSearchQuery}
+          filters={filters}
+          onFilterChange={setFilters}
+          properties={properties}
+          onApplySearch={(appliedFilters, appliedQuery) => {
+            setIsSearchPopupOpen(false);
+            executeSearch(appliedFilters || filters, appliedQuery !== undefined ? appliedQuery : searchQuery);
+          }}
+          onClearSearch={() => {
+            handleClear();
+            setIsSearchPopupOpen(false);
+          }}
+          isSearching={isSearching}
+          resultCount={displayedProperties.length}
+        />
+
+        {/* Sign In Required Modal Popup */}
+        <Modal
+          open={isLoginModalOpen}
+          onClose={() => setIsLoginModalOpen(false)}
+          title={t('Sign In Required')}
+          size="compact"
+        >
+          <div className="login-prompt-modal">
+            <p className="login-prompt-msg">{loginModalMessage}</p>
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="primary-btn"
+                onClick={() => {
+                  setIsLoginModalOpen(false);
+                  navigate('/login');
+                }}
+              >
+                {t('Sign In')}
+              </button>
+              <button
+                type="button"
+                className="secondary-btn"
+                onClick={() => {
+                  setIsLoginModalOpen(false);
+                  navigate('/register');
+                }}
+              >
+                {t('Register')}
+              </button>
+            </div>
+          </div>
+        </Modal>
       </section>
     );
   }
