@@ -38,7 +38,7 @@
   color: var(--text-secondary);
 }
 
-.settings-form input {
+.settings-form input:not(.lux-select-search-input) {
   border: 1px solid var(--border-color);
   border-radius: 4px;
   padding: 12px 14px;
@@ -49,7 +49,7 @@
   transition: border 0.2s ease, box-shadow 0.2s ease;
 }
 
-.settings-form input:focus {
+.settings-form input:not(.lux-select-search-input):focus {
   outline: none;
   border-color: var(--accent-primary);
   box-shadow: 0 0 0 3px var(--focus-ring);

@@ -116,32 +116,65 @@
 
 /* Search Box */
 .lux-select-search-wrap {
+  padding: 8px 10px;
+  background: var(--bg-surface-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.lux-select-search-inner {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
-  background: var(--bg-surface-subtle);
-  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 5px 9px;
+  box-sizing: border-box;
+  width: 100%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lux-select-search-inner:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 2px var(--focus-ring);
 }
 
 .lux-select-search-icon {
   color: var(--text-muted);
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
 }
 
-.lux-select-search-input {
+.lux-select-search-inner input.lux-select-search-input {
   flex: 1;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: 0.86rem;
-  padding: 2px 0;
+  min-width: 0;
+  width: auto !important;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 22px !important;
+  min-height: unset !important;
+  line-height: 22px !important;
+  font-size: 0.88rem !important;
+  font-family: var(--font-body) !important;
+  color: var(--text-primary) !important;
+  box-sizing: border-box !important;
 }
 
-.lux-select-search-input::placeholder {
-  color: var(--text-muted);
+.lux-select-search-inner input.lux-select-search-input:focus {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.lux-select-search-inner input.lux-select-search-input::placeholder {
+  color: var(--text-muted) !important;
   opacity: 0.85;
 }
 
@@ -153,13 +186,15 @@
   cursor: pointer;
   display: flex;
   align-items: center;
+  justify-content: center;
   border-radius: 50%;
+  flex-shrink: 0;
   transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .lux-select-search-clear:hover {
   color: var(--text-primary);
-  background: rgba(0, 0, 0, 0.06);
+  background: rgba(0, 0, 0, 0.08);
 }
 
 /* Scrollable Options List */

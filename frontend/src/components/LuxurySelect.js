@@ -193,30 +193,32 @@ export default function LuxurySelect({
         >
           {showSearch && (
             <div className="lux-select-search-wrap">
-              <LuSearch className="lux-select-search-icon" size={14} />
-              <input
-                ref={searchInputRef}
-                type="text"
-                className="lux-select-search-input"
-                placeholder={searchPlaceholder}
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                onClick={(e) => e.stopPropagation()}
-              />
-              {searchTerm && (
-                <button
-                  type="button"
-                  className="lux-select-search-clear"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSearchTerm('');
-                    searchInputRef.current?.focus();
-                  }}
-                  aria-label="Clear search"
-                >
-                  <LuX size={13} />
-                </button>
-              )}
+              <div className="lux-select-search-inner">
+                <LuSearch className="lux-select-search-icon" size={14} />
+                <input
+                  ref={searchInputRef}
+                  type="text"
+                  className="lux-select-search-input"
+                  placeholder={searchPlaceholder}
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  onClick={(e) => e.stopPropagation()}
+                />
+                {searchTerm && (
+                  <button
+                    type="button"
+                    className="lux-select-search-clear"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSearchTerm('');
+                      searchInputRef.current?.focus();
+                    }}
+                    aria-label="Clear search"
+                  >
+                    <LuX size={12} />
+                  </button>
+                )}
+              </div>
             </div>
           )}
 

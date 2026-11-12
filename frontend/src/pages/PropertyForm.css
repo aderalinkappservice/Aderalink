@@ -38,7 +38,7 @@
   color: var(--text-secondary);
 }
 
-.property-form input,
+.property-form input:not(.lux-select-search-input),
 .property-form select {
   border: 1px solid var(--border-color);
   border-radius: 4px;
@@ -50,7 +50,7 @@
   transition: border 0.2s ease, box-shadow 0.2s ease;
 }
 
-.property-form input:focus,
+.property-form input:not(.lux-select-search-input):focus,
 .property-form select:focus {
   outline: none;
   border-color: var(--accent-primary);
