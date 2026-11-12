@@ -586,12 +586,11 @@ function Home() {
           </div>
         </section>
 
-        {/* Search & Category Filter Section on Landing Page */}
-        <div className="landing-search-section">
+        {/* Search, Categories & Regional Listings Section on Landing Page */}
+        <div className="landing-browse-section">
           {renderSearchControls()}
-        </div>
 
-        {/* Explore by Region Rows on Landing Page */}
+          {/* Explore by Region Rows on Landing Page */}
         <section className="landing-regional-section">
           <div className="landing-section-header">
             <h2>
@@ -658,6 +657,7 @@ function Home() {
             </div>
           )}
         </section>
+      </div>
 
         {/* Features / Why Choose AderaLink */}
         <section className="landing-section">

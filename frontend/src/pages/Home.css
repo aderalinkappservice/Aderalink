@@ -1031,6 +1031,12 @@ body.dark .properties-loading-spinner {
   padding-bottom: 60px;
 }
 
+.landing-browse-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
 .landing-search-section {
   width: 100%;
 }
