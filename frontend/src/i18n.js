@@ -18,6 +18,7 @@ const amharic = {
   'saved properties': 'የተቀመጡ ቤቶች',
   'Properties you have bookmarked for easy access.': 'ለቀላል ተደራሽነት ያስቀመጧቸው ቤቶች።',
   'Bookmark property': 'ይህን ቤት አስቀምጥ',
+  Add: 'አክል',
   'Add Property': 'ንብረት ያክሉ',
   'Remove bookmark': 'ከየተቀመጡት አስወግድ',
   'No bookmarked listings yet.': 'እስካሁን ምንም የተቀመጡ ቤቶች የሉም።',

@@ -17,6 +17,7 @@ import AdminRoute from './components/AdminRoute';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminLogin from './pages/admin/AdminLogin';
 import Footer from './components/Footer';
+import MobileBottomNav from './components/MobileBottomNav';
 import './App.css';
 
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -147,6 +148,7 @@ function AppContent() {
           </Routes>
         </main>
         {!isAdminPortal && !isMessagesPage && <Footer />}
+        <MobileBottomNav />
       </div>
   );
 }
