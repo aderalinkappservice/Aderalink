@@ -352,9 +352,28 @@ const deleteProperty = async (req, res) => {
 // @access  Public
 const searchProperties = async (req, res) => {
   try {
-    const { location, minPrice, maxPrice, isAvailable } = req.query;
+    const { location, minPrice, maxPrice, isAvailable, q, category } = req.query;
 
     const query = {};
+
+    if (q && typeof q === "string" && q.trim()) {
+      const qClean = q.trim();
+      const qRegex = new RegExp(escapeRegex(qClean), "i");
+      query.$or = [
+        { title: qRegex },
+        { description: qRegex },
+        { location: qRegex },
+        { category: qRegex },
+        { "locationDetails.region": qRegex },
+        { "locationDetails.city": qRegex },
+        { "locationDetails.neighborhood": qRegex },
+        { "locationDetails.village": qRegex },
+      ];
+    }
+
+    if (category && typeof category === "string" && category.trim() && category.toLowerCase() !== "all") {
+      query.category = new RegExp(`^${escapeRegex(category.trim())}$`, "i");
+    }
 
     let locationTranslations = {};
     try {

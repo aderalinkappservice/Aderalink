@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useMemo } from 'react';
+import { useCallback, useEffect, useState, useMemo, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   LuSearch,
@@ -21,6 +21,7 @@ import {
 import RegionalListingsRow from '../components/RegionalListingsRow';
 import Modal from '../components/Modal';
 import LocationSearchPicker from '../components/LocationSearchPicker';
+import MobileSearchDrawer from '../components/MobileSearchDrawer';
 import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
@@ -39,14 +40,19 @@ function Home() {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [loginModalMessage, setLoginModalMessage] = useState('');
   const [selectedPropertyId, setSelectedPropertyId] = useState(null);
+  const [searchParams] = useSearchParams();
+  const qParam = searchParams.get('q') || '';
+  const [searchQuery, setSearchQuery] = useState(qParam);
+  const [isDesktopTextInputActive, setIsDesktopTextInputActive] = useState(Boolean(qParam));
+  const desktopSearchInputRef = useRef(null);
+
   const [filters, setFilters] = useState({
-    location: '',
-    minPrice: '',
-    maxPrice: '',
-    availability: 'any',
+    location: searchParams.get('location') || '',
+    minPrice: searchParams.get('minPrice') || '',
+    maxPrice: searchParams.get('maxPrice') || '',
+    availability: searchParams.get('isAvailable') || 'any',
   });
   const { t, language } = useI18n();
-  const [searchParams] = useSearchParams();
   const activeCategory = searchParams.get('category') || 'all';
 
   // Broadcast filter updates to Navbar compact search pill
@@ -91,30 +97,44 @@ function Home() {
   }, []);
 
   const displayedProperties = useMemo(() => {
-    if (!activeCategory || activeCategory === 'all') {
-      return properties;
+    let list = properties;
+    if (activeCategory && activeCategory !== 'all') {
+      const q = activeCategory.toLowerCase().trim();
+      list = list.filter((p) => {
+        const propCat = getPropertyCategory(p);
+        if (q === 'homes' || q === 'home') return propCat === 'homes';
+        if (q === 'warehouses' || q === 'warehouse') return propCat === 'warehouses';
+        if (q === 'cars' || q === 'car') return propCat === 'cars';
+        if (q === 'land') return propCat === 'land';
+        if (q === 'commercial') return propCat === 'commercial';
+        return propCat === q || (p.title || '').toLowerCase().includes(q);
+      });
     }
-    const q = activeCategory.toLowerCase().trim();
-    return properties.filter((p) => {
-      const propCat = getPropertyCategory(p);
-      if (q === 'homes' || q === 'home') {
-        return propCat === 'homes';
-      }
-      if (q === 'warehouses' || q === 'warehouse') {
-        return propCat === 'warehouses';
-      }
-      if (q === 'cars' || q === 'car') {
-        return propCat === 'cars';
-      }
-      if (q === 'land') {
-        return propCat === 'land';
-      }
-      if (q === 'commercial') {
-        return propCat === 'commercial';
-      }
-      return propCat === q || (p.title || '').toLowerCase().includes(q);
-    });
-  }, [properties, activeCategory, getPropertyCategory]);
+
+    if (searchQuery && searchQuery.trim()) {
+      const q = searchQuery.toLowerCase().trim();
+      list = list.filter((p) => {
+        const title = (p.title || '').toLowerCase();
+        const desc = (p.description || '').toLowerCase();
+        const loc = (p.location || '').toLowerCase();
+        const cat = (p.category || '').toLowerCase();
+        const city = (p.locationDetails?.city || '').toLowerCase();
+        const neighborhood = (p.locationDetails?.neighborhood || '').toLowerCase();
+        const region = (p.locationDetails?.region || '').toLowerCase();
+        return (
+          title.includes(q) ||
+          desc.includes(q) ||
+          loc.includes(q) ||
+          cat.includes(q) ||
+          city.includes(q) ||
+          neighborhood.includes(q) ||
+          region.includes(q)
+        );
+      });
+    }
+
+    return list;
+  }, [properties, activeCategory, searchQuery, getPropertyCategory]);
 
   const regionalGroups = useMemo(() => {
     return groupPropertiesByRegion(displayedProperties);
@@ -153,60 +173,54 @@ function Home() {
     navigate(query ? `/?${query}` : '/');
   };
 
-  const executeSearch = useCallback(async (searchFilters) => {
-    setIsSearching(true);
-    setError('');
+  const executeSearch = useCallback(
+    async (searchFilters, queryText = searchQuery) => {
+      setIsSearching(true);
+      setError('');
 
-    try {
-      const params = new URLSearchParams();
-      if (searchFilters.location && searchFilters.location.trim()) {
-        params.set('location', searchFilters.location.trim());
-      }
-      if (searchFilters.minPrice) {
-        params.set('minPrice', searchFilters.minPrice);
-      }
-      if (searchFilters.maxPrice) {
-        params.set('maxPrice', searchFilters.maxPrice);
-      }
-      if (searchFilters.availability && searchFilters.availability !== 'any') {
-        params.set(
-          'isAvailable',
-          searchFilters.availability === 'available' ? 'true' : 'false'
-        );
-      }
+      try {
+        const params = new URLSearchParams();
+        if (queryText && queryText.trim()) {
+          params.set('q', queryText.trim());
+        }
+        if (searchFilters.location && searchFilters.location.trim()) {
+          params.set('location', searchFilters.location.trim());
+        }
+        if (searchFilters.minPrice) {
+          params.set('minPrice', searchFilters.minPrice);
+        }
+        if (searchFilters.maxPrice) {
+          params.set('maxPrice', searchFilters.maxPrice);
+        }
+        if (searchFilters.availability && searchFilters.availability !== 'any') {
+          params.set(
+            'isAvailable',
+            searchFilters.availability === 'available' ? 'true' : 'false'
+          );
+        }
 
-      const path = params.toString()
-        ? `/properties/search?${params.toString()}`
-        : '/properties';
-      const data = await apiFetch(path);
-      setProperties(data);
-      setIsSearchPopupOpen(false);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setIsSearching(false);
-    }
-  }, []);
+        const path = params.toString()
+          ? `/properties/search?${params.toString()}`
+          : '/properties';
+        const data = await apiFetch(path);
+        setProperties(data);
+        setIsSearchPopupOpen(false);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setIsSearching(false);
+      }
+    },
+    [searchQuery]
+  );
 
   const handleSearch = (e) => {
     if (e?.preventDefault) e.preventDefault();
-    executeSearch(filters);
+    executeSearch(filters, searchQuery);
   };
 
-  // Listen for search triggered from expanded Navbar search on scroll
-  useEffect(() => {
-    const handleTriggerSearch = (e) => {
-      if (e.detail) {
-        setFilters(e.detail);
-        executeSearch(e.detail);
-      }
-    };
-    window.addEventListener('aderalink:trigger-search', handleTriggerSearch);
-    return () =>
-      window.removeEventListener('aderalink:trigger-search', handleTriggerSearch);
-  }, [executeSearch]);
-
   const handleClear = () => {
+    setSearchQuery('');
     setFilters({
       location: '',
       minPrice: '',
@@ -217,8 +231,22 @@ function Home() {
     loadProperties();
   };
 
+  // Listen for search triggered from expanded Navbar search on scroll
+  useEffect(() => {
+    const handleTriggerSearch = (e) => {
+      if (e.detail) {
+        setFilters(e.detail);
+        executeSearch(e.detail, searchQuery);
+      }
+    };
+    window.addEventListener('aderalink:trigger-search', handleTriggerSearch);
+    return () =>
+      window.removeEventListener('aderalink:trigger-search', handleTriggerSearch);
+  }, [executeSearch, searchQuery]);
+
   const hasActiveFilters = Boolean(
-    filters.location ||
+    searchQuery ||
+      filters.location ||
       filters.minPrice ||
       filters.maxPrice ||
       filters.availability !== 'any'
@@ -226,6 +254,7 @@ function Home() {
 
   const getActiveFilterCount = () => {
     let count = 0;
+    if (searchQuery) count += 1;
     if (filters.location) count += 1;
     if (filters.minPrice) count += 1;
     if (filters.maxPrice) count += 1;
@@ -260,58 +289,6 @@ function Home() {
     }
     return parts.length > 0 ? parts.join(' • ') : t('Any price • Any type');
   };
-
-  const renderFilterFields = () => (
-    <div className="search-row">
-      <label>
-        {t('Location')}
-        <LocationSearchPicker
-          value={filters.location}
-          onChange={(val) =>
-            setFilters((prev) => ({ ...prev, location: val }))
-          }
-          placeholder={t('All Locations')}
-        />
-      </label>
-
-      <label>
-        {t('Min Price')}
-        <input
-          type="number"
-          name="minPrice"
-          value={filters.minPrice}
-          onChange={handleFilterChange}
-          placeholder="0 ETB"
-          min="0"
-        />
-      </label>
-
-      <label>
-        {t('Max Price')}
-        <input
-          type="number"
-          name="maxPrice"
-          value={filters.maxPrice}
-          onChange={handleFilterChange}
-          placeholder="e.g. 20000 ETB"
-          min="0"
-        />
-      </label>
-
-      <label>
-        {t('Availability')}
-        <select
-          name="availability"
-          value={filters.availability}
-          onChange={handleFilterChange}
-        >
-          <option value="any">{t('Any')}</option>
-          <option value="available">{t('Available')}</option>
-          <option value="unavailable">{t('Unavailable')}</option>
-        </select>
-      </label>
-    </div>
-  );
 
   const handleViewDetails = (property) => {
     navigate(`/property/${property._id}`);
@@ -535,96 +512,47 @@ function Home() {
         className="search-panel desktop-search-panel"
         onSubmit={handleSearch}
       >
-        <div className="search-bar-inner">
-          {/* Location Segment */}
-          <div className="search-segment search-segment-location">
-            <div className="search-segment-icon">
-              <LuMapPin size={18} />
-            </div>
-            <div className="search-segment-body">
-              <span className="search-segment-label">{t('Location')}</span>
-              <LocationSearchPicker
-                value={filters.location}
-                onChange={(val) =>
-                  setFilters((prev) => ({ ...prev, location: val }))
-                }
-                placeholder={t('All Locations')}
+        {isDesktopTextInputActive ? (
+          <div className="search-bar-inner text-search-mode">
+            <div className="search-text-input-wrap">
+              <LuSearch size={18} className="search-text-icon" />
+              <input
+                ref={desktopSearchInputRef}
+                type="text"
+                className="search-text-input"
+                placeholder={t('Search by city, neighborhood, keyword, or title...')}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                autoFocus
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="search-text-clear-btn"
+                  onClick={() => {
+                    setSearchQuery('');
+                    if (desktopSearchInputRef.current) desktopSearchInputRef.current.focus();
+                  }}
+                  aria-label={t('Clear search text')}
+                >
+                  <LuX size={15} />
+                </button>
+              )}
             </div>
-          </div>
-
-          <div className="search-bar-divider" />
-
-          {/* Price Range Segment */}
-          <div className="search-segment search-segment-price">
-            <div className="search-segment-icon">
-              <LuBanknote size={18} />
-            </div>
-            <div className="search-segment-body">
-              <span className="search-segment-label">{t('Price (ETB)')}</span>
-              <div className="search-price-inputs">
-                <input
-                  type="number"
-                  name="minPrice"
-                  value={filters.minPrice}
-                  onChange={handleFilterChange}
-                  placeholder={t('Min')}
-                  min="0"
-                  className="search-range-input"
-                  aria-label={t('Min Price')}
-                />
-                <span className="search-range-sep">–</span>
-                <input
-                  type="number"
-                  name="maxPrice"
-                  value={filters.maxPrice}
-                  onChange={handleFilterChange}
-                  placeholder={t('Max')}
-                  min="0"
-                  className="search-range-input"
-                  aria-label={t('Max Price')}
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="search-bar-divider" />
-
-          {/* Availability Segment */}
-          <div className="search-segment search-segment-status">
-            <div className="search-segment-icon">
-              <LuTag size={18} />
-            </div>
-            <div className="search-segment-body">
-              <span className="search-segment-label">{t('Availability')}</span>
-              <select
-                name="availability"
-                value={filters.availability}
-                onChange={handleFilterChange}
-                className="search-segment-select"
-                aria-label={t('Availability')}
-              >
-                <option value="any">{t('Any')}</option>
-                <option value="available">{t('Available Only')}</option>
-                <option value="unavailable">{t('Unavailable')}</option>
-              </select>
-            </div>
-          </div>
-
-          {/* Integrated Actions */}
-          <div className="search-bar-actions">
-            {hasActiveFilters && (
-              <button
-                type="button"
-                className="search-clear-pill-btn"
-                onClick={handleClear}
-                title={t('Clear')}
-                aria-label={t('Clear')}
-              >
-                <LuX size={15} />
-                <span>{t('Clear')}</span>
-              </button>
-            )}
+            <button
+              type="button"
+              className={`search-filter-toggle-btn ${hasActiveFilters ? 'active' : ''}`}
+              onClick={() => setIsDesktopTextInputActive(false)}
+              title={t('Show detailed filters')}
+            >
+              <LuSlidersHorizontal size={15} />
+              <span>{t('Filters')}</span>
+              {getActiveFilterCount() > (searchQuery ? 1 : 0) && (
+                <span className="filter-badge-count">
+                  {getActiveFilterCount() - (searchQuery ? 1 : 0)}
+                </span>
+              )}
+            </button>
             <button
               type="submit"
               className="search-submit-pill-btn"
@@ -635,7 +563,112 @@ function Home() {
               <span>{isSearching ? t('Searching...') : t('Search')}</span>
             </button>
           </div>
-        </div>
+        ) : (
+          <div className="search-bar-inner">
+            {/* Location Segment */}
+            <div className="search-segment search-segment-location">
+              <div className="search-segment-icon">
+                <LuMapPin size={18} />
+              </div>
+              <div className="search-segment-body">
+                <span className="search-segment-label">{t('Location')}</span>
+                <LocationSearchPicker
+                  value={filters.location}
+                  onChange={(val) =>
+                    setFilters((prev) => ({ ...prev, location: val }))
+                  }
+                  placeholder={t('All Locations')}
+                />
+              </div>
+            </div>
+
+            <div className="search-bar-divider" />
+
+            {/* Price Range Segment */}
+            <div className="search-segment search-segment-price">
+              <div className="search-segment-icon">
+                <LuBanknote size={18} />
+              </div>
+              <div className="search-segment-body">
+                <span className="search-segment-label">{t('Price (ETB)')}</span>
+                <div className="search-price-inputs">
+                  <input
+                    type="number"
+                    name="minPrice"
+                    value={filters.minPrice}
+                    onChange={handleFilterChange}
+                    placeholder={t('Min')}
+                    min="0"
+                    className="search-range-input"
+                    aria-label={t('Min Price')}
+                  />
+                  <span className="search-range-sep">–</span>
+                  <input
+                    type="number"
+                    name="maxPrice"
+                    value={filters.maxPrice}
+                    onChange={handleFilterChange}
+                    placeholder={t('Max')}
+                    min="0"
+                    className="search-range-input"
+                    aria-label={t('Max Price')}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="search-bar-divider" />
+
+            {/* Availability Segment */}
+            <div className="search-segment search-segment-status">
+              <div className="search-segment-icon">
+                <LuTag size={18} />
+              </div>
+              <div className="search-segment-body">
+                <span className="search-segment-label">{t('Availability')}</span>
+                <select
+                  name="availability"
+                  value={filters.availability}
+                  onChange={handleFilterChange}
+                  className="search-segment-select"
+                  aria-label={t('Availability')}
+                >
+                  <option value="any">{t('Any')}</option>
+                  <option value="available">{t('Available Only')}</option>
+                  <option value="unavailable">{t('Unavailable')}</option>
+                </select>
+              </div>
+            </div>
+
+            {/* Integrated Actions */}
+            <div className="search-bar-actions">
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  className="search-clear-pill-btn"
+                  onClick={handleClear}
+                  title={t('Clear')}
+                  aria-label={t('Clear')}
+                >
+                  <LuX size={15} />
+                  <span>{t('Clear')}</span>
+                </button>
+              )}
+              <button
+                type="button"
+                className="search-submit-pill-btn"
+                onClick={() => {
+                  setIsDesktopTextInputActive(true);
+                  setTimeout(() => desktopSearchInputRef.current?.focus(), 50);
+                }}
+                aria-label={t('Search')}
+              >
+                <LuSearch size={16} />
+                <span>{isSearching ? t('Searching...') : t('Search')}</span>
+              </button>
+            </div>
+          </div>
+        )}
       </form>
 
       {/* Mobile One-Line Search Bar Trigger */}
@@ -748,36 +781,27 @@ function Home() {
         </button>
       </div>
 
-      {/* Mobile Search Modal Popup */}
-      <Modal
-        open={isSearchPopupOpen}
+      {/* Mobile Creative Search Drawer (Airbnb / Zillow inspired bottom sheet) */}
+      <MobileSearchDrawer
+        isOpen={isSearchPopupOpen}
         onClose={() => setIsSearchPopupOpen(false)}
-        title={t('Search & Filters')}
-        size="compact"
-      >
-        <form className="search-modal-form" onSubmit={handleSearch}>
-          {renderFilterFields()}
-          <div className="search-modal-actions">
-            <button
-              type="submit"
-              className="primary-btn"
-              disabled={isSearching}
-            >
-              {isSearching ? t('Searching...') : t('Show Properties')}
-            </button>
-            <button
-              type="button"
-              className="secondary-btn"
-              onClick={() => {
-                handleClear();
-                setIsSearchPopupOpen(false);
-              }}
-            >
-              {t('Clear Filters')}
-            </button>
-          </div>
-        </form>
-      </Modal>
+        searchQuery={searchQuery}
+        onSearchQueryChange={setSearchQuery}
+        filters={filters}
+        onFilterChange={setFilters}
+        activeCategory={activeCategory}
+        onCategoryChange={handleCategorySelect}
+        onApplySearch={() => {
+          setIsSearchPopupOpen(false);
+          executeSearch(filters, searchQuery);
+        }}
+        onClearSearch={() => {
+          handleClear();
+          setIsSearchPopupOpen(false);
+        }}
+        isSearching={isSearching}
+        resultCount={displayedProperties.length}
+      />
 
       {/* Regional Grouped Listings Rows (6 listings per row + See All card per region) */}
       <div className="regional-listings-container" id="listings">
