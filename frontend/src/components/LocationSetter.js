@@ -451,7 +451,7 @@ export default function LocationSetter({
               <option value="">
                 {!selectedCityName && !customCity
                   ? `-- ${t('Select City / Town first')} --`
-                  : `-- ${t('Select Village (Optional)')} --`}
+                  : `-- ${t('No Village / None (መንደር የለም)')} --`}
               </option>
               {DEFAULT_VILLAGES.map((v, idx) => (
                 <option key={idx} value={v.am}>

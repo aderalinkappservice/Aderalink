@@ -316,6 +316,7 @@ const amharic = {
   Village: 'መንደር',
   'Select Village': 'መንደር ይምረጡ',
   'Select Village (Optional)': 'መንደር ይምረጡ (አማራጭ)',
+  'No Village / None (መንደር የለም)': 'መንደር የለም / አልተገለጸም',
   'Woreda / Zone': 'ወረዳ / ዞን',
   'Select Woreda / Zone': 'ወረዳ ወይም ዞን ይምረጡ',
   'Select Woreda first': 'መጀመሪያ ወረዳ ይምረጡ',
