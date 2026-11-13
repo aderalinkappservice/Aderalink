@@ -180,12 +180,12 @@ async function runSeed() {
     await mongoose.connect(process.env.MONGO_URI);
     console.log('Connected successfully!');
 
-    // Find active users
-    const users = await User.find({ isActive: { $ne: false } }, '_id name email').lean();
-    if (users.length === 0) {
-      throw new Error('No users found in database.');
+    // Find target owner for mock listings
+    const targetOwner = await User.findOne({ email: 'ashenafinatnael985@gmail.com' });
+    if (!targetOwner) {
+      throw new Error('Target user ashenafinatnael985@gmail.com not found.');
     }
-    console.log(`Found ${users.length} active users.`);
+    console.log(`Using mock data owner: ${targetOwner.email} (${targetOwner._id})`);
 
     // Extract all sublocations from hierarchy
     const sublocations = [];
@@ -212,7 +212,7 @@ async function runSeed() {
 
     for (let i = 0; i < sublocations.length; i++) {
       const sub = sublocations[i];
-      const owner = users[i % users.length]._id;
+      const owner = targetOwner._id;
       const listingData = generateListingForSublocation(sub, rng, owner);
 
       const filter = {
