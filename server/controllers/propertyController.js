@@ -439,17 +439,31 @@ const searchProperties = async (req, res) => {
     if (location && typeof location === "string" && location.trim() && (!hasQ || !isQLocation)) {
       const loc = location.trim();
       const locClean = loc.toLowerCase();
-      const variants = new Set([loc, locClean]);
+      const tokens = loc.split(/[,–-]/).map((t) => t.trim()).filter(Boolean);
+      const variants = new Set([loc, locClean, ...tokens, ...tokens.map((t) => t.toLowerCase())]);
 
       for (const [am, en] of Object.entries(locationTranslations)) {
-        if (am === loc || en.toLowerCase() === locClean || en.toLowerCase().includes(locClean) || locClean.includes(en.toLowerCase())) {
+        const enLower = en.toLowerCase();
+        const amClean = am.trim();
+        if (
+          am === loc ||
+          enLower === locClean ||
+          enLower.includes(locClean) ||
+          locClean.includes(enLower) ||
+          tokens.some(
+            (tok) =>
+              tok.toLowerCase() === enLower ||
+              tok === amClean ||
+              enLower.includes(tok.toLowerCase())
+          )
+        ) {
           variants.add(am);
           variants.add(en);
         }
       }
 
       for (const r of REGION_MAP) {
-        if (r.keys.some((k) => locClean.includes(k) || k.includes(locClean))) {
+        if (r.keys.some((k) => locClean.includes(k) || k.includes(locClean) || tokens.some((t) => t.toLowerCase().includes(k)))) {
           r.names.forEach((n) => variants.add(n));
         }
       }
@@ -459,9 +473,11 @@ const searchProperties = async (req, res) => {
 
       const locConditions = [
         { location: locRegex },
-        { "locationDetails.city": locRegex },
         { "locationDetails.neighborhood": locRegex },
+        { "locationDetails.city": locRegex },
+        { "locationDetails.village": locRegex },
         { "locationDetails.region": locRegex },
+        { "locationDetails.formatted": locRegex },
         { title: locRegex },
         { description: locRegex },
       ];

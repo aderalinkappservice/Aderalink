@@ -1033,7 +1033,7 @@
           {
             "id": "amhara_1_1",
             "nameAm": "ጣና (Tana)",
-            "nameEn": "ጣና (Tana)"
+            "nameEn": "Tana"
           },
           {
             "id": "amhara_1_2",
@@ -1103,12 +1103,12 @@
           {
             "id": "amhara_1_15",
             "nameAm": "ቤላይ ዘለቀ (Belay Zeleke)",
-            "nameEn": "ቤላይ ዘለቀ (Belay Zeleke)"
+            "nameEn": "Belay Zeleke"
           },
           {
             "id": "amhara_1_16",
             "nameAm": "ቀበሌ 7 kebele 7",
-            "nameEn": "ቀበሌ 7 kebele 7"
+            "nameEn": "Kebele 7"
           },
           {
             "id": "amhara_1_17",
@@ -1158,7 +1158,7 @@
           {
             "id": "amhara_1_26",
             "nameAm": "ዳግማዊ ምኒልክ (Dagmawi Minilik)",
-            "nameEn": "ዳግማዊ ምኒልክ (Dagmawi Minilik)"
+            "nameEn": "Dagmawi Minilik"
           },
           {
             "id": "amhara_1_27",
@@ -1213,7 +1213,7 @@
           {
             "id": "amhara_1_37",
             "nameAm": "አፄ ቴዎድሮስ (Atse Tewodros)",
-            "nameEn": "አፄ ቴዎድሮስ (Atse Tewodros)"
+            "nameEn": "Atse Tewodros"
           },
           {
             "id": "amhara_1_38",
@@ -1268,7 +1268,7 @@
           {
             "id": "amhara_1_48",
             "nameAm": "ግዮን አባይ (Gish Abay)",
-            "nameEn": "ግዮን አባይ (Gish Abay)"
+            "nameEn": "Gish Abay"
           },
           {
             "id": "amhara_1_49",
@@ -1283,22 +1283,22 @@
           {
             "id": "amhara_1_51",
             "nameAm": "ፋሲሎ (Fasilo)",
-            "nameEn": "ፋሲሎ (Fasilo)"
+            "nameEn": "Fasilo"
           },
           {
             "id": "amhara_1_52",
             "nameAm": "ቀበሌ 2 Kebele 2",
-            "nameEn": "ቀበሌ 2 Kebele 2"
+            "nameEn": "Kebele 2"
           },
           {
             "id": "amhara_1_53",
             "nameAm": "ቀበሌ 3 Kebele 3",
-            "nameEn": "ቀበሌ 3 Kebele 3"
+            "nameEn": "Kebele 3"
           },
           {
             "id": "amhara_1_54",
             "nameAm": "ቀበሌ 4 Kebele 4",
-            "nameEn": "ቀበሌ 4 Kebele 4"
+            "nameEn": "Kebele 4"
           }
         ]
       },
@@ -1917,7 +1917,7 @@
           {
             "id": "oromia_4_15",
             "nameAm": "ኩዬራ",
-            "nameEn": "Kuyera 17ቢሻቴ ሰፈር — Bishate Sefer"
+            "nameEn": "Kuyera / Bishate Sefer"
           },
           {
             "id": "oromia_4_16",
@@ -1962,12 +1962,12 @@
           {
             "id": "oromia_4_24",
             "nameAm": "ዘሮ አንድ(01) Zero ande(01)",
-            "nameEn": "ዘሮ አንድ(01) Zero ande(01)"
+            "nameEn": "Zero One (01)"
           },
           {
             "id": "oromia_4_25",
             "nameAm": "ሰማንያ አንድ(81) semaniya ande(81)",
-            "nameEn": "ሰማንያ አንድ(81) semaniya ande(81)"
+            "nameEn": "Eighty One (81)"
           },
           {
             "id": "oromia_4_26",
@@ -2382,7 +2382,7 @@
           {
             "id": "oromia_9_18",
             "nameAm": "በካርታ ላይ የተመዘገቡ ሌሎች የመኖሪያ ቦታዎች",
-            "nameEn": "በካርታ ላይ የተመዘገቡ ሌሎች የመኖሪያ ቦታዎች"
+            "nameEn": "Other Residential Areas"
           },
           {
             "id": "oromia_9_19",
@@ -3718,7 +3718,7 @@
           {
             "id": "central_ethiopia_2_11",
             "nameAm": "ማሰልጠኛ",
-            "nameEn": "ማሰልጠኛ"
+            "nameEn": "Maseletenya"
           }
         ]
       },
@@ -4166,7 +4166,7 @@
           {
             "id": "south_ethiopia_1_9",
             "nameAm": "ማረሚያ ሰፍር ( 70 ደረጃ)      mariyam sefer",
-            "nameEn": "ማረሚያ ሰፍር ( 70 ደረጃ)      mariyam sefer"
+            "nameEn": "Mariya Sefer (70 Dereja)"
           },
           {
             "id": "south_ethiopia_1_10",
@@ -4206,7 +4206,7 @@
           {
             "id": "south_ethiopia_1_17",
             "nameAm": "ቆንቶ ሰፍር (infolink collage)     konto sefer infolink collage",
-            "nameEn": "ቆንቶ ሰፍር (infolink collage)     konto sefer infolink collage"
+            "nameEn": "Konto Sefer"
           },
           {
             "id": "south_ethiopia_1_18",
@@ -4314,7 +4314,7 @@
           {
             "id": "south_ethiopia_2_6",
             "nameAm": "ሃይላንድ or አባያ    hayiland or abaya",
-            "nameEn": "ሃይላንድ or አባያ    hayiland or abaya"
+            "nameEn": "Highland / Abaya"
           },
           {
             "id": "south_ethiopia_2_7",
@@ -4349,7 +4349,7 @@
           {
             "id": "south_ethiopia_2_13",
             "nameAm": "ሲቀላ ክፍለከተማ ዉስጥ",
-            "nameEn": "ሲቀላ ክፍለከተማ ዉስጥ"
+            "nameEn": "Sikela Sub-city"
           },
           {
             "id": "south_ethiopia_2_14",
@@ -5477,12 +5477,12 @@
         "id": "addis_ababa_2",
         "subNumber": "13.2",
         "nameAm": "አራዳ",
-        "nameEn": "Aradaአዲስ ከተማ — Addis Ketema",
+        "nameEn": "Arada",
         "cities": [
           {
             "id": "addis_ababa_2_1",
             "nameAm": "አራዳ",
-            "nameEn": "Aradaአዲስ ከተማ — Addis Ketema"
+            "nameEn": "Arada"
           }
         ]
       },
@@ -5701,137 +5701,137 @@
           {
             "id": "addis_ababa_10_1",
             "nameAm": "መገናኛ",
-            "nameEn": "መገናኛ"
+            "nameEn": "Megenagna"
           },
           {
             "id": "addis_ababa_10_2",
             "nameAm": "ኮተቤ",
-            "nameEn": "ኮተቤ"
+            "nameEn": "Kotebe"
           },
           {
             "id": "addis_ababa_10_3",
             "nameAm": "ካራ አሎ",
-            "nameEn": "ካራ አሎ"
+            "nameEn": "Kara Alo"
           },
           {
             "id": "addis_ababa_10_4",
             "nameAm": "ቀበና",
-            "nameEn": "ቀበና"
+            "nameEn": "Kebena"
           },
           {
             "id": "addis_ababa_10_5",
             "nameAm": "ሾላ",
-            "nameEn": "ሾላ"
+            "nameEn": "Shola"
           },
           {
             "id": "addis_ababa_10_6",
             "nameAm": "ሲግናል",
-            "nameEn": "ሲግናል"
+            "nameEn": "Signal"
           },
           {
             "id": "addis_ababa_10_7",
             "nameAm": "የካ አባዶ",
-            "nameEn": "የካ አባዶ"
+            "nameEn": "Yeka Abado"
           },
           {
             "id": "addis_ababa_10_8",
             "nameAm": "አያት",
-            "nameEn": "አያት"
+            "nameEn": "Ayat"
           },
           {
             "id": "addis_ababa_10_9",
             "nameAm": "ቦለ አያት",
-            "nameEn": "ቦለ አያት"
+            "nameEn": "Bole Ayat"
           },
           {
             "id": "addis_ababa_10_10",
             "nameAm": "በግ ተራ",
-            "nameEn": "በግ ተራ"
+            "nameEn": "Beg Tera"
           },
           {
             "id": "addis_ababa_10_11",
             "nameAm": "ሳንሻይን ሪልስቴት",
-            "nameEn": "ሳንሻይን ሪልስቴት"
+            "nameEn": "Sunshine Real Estate"
           },
           {
             "id": "addis_ababa_10_12",
             "nameAm": "ባልደራስ",
-            "nameEn": "ባልደራስ"
+            "nameEn": "Balderas"
           },
           {
             "id": "addis_ababa_10_13",
             "nameAm": "አድዋ ድልድይ",
-            "nameEn": "አድዋ ድልድይ"
+            "nameEn": "Adwa Bridge"
           },
           {
             "id": "addis_ababa_10_14",
             "nameAm": "ካዛንችስ",
-            "nameEn": "ካዛንችስ"
+            "nameEn": "Kazanchis"
           },
           {
             "id": "addis_ababa_10_15",
             "nameAm": "አዋሬ",
-            "nameEn": "አዋሬ"
+            "nameEn": "Aware"
           },
           {
             "id": "addis_ababa_10_16",
             "nameAm": "ሲኤምሲ",
-            "nameEn": "ሲኤምሲ"
+            "nameEn": "CMC"
           },
           {
             "id": "addis_ababa_10_17",
             "nameAm": "ወሰን",
-            "nameEn": "ወሰን"
+            "nameEn": "Wesen"
           },
           {
             "id": "addis_ababa_10_18",
             "nameAm": "አቤም",
-            "nameEn": "አቤም"
+            "nameEn": "Abem"
           },
           {
             "id": "addis_ababa_10_19",
             "nameAm": "ላም በረት",
-            "nameEn": "ላም በረት"
+            "nameEn": "Lamberet"
           },
           {
             "id": "addis_ababa_10_20",
             "nameAm": "ጉርድ ሾላ",
-            "nameEn": "ጉርድ ሾላ"
+            "nameEn": "Gurd Shola"
           },
           {
             "id": "addis_ababa_10_21",
             "nameAm": "ሳሊተ ምህረት",
-            "nameEn": "ሳሊተ ምህረት"
+            "nameEn": "Salite Mehret"
           },
           {
             "id": "addis_ababa_10_22",
             "nameAm": "ኮተቤ መሳለሚያ",
-            "nameEn": "ኮተቤ መሳለሚያ"
+            "nameEn": "Kotebe Mesalemiya"
           },
           {
             "id": "addis_ababa_10_23",
             "nameAm": "ሃና ማርያም",
-            "nameEn": "ሃና ማርያም"
+            "nameEn": "Hanna Mariam"
           },
           {
             "id": "addis_ababa_10_24",
             "nameAm": "ኮተቤ ብረታብረት",
-            "nameEn": "ኮተቤ ብረታብረት"
+            "nameEn": "Kotebe Bretabret"
           },
           {
             "id": "addis_ababa_10_25",
             "nameAm": "የተባበሩት አደባባይ",
-            "nameEn": "የተባበሩት አደባባይ"
+            "nameEn": "Yetebaberut Adebabay"
           },
           {
             "id": "addis_ababa_10_26",
             "nameAm": "ግዴራ",
-            "nameEn": "ግዴራ"
+            "nameEn": "Gidera"
           },
           {
             "id": "addis_ababa_10_27",
             "nameAm": "ኢትዮ ቻይና",
-            "nameEn": "ኢትዮ ቻይና"
+            "nameEn": "Ethio China"
           }
         ]
       }

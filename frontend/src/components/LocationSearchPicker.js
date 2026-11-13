@@ -1,8 +1,71 @@
 import { useState, useRef, useEffect, useMemo, forwardRef, useImperativeHandle } from 'react';
 import { LuMapPin, LuChevronDown, LuX, LuCheck } from 'react-icons/lu';
 import { regionalLocations } from '../constants/locationOptions';
+import ethiopiaHierarchy from '../constants/ethiopiaHierarchy.json';
 import { useI18n } from '../i18n';
 import './LocationSearchPicker.css';
+
+// Pre-index all searchable locations across Ethiopia (Regions, Cities/Woredas, Sublocations/Neighborhoods)
+const allIndexedLocations = (() => {
+  const list = [];
+  const seenKeys = new Set();
+
+  for (const reg of ethiopiaHierarchy) {
+    const regNameEn = reg.nameEn || '';
+    const regNameAm = reg.nameAm || '';
+
+    for (const woreda of reg.woredas || []) {
+      const woredaEn = (woreda.nameEn || '').trim();
+      const woredaAm = (woreda.nameAm || '').trim();
+
+      const cityKey = `city_${woreda.id || woredaEn}`;
+      if (!seenKeys.has(cityKey)) {
+        seenKeys.add(cityKey);
+        list.push({
+          id: cityKey,
+          type: 'city',
+          nameEn: woredaEn,
+          nameAm: woredaAm,
+          parentEn: regNameEn,
+          parentAm: regNameAm,
+          regionEn: regNameEn,
+          regionAm: regNameAm,
+        });
+      }
+
+      // Index distinct sublocations / neighborhoods
+      if (Array.isArray(woreda.cities)) {
+        for (const sub of woreda.cities) {
+          const subEn = (sub.nameEn || '').trim();
+          const subAm = (sub.nameAm || '').trim();
+
+          const isDistinct =
+            (subAm && subAm !== woredaAm) ||
+            (subEn && subEn.toLowerCase() !== woredaEn.toLowerCase());
+
+          if (isDistinct) {
+            const subKey = `sub_${sub.id || subEn}_${woreda.id}`;
+            if (!seenKeys.has(subKey)) {
+              seenKeys.add(subKey);
+              list.push({
+                id: subKey,
+                type: 'sublocation',
+                nameEn: subEn,
+                nameAm: subAm,
+                parentEn: woredaEn,
+                parentAm: woredaAm,
+                regionEn: regNameEn,
+                regionAm: regNameAm,
+              });
+            }
+          }
+        }
+      }
+    }
+  }
+
+  return list;
+})();
 
 const LocationSearchPicker = forwardRef(function LocationSearchPicker(
   {
@@ -72,37 +135,56 @@ const LocationSearchPicker = forwardRef(function LocationSearchPicker(
     }
   };
 
-  // Filter regional locations based on typed query
-  const filteredGroups = useMemo(() => {
+  // Filter locations:
+  // If no search query, display grouped regional locations.
+  // If search query is present, search across all indexed cities and sublocations.
+  const searchResults = useMemo(() => {
     const q = (value || '').trim().toLowerCase();
-    if (!q) return regionalLocations;
+    if (!q) return null;
 
-    const results = [];
-    for (const group of regionalLocations) {
-      const regionMatch =
-        group.regionAm.toLowerCase().includes(q) ||
-        group.regionEn.toLowerCase().includes(q);
+    const matches = [];
+    for (const item of allIndexedLocations) {
+      const matchNameEn = item.nameEn.toLowerCase().includes(q);
+      const matchNameAm = item.nameAm.toLowerCase().includes(q);
+      const matchParentEn = item.parentEn.toLowerCase().includes(q);
+      const matchParentAm = item.parentAm.toLowerCase().includes(q);
 
-      const matchingCities = group.cities.filter(
-        (c) =>
-          c.am.toLowerCase().includes(q) ||
-          c.en.toLowerCase().includes(q) ||
-          regionMatch
-      );
+      if (matchNameEn || matchNameAm || matchParentEn || matchParentAm) {
+        let score = 0;
+        if (item.nameEn.toLowerCase() === q || item.nameAm.toLowerCase() === q) {
+          score = 5;
+        } else if (
+          item.nameEn.toLowerCase().startsWith(q) ||
+          item.nameAm.toLowerCase().startsWith(q)
+        ) {
+          score = 4;
+        } else if (matchNameEn || matchNameAm) {
+          score = 3;
+        } else if (
+          item.parentEn.toLowerCase().startsWith(q) ||
+          item.parentAm.toLowerCase().startsWith(q)
+        ) {
+          score = 2;
+        } else {
+          score = 1;
+        }
 
-      if (matchingCities.length > 0) {
-        results.push({
-          ...group,
-          cities: matchingCities,
-        });
+        matches.push({ item, score });
       }
     }
-    return results;
+
+    matches.sort((a, b) => b.score - a.score);
+    return matches.slice(0, 40).map((m) => m.item);
   }, [value]);
 
-  const handleSelect = (cityLabel) => {
+  // Regional groups for browsing when input is empty
+  const defaultRegionalGroups = useMemo(() => {
+    return regionalLocations;
+  }, []);
+
+  const handleSelect = (selectedLabel) => {
     if (onChange) {
-      onChange(cityLabel);
+      onChange(selectedLabel);
     }
     setIsOpen(false);
   };
@@ -114,8 +196,6 @@ const LocationSearchPicker = forwardRef(function LocationSearchPicker(
     }
     inputRef.current?.focus();
   };
-
-  const hasMatches = filteredGroups.some((g) => g.cities.length > 0);
 
   return (
     <div
@@ -183,10 +263,87 @@ const LocationSearchPicker = forwardRef(function LocationSearchPicker(
 
           <div className="location-picker-divider" />
 
-          {/* Grouped Regions & Cities */}
-          {hasMatches ? (
+          {/* Searched Items with Sublocations & Cities */}
+          {searchResults ? (
+            searchResults.length > 0 ? (
+              <div className="location-picker-search-list">
+                {searchResults.map((item) => {
+                  const primaryName = language === 'en' ? item.nameEn : item.nameAm;
+                  const secondaryName = language === 'en' ? item.nameAm : item.nameEn;
+                  const parentName = language === 'en' ? item.parentEn : item.parentAm;
+                  const regionName = language === 'en' ? item.regionEn : item.regionAm;
+
+                  const isSelected =
+                    value.trim().toLowerCase() === item.nameAm.toLowerCase() ||
+                    value.trim().toLowerCase() === item.nameEn.toLowerCase();
+
+                  const isSub = item.type === 'sublocation';
+                  const typeLabel = isSub
+                    ? (language === 'en' ? 'Neighborhood' : 'ሰፈር')
+                    : (language === 'en' ? 'City' : 'ከተማ');
+
+                  return (
+                    <div
+                      key={item.id}
+                      className={`location-picker-item location-picker-match-item ${
+                        isSelected ? 'is-selected' : ''
+                      }`}
+                      onClick={() => handleSelect(primaryName)}
+                      role="option"
+                      aria-selected={isSelected}
+                    >
+                      <div className="location-picker-item-text">
+                        <div className="location-picker-item-top">
+                          <span className="location-picker-item-name">
+                            {primaryName}
+                          </span>
+                          {secondaryName && secondaryName !== primaryName && (
+                            <span className="location-picker-item-sub">
+                              ({secondaryName})
+                            </span>
+                          )}
+                          <span
+                            className={`location-picker-type-badge ${
+                              isSub ? 'badge-neighborhood' : 'badge-city'
+                            }`}
+                          >
+                            {typeLabel}
+                          </span>
+                        </div>
+                        <div className="location-picker-item-meta">
+                          {isSub
+                            ? `${parentName} · ${regionName}`
+                            : regionName}
+                        </div>
+                      </div>
+                      {isSelected && (
+                        <LuCheck size={14} className="location-picker-check" />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="location-picker-no-match">
+                <p className="no-match-text">
+                  {t('No preset match for')} &ldquo;<strong>{value}</strong>&rdquo;
+                </p>
+                <button
+                  type="button"
+                  className="use-custom-location-btn"
+                  onClick={() => setIsOpen(false)}
+                >
+                  <LuMapPin size={14} />
+                  <span>
+                    {t('Search for')} &ldquo;{value}&rdquo;
+                  </span>
+                </button>
+              </div>
+            )
+          ) : (
+            /* Default Grouped Regions & Cities (when no typed query) */
             <div className="location-picker-groups">
-              {filteredGroups.map((group) => {
+              {defaultRegionalGroups.map((group) => {
                 const groupTitle =
                   language === 'en' ? group.regionEn : group.regionAm;
                 return (
@@ -225,22 +382,6 @@ const LocationSearchPicker = forwardRef(function LocationSearchPicker(
                   </div>
                 );
               })}
-            </div>
-          ) : (
-            <div className="location-picker-no-match">
-              <p className="no-match-text">
-                {t('No preset match for')} &ldquo;<strong>{value}</strong>&rdquo;
-              </p>
-              <button
-                type="button"
-                className="use-custom-location-btn"
-                onClick={() => setIsOpen(false)}
-              >
-                <LuMapPin size={14} />
-                <span>
-                  {t('Search for')} &ldquo;{value}&rdquo;
-                </span>
-              </button>
             </div>
           )}
         </div>
