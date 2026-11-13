@@ -343,7 +343,11 @@ function Home() {
             {/* Price Range Segment */}
             <div
               className="search-segment search-segment-price"
-              onClick={() => desktopMinPriceRef.current?.focus()}
+              onClick={(e) => {
+                if (e.target.tagName !== 'INPUT') {
+                  desktopMinPriceRef.current?.focus();
+                }
+              }}
             >
               <div className="search-segment-icon">
                 <LuBanknote size={18} />
@@ -357,6 +361,7 @@ function Home() {
                     name="minPrice"
                     value={filters.minPrice}
                     onChange={handleFilterChange}
+                    onClick={(e) => e.stopPropagation()}
                     placeholder={t('Min')}
                     min="0"
                     className="search-range-input"
@@ -368,6 +373,7 @@ function Home() {
                     name="maxPrice"
                     value={filters.maxPrice}
                     onChange={handleFilterChange}
+                    onClick={(e) => e.stopPropagation()}
                     placeholder={t('Max')}
                     min="0"
                     className="search-range-input"

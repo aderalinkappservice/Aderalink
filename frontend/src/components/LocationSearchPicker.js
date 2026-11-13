@@ -1,64 +1,110 @@
 import { useState, useRef, useEffect, useMemo, forwardRef, useImperativeHandle } from 'react';
-import { LuMapPin, LuChevronDown, LuX, LuCheck } from 'react-icons/lu';
-import { regionalLocations } from '../constants/locationOptions';
+import { LuMapPin, LuChevronDown, LuChevronRight, LuX, LuCheck } from 'react-icons/lu';
 import ethiopiaHierarchy from '../constants/ethiopiaHierarchy.json';
 import { useI18n } from '../i18n';
 import './LocationSearchPicker.css';
 
-// Pre-index all searchable locations across Ethiopia (Regions, Cities/Woredas, Sublocations/Neighborhoods)
+// Build a clean, structured Ethiopian Administrative Hierarchy Tree
+// Level 1: Region / City Admin (ክልል / ከተማ አስተዳደር)
+// Level 2: City / Sub-City / Woreda (ከተማ / ክፍለ ከተማ / ወረዳ)
+// Level 3: Neighborhood / Village / Kebele (ሰፈር / መንደር / ቀበሌ)
+const ethiopianHierarchyTree = ethiopiaHierarchy.map((reg) => {
+  const isAddis = reg.id === 'addis_ababa';
+
+  return {
+    id: reg.id,
+    type: 'region',
+    nameEn: reg.nameEn.trim(),
+    nameAm: reg.nameAm.trim(),
+    subEntities: (reg.woredas || []).map((w) => {
+      const isSubcity = isAddis;
+      const woredaEn = w.nameEn.trim();
+      const woredaAm = w.nameAm.trim();
+
+      const distinctSubs = (w.cities || []).filter((c) => {
+        const subAm = (c.nameAm || '').trim();
+        const subEn = (c.nameEn || '').trim().toLowerCase();
+        return (subAm && subAm !== woredaAm) || (subEn && subEn !== woredaEn.toLowerCase());
+      });
+
+      return {
+        id: w.id,
+        type: isSubcity ? 'subcity' : 'city',
+        nameEn: woredaEn,
+        nameAm: woredaAm,
+        parentRegionEn: reg.nameEn.trim(),
+        parentRegionAm: reg.nameAm.trim(),
+        neighborhoods: distinctSubs.map((sub) => ({
+          id: sub.id,
+          type: 'neighborhood',
+          nameEn: sub.nameEn.trim(),
+          nameAm: sub.nameAm.trim(),
+          parentCityEn: woredaEn,
+          parentCityAm: woredaAm,
+          parentRegionEn: reg.nameEn.trim(),
+          parentRegionAm: reg.nameAm.trim(),
+        })),
+      };
+    }),
+  };
+});
+
+// Pre-index flat entries for instantaneous and flexible typed search
 const allIndexedLocations = (() => {
   const list = [];
-  const seenKeys = new Set();
+  const seen = new Set();
 
-  for (const reg of ethiopiaHierarchy) {
-    const regNameEn = reg.nameEn || '';
-    const regNameAm = reg.nameAm || '';
+  for (const reg of ethiopianHierarchyTree) {
+    // 1. Region level
+    const regKey = `reg_${reg.id}`;
+    if (!seen.has(regKey)) {
+      seen.add(regKey);
+      list.push({
+        id: regKey,
+        type: 'region',
+        nameEn: reg.nameEn,
+        nameAm: reg.nameAm,
+        parentEn: '',
+        parentAm: '',
+        regionEn: reg.nameEn,
+        regionAm: reg.nameAm,
+      });
+    }
 
-    for (const woreda of reg.woredas || []) {
-      const woredaEn = (woreda.nameEn || '').trim();
-      const woredaAm = (woreda.nameAm || '').trim();
-
-      const cityKey = `city_${woreda.id || woredaEn}`;
-      if (!seenKeys.has(cityKey)) {
-        seenKeys.add(cityKey);
+    // 2. City / Sub-City level
+    for (const city of reg.subEntities) {
+      const cityKey = `city_${city.id}`;
+      if (!seen.has(cityKey)) {
+        seen.add(cityKey);
         list.push({
           id: cityKey,
-          type: 'city',
-          nameEn: woredaEn,
-          nameAm: woredaAm,
-          parentEn: regNameEn,
-          parentAm: regNameAm,
-          regionEn: regNameEn,
-          regionAm: regNameAm,
+          type: city.type, // 'subcity' or 'city'
+          nameEn: city.nameEn,
+          nameAm: city.nameAm,
+          parentEn: city.parentRegionEn,
+          parentAm: city.parentRegionAm,
+          regionEn: city.parentRegionEn,
+          regionAm: city.parentRegionAm,
         });
       }
 
-      // Index distinct sublocations / neighborhoods
-      if (Array.isArray(woreda.cities)) {
-        for (const sub of woreda.cities) {
-          const subEn = (sub.nameEn || '').trim();
-          const subAm = (sub.nameAm || '').trim();
-
-          const isDistinct =
-            (subAm && subAm !== woredaAm) ||
-            (subEn && subEn.toLowerCase() !== woredaEn.toLowerCase());
-
-          if (isDistinct) {
-            const subKey = `sub_${sub.id || subEn}_${woreda.id}`;
-            if (!seenKeys.has(subKey)) {
-              seenKeys.add(subKey);
-              list.push({
-                id: subKey,
-                type: 'sublocation',
-                nameEn: subEn,
-                nameAm: subAm,
-                parentEn: woredaEn,
-                parentAm: woredaAm,
-                regionEn: regNameEn,
-                regionAm: regNameAm,
-              });
-            }
-          }
+      // 3. Neighborhood / Village level
+      for (const neigh of city.neighborhoods) {
+        const neighKey = `neigh_${neigh.id}`;
+        if (!seen.has(neighKey)) {
+          seen.add(neighKey);
+          list.push({
+            id: neighKey,
+            type: 'neighborhood',
+            nameEn: neigh.nameEn,
+            nameAm: neigh.nameAm,
+            parentEn: `${city.nameEn} · ${reg.nameEn}`,
+            parentAm: `${city.nameAm} · ${reg.nameAm}`,
+            cityEn: city.nameEn,
+            cityAm: city.nameAm,
+            regionEn: reg.nameEn,
+            regionAm: reg.nameAm,
+          });
         }
       }
     }
@@ -80,6 +126,9 @@ const LocationSearchPicker = forwardRef(function LocationSearchPicker(
 ) {
   const { language, t } = useI18n();
   const [isOpen, setIsOpen] = useState(Boolean(autoOpen || autoFocus));
+  const [expandedRegions, setExpandedRegions] = useState(new Set());
+  const [expandedCities, setExpandedCities] = useState(new Set());
+
   const containerRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -135,9 +184,35 @@ const LocationSearchPicker = forwardRef(function LocationSearchPicker(
     }
   };
 
-  // Filter locations:
-  // If no search query, display grouped regional locations.
-  // If search query is present, search across all indexed cities and sublocations.
+  // Toggle Region expansion in cascading tree
+  const toggleRegion = (regionId, e) => {
+    e.stopPropagation();
+    setExpandedRegions((prev) => {
+      const next = new Set(prev);
+      if (next.has(regionId)) {
+        next.delete(regionId);
+      } else {
+        next.add(regionId);
+      }
+      return next;
+    });
+  };
+
+  // Toggle City/Sub-City expansion in cascading tree
+  const toggleCity = (cityId, e) => {
+    e.stopPropagation();
+    setExpandedCities((prev) => {
+      const next = new Set(prev);
+      if (next.has(cityId)) {
+        next.delete(cityId);
+      } else {
+        next.add(cityId);
+      }
+      return next;
+    });
+  };
+
+  // Instant typed search
   const searchResults = useMemo(() => {
     const q = (value || '').trim().toLowerCase();
     if (!q) return null;
@@ -146,8 +221,8 @@ const LocationSearchPicker = forwardRef(function LocationSearchPicker(
     for (const item of allIndexedLocations) {
       const matchNameEn = item.nameEn.toLowerCase().includes(q);
       const matchNameAm = item.nameAm.toLowerCase().includes(q);
-      const matchParentEn = item.parentEn.toLowerCase().includes(q);
-      const matchParentAm = item.parentAm.toLowerCase().includes(q);
+      const matchParentEn = (item.parentEn || '').toLowerCase().includes(q);
+      const matchParentAm = (item.parentAm || '').toLowerCase().includes(q);
 
       if (matchNameEn || matchNameAm || matchParentEn || matchParentAm) {
         let score = 0;
@@ -161,8 +236,8 @@ const LocationSearchPicker = forwardRef(function LocationSearchPicker(
         } else if (matchNameEn || matchNameAm) {
           score = 3;
         } else if (
-          item.parentEn.toLowerCase().startsWith(q) ||
-          item.parentAm.toLowerCase().startsWith(q)
+          (item.parentEn || '').toLowerCase().startsWith(q) ||
+          (item.parentAm || '').toLowerCase().startsWith(q)
         ) {
           score = 2;
         } else {
@@ -177,11 +252,6 @@ const LocationSearchPicker = forwardRef(function LocationSearchPicker(
     return matches.slice(0, 40).map((m) => m.item);
   }, [value]);
 
-  // Regional groups for browsing when input is empty
-  const defaultRegionalGroups = useMemo(() => {
-    return regionalLocations;
-  }, []);
-
   const handleSelect = (selectedLabel) => {
     if (onChange) {
       onChange(selectedLabel);
@@ -195,6 +265,31 @@ const LocationSearchPicker = forwardRef(function LocationSearchPicker(
       onChange('');
     }
     inputRef.current?.focus();
+  };
+
+  const getTypeBadge = (type) => {
+    if (type === 'region') {
+      return {
+        label: language === 'en' ? 'Region' : 'ክልል',
+        className: 'badge-region',
+      };
+    }
+    if (type === 'subcity') {
+      return {
+        label: language === 'en' ? 'Sub-City' : 'ክፍለ ከተማ',
+        className: 'badge-subcity',
+      };
+    }
+    if (type === 'neighborhood') {
+      return {
+        label: language === 'en' ? 'Neighborhood' : 'ሰፈር',
+        className: 'badge-neighborhood',
+      };
+    }
+    return {
+      label: language === 'en' ? 'City' : 'ከተማ',
+      className: 'badge-city',
+    };
   };
 
   return (
@@ -255,15 +350,16 @@ const LocationSearchPicker = forwardRef(function LocationSearchPicker(
             role="option"
             aria-selected={!value}
           >
-            <span className="location-picker-item-label">
-              {t('All Locations')} ({t('ሁሉም ቦታዎች')})
-            </span>
+            <div className="location-picker-all-label">
+              <LuMapPin size={15} className="location-picker-pin-icon" />
+              <span>{t('All Locations')} ({t('ሁሉም ቦታዎች')})</span>
+            </div>
             {!value && <LuCheck size={14} className="location-picker-check" />}
           </div>
 
           <div className="location-picker-divider" />
 
-          {/* Searched Items with Sublocations & Cities */}
+          {/* Searched Items with Direct Sublocations & Cities */}
           {searchResults ? (
             searchResults.length > 0 ? (
               <div className="location-picker-search-list">
@@ -271,16 +367,12 @@ const LocationSearchPicker = forwardRef(function LocationSearchPicker(
                   const primaryName = language === 'en' ? item.nameEn : item.nameAm;
                   const secondaryName = language === 'en' ? item.nameAm : item.nameEn;
                   const parentName = language === 'en' ? item.parentEn : item.parentAm;
-                  const regionName = language === 'en' ? item.regionEn : item.regionAm;
 
                   const isSelected =
                     value.trim().toLowerCase() === item.nameAm.toLowerCase() ||
                     value.trim().toLowerCase() === item.nameEn.toLowerCase();
 
-                  const isSub = item.type === 'sublocation';
-                  const typeLabel = isSub
-                    ? (language === 'en' ? 'Neighborhood' : 'ሰፈር')
-                    : (language === 'en' ? 'City' : 'ከተማ');
+                  const badge = getTypeBadge(item.type);
 
                   return (
                     <div
@@ -302,19 +394,15 @@ const LocationSearchPicker = forwardRef(function LocationSearchPicker(
                               ({secondaryName})
                             </span>
                           )}
-                          <span
-                            className={`location-picker-type-badge ${
-                              isSub ? 'badge-neighborhood' : 'badge-city'
-                            }`}
-                          >
-                            {typeLabel}
+                          <span className={`location-picker-type-badge ${badge.className}`}>
+                            {badge.label}
                           </span>
                         </div>
-                        <div className="location-picker-item-meta">
-                          {isSub
-                            ? `${parentName} · ${regionName}`
-                            : regionName}
-                        </div>
+                        {parentName && (
+                          <div className="location-picker-item-meta">
+                            {parentName}
+                          </div>
+                        )}
                       </div>
                       {isSelected && (
                         <LuCheck size={14} className="location-picker-check" />
@@ -341,44 +429,170 @@ const LocationSearchPicker = forwardRef(function LocationSearchPicker(
               </div>
             )
           ) : (
-            /* Default Grouped Regions & Cities (when no typed query) */
-            <div className="location-picker-groups">
-              {defaultRegionalGroups.map((group) => {
-                const groupTitle =
-                  language === 'en' ? group.regionEn : group.regionAm;
-                return (
-                  <div key={group.regionAm} className="location-picker-group">
-                    <div className="location-picker-group-title">
-                      {groupTitle}
-                    </div>
-                    <div className="location-picker-group-items">
-                      {group.cities.map((city) => {
-                        const cityLabel = language === 'en' ? city.en : city.am;
-                        const isSelected =
-                          value.trim().toLowerCase() === city.am.toLowerCase() ||
-                          value.trim().toLowerCase() === city.en.toLowerCase();
+            /* Cascading Hierarchical Tree (Region -> City/Sub-City -> Neighborhood/Village) */
+            <div className="location-cascading-tree">
+              <div className="cascading-tree-header">
+                <span>{language === 'en' ? 'Select or browse by Region' : 'በክልል ይፈልጉ ወይም ይምረጡ'}</span>
+              </div>
 
-                        return (
-                          <div
-                            key={city.am}
-                            className={`location-picker-item ${isSelected ? 'is-selected' : ''}`}
-                            onClick={() => handleSelect(cityLabel)}
-                            role="option"
-                            aria-selected={isSelected}
-                          >
-                            <span className="location-picker-item-name">
-                              {cityLabel}
-                            </span>
-                            <span className="location-picker-item-sub">
-                              {language === 'en' ? city.am : city.en}
-                            </span>
-                            {isSelected && (
-                              <LuCheck size={14} className="location-picker-check" />
-                            )}
-                          </div>
-                        );
-                      })}
+              {ethiopianHierarchyTree.map((reg) => {
+                const regPrimary = language === 'en' ? reg.nameEn : reg.nameAm;
+                const regSecondary = language === 'en' ? reg.nameAm : reg.nameEn;
+                const isRegionExpanded = expandedRegions.has(reg.id);
+                const isRegionSelected =
+                  value.trim().toLowerCase() === reg.nameAm.toLowerCase() ||
+                  value.trim().toLowerCase() === reg.nameEn.toLowerCase();
+
+                return (
+                  <div key={reg.id} className="cascading-region-block">
+                    {/* Region Row */}
+                    <div
+                      className={`cascading-row level-region ${isRegionSelected ? 'is-selected' : ''}`}
+                      onClick={() => handleSelect(regPrimary)}
+                    >
+                      <button
+                        type="button"
+                        className={`cascading-expand-btn ${isRegionExpanded ? 'is-open' : ''}`}
+                        onClick={(e) => toggleRegion(reg.id, e)}
+                        aria-label={isRegionExpanded ? t('Collapse') : t('Expand')}
+                        title={isRegionExpanded ? t('Collapse') : t('Expand')}
+                      >
+                        {isRegionExpanded ? (
+                          <LuChevronDown size={14} />
+                        ) : (
+                          <LuChevronRight size={14} />
+                        )}
+                      </button>
+
+                      <div className="cascading-row-info">
+                        <span className="cascading-name">{regPrimary}</span>
+                        {regSecondary && (
+                          <span className="cascading-name-alt">({regSecondary})</span>
+                        )}
+                        <span className="location-picker-type-badge badge-region">
+                          {language === 'en' ? 'Region' : 'ክልል'}
+                        </span>
+                      </div>
+
+                      {isRegionSelected && (
+                        <LuCheck size={14} className="location-picker-check" />
+                      )}
                     </div>
+
+                    {/* Expanded Cities / Sub-Cities under this Region */}
+                    {isRegionExpanded && (
+                      <div className="cascading-sub-entities">
+                        {reg.subEntities.map((city) => {
+                          const cityPrimary = language === 'en' ? city.nameEn : city.nameAm;
+                          const citySecondary = language === 'en' ? city.nameAm : city.nameEn;
+                          const hasNeighborhoods = city.neighborhoods.length > 0;
+                          const isCityExpanded = expandedCities.has(city.id);
+                          const isCitySelected =
+                            value.trim().toLowerCase() === city.nameAm.toLowerCase() ||
+                            value.trim().toLowerCase() === city.nameEn.toLowerCase();
+                          const cityBadge = getTypeBadge(city.type);
+
+                          return (
+                            <div key={city.id} className="cascading-city-block">
+                              {/* City / Sub-City Row */}
+                              <div
+                                className={`cascading-row level-city ${
+                                  isCitySelected ? 'is-selected' : ''
+                                }`}
+                                onClick={() => handleSelect(cityPrimary)}
+                              >
+                                {hasNeighborhoods ? (
+                                  <button
+                                    type="button"
+                                    className={`cascading-expand-btn ${
+                                      isCityExpanded ? 'is-open' : ''
+                                    }`}
+                                    onClick={(e) => toggleCity(city.id, e)}
+                                    aria-label={isCityExpanded ? t('Collapse') : t('Expand')}
+                                    title={isCityExpanded ? t('Collapse') : t('Expand')}
+                                  >
+                                    {isCityExpanded ? (
+                                      <LuChevronDown size={13} />
+                                    ) : (
+                                      <LuChevronRight size={13} />
+                                    )}
+                                  </button>
+                                ) : (
+                                  <span className="cascading-expand-spacer" />
+                                )}
+
+                                <div className="cascading-row-info">
+                                  <span className="cascading-name">{cityPrimary}</span>
+                                  {citySecondary && (
+                                    <span className="cascading-name-alt">
+                                      ({citySecondary})
+                                    </span>
+                                  )}
+                                  <span
+                                    className={`location-picker-type-badge ${cityBadge.className}`}
+                                  >
+                                    {cityBadge.label}
+                                  </span>
+                                </div>
+
+                                {isCitySelected && (
+                                  <LuCheck size={14} className="location-picker-check" />
+                                )}
+                              </div>
+
+                              {/* Expanded Neighborhoods & Villages under this City */}
+                              {hasNeighborhoods && isCityExpanded && (
+                                <div className="cascading-neighborhoods">
+                                  {city.neighborhoods.map((neigh) => {
+                                    const neighPrimary =
+                                      language === 'en' ? neigh.nameEn : neigh.nameAm;
+                                    const neighSecondary =
+                                      language === 'en' ? neigh.nameAm : neigh.nameEn;
+                                    const isNeighSelected =
+                                      value.trim().toLowerCase() ===
+                                        neigh.nameAm.toLowerCase() ||
+                                      value.trim().toLowerCase() ===
+                                        neigh.nameEn.toLowerCase();
+
+                                    return (
+                                      <div
+                                        key={neigh.id}
+                                        className={`cascading-row level-neighborhood ${
+                                          isNeighSelected ? 'is-selected' : ''
+                                        }`}
+                                        onClick={() => handleSelect(neighPrimary)}
+                                      >
+                                        <span className="cascading-expand-spacer-deep" />
+                                        <div className="cascading-row-info">
+                                          <span className="cascading-name">
+                                            {neighPrimary}
+                                          </span>
+                                          {neighSecondary && (
+                                            <span className="cascading-name-alt">
+                                              ({neighSecondary})
+                                            </span>
+                                          )}
+                                          <span className="location-picker-type-badge badge-neighborhood">
+                                            {language === 'en' ? 'Neighborhood' : 'ሰፈር'}
+                                          </span>
+                                        </div>
+
+                                        {isNeighSelected && (
+                                          <LuCheck
+                                            size={14}
+                                            className="location-picker-check"
+                                          />
+                                        )}
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 );
               })}

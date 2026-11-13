@@ -578,8 +578,16 @@
   box-shadow: none;
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 768px) {
+@media (min-width: 881px) and (max-width: 1050px) {
+  .conversations-sidebar {
+    width: 320px;
+    min-width: 280px;
+    max-width: 330px;
+  }
+}
+
+/* Mobile & Tablet Portrait Single-Panel Mode (aligns with 880px bottom nav breakpoint) */
+@media (max-width: 880px) {
   body.mobile-chat-open .navbar {
     display: none !important;
   }

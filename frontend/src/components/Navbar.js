@@ -991,7 +991,11 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
               {/* Price Range Segment */}
               <div
                 className="search-segment search-segment-price"
-                onClick={() => expandedMinPriceRef.current?.focus()}
+                onClick={(e) => {
+                  if (e.target.tagName !== 'INPUT') {
+                    expandedMinPriceRef.current?.focus();
+                  }
+                }}
               >
                 <div className="search-segment-icon">
                   <LuBanknote size={18} />
@@ -1005,6 +1009,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                       name="minPrice"
                       value={navbarFilters.minPrice}
                       onChange={handleExpandedFilterChange}
+                      onClick={(e) => e.stopPropagation()}
                       placeholder={t('Min')}
                       min="0"
                       className="search-range-input"
@@ -1016,6 +1021,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                       name="maxPrice"
                       value={navbarFilters.maxPrice}
                       onChange={handleExpandedFilterChange}
+                      onClick={(e) => e.stopPropagation()}
                       placeholder={t('Max')}
                       min="0"
                       className="search-range-input"
