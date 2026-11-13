@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { LuMapPin, LuCheck } from 'react-icons/lu';
+import { LuMapPin, LuCheck, LuPlus } from 'react-icons/lu';
 import PropertyCard from '../components/PropertyCard';
 import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
@@ -426,9 +426,38 @@ function Dashboard({ token }) {
                 </div>
               </div>
             ))}
+
+            {/* Add New Property Card (Matching platform style) */}
+            <Link
+              to="/create-listing"
+              className="property-add-card"
+              aria-label={t('Add Property')}
+            >
+              <div className="property-add-card-inner">
+                <div className="property-add-icon-circle">
+                  <LuPlus size={36} />
+                </div>
+                <span className="property-add-card-title">{t('Add Property')}</span>
+                <span className="property-add-card-subtitle">{t('Create Listing')}</span>
+              </div>
+            </Link>
           </div>
         ) : (
-          <p>{t('No listings yet.')}</p>
+          <div className="dashboard-empty-state">
+            <Link
+              to="/create-listing"
+              className="property-add-card is-empty-state"
+              aria-label={t('Add Property')}
+            >
+              <div className="property-add-card-inner">
+                <div className="property-add-icon-circle">
+                  <LuPlus size={40} />
+                </div>
+                <span className="property-add-card-title">{t('Add Property')}</span>
+                <span className="property-add-card-subtitle">{t('Create Listing')}</span>
+              </div>
+            </Link>
+          </div>
         )}
       </section>
 
