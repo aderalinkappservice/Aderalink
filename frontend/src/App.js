@@ -18,6 +18,7 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminLogin from './pages/admin/AdminLogin';
 import Footer from './components/Footer';
 import MobileBottomNav from './components/MobileBottomNav';
+import ProfileCompletionModal from './components/ProfileCompletionModal';
 import './App.css';
 
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -149,6 +150,7 @@ function AppContent() {
         </main>
         {!isAdminPortal && !isMessagesPage && <Footer />}
         <MobileBottomNav />
+        <ProfileCompletionModal />
       </div>
   );
 }

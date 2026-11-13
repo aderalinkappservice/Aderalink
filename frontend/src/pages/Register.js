@@ -177,7 +177,7 @@ function Register({ loginUser }) {
       setPendingGoogleCredential(null);
       setPendingGoogleUser(null);
       setSuccess(t('Google sign-in successful! Welcome to Adera.'));
-      if (loginUser) loginUser(data);
+      if (loginUser) loginUser({ ...data, isGoogle: true });
       setTimeout(() => {
         navigate('/');
       }, 900);

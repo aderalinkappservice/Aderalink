@@ -425,6 +425,7 @@ const googleLogin = async (req, res) => {
       isEmailVerified: true,
       bookmarks: (user.bookmarks || []).map((id) => id.toString()),
       token,
+      isGoogle: true,
     });
   } catch (error) {
     console.error("Error in googleLogin:", error);

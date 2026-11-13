@@ -2,6 +2,7 @@ import { createContext, useContext, useMemo, useState } from 'react';
 
 const LanguageContext = createContext({
   language: 'en',
+  lang: 'en',
   setLanguage: () => {},
   t: (key) => key,
 });
@@ -12,6 +13,13 @@ const amharic = {
   Contact: 'ግንኙነት',
   Login: 'ግባ',
   'My Properties': 'የእኔ ንብረቶች',
+  'Complete Your Profile': 'መገለጫዎን ያሟሉ',
+  'Help landlords and tenants connect with you faster by adding your phone number and location.': 'ስልክ ቁጥርዎን እና አካባቢዎን በማከል ከአከራዮች እና ተከራዮች ጋር በቀላሉ ይገናኙ።',
+  'Skip for now': 'ለጊዜው ይለፉ',
+  'Save & Continue': 'አስቀምጥ እና ቀጥል',
+  'Your Location': 'የእርስዎ አካባቢ',
+  'Phone Number': 'ስልክ ቁጥር',
+  'Profile updated successfully!': 'መገለጫዎ በተሳካ ሁኔታ ተዘምኗል!',
   Bookmarks: 'የተቀመጡ',
   'My Bookmarks': 'የእኔ የተቀመጡ ቤቶች',
   'Saved Properties': 'የተቀመጡ ቤቶች',
@@ -558,6 +566,7 @@ function LanguageProvider({ children }) {
   const value = useMemo(
     () => ({
       language,
+      lang: language,
       setLanguage,
       t: (key) => dictionaries[language]?.[key] || key,
     }),

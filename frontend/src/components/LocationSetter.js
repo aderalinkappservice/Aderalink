@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { LuMapPin } from 'react-icons/lu';
 import LuxurySelect from './LuxurySelect';
 import {
@@ -19,7 +19,15 @@ export default function LocationSetter({
   showSummary = true,
   className = '',
 }) {
-  const { lang, t } = useI18n();
+  const { language, lang = language, t } = useI18n();
+
+  const onChangeRef = useRef(onChange);
+  useEffect(() => {
+    onChangeRef.current = onChange;
+  }, [onChange]);
+
+  const lastEmittedKeyRef = useRef(null);
+  const isInitialMountRef = useRef(true);
 
   // Normalize initial value
   const initialLocation = useMemo(() => {
@@ -122,8 +130,6 @@ export default function LocationSetter({
 
   // Sync to parent onChange whenever values change
   useEffect(() => {
-    if (!onChange) return;
-
     let regionVal = '';
     if (selectedRegionId === OTHER_OPTION_VALUE) {
       regionVal = customRegion.trim();
@@ -166,7 +172,21 @@ export default function LocationSetter({
       .filter((part) => Boolean(part && part.trim()))
       .join(', ');
 
-    onChange({
+    const key = `${regionVal}|${cityVal}|${neighborhoodVal}|${villageVal}|${formatted}`;
+
+    // Skip redundant emissions
+    if (lastEmittedKeyRef.current === key) return;
+    lastEmittedKeyRef.current = key;
+
+    // On initial mount, if nothing is selected and parent gave an existing value, don't overwrite with empty
+    if (isInitialMountRef.current) {
+      isInitialMountRef.current = false;
+      if (!formatted && (value?.formatted || (typeof value === 'string' && value))) {
+        return;
+      }
+    }
+
+    onChangeRef.current?.({
       region: regionVal,
       city: cityVal,
       neighborhood: neighborhoodVal,
@@ -186,7 +206,7 @@ export default function LocationSetter({
     selectedVillage,
     customVillage,
     lang,
-    onChange,
+    value,
   ]);
 
   // Handlers

@@ -1,4 +1,5 @@
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState, useMemo, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { LuMapPin, LuCheck } from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
@@ -24,6 +25,7 @@ const extractLocalPhone = (phoneValue) => {
 const STANDARD_CATEGORIES = ['Homes', 'Warehouse', 'Cars', 'Land', 'Commercial'];
 
 function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property' }) {
+  const navigate = useNavigate();
   const { updateUser } = useAuth();
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -40,6 +42,11 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
   const [error, setError] = useState('');
   const draftKey = user?._id ? `propertyFormDraft:${user._id}` : 'propertyFormDraft';
   const { t } = useI18n();
+
+  const handleLocationChange = useCallback((locObj) => {
+    setLocation(locObj?.formatted || '');
+    setLocationDetails(locObj);
+  }, []);
 
   useEffect(() => {
     if (user?.phone) {
@@ -156,7 +163,11 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
       if (!user?.phone) setPhone('');
       setImages([]);
       localStorage.removeItem(draftKey);
-      if (onPropertyCreated) onPropertyCreated();
+      if (onPropertyCreated) {
+        onPropertyCreated();
+      } else {
+        navigate('/dashboard');
+      }
     } catch (err) {
       setError(err.message);
     }
@@ -218,10 +229,7 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
           </p>
           <LocationSetter
             value={locationDetails || location}
-            onChange={(locObj) => {
-              setLocation(locObj.formatted || '');
-              setLocationDetails(locObj);
-            }}
+            onChange={handleLocationChange}
             showSummary={true}
           />
 

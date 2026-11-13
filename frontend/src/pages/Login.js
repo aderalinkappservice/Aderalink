@@ -59,7 +59,7 @@ function Login({ loginUser }) {
           agreedToTerms: true,
         }),
       });
-      if (loginUser) loginUser(data);
+      if (loginUser) loginUser({ ...data, isGoogle: true });
       navigate(from, { replace: true });
     } catch (err) {
       setError(err.message || t('Google sign-in failed. Please try again.'));

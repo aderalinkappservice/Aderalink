@@ -27,8 +27,15 @@ export function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
-  const login = useCallback((data) => {
+  const login = useCallback((data, isGoogleParam = false) => {
     const tokenValue = data.token || data?.user?.token;
+    const isGoogle = Boolean(
+      isGoogleParam ||
+      data.isGoogle ||
+      data?.user?.isGoogle ||
+      (data.avatar && data.avatar.includes('googleusercontent')) ||
+      (data?.user?.avatar && data.user.avatar.includes('googleusercontent'))
+    );
     const userValue = data.user || {
       _id: data._id,
       name: data.name,
@@ -36,8 +43,13 @@ export function AuthProvider({ children }) {
       role: data.role,
       phone: data.phone,
       avatar: data.avatar,
+      location: data.location,
       bookmarks: data.bookmarks || [],
+      isGoogle,
     };
+    if (isGoogle) {
+      userValue.isGoogle = true;
+    }
 
     if (tokenValue) {
       localStorage.setItem('token', tokenValue);
@@ -47,11 +59,19 @@ export function AuthProvider({ children }) {
       localStorage.setItem('user', JSON.stringify(userValue));
       setUser(userValue);
     }
+    sessionStorage.setItem('justSignedIn', 'true');
   }, []);
 
   const updateUser = useCallback((nextUser) => {
-    localStorage.setItem('user', JSON.stringify(nextUser));
-    setUser(nextUser);
+    setUser((prev) => {
+      const merged = {
+        ...(prev || {}),
+        ...nextUser,
+        isGoogle: prev?.isGoogle || nextUser?.isGoogle,
+      };
+      localStorage.setItem('user', JSON.stringify(merged));
+      return merged;
+    });
   }, []);
 
   // Listen for 401 session expiration from API calls
