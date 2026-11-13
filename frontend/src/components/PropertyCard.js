@@ -14,6 +14,9 @@ function PropertyCard({
   onViewDetails,
   onRequireLogin,
   showBookmark = true,
+  showAvailabilityToggle = false,
+  onToggleAvailability = null,
+  isTogglingAvailability = false,
 }) {
   const { t, language } = useI18n();
   const { isBookmarked, toggleBookmark } = useBookmarks();
@@ -41,6 +44,14 @@ function PropertyCard({
     }
   };
 
+  const handleAvailabilityToggleClick = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (onToggleAvailability) {
+      onToggleAvailability(property);
+    }
+  };
+
   return (
     <article className="property-card">
       <div className="property-image">
@@ -54,13 +65,38 @@ function PropertyCard({
             e.currentTarget.src = PLACEHOLDER_IMAGE;
           }}
         />
-        <span
-          className={`property-badge ${
-            property.isAvailable !== false ? 'available' : 'unavailable'
-          }`}
-        >
-          {property.isAvailable !== false ? t('Available') : t('Unavailable')}
-        </span>
+        {showAvailabilityToggle ? (
+          <button
+            type="button"
+            className={`property-card-availability-toggle ${
+              property.isAvailable !== false ? 'is-available' : 'is-unavailable'
+            } ${isTogglingAvailability ? 'is-toggling' : ''}`}
+            onClick={handleAvailabilityToggleClick}
+            disabled={isTogglingAvailability}
+            role="switch"
+            aria-checked={property.isAvailable !== false}
+            title={
+              property.isAvailable !== false
+                ? t('Click to mark as Unavailable')
+                : t('Click to mark as Available')
+            }
+          >
+            <span className="availability-toggle-switch">
+              <span className="availability-toggle-thumb" />
+            </span>
+            <span className="availability-toggle-text">
+              {property.isAvailable !== false ? t('Available') : t('Unavailable')}
+            </span>
+          </button>
+        ) : (
+          <span
+            className={`property-badge ${
+              property.isAvailable !== false ? 'available' : 'unavailable'
+            }`}
+          >
+            {property.isAvailable !== false ? t('Available') : t('Unavailable')}
+          </span>
+        )}
         {property.category && (
           <span className="property-card-category-pill">
             {t(property.category) || property.category}

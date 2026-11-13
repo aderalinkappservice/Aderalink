@@ -73,6 +73,12 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
     setError('');
 
     try {
+      if (!category || category === 'unselected') {
+        setError(t('Please select a category for this listing.'));
+        setIsSaving(false);
+        return;
+      }
+
       const effectiveCategory = isCustomCategory
         ? customCategoryText.trim() || 'Other'
         : category || 'Homes';
@@ -112,6 +118,7 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
 
   const categoryOptions = useMemo(
     () => [
+      { value: '', label: `-- ${t('Unselected')} --` },
       { value: 'Homes', label: t('Homes') },
       { value: 'Warehouse', label: t('Warehouse') },
       { value: 'Cars', label: t('Cars') },
@@ -183,11 +190,15 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
           <LuxurySelect
             id="dashboard-category-select"
             value={isCustomCategory ? 'Other' : category}
+            placeholder={t('-- Unselected --')}
             onChange={(e) => {
               const val = e.target.value;
               if (val === 'Other') {
                 setIsCustomCategory(true);
                 setCategory(customCategoryText.trim() || 'Other');
+              } else if (val === '' || val === 'unselected') {
+                setIsCustomCategory(false);
+                setCategory('');
               } else {
                 setIsCustomCategory(false);
                 setCategory(val);
@@ -276,7 +287,42 @@ function Dashboard({ token }) {
   const [editingProperty, setEditingProperty] = useState(null);
   const [propertyToDelete, setPropertyToDelete] = useState(null);
   const [deletingId, setDeletingId] = useState(null);
+  const [togglingId, setTogglingId] = useState(null);
   const { t } = useI18n();
+
+  const handleToggleAvailability = async (property) => {
+    const nextStatus = property.isAvailable === false ? true : false;
+    setTogglingId(property._id);
+    setError('');
+
+    // Optimistic UI update
+    setProperties((prev) =>
+      prev.map((p) =>
+        p._id === property._id ? { ...p, isAvailable: nextStatus } : p
+      )
+    );
+
+    try {
+      await apiFetch(`/properties/${property._id}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ isAvailable: nextStatus }),
+      });
+    } catch (err) {
+      // Revert if error
+      setProperties((prev) =>
+        prev.map((p) =>
+          p._id === property._id ? { ...p, isAvailable: !nextStatus } : p
+        )
+      );
+      setError(err.message || t('Failed to update availability'));
+    } finally {
+      setTogglingId(null);
+    }
+  };
 
   const loadMyProperties = useCallback(async () => {
     setIsLoading(true);
@@ -354,8 +400,32 @@ function Dashboard({ token }) {
           <div className="dashboard-properties">
             {properties.map((property) => (
               <div key={property._id} className="property-manage-item">
-                <PropertyCard property={property} showBookmark={false} />
+                <PropertyCard
+                  property={property}
+                  showBookmark={false}
+                  showAvailabilityToggle={true}
+                  onToggleAvailability={handleToggleAvailability}
+                  isTogglingAvailability={togglingId === property._id}
+                />
                 <div className="property-manage-actions">
+                  <button
+                    type="button"
+                    className={`property-availability-row-btn ${
+                      property.isAvailable !== false ? 'is-available' : 'is-unavailable'
+                    }`}
+                    onClick={() => handleToggleAvailability(property)}
+                    disabled={togglingId === property._id}
+                    title={
+                      property.isAvailable !== false
+                        ? t('Click to mark as Unavailable')
+                        : t('Click to mark as Available')
+                    }
+                  >
+                    <span className="availability-dot" />
+                    <span>
+                      {property.isAvailable !== false ? t('Available') : t('Unavailable')}
+                    </span>
+                  </button>
                   <button
                     type="button"
                     className="secondary-btn"

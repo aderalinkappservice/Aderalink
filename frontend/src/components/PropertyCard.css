@@ -71,6 +71,105 @@
   border: 1px solid rgba(138, 41, 28, 0.18);
 }
 
+/* On-card Availability Interactive Toggle Button */
+.property-card-availability-toggle {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.property-card-availability-toggle:hover:not(:disabled) {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.property-card-availability-toggle:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Available state */
+.property-card-availability-toggle.is-available {
+  background: rgba(30, 60, 25, 0.88);
+  color: #a3e635;
+  border-color: rgba(163, 230, 53, 0.4);
+}
+
+.property-card-availability-toggle.is-available .availability-toggle-switch {
+  background: #4b5320;
+  border-color: #a3e635;
+}
+
+.property-card-availability-toggle.is-available .availability-toggle-thumb {
+  transform: translateX(12px);
+  background: #a3e635;
+}
+
+/* Unavailable state */
+.property-card-availability-toggle.is-unavailable {
+  background: rgba(40, 20, 20, 0.88);
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+.property-card-availability-toggle.is-unavailable .availability-toggle-switch {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+.property-card-availability-toggle.is-unavailable .availability-toggle-thumb {
+  transform: translateX(0);
+  background: #f87171;
+}
+
+/* Switch track & thumb inside toggle pill */
+.availability-toggle-switch {
+  width: 26px;
+  height: 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.availability-toggle-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: block;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.availability-toggle-text {
+  line-height: 1;
+}
+
+.property-card-availability-toggle.is-toggling {
+  opacity: 0.7;
+  cursor: wait;
+}
+
 .property-card-category-pill {
   position: absolute;
   bottom: 10px;

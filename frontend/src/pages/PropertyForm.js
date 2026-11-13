@@ -31,7 +31,7 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
   const [description, setDescription] = useState('');
   const [location, setLocation] = useState('');
   const [locationDetails, setLocationDetails] = useState(null);
-  const [category, setCategory] = useState('Homes');
+  const [category, setCategory] = useState('');
   const [isCustomCategory, setIsCustomCategory] = useState(false);
   const [customCategoryText, setCustomCategoryText] = useState('');
   const [coordinates, setCoordinates] = useState(null);
@@ -65,7 +65,11 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
       if (draft.locationDetails !== undefined) setLocationDetails(draft.locationDetails);
       if (draft.category !== undefined) {
         const savedCat = draft.category;
-        if (STANDARD_CATEGORIES.includes(savedCat)) {
+        if (savedCat === '' || savedCat === 'unselected') {
+          setCategory('');
+          setIsCustomCategory(false);
+          setCustomCategoryText('');
+        } else if (STANDARD_CATEGORIES.includes(savedCat)) {
           setCategory(savedCat);
           setIsCustomCategory(false);
           setCustomCategoryText('');
@@ -123,9 +127,13 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
         setError(t('Please select a location for this listing.'));
         return;
       }
+      if (!category || category === 'unselected') {
+        setError(t('Please select a category for this listing.'));
+        return;
+      }
       const effectiveCategory = isCustomCategory
         ? customCategoryText.trim() || 'Other'
-        : category || 'Homes';
+        : category;
 
       const payload = {
         title,
@@ -155,7 +163,7 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
       setTitle('');
       setDescription('');
       setLocation('');
-      setCategory('Homes');
+      setCategory('');
       setIsCustomCategory(false);
       setCustomCategoryText('');
       setCoordinates(null);
@@ -175,6 +183,7 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
 
   const categoryOptions = useMemo(
     () => [
+      { value: '', label: `-- ${t('Unselected')} --` },
       { value: 'Homes', label: t('Homes') },
       { value: 'Warehouse', label: t('Warehouse') },
       { value: 'Cars', label: t('Cars') },
@@ -270,11 +279,15 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
           <LuxurySelect
             id="property-category-select"
             value={isCustomCategory ? 'Other' : category}
+            placeholder={t('-- Unselected --')}
             onChange={(e) => {
               const val = e.target.value;
               if (val === 'Other') {
                 setIsCustomCategory(true);
                 setCategory(customCategoryText.trim() || 'Other');
+              } else if (val === '' || val === 'unselected') {
+                setIsCustomCategory(false);
+                setCategory('');
               } else {
                 setIsCustomCategory(false);
                 setCategory(val);
