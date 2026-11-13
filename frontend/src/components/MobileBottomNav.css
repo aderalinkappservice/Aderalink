@@ -9,6 +9,10 @@
 }
 
 @media (max-width: 880px) {
+  body.mobile-chat-open .mobile-bottom-nav {
+    display: none !important;
+  }
+
   .mobile-bottom-nav {
     display: block;
     position: fixed;

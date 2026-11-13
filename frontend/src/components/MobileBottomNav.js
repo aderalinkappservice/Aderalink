@@ -59,8 +59,18 @@ export default function MobileBottomNav() {
     };
   }, [token, user, isAdminPortal]);
 
-  // Don't render on admin portal
-  if (isAdminPortal) return null;
+  // Don't render on admin portal or when a mobile chat thread is open
+  const searchParams = new URLSearchParams(location.search);
+  const isChatThreadOpen =
+    location.pathname === '/messages' &&
+    Boolean(
+      searchParams.get('conversationId') ||
+        searchParams.get('user') ||
+        (typeof document !== 'undefined' &&
+          document.body.classList.contains('mobile-chat-open'))
+    );
+
+  if (isAdminPortal || isChatThreadOpen) return null;
 
   const isExploreActive =
     location.pathname === '/' || location.pathname === '/listings';

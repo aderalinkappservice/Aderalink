@@ -92,6 +92,24 @@ export default function Messages() {
   const messagesEndRef = useRef(null);
   const optionsMenuRef = useRef(null);
 
+  // Manage body class for mobile active chat (to hide main navbar and bottom nav)
+  useEffect(() => {
+    if (showMobileChat && activeConversation) {
+      document.body.classList.add('mobile-chat-open');
+    } else {
+      document.body.classList.remove('mobile-chat-open');
+    }
+    return () => {
+      document.body.classList.remove('mobile-chat-open');
+    };
+  }, [showMobileChat, activeConversation]);
+
+  const handleMobileBack = () => {
+    setShowMobileChat(false);
+    setActiveConversation(null);
+    setSearchParams({}, { replace: true });
+  };
+
   const targetUserId = searchParams.get('user');
   const targetPropertyId = searchParams.get('property');
   const urlConversationId = searchParams.get('conversationId');
@@ -591,7 +609,7 @@ export default function Messages() {
               <button
                 type="button"
                 className="mobile-back-btn"
-                onClick={() => setShowMobileChat(false)}
+                onClick={handleMobileBack}
                 aria-label={t('Back to conversations')}
               >
                 <LuArrowLeft size={20} />

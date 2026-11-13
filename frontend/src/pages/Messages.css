@@ -580,6 +580,16 @@
 
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
+  body.mobile-chat-open .navbar {
+    display: none !important;
+  }
+
+  body.mobile-chat-open .app-content.messages-content {
+    height: 100dvh !important;
+    height: 100vh !important;
+    max-height: 100dvh !important;
+  }
+
   .messages-page.mobile-show-list .conversations-sidebar {
     width: 100%;
     display: flex;
@@ -593,9 +603,23 @@
     display: none;
   }
 
+  .messages-page.mobile-show-chat {
+    height: 100dvh !important;
+    height: 100vh !important;
+    max-height: 100dvh !important;
+  }
+
   .messages-page.mobile-show-chat .chat-thread-container {
     width: 100%;
     display: flex;
+    height: 100dvh !important;
+    height: 100vh !important;
+    max-height: 100dvh !important;
+  }
+
+  .messages-page.mobile-show-chat .chat-thread-header {
+    padding-top: max(14px, env(safe-area-inset-top, 14px));
+    min-height: calc(56px + env(safe-area-inset-top, 0px));
   }
 
   .mobile-back-btn {
@@ -607,8 +631,9 @@
   }
 
   .chat-input-bar {
-    padding: 10px 12px;
+    padding: 10px 12px max(12px, env(safe-area-inset-bottom, 12px));
     gap: 8px;
+    background: var(--bg-card);
   }
 
   .chat-textarea {

@@ -410,24 +410,6 @@ function Dashboard({ token }) {
                 <div className="property-manage-actions">
                   <button
                     type="button"
-                    className={`property-availability-row-btn ${
-                      property.isAvailable !== false ? 'is-available' : 'is-unavailable'
-                    }`}
-                    onClick={() => handleToggleAvailability(property)}
-                    disabled={togglingId === property._id}
-                    title={
-                      property.isAvailable !== false
-                        ? t('Click to mark as Unavailable')
-                        : t('Click to mark as Available')
-                    }
-                  >
-                    <span className="availability-dot" />
-                    <span>
-                      {property.isAvailable !== false ? t('Available') : t('Unavailable')}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
                     className="secondary-btn"
                     onClick={() => setEditingProperty(property)}
                   >
