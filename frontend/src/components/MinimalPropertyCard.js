@@ -4,10 +4,8 @@ import { useI18n } from '../i18n';
 import { useBookmarks } from '../context/BookmarkContext';
 import { getLocationLabel } from '../constants/locationOptions';
 import normalizeImageUrl from '../utils/normalizeImageUrl';
+import getPropertyPlaceholder from '../utils/propertyPlaceholders';
 import './MinimalPropertyCard.css';
-
-const PLACEHOLDER_IMAGE =
-  'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280" viewBox="0 0 400 280"><rect width="400" height="280" fill="%23f1f5f9"/><path d="M200 80 L270 145 H240 V205 H160 V145 H130 Z" fill="%23cbd5e1"/><circle cx="200" cy="120" r="10" fill="%2394a3b8"/><rect x="185" y="165" width="30" height="40" fill="%2394a3b8"/></svg>';
 
 function MinimalPropertyCard({ property, onRequireLogin, onViewDetails }) {
   const { t, language } = useI18n();
@@ -15,9 +13,10 @@ function MinimalPropertyCard({ property, onRequireLogin, onViewDetails }) {
 
   if (!property) return null;
 
+  const placeholderImg = getPropertyPlaceholder(property.category, property.title);
   const rawImage =
     property.images?.[0] || property.image || property.imageUrl || '';
-  const imageUrl = normalizeImageUrl(rawImage) || PLACEHOLDER_IMAGE;
+  const imageUrl = normalizeImageUrl(rawImage) || placeholderImg;
   const bookmarked = isBookmarked(property._id);
 
   const handleCardClick = (e) => {
@@ -52,8 +51,9 @@ function MinimalPropertyCard({ property, onRequireLogin, onViewDetails }) {
             loading="lazy"
             decoding="async"
             onError={(e) => {
-              if (e.currentTarget.src === PLACEHOLDER_IMAGE) return;
-              e.currentTarget.src = PLACEHOLDER_IMAGE;
+              if (e.currentTarget.src !== placeholderImg) {
+                e.currentTarget.src = placeholderImg;
+              }
             }}
           />
           <button

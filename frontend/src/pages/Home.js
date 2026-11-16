@@ -460,7 +460,11 @@ function Home() {
                 name="availability"
                 value={filters.availability}
                 onChange={handleFilterChange}
-                className="search-segment-select"
+                className={`search-segment-select ${
+                  filters.availability && filters.availability !== 'any'
+                    ? `is-${filters.availability}`
+                    : ''
+                }`}
                 aria-label={t('Availability')}
               >
                 <option value="any">{t('Any')}</option>

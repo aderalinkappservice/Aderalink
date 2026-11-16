@@ -243,9 +243,20 @@
   border-color: rgba(37, 70, 32, 0.25);
 }
 
+body.dark .property-availability-row-btn.is-available {
+  background: rgba(34, 197, 94, 0.18);
+  color: #4ADE80;
+  border-color: rgba(74, 222, 128, 0.35);
+}
+
 .property-availability-row-btn.is-available .availability-dot {
   background: var(--badge-avail-text);
   box-shadow: 0 0 6px rgba(37, 70, 32, 0.4);
+}
+
+body.dark .property-availability-row-btn.is-available .availability-dot {
+  background: #4ADE80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
 }
 
 .property-availability-row-btn.is-available:hover:not(:disabled) {
@@ -260,9 +271,20 @@
   border-color: rgba(138, 41, 28, 0.25);
 }
 
+body.dark .property-availability-row-btn.is-unavailable {
+  background: rgba(239, 68, 68, 0.18);
+  color: #F87171;
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
 .property-availability-row-btn.is-unavailable .availability-dot {
   background: var(--badge-unavail-text);
   box-shadow: 0 0 6px rgba(138, 41, 28, 0.4);
+}
+
+body.dark .property-availability-row-btn.is-unavailable .availability-dot {
+  background: #F87171;
+  box-shadow: 0 0 8px rgba(248, 113, 113, 0.7);
 }
 
 .property-availability-row-btn.is-unavailable:hover:not(:disabled) {

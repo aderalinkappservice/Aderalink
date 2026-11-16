@@ -7,16 +7,20 @@ import {
   LuImage,
 } from 'react-icons/lu';
 import normalizeImageUrl from '../utils/normalizeImageUrl';
+import getPropertyPlaceholder from '../utils/propertyPlaceholders';
 import { useI18n } from '../i18n';
 import './PropertyGallery.css';
 
-const PLACEHOLDER_IMAGE =
-  'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><rect width="600" height="400" fill="%23f1f5f9"/><path d="M300 120 L420 220 H375 V310 H225 V220 H180 Z" fill="%23cbd5e1"/><circle cx="300" cy="180" r="18" fill="%2394a3b8"/><rect x="270" y="240" width="60" height="70" fill="%2394a3b8"/></svg>';
-
-export default function PropertyGallery({ images = [], title = 'Property' }) {
+export default function PropertyGallery({
+  images = [],
+  title = 'Property',
+  category = '',
+}) {
   const { t } = useI18n();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+
+  const placeholderImg = getPropertyPlaceholder(category, title);
 
   // Normalize images list
   const validImages = (Array.isArray(images) ? images : [images])
@@ -24,7 +28,7 @@ export default function PropertyGallery({ images = [], title = 'Property' }) {
     .map((img) => normalizeImageUrl(img) || img);
 
   const total = validImages.length;
-  const currentImage = validImages[currentIndex] || PLACEHOLDER_IMAGE;
+  const currentImage = validImages[currentIndex] || placeholderImg;
 
   const handlePrev = useCallback(
     (e) => {
@@ -90,8 +94,8 @@ export default function PropertyGallery({ images = [], title = 'Property' }) {
           fetchPriority="high"
           decoding="async"
           onError={(e) => {
-            if (e.currentTarget.src !== PLACEHOLDER_IMAGE) {
-              e.currentTarget.src = PLACEHOLDER_IMAGE;
+            if (e.currentTarget.src !== placeholderImg) {
+              e.currentTarget.src = placeholderImg;
             }
           }}
         />
@@ -154,8 +158,8 @@ export default function PropertyGallery({ images = [], title = 'Property' }) {
                 loading="lazy"
                 decoding="async"
                 onError={(e) => {
-                  if (e.currentTarget.src !== PLACEHOLDER_IMAGE) {
-                    e.currentTarget.src = PLACEHOLDER_IMAGE;
+                  if (e.currentTarget.src !== placeholderImg) {
+                    e.currentTarget.src = placeholderImg;
                   }
                 }}
               />

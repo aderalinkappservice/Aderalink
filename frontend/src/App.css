@@ -153,14 +153,14 @@ body.dark {
   --link-active-bg: rgba(200, 186, 159, 0.22);
 
   /* Status Badges */
-  --badge-avail-bg: rgba(75, 120, 65, 0.24);
-  --badge-avail-text: #B4E1A8;
-  --badge-unavail-bg: rgba(185, 45, 45, 0.24);
-  --badge-unavail-text: #F8B4AC;
-  --badge-pending-bg: rgba(217, 119, 6, 0.22);
-  --badge-pending-text: #FCD34D;
-  --badge-info-bg: rgba(14, 165, 233, 0.22);
-  --badge-info-text: #7DD3FC;
+  --badge-avail-bg: rgba(34, 197, 94, 0.18);
+  --badge-avail-text: #4ADE80;
+  --badge-unavail-bg: rgba(239, 68, 68, 0.18);
+  --badge-unavail-text: #F87171;
+  --badge-pending-bg: rgba(245, 158, 11, 0.2);
+  --badge-pending-text: #FBBF24;
+  --badge-info-bg: rgba(56, 189, 248, 0.2);
+  --badge-info-text: #38BDF8;
 
   /* Form & Interactive Elements */
   --input-bg: var(--bg-surface-subtle);
@@ -530,10 +530,18 @@ textarea::placeholder {
   border: 1px solid rgba(37, 70, 32, 0.15);
 }
 
+body.dark .badge-avail {
+  border-color: rgba(74, 222, 128, 0.35);
+}
+
 .badge-unavail {
   background: var(--badge-unavail-bg);
   color: var(--badge-unavail-text);
   border: 1px solid rgba(138, 41, 28, 0.15);
+}
+
+body.dark .badge-unavail {
+  border-color: rgba(248, 113, 113, 0.35);
 }
 
 .badge-pending {

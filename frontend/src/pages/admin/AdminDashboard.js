@@ -25,11 +25,9 @@ import { useI18n } from '../../i18n';
 import { getLocationLabel } from '../../constants/locationOptions';
 import Modal from '../../components/Modal';
 import normalizeImageUrl from '../../utils/normalizeImageUrl';
+import getPropertyPlaceholder from '../../utils/propertyPlaceholders';
 import BackToListings from '../../components/BackToListings';
 import './AdminDashboard.css';
-
-const PLACEHOLDER_IMAGE =
-  'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80';
 
 export default function AdminDashboard() {
   const { t } = useI18n();
@@ -659,7 +657,9 @@ export default function AdminDashboard() {
                 <div className="admin-activity-list">
                   {metrics.recentProperties.map((p) => {
                     const rawImg = p.images?.[0] || p.image || '';
-                    const imgUrl = normalizeImageUrl(rawImg) || PLACEHOLDER_IMAGE;
+                    const imgUrl =
+                      normalizeImageUrl(rawImg) ||
+                      getPropertyPlaceholder(p.category, p.title);
                     return (
                       <div key={p._id} className="activity-item">
                         <div className="activity-thumb">
@@ -929,7 +929,8 @@ export default function AdminDashboard() {
                   propertiesList.map((p) => {
                     const rawImg = p.images?.[0] || p.image || '';
                     const imgUrl =
-                      normalizeImageUrl(rawImg) || PLACEHOLDER_IMAGE;
+                      normalizeImageUrl(rawImg) ||
+                      getPropertyPlaceholder(p.category, p.title);
                     const isAvailable = p.isAvailable !== false;
 
                     return (

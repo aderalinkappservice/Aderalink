@@ -325,7 +325,7 @@ export default function MobileSearchDrawer({
                 <button
                   key={s.value}
                   type="button"
-                  className={`mobile-avail-btn ${
+                  className={`mobile-avail-btn mobile-avail-${s.value} ${
                     localFilters.availability === s.value ? 'is-selected' : ''
                   }`}
                   onClick={() => handleFilterChange('availability', s.value)}

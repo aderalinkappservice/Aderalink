@@ -157,6 +157,7 @@ function PropertyDetails() {
                 : []
             }
             title={property.title}
+            category={property.category}
           />
           <div className="property-meta">
             <span className={`status-pill ${property.isAvailable !== false ? 'is-available' : 'is-unavailable'}`}>

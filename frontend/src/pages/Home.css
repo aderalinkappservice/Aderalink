@@ -503,6 +503,42 @@ body.dark .search-segment-select {
   color: var(--text-primary);
 }
 
+.search-segment-select.is-available {
+  color: #15803D !important;
+  font-weight: 700;
+}
+
+body.dark .search-segment-select.is-available {
+  color: #4ADE80 !important;
+}
+
+.search-segment-select.is-unavailable {
+  color: #B91C1C !important;
+  font-weight: 700;
+}
+
+body.dark .search-segment-select.is-unavailable {
+  color: #F87171 !important;
+}
+
+.search-segment-select option[value="available"] {
+  color: #15803D;
+  font-weight: 600;
+}
+
+body.dark .search-segment-select option[value="available"] {
+  color: #4ADE80;
+}
+
+.search-segment-select option[value="unavailable"] {
+  color: #B91C1C;
+  font-weight: 600;
+}
+
+body.dark .search-segment-select option[value="unavailable"] {
+  color: #F87171;
+}
+
 .search-segment-input {
   border: none !important;
   background: transparent !important;
