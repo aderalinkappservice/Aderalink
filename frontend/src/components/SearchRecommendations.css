@@ -1,7 +1,7 @@
 /* ============================================================
    SEARCH RECOMMENDATIONS / AUTOCOMPLETE DROPDOWN
-   Matches user screenshot with left search icon on every row,
-   distinct matching character highlighting, and clean item tap.
+   Matches user screenshot with clean left search icon on every row,
+   distinct query match character highlighting, and clean item tap.
 ============================================================ */
 
 .search-recommendations-box {
@@ -15,7 +15,7 @@
 .search-recommendations-box.mobile-sheet {
   width: 100%;
   border-radius: 12px;
-  padding: 8px 10px;
+  padding: 8px 6px;
   margin-top: 10px;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
   background: var(--bg-card);
@@ -31,12 +31,12 @@
   right: 0;
   width: 100%;
   border-radius: 12px;
-  padding: 8px 10px;
+  padding: 8px 6px;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.08);
   z-index: 9999;
-  max-height: 400px;
+  max-height: 420px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -52,27 +52,11 @@
   }
 }
 
-/* Header */
-.search-rec-header {
-  padding: 6px 10px 8px 10px;
-  border-bottom: 1px solid var(--border-color);
-  margin-bottom: 4px;
-}
-
-.search-rec-header-title {
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-}
-
 /* List container */
 .search-rec-list {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
 
 /* Recommendation Item Row */
@@ -80,14 +64,14 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 10px 12px;
-  border-radius: 12px;
+  padding: 11px 14px;
+  border-radius: 8px;
   background: transparent;
   border: none;
   width: 100%;
   text-align: left;
   cursor: pointer;
-  transition: background 0.15s ease, transform 0.1s ease;
+  transition: background 0.15s ease;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -95,37 +79,24 @@
 .search-rec-item:hover,
 .search-rec-item:focus-visible,
 .search-rec-item.is-selected {
-  background: var(--bg-surface-subtle);
+  background: var(--bg-surface-subtle, rgba(0, 0, 0, 0.04));
   outline: none;
 }
 
 .search-rec-item:active {
-  transform: scale(0.99);
+  background: var(--bg-surface-subtle, rgba(0, 0, 0, 0.08));
 }
 
-/* Search Icon Circle (orange arrows in screenshot) */
-.search-rec-icon-wrap {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--bg-surface-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-  flex-shrink: 0;
-  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
-}
-
-.search-rec-item:hover .search-rec-icon-wrap,
-.search-rec-item.is-selected .search-rec-icon-wrap {
-  background: var(--accent-subtle, rgba(200, 90, 50, 0.14));
-  color: var(--accent-primary);
-  transform: scale(1.05);
-}
-
+/* Simple bare search icon (grey outline magnifying glass from screenshot) */
 .search-rec-icon {
+  color: #8e8e93;
+  flex-shrink: 0;
   display: block;
+}
+
+.search-rec-item:hover .search-rec-icon,
+.search-rec-item.is-selected .search-rec-icon {
+  color: var(--text-primary);
 }
 
 /* Item Content & Text */
@@ -147,31 +118,21 @@
   letter-spacing: -0.01em;
 }
 
-/* Highlighted prefix matching what the user typed (red circle in screenshot) */
+/* Matching prefix highlighting (matches red circle in user screenshot) */
 .search-rec-highlight {
-  font-weight: 800;
-  color: #c85a32; /* Rich terracotta / burnt orange */
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
+  font-weight: 700;
+  color: #e11d48; /* Coral / crimson tint */
 }
 
-/* Diagonal action arrow on right */
-.search-rec-action-icon {
-  color: var(--text-muted);
-  opacity: 0.45;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-}
-
-.search-rec-item:hover .search-rec-action-icon,
-.search-rec-item.is-selected .search-rec-action-icon {
-  opacity: 1;
-  color: var(--text-primary);
-  transform: translate(2px, -2px);
+/* Centered subtle footer note matching screenshot */
+.search-rec-footer {
+  padding: 14px 12px 6px;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: #9ca3af;
+  text-align: center;
+  user-select: none;
+  letter-spacing: 0.01em;
 }
 
 /* Empty message */

@@ -37,6 +37,7 @@ const amharic = {
   'Contact Us': 'ያግኙን',
   Add: 'አክል',
   'Add Property': 'ንብረት ያክሉ',
+  'Press and hold on a suggestion to report it': 'ጥቆማውን ሪፖርት ለማድረግ ተጭነው ይያዙ',
   'Remove bookmark': 'ከየተቀመጡት አስወግድ',
   'No bookmarked listings yet.': 'እስካሁን ምንም የተቀመጡ ቤቶች የሉም።',
   'Explore available properties and click the bookmark icon to save your favorites.': 'ያሉትን ቤቶች ይመልከቱ እና የሚፈልጉትን ለማስቀመጥ የበቁ ምልክትን ይጫኑ።',

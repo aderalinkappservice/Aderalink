@@ -598,17 +598,27 @@
     max-height: 100dvh !important;
   }
 
+  .conversations-sidebar {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    border-right: none !important;
+  }
+
   .messages-page.mobile-show-list .conversations-sidebar {
-    width: 100%;
-    display: flex;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 100% !important;
+    display: flex !important;
   }
 
   .messages-page.mobile-show-list .chat-thread-container {
-    display: none;
+    display: none !important;
   }
 
   .messages-page.mobile-show-chat .conversations-sidebar {
-    display: none;
+    display: none !important;
   }
 
   .messages-page.mobile-show-chat {
@@ -618,8 +628,11 @@
   }
 
   .messages-page.mobile-show-chat .chat-thread-container {
-    width: 100%;
-    display: flex;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 100% !important;
+    display: flex !important;
     height: 100dvh !important;
     height: 100vh !important;
     max-height: 100dvh !important;

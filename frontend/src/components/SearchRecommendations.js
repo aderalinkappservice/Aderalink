@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useEffect } from 'react';
-import { LuSearch, LuArrowUpRight } from 'react-icons/lu';
+import { LuSearch } from 'react-icons/lu';
 import { useI18n } from '../i18n';
 import { regionalLocations } from '../constants/locationOptions';
 import './SearchRecommendations.css';
@@ -208,10 +208,6 @@ export default function SearchRecommendations({
       role="listbox"
       aria-label={t('Search suggestions')}
     >
-      <div className="search-rec-header">
-        <span className="search-rec-header-title">{t('Suggested Searches')}</span>
-      </div>
-
       <div className="search-rec-list">
         {suggestions.map((item, index) => {
           const isSelected = selectedIndex === index;
@@ -230,20 +226,18 @@ export default function SearchRecommendations({
               role="option"
               aria-selected={isSelected}
             >
-              <div className="search-rec-icon-wrap">
-                <LuSearch size={16} className="search-rec-icon" />
-              </div>
+              <LuSearch size={18} className="search-rec-icon" />
 
               <div className="search-rec-content">
                 <HighlightedText text={item.text} query={query} />
               </div>
-
-              <div className="search-rec-action-icon">
-                <LuArrowUpRight size={16} />
-              </div>
             </button>
           );
         })}
+      </div>
+
+      <div className="search-rec-footer">
+        {t('Press and hold on a suggestion to report it')}
       </div>
     </div>
   );

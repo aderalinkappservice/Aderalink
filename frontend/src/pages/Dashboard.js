@@ -427,18 +427,15 @@ function Dashboard({ token }) {
               </div>
             ))}
 
-            {/* Add New Property Card (Matching platform style) */}
+            {/* Add New Property Card (Matching platform screenshot) */}
             <Link
               to="/create-listing"
               className="property-add-card"
               aria-label={t('Add Property')}
+              title={t('Add Property')}
             >
               <div className="property-add-card-inner">
-                <div className="property-add-icon-circle">
-                  <LuPlus size={36} />
-                </div>
-                <span className="property-add-card-title">{t('Add Property')}</span>
-                <span className="property-add-card-subtitle">{t('Create Listing')}</span>
+                <LuPlus size={52} strokeWidth={1.8} className="property-add-icon" />
               </div>
             </Link>
           </div>
@@ -448,13 +445,10 @@ function Dashboard({ token }) {
               to="/create-listing"
               className="property-add-card is-empty-state"
               aria-label={t('Add Property')}
+              title={t('Add Property')}
             >
               <div className="property-add-card-inner">
-                <div className="property-add-icon-circle">
-                  <LuPlus size={40} />
-                </div>
-                <span className="property-add-card-title">{t('Add Property')}</span>
-                <span className="property-add-card-subtitle">{t('Create Listing')}</span>
+                <LuPlus size={52} strokeWidth={1.8} className="property-add-icon" />
               </div>
             </Link>
           </div>
