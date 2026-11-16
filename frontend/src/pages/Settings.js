@@ -5,7 +5,6 @@ import {
   LuShieldCheck,
   LuShieldAlert,
   LuLock,
-  LuCreditCard,
   LuEye,
   LuSlidersHorizontal,
   LuHouse,
@@ -57,8 +56,9 @@ function Settings({ user, token, onUpdateUser }) {
 
   // Active section (defaults to 'profile' on desktop; on mobile root is list view unless section is set)
   const activeSectionParam = searchParams.get('section');
-  const activeSection = activeSectionParam || 'profile';
-  const isMobileDetailView = Boolean(activeSectionParam);
+  const activeSection =
+    activeSectionParam && activeSectionParam !== 'payments' ? activeSectionParam : 'profile';
+  const isMobileDetailView = Boolean(activeSectionParam && activeSectionParam !== 'payments');
 
   // 1. Personal Information State
   const [name, setName] = useState('');
@@ -100,14 +100,7 @@ function Settings({ user, token, onUpdateUser }) {
   const [docMessage, setDocMessage] = useState('');
   const [docError, setDocError] = useState('');
 
-  // 4. Payments & Payouts State
-  const [bankName, setBankName] = useState('Commercial Bank of Ethiopia (CBE)');
-  const [accountNumber, setAccountNumber] = useState('');
-  const [accountName, setAccountName] = useState('');
-  const [payoutStatus, setPayoutStatus] = useState('');
-  const [isSavingPayout, setIsSavingPayout] = useState(false);
-
-  // 5. Privacy State
+  // 4. Privacy State
   const [phonePrivacy, setPhonePrivacy] = useState(false);
   const [readReceipts, setReadReceipts] = useState(true);
   const [privacyStatus, setPrivacyStatus] = useState('');
@@ -147,13 +140,6 @@ function Settings({ user, token, onUpdateUser }) {
       setEmergencyName(user.emergencyContact.name || '');
       setEmergencyPhone(user.emergencyContact.phone || '');
       setEmergencyRelationship(user.emergencyContact.relationship || '');
-    }
-
-    // Payout Details
-    if (user.payoutDetails) {
-      setBankName(user.payoutDetails.bankName || 'Commercial Bank of Ethiopia (CBE)');
-      setAccountNumber(user.payoutDetails.accountNumber || '');
-      setAccountName(user.payoutDetails.accountName || user.name || '');
     }
 
     // Preferences & Privacy
@@ -283,39 +269,6 @@ function Settings({ user, token, onUpdateUser }) {
       setProfileStatus(err.message || t('Failed to update user. Please try again.'));
     } finally {
       setIsSavingProfile(false);
-    }
-  };
-
-  // Save Payout Details
-  const handleSavePayout = async (event) => {
-    event.preventDefault();
-    setIsSavingPayout(true);
-    setPayoutStatus('');
-
-    try {
-      const payload = {
-        payoutDetails: {
-          bankName,
-          accountNumber: accountNumber.trim(),
-          accountName: accountName.trim() || name.trim(),
-        },
-      };
-
-      const updatedUser = await apiFetch('/users/me', {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(payload),
-      });
-
-      if (onUpdateUser) onUpdateUser({ ...user, ...updatedUser });
-      setPayoutStatus(t('Payout details saved successfully'));
-    } catch (err) {
-      setPayoutStatus(err.message || t('Failed to save payout details.'));
-    } finally {
-      setIsSavingPayout(false);
     }
   };
 
@@ -513,12 +466,6 @@ function Settings({ user, token, onUpdateUser }) {
           label: t('Login & Security'),
           sublabel: t('Password & active session'),
           icon: LuLock,
-        },
-        {
-          key: 'payments',
-          label: t('Payments & Payouts'),
-          sublabel: t('Bank account & payout methods'),
-          icon: LuCreditCard,
         },
       ],
     },
@@ -1114,106 +1061,7 @@ function Settings({ user, token, onUpdateUser }) {
             </div>
           )}
 
-          {/* ---------------- SECTION 4: Payments & Payouts (Airbnb Standard) ---------------- */}
-          {activeSection === 'payments' && (
-            <div className="settings-section-card">
-              <div className="settings-section-header">
-                <div className="settings-section-title-wrap">
-                  <div className="settings-section-icon">
-                    <LuCreditCard size={22} />
-                  </div>
-                  <div>
-                    <h3>{t('Payments & Payouts')}</h3>
-                    <p>{t('Manage how you receive your rental earnings and payment preferences.')}</p>
-                  </div>
-                </div>
-              </div>
-
-              <form onSubmit={handleSavePayout} className="settings-profile-form">
-                <div className="settings-security-subcard">
-                  <h4 className="settings-subcard-title">
-                    <LuBanknote size={18} />
-                    <span>{t('Payout Method')}</span>
-                  </h4>
-                  <p className="settings-subcard-desc">
-                    {t('When tenants pay or book rent through Adera Link, payouts are disbursed directly to your Ethiopian bank account.')}
-                  </p>
-
-                  <div className="settings-form-grid" style={{ marginTop: '6px' }}>
-                    <label>
-                      <span className="settings-input-label">{t('Bank Name')}</span>
-                      <select
-                        value={bankName}
-                        onChange={(e) => setBankName(e.target.value)}
-                      >
-                        <option value="Commercial Bank of Ethiopia (CBE)">{t('Commercial Bank of Ethiopia (CBE)')}</option>
-                        <option value="Telebirr">{t('Telebirr')}</option>
-                        <option value="Awash Bank">{t('Awash Bank')}</option>
-                        <option value="Dashen Bank">{t('Dashen Bank')}</option>
-                        <option value="Bank of Abyssinia">{t('Bank of Abyssinia')}</option>
-                      </select>
-                    </label>
-
-                    <label>
-                      <span className="settings-input-label">{t('Account Number')}</span>
-                      <input
-                        type="text"
-                        value={accountNumber}
-                        onChange={(e) => setAccountNumber(e.target.value)}
-                        placeholder="1000XXXXXXXX or Telebirr Phone"
-                        required
-                      />
-                    </label>
-                  </div>
-
-                  <label>
-                    <span className="settings-input-label">{t('Account Holder Name')}</span>
-                    <input
-                      type="text"
-                      value={accountName}
-                      onChange={(e) => setAccountName(e.target.value)}
-                      placeholder={name || t('Full name as on bank account')}
-                      required
-                    />
-                  </label>
-
-                  {payoutStatus && (
-                    <div className="settings-status-banner success">
-                      {payoutStatus}
-                    </div>
-                  )}
-
-                  <div className="settings-form-actions">
-                    <button
-                      type="submit"
-                      className="primary-btn"
-                      disabled={isSavingPayout}
-                    >
-                      <LuCheck size={16} />
-                      <span>{isSavingPayout ? t('Saving...') : t('Save Payout Details')}</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* Tenant Payment Methods Notice */}
-                <div className="settings-pref-row" style={{ marginTop: '4px' }}>
-                  <div className="settings-pref-info">
-                    <div className="pref-icon-bubble">
-                      <LuCreditCard size={18} />
-                    </div>
-                    <div>
-                      <h4 className="settings-pref-title">{t('Supported Ethiopian Payment Channels')}</h4>
-                      <p className="settings-pref-desc">
-                        {t('Telebirr, Commercial Bank of Ethiopia (CBE Birr), Awash Bank, and cash on signing.')}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </form>
-            </div>
-          )}
-
-          {/* ---------------- SECTION 5: Privacy & Sharing (Airbnb Standard) ---------------- */}
+          {/* ---------------- SECTION 4: Privacy & Sharing (Airbnb Standard) ---------------- */}
           {activeSection === 'privacy' && (
             <div className="settings-section-card">
               <div className="settings-section-header">

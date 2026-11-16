@@ -1234,6 +1234,15 @@
 
 /* Mobile: Mimics the Airbnb list view and toggles detail view cleanly */
 @media (max-width: 768px) {
+  /* On mobile mode, remove the 'Back to listings' button completely */
+  .settings-top-nav {
+    display: none !important;
+  }
+
+  .settings-page-wrapper {
+    padding: 14px 14px 80px;
+  }
+
   .settings-layout-container {
     grid-template-columns: 1fr;
     gap: 0;
