@@ -1218,7 +1218,6 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                   className="search-submit-pill-btn"
                   aria-label={t('Search')}
                 >
-                  <LuSearch size={16} />
                   <span>{t('Search')}</span>
                 </button>
               </div>

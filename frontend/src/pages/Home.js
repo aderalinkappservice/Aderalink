@@ -490,7 +490,6 @@ function Home() {
               disabled={isSearching}
               aria-label={t('Search')}
             >
-              <LuSearch size={16} />
               <span>{isSearching ? t('Searching...') : t('Search')}</span>
             </button>
           </div>

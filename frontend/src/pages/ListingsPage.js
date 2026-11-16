@@ -604,7 +604,6 @@ function ListingsPage() {
               disabled={isLoading}
               aria-label={t('Search')}
             >
-              <LuSearch size={16} />
               <span>{t('Search')}</span>
             </button>
           </div>

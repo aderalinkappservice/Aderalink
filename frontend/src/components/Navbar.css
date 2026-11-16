@@ -249,21 +249,21 @@
 }
 
 .navbar-expanded-search-panel {
-  max-width: 960px;
+  max-width: 980px;
   width: 100%;
   margin: 0 auto;
   border-radius: 16px;
   padding: 6px 8px 6px 18px;
   box-sizing: border-box;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.18));
-  background: var(--bg-card, #FFFFFF);
+  border: 1px solid rgba(75, 83, 65, 0.16);
+  background: #FAF8F2;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 body.dark .navbar-expanded-search-panel {
-  background: #25281e;
-  border-color: rgba(255, 255, 255, 0.14);
+  background: #1e2219;
+  border-color: rgba(200, 186, 159, 0.2);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
 }
 
