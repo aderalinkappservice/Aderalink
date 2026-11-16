@@ -22,6 +22,7 @@ import RegionalListingsRow from '../components/RegionalListingsRow';
 import Modal from '../components/Modal';
 import LocationSearchPicker from '../components/LocationSearchPicker';
 import MobileSearchDrawer from '../components/MobileSearchDrawer';
+import SearchRecommendations from '../components/SearchRecommendations';
 import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
@@ -45,6 +46,8 @@ function Home() {
   const qParam = searchParams.get('q') || '';
   const [searchQuery, setSearchQuery] = useState(qParam);
   const [isDesktopTextInputActive, setIsDesktopTextInputActive] = useState(Boolean(qParam));
+  const [isDesktopRecsOpen, setIsDesktopRecsOpen] = useState(false);
+  const desktopSearchWrapRef = useRef(null);
   const desktopSearchInputRef = useRef(null);
   const desktopLocationPickerRef = useRef(null);
   const desktopMinPriceRef = useRef(null);
@@ -201,6 +204,21 @@ function Home() {
       window.removeEventListener('aderalink:trigger-search', handleTriggerSearch);
   }, [executeSearch, searchQuery]);
 
+  // Close desktop recommendations when clicking outside
+  useEffect(() => {
+    if (!isDesktopRecsOpen) return undefined;
+    const handleClickOutside = (e) => {
+      if (
+        desktopSearchWrapRef.current &&
+        !desktopSearchWrapRef.current.contains(e.target)
+      ) {
+        setIsDesktopRecsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isDesktopRecsOpen]);
+
   const hasActiveFilters = Boolean(
     searchQuery ||
       filters.location ||
@@ -266,7 +284,7 @@ function Home() {
       >
         {isDesktopTextInputActive ? (
           <div className="search-bar-inner text-search-mode">
-            <div className="search-text-input-wrap">
+            <div className="search-text-input-wrap" ref={desktopSearchWrapRef}>
               <LuSearch size={18} className="search-text-icon" />
               <input
                 ref={desktopSearchInputRef}
@@ -274,7 +292,11 @@ function Home() {
                 className="search-text-input"
                 placeholder={t('Search by city, neighborhood, keyword, or title...')}
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setIsDesktopRecsOpen(true);
+                }}
+                onFocus={() => setIsDesktopRecsOpen(true)}
                 autoFocus
               />
               {searchQuery && (
@@ -283,12 +305,28 @@ function Home() {
                   className="search-text-clear-btn"
                   onClick={() => {
                     setSearchQuery('');
+                    setIsDesktopRecsOpen(false);
                     if (desktopSearchInputRef.current) desktopSearchInputRef.current.focus();
                   }}
                   aria-label={t('Clear search text')}
                 >
                   <LuX size={15} />
                 </button>
+              )}
+
+              {/* Desktop Autocomplete Predictive Recommendations */}
+              {isDesktopRecsOpen && (
+                <SearchRecommendations
+                  query={searchQuery}
+                  onSelect={(selectedText) => {
+                    setSearchQuery(selectedText);
+                    setIsDesktopRecsOpen(false);
+                    executeSearch(filters, selectedText);
+                  }}
+                  onClose={() => setIsDesktopRecsOpen(false)}
+                  properties={properties}
+                  variant="desktop-dropdown"
+                />
               )}
             </div>
             <button

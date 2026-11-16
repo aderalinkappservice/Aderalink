@@ -1,0 +1,184 @@
+/* ============================================================
+   SEARCH RECOMMENDATIONS / AUTOCOMPLETE DROPDOWN
+   Matches user screenshot with left search icon on every row,
+   distinct matching character highlighting, and clean item tap.
+============================================================ */
+
+.search-recommendations-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-sizing: border-box;
+  animation: searchRecFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Variant 1: Mobile Sheet Embedded (under the search bar) */
+.search-recommendations-box.mobile-sheet {
+  width: 100%;
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  background: var(--bg-card);
+}
+
+/* Variant 2: Desktop Dropdown Floating Overlay */
+.search-recommendations-box.desktop-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  width: 100%;
+  border-radius: 16px;
+  padding: 8px 10px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
+  z-index: 1050;
+  max-height: 420px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@keyframes searchRecFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header */
+.search-rec-header {
+  padding: 6px 10px 8px 10px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 4px;
+}
+
+.search-rec-header-title {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* List container */
+.search-rec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Recommendation Item Row */
+.search-rec-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.search-rec-item:hover,
+.search-rec-item:focus-visible,
+.search-rec-item.is-selected {
+  background: var(--bg-surface-subtle);
+  outline: none;
+}
+
+.search-rec-item:active {
+  transform: scale(0.99);
+}
+
+/* Search Icon Circle (orange arrows in screenshot) */
+.search-rec-icon-wrap {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.search-rec-item:hover .search-rec-icon-wrap,
+.search-rec-item.is-selected .search-rec-icon-wrap {
+  background: var(--accent-subtle, rgba(200, 90, 50, 0.14));
+  color: var(--accent-primary);
+  transform: scale(1.05);
+}
+
+.search-rec-icon {
+  display: block;
+}
+
+/* Item Content & Text */
+.search-rec-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.search-rec-label {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+/* Highlighted prefix matching what the user typed (red circle in screenshot) */
+.search-rec-highlight {
+  font-weight: 800;
+  color: #c85a32; /* Rich terracotta / burnt orange */
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Diagonal action arrow on right */
+.search-rec-action-icon {
+  color: var(--text-muted);
+  opacity: 0.45;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.search-rec-item:hover .search-rec-action-icon,
+.search-rec-item.is-selected .search-rec-action-icon {
+  opacity: 1;
+  color: var(--text-primary);
+  transform: translate(2px, -2px);
+}
+
+/* Empty message */
+.search-rec-empty {
+  padding: 14px 12px;
+  font-family: var(--font-body);
+  font-size: 0.90rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.search-rec-empty strong {
+  color: var(--text-primary);
+}

@@ -6,6 +6,7 @@ import {
   LuCheck,
 } from 'react-icons/lu';
 import LocationSearchPicker from './LocationSearchPicker';
+import SearchRecommendations from './SearchRecommendations';
 import { useI18n } from '../i18n';
 import { filterProperties } from '../utils/flexibleSearch';
 import './MobileSearchDrawer.css';
@@ -48,6 +49,7 @@ export default function MobileSearchDrawer({
   // Local draft state so user can cancel or apply
   const [localQuery, setLocalQuery] = useState(searchQuery);
   const [localFilters, setLocalFilters] = useState(filters);
+  const [isSuggestionsVisible, setIsSuggestionsVisible] = useState(Boolean(searchQuery));
 
   const searchInputRef = useRef(null);
 
@@ -56,6 +58,7 @@ export default function MobileSearchDrawer({
     if (isOpen) {
       setLocalQuery(searchQuery || '');
       setLocalFilters(filters || { location: '', minPrice: '', maxPrice: '', availability: 'any' });
+      setIsSuggestionsVisible(Boolean(searchQuery));
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
@@ -177,7 +180,15 @@ export default function MobileSearchDrawer({
                 className="mobile-sheet-hero-input"
                 placeholder={t('Search city, neighborhood, keyword...')}
                 value={localQuery}
-                onChange={(e) => setLocalQuery(e.target.value)}
+                onChange={(e) => {
+                  setLocalQuery(e.target.value);
+                  setIsSuggestionsVisible(true);
+                }}
+                onFocus={() => {
+                  if (localQuery.trim().length > 0) {
+                    setIsSuggestionsVisible(true);
+                  }
+                }}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     handleApply(e);
@@ -190,6 +201,8 @@ export default function MobileSearchDrawer({
                   className="mobile-sheet-clear-input"
                   onClick={() => {
                     setLocalQuery('');
+                    setIsSuggestionsVisible(false);
+                    searchInputRef.current?.focus();
                   }}
                   aria-label={t('Clear search query')}
                 >
@@ -198,34 +211,51 @@ export default function MobileSearchDrawer({
               )}
             </div>
 
-            {/* Popular Destinations */}
-            <div className="mobile-hero-destinations-block">
-              <span className="mobile-sheet-section-title">
-                {t('Popular Destinations')}
-              </span>
-              <div className="mobile-sheet-cities-scroll">
-                {POPULAR_CITIES.map((city) => {
-                  const cityName = language === 'am' ? city.am : city.en;
-                  const isSelected =
-                    localFilters.location &&
-                    (localFilters.location.toLowerCase() === city.en.toLowerCase() ||
-                      localFilters.location === city.am);
+            {/* Predictive Autocomplete Recommendations (Matches screenshot) */}
+            {isSuggestionsVisible && localQuery.trim().length > 0 ? (
+              <SearchRecommendations
+                query={localQuery}
+                onSelect={(selectedText) => {
+                  setLocalQuery(selectedText);
+                  setIsSuggestionsVisible(false);
+                  if (onSearchQueryChange) onSearchQueryChange(selectedText);
+                  if (onFilterChange) onFilterChange(localFilters);
+                  if (onApplySearch) onApplySearch(localFilters, selectedText);
+                  onClose();
+                }}
+                properties={properties}
+                variant="mobile-sheet"
+              />
+            ) : (
+              /* Popular Destinations */
+              <div className="mobile-hero-destinations-block">
+                <span className="mobile-sheet-section-title">
+                  {t('Popular Destinations')}
+                </span>
+                <div className="mobile-sheet-cities-scroll">
+                  {POPULAR_CITIES.map((city) => {
+                    const cityName = language === 'am' ? city.am : city.en;
+                    const isSelected =
+                      localFilters.location &&
+                      (localFilters.location.toLowerCase() === city.en.toLowerCase() ||
+                        localFilters.location === city.am);
 
-                  return (
-                    <button
-                      key={city.en}
-                      type="button"
-                      className={`mobile-city-chip ${isSelected ? 'is-selected' : ''}`}
-                      onClick={() => handleCityQuickSelect(city)}
-                    >
-                      <LuMapPin size={14} className="city-chip-icon" />
-                      <span>{cityName}</span>
-                      {isSelected && <LuCheck size={13} className="city-chip-check" />}
-                    </button>
-                  );
-                })}
+                    return (
+                      <button
+                        key={city.en}
+                        type="button"
+                        className={`mobile-city-chip ${isSelected ? 'is-selected' : ''}`}
+                        onClick={() => handleCityQuickSelect(city)}
+                      >
+                        <LuMapPin size={14} className="city-chip-icon" />
+                        <span>{cityName}</span>
+                        {isSelected && <LuCheck size={13} className="city-chip-check" />}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Location Box */}
