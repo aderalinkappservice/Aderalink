@@ -314,11 +314,40 @@ body.dark .search-segment:hover {
   background: rgba(255, 255, 255, 0.05);
 }
 
-/* Let the search query bar be prominently longer than the filter segments */
+/* Let the search query bar be prominently longer than the filter segments with a subtle gray tint for higher visibility */
 .search-segment-query {
   flex: 5.2;
   min-width: 300px;
   position: relative;
+  background: rgba(0, 0, 0, 0.035);
+  border-radius: 12px;
+  padding: 6px 14px;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.search-segment-query:hover,
+.search-segment-query:focus-within {
+  background: rgba(0, 0, 0, 0.055);
+}
+
+body.dark .search-segment-query {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+body.dark .search-segment-query:hover,
+body.dark .search-segment-query:focus-within {
+  background: rgba(255, 255, 255, 0.095);
+}
+
+.search-segment-query .search-segment-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 450;
+  opacity: 0.95;
+}
+
+body.dark .search-segment-query .search-segment-input::placeholder {
+  color: #A3A899;
+  opacity: 1;
 }
 
 .search-segment-location {
