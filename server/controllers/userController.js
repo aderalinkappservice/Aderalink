@@ -69,7 +69,17 @@ const updateUserProfile = async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
-    const { name, email, phone, avatar, bio, location } = req.body || {};
+    const {
+      name,
+      email,
+      phone,
+      avatar,
+      bio,
+      location,
+      emergencyContact,
+      payoutDetails,
+      preferences,
+    } = req.body || {};
 
     if (email && email !== user.email) {
       const normalizedEmail = String(email).toLowerCase().trim();
@@ -131,6 +141,33 @@ const updateUserProfile = async (req, res) => {
       user.avatar = avatar;
     }
 
+    if (emergencyContact !== undefined && typeof emergencyContact === "object" && emergencyContact !== null) {
+      user.emergencyContact = {
+        name: String(emergencyContact.name || "").trim(),
+        phone: String(emergencyContact.phone || "").trim(),
+        relationship: String(emergencyContact.relationship || "").trim(),
+      };
+    }
+
+    if (payoutDetails !== undefined && typeof payoutDetails === "object" && payoutDetails !== null) {
+      user.payoutDetails = {
+        bankName: String(payoutDetails.bankName || "Commercial Bank of Ethiopia (CBE)").trim(),
+        accountNumber: String(payoutDetails.accountNumber || "").trim(),
+        accountName: String(payoutDetails.accountName || "").trim(),
+      };
+    }
+
+    if (preferences !== undefined && typeof preferences === "object" && preferences !== null) {
+      user.preferences = {
+        twoFactorEnabled: Boolean(preferences.twoFactorEnabled),
+        phonePrivacy: Boolean(preferences.phonePrivacy),
+        readReceipts: preferences.readReceipts !== undefined ? Boolean(preferences.readReceipts) : true,
+        emailAlerts: preferences.emailAlerts !== undefined ? Boolean(preferences.emailAlerts) : true,
+        smsAlerts: preferences.smsAlerts !== undefined ? Boolean(preferences.smsAlerts) : true,
+        soundAlerts: preferences.soundAlerts !== undefined ? Boolean(preferences.soundAlerts) : true,
+      };
+    }
+
     const updatedUser = await user.save();
 
     res.json({
@@ -144,6 +181,9 @@ const updateUserProfile = async (req, res) => {
       location: updatedUser.location,
       isIdentityVerified: updatedUser.isIdentityVerified,
       verification: updatedUser.verification,
+      emergencyContact: updatedUser.emergencyContact,
+      payoutDetails: updatedUser.payoutDetails,
+      preferences: updatedUser.preferences,
     });
   } catch (error) {
     console.error("Update user error:", error);

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { LuX, LuPhone, LuMapPin, LuUser, LuSparkles } from 'react-icons/lu';
+import { LuX, LuPhone, LuMapPin, LuUser, LuShieldCheck } from 'react-icons/lu';
 import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 import { apiFetch } from '../api';
@@ -145,7 +145,7 @@ export default function ProfileCompletionModal() {
         {/* Modal Header */}
         <div className="profile-prompt-header">
           <div className="profile-prompt-badge">
-            <LuSparkles size={16} />
+            <LuShieldCheck size={16} />
             <span>{t('Welcome')}</span>
           </div>
           <h2 className="profile-prompt-title">{t('Complete Your Profile')}</h2>

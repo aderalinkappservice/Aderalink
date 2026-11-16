@@ -109,6 +109,24 @@ const userSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    emergencyContact: {
+      name: { type: String, default: "" },
+      phone: { type: String, default: "" },
+      relationship: { type: String, default: "" },
+    },
+    payoutDetails: {
+      bankName: { type: String, default: "Commercial Bank of Ethiopia (CBE)" },
+      accountNumber: { type: String, default: "" },
+      accountName: { type: String, default: "" },
+    },
+    preferences: {
+      twoFactorEnabled: { type: Boolean, default: false },
+      phonePrivacy: { type: Boolean, default: false },
+      readReceipts: { type: Boolean, default: true },
+      emailAlerts: { type: Boolean, default: true },
+      smsAlerts: { type: Boolean, default: true },
+      soundAlerts: { type: Boolean, default: true },
+    },
   },
   { timestamps: true }
 );

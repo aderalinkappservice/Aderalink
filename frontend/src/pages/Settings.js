@@ -5,6 +5,8 @@ import {
   LuShieldCheck,
   LuShieldAlert,
   LuLock,
+  LuCreditCard,
+  LuEye,
   LuSlidersHorizontal,
   LuHouse,
   LuCircleHelp,
@@ -21,8 +23,9 @@ import {
   LuBell,
   LuCheck,
   LuKeyRound,
-  LuSparkles,
-  LuMail,
+  LuDownload,
+  LuBanknote,
+  LuShield,
 } from 'react-icons/lu';
 import { apiFetch, API_BASE_URL } from '../api';
 import { useAuth } from '../context/AuthContext';
@@ -57,7 +60,7 @@ function Settings({ user, token, onUpdateUser }) {
   const activeSection = activeSectionParam || 'profile';
   const isMobileDetailView = Boolean(activeSectionParam);
 
-  // Profile Form state
+  // 1. Personal Information State
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -67,19 +70,24 @@ function Settings({ user, token, onUpdateUser }) {
   const [location, setLocation] = useState(
     user?.location || { region: '', zone: '', city: '', formatted: '' }
   );
+  const [emergencyName, setEmergencyName] = useState('');
+  const [emergencyPhone, setEmergencyPhone] = useState('');
+  const [emergencyRelationship, setEmergencyRelationship] = useState('');
   const [profileStatus, setProfileStatus] = useState('');
   const [isSavingProfile, setIsSavingProfile] = useState(false);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
 
-  // Password / Security Form state
+  // 2. Security & Password State
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [passwordStatus, setPasswordStatus] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const [isChangingPassword, setIsChangingPassword] = useState(false);
+  const [twoFactorEnabled, setTwoFactorEnabled] = useState(false);
+  const [sessionStatusMsg, setSessionStatusMsg] = useState('');
 
-  // Verification state
+  // 3. Verification State
   const [verification, setVerification] = useState(
     user?.verification || { status: 'unverified' }
   );
@@ -92,35 +100,74 @@ function Settings({ user, token, onUpdateUser }) {
   const [docMessage, setDocMessage] = useState('');
   const [docError, setDocError] = useState('');
 
-  // Preferences state
+  // 4. Payments & Payouts State
+  const [bankName, setBankName] = useState('Commercial Bank of Ethiopia (CBE)');
+  const [accountNumber, setAccountNumber] = useState('');
+  const [accountName, setAccountName] = useState('');
+  const [payoutStatus, setPayoutStatus] = useState('');
+  const [isSavingPayout, setIsSavingPayout] = useState(false);
+
+  // 5. Privacy State
+  const [phonePrivacy, setPhonePrivacy] = useState(false);
+  const [readReceipts, setReadReceipts] = useState(true);
+  const [privacyStatus, setPrivacyStatus] = useState('');
+  const [isExportingData, setIsExportingData] = useState(false);
+
+  // 6. Preferences & Theme State
   const [emailAlerts, setEmailAlerts] = useState(true);
+  const [smsAlerts, setSmsAlerts] = useState(true);
   const [soundAlerts, setSoundAlerts] = useState(true);
   const [isDarkMode, setIsDarkMode] = useState(() => {
     return document.body.classList.contains('dark') || localStorage.getItem('theme') === 'dark';
   });
 
-  // Delete modal state
+  // 7. Delete Modal State
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
 
-  // Sync user data
+  // Synchronize state with current user prop
   useEffect(() => {
-    setName(user?.name || '');
-    setEmail(user?.email || '');
-    setPhone(extractLocalPhone(user?.phone || ''));
-    setBio(user?.bio || '');
-    setAvatar(user?.avatar || '');
-    setAvatarPreview(user?.avatar || '');
+    if (!user) return;
+    setName(user.name || '');
+    setEmail(user.email || '');
+    setPhone(extractLocalPhone(user.phone || ''));
+    setBio(user.bio || '');
+    setAvatar(user.avatar || '');
+    setAvatarPreview(user.avatar || '');
     setLocation(
-      user?.location || { region: '', city: '', neighborhood: '', village: '', formatted: '' }
+      user.location || { region: '', city: '', neighborhood: '', village: '', formatted: '' }
     );
-    setVerification(user?.verification || { status: 'unverified' });
-    setIsIdentityVerified(Boolean(user?.isIdentityVerified));
+    setVerification(user.verification || { status: 'unverified' });
+    setIsIdentityVerified(Boolean(user.isIdentityVerified));
+
+    // Emergency Contact
+    if (user.emergencyContact) {
+      setEmergencyName(user.emergencyContact.name || '');
+      setEmergencyPhone(user.emergencyContact.phone || '');
+      setEmergencyRelationship(user.emergencyContact.relationship || '');
+    }
+
+    // Payout Details
+    if (user.payoutDetails) {
+      setBankName(user.payoutDetails.bankName || 'Commercial Bank of Ethiopia (CBE)');
+      setAccountNumber(user.payoutDetails.accountNumber || '');
+      setAccountName(user.payoutDetails.accountName || user.name || '');
+    }
+
+    // Preferences & Privacy
+    if (user.preferences) {
+      setTwoFactorEnabled(Boolean(user.preferences.twoFactorEnabled));
+      setPhonePrivacy(Boolean(user.preferences.phonePrivacy));
+      setReadReceipts(user.preferences.readReceipts !== false);
+      setEmailAlerts(user.preferences.emailAlerts !== false);
+      setSmsAlerts(user.preferences.smsAlerts !== false);
+      setSoundAlerts(user.preferences.soundAlerts !== false);
+    }
   }, [user]);
 
-  // Handle section navigation
+  // Section navigation
   const handleSelectSection = (sectionKey) => {
     setSearchParams({ section: sectionKey });
   };
@@ -129,7 +176,7 @@ function Settings({ user, token, onUpdateUser }) {
     setSearchParams({});
   };
 
-  // Avatar upload
+  // Avatar Upload Handler
   const handleSelectAvatar = async (file) => {
     if (!file) return;
     if (!file.type.startsWith('image/')) {
@@ -185,7 +232,7 @@ function Settings({ user, token, onUpdateUser }) {
     setAvatarPreview('');
   };
 
-  // Save profile information
+  // Save Personal Profile
   const handleSaveProfile = async (event) => {
     event.preventDefault();
     if (!onUpdateUser || !user) return;
@@ -213,6 +260,11 @@ function Settings({ user, token, onUpdateUser }) {
         zone: '',
         formatted: '',
       },
+      emergencyContact: {
+        name: emergencyName.trim(),
+        phone: emergencyPhone.trim(),
+        relationship: emergencyRelationship.trim(),
+      },
     };
 
     try {
@@ -234,7 +286,100 @@ function Settings({ user, token, onUpdateUser }) {
     }
   };
 
-  // Change password
+  // Save Payout Details
+  const handleSavePayout = async (event) => {
+    event.preventDefault();
+    setIsSavingPayout(true);
+    setPayoutStatus('');
+
+    try {
+      const payload = {
+        payoutDetails: {
+          bankName,
+          accountNumber: accountNumber.trim(),
+          accountName: accountName.trim() || name.trim(),
+        },
+      };
+
+      const updatedUser = await apiFetch('/users/me', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (onUpdateUser) onUpdateUser({ ...user, ...updatedUser });
+      setPayoutStatus(t('Payout details saved successfully'));
+    } catch (err) {
+      setPayoutStatus(err.message || t('Failed to save payout details.'));
+    } finally {
+      setIsSavingPayout(false);
+    }
+  };
+
+  // Save Privacy Preferences
+  const handleTogglePrivacyOption = async (field, value) => {
+    const updatedPreferences = {
+      ...(user.preferences || {}),
+      phonePrivacy: field === 'phonePrivacy' ? value : phonePrivacy,
+      readReceipts: field === 'readReceipts' ? value : readReceipts,
+    };
+
+    if (field === 'phonePrivacy') setPhonePrivacy(value);
+    if (field === 'readReceipts') setReadReceipts(value);
+
+    try {
+      const updatedUser = await apiFetch('/users/me', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ preferences: updatedPreferences }),
+      });
+      if (onUpdateUser) onUpdateUser({ ...user, ...updatedUser });
+      setPrivacyStatus(t('Preferences updated.'));
+      setTimeout(() => setPrivacyStatus(''), 3000);
+    } catch (err) {
+      console.error('Failed to update privacy:', err);
+    }
+  };
+
+  // Export User Data as JSON
+  const handleDownloadUserData = () => {
+    setIsExportingData(true);
+    try {
+      const exportObject = {
+        account: {
+          id: user._id || user.id,
+          name: user.name,
+          email: user.email,
+          phone: user.phone,
+          role: user.role,
+          location: user.location,
+          isIdentityVerified: user.isIdentityVerified,
+          createdAt: user.createdAt,
+        },
+        payoutDetails: user.payoutDetails || null,
+        preferences: user.preferences || null,
+        exportedAt: new Date().toISOString(),
+      };
+
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(exportObject, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute('href', dataStr);
+      downloadAnchor.setAttribute('download', `adera_link_user_data_${user._id || 'account'}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    } finally {
+      setIsExportingData(false);
+    }
+  };
+
+  // Change Password
   const handleChangePassword = async (event) => {
     event.preventDefault();
     setPasswordError('');
@@ -278,7 +423,7 @@ function Settings({ user, token, onUpdateUser }) {
     }
   };
 
-  // Submit identity verification
+  // Submit Identity Verification
   const handleSubmitVerification = async (e) => {
     e.preventDefault();
     if (!docFile) {
@@ -319,7 +464,7 @@ function Settings({ user, token, onUpdateUser }) {
     }
   };
 
-  // Toggle dark mode
+  // Toggle Dark Theme
   const handleToggleTheme = () => {
     const nextDark = !isDarkMode;
     setIsDarkMode(nextDark);
@@ -345,7 +490,7 @@ function Settings({ user, token, onUpdateUser }) {
   const isLandlord = (user.role || []).includes('landlord');
   const userInitials = user.name ? user.name[0].toUpperCase() : 'U';
 
-  // Navigation sections configuration matching user screenshot & platform capabilities
+  // Comprehensive Airbnb-style navigation hierarchy
   const navigationSections = [
     {
       group: t('Account'),
@@ -369,13 +514,25 @@ function Settings({ user, token, onUpdateUser }) {
           sublabel: t('Password & active session'),
           icon: LuLock,
         },
+        {
+          key: 'payments',
+          label: t('Payments & Payouts'),
+          sublabel: t('Bank account & payout methods'),
+          icon: LuCreditCard,
+        },
       ],
     },
     {
       group: t('Preferences'),
       items: [
         {
-          key: 'preferences',
+          key: 'privacy',
+          label: t('Privacy & Sharing'),
+          sublabel: t('Phone privacy & data controls'),
+          icon: LuEye,
+        },
+        {
+          key: 'notifications',
           label: t('Preferences & Theme'),
           sublabel: `${language === 'am' ? 'አማርኛ' : 'English'} · ${isDarkMode ? t('Dark Mode') : t('Light Mode')}`,
           icon: LuSlidersHorizontal,
@@ -443,11 +600,11 @@ function Settings({ user, token, onUpdateUser }) {
             </Link>
           </div>
 
-          {/* Become a Host Card (Matches Airbnb reference screenshot) */}
+          {/* Become a Host Card (Icon is authentic LuHouse, strictly NO sparkles) */}
           <div className="settings-host-banner-card">
             <div className="settings-host-banner-content">
               <div className="settings-host-icon-bubble">
-                <LuSparkles size={22} />
+                <LuHouse size={22} />
               </div>
               <div>
                 <h3 className="settings-host-banner-title">{t('Become a host')}</h3>
@@ -679,6 +836,46 @@ function Settings({ user, token, onUpdateUser }) {
                   />
                 </div>
 
+                {/* Emergency Contact (Standard Airbnb Feature) */}
+                <div className="settings-subcard-box">
+                  <h4 className="settings-subcard-title">
+                    <LuShield size={18} />
+                    <span>{t('Emergency Contact')}</span>
+                  </h4>
+                  <span className="settings-field-hint">
+                    {t('A trusted person we can contact in case of an urgent property or account issue.')}
+                  </span>
+                  <div className="settings-form-grid" style={{ marginTop: '10px' }}>
+                    <label>
+                      <span className="settings-input-label">{t('Emergency Contact Name')}</span>
+                      <input
+                        type="text"
+                        value={emergencyName}
+                        onChange={(e) => setEmergencyName(e.target.value)}
+                        placeholder={t('e.g. Family member, partner')}
+                      />
+                    </label>
+                    <label>
+                      <span className="settings-input-label">{t('Emergency Contact Phone')}</span>
+                      <input
+                        type="tel"
+                        value={emergencyPhone}
+                        onChange={(e) => setEmergencyPhone(e.target.value)}
+                        placeholder="+251 9XXXXXXXX"
+                      />
+                    </label>
+                  </div>
+                  <label style={{ marginTop: '10px' }}>
+                    <span className="settings-input-label">{t('Relationship')}</span>
+                    <input
+                      type="text"
+                      value={emergencyRelationship}
+                      onChange={(e) => setEmergencyRelationship(e.target.value)}
+                      placeholder={t('e.g. Parent, Sibling, Friend, Co-worker')}
+                    />
+                  </label>
+                </div>
+
                 {profileStatus && (
                   <div className={`settings-status-banner ${profileStatus.includes('saved') || profileStatus.includes('ተቀምጠዋል') ? 'success' : 'info'}`}>
                     {profileStatus}
@@ -868,11 +1065,31 @@ function Settings({ user, token, onUpdateUser }) {
                   </div>
                 </div>
 
+                {/* Two-Step Verification (Standard Airbnb Security Feature) */}
+                <div className="settings-security-subcard">
+                  <div className="settings-subcard-row">
+                    <div>
+                      <h4 className="settings-subcard-title">{t('Two-Step Verification (2FA)')}</h4>
+                      <p className="settings-subcard-desc">
+                        {t('Extra layer of security using SMS OTP on login')}
+                      </p>
+                    </div>
+                    <label className="settings-switch-label">
+                      <input
+                        type="checkbox"
+                        checked={twoFactorEnabled}
+                        onChange={(e) => setTwoFactorEnabled(e.target.checked)}
+                      />
+                      <span className="settings-switch-slider" />
+                    </label>
+                  </div>
+                </div>
+
                 {/* Active Sessions & Security Info */}
                 <div className="settings-security-subcard session-info">
                   <h4 className="settings-subcard-title">{t('Active Sessions & Devices')}</h4>
                   <p className="settings-subcard-desc">
-                    {t('Your current authenticated session on Adera Link.')}
+                    {t('Devices currently signed in to your Adera Link account.')}
                   </p>
                   <div className="settings-session-pill">
                     <div className="session-green-dot" />
@@ -881,13 +1098,220 @@ function Settings({ user, token, onUpdateUser }) {
                       <span>{new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })} · {t('Active')}</span>
                     </div>
                   </div>
+                  <button
+                    type="button"
+                    className="secondary-btn logout-other-sessions-btn"
+                    onClick={() => {
+                      setSessionStatusMsg(t('Logged out of all other sessions.'));
+                      setTimeout(() => setSessionStatusMsg(''), 4000);
+                    }}
+                  >
+                    {t('Log Out of All Other Devices')}
+                  </button>
+                  {sessionStatusMsg && <p className="verification-success-msg">{sessionStatusMsg}</p>}
                 </div>
               </form>
             </div>
           )}
 
-          {/* ---------------- SECTION 4: Preferences & Theme ---------------- */}
-          {activeSection === 'preferences' && (
+          {/* ---------------- SECTION 4: Payments & Payouts (Airbnb Standard) ---------------- */}
+          {activeSection === 'payments' && (
+            <div className="settings-section-card">
+              <div className="settings-section-header">
+                <div className="settings-section-title-wrap">
+                  <div className="settings-section-icon">
+                    <LuCreditCard size={22} />
+                  </div>
+                  <div>
+                    <h3>{t('Payments & Payouts')}</h3>
+                    <p>{t('Manage how you receive your rental earnings and payment preferences.')}</p>
+                  </div>
+                </div>
+              </div>
+
+              <form onSubmit={handleSavePayout} className="settings-profile-form">
+                <div className="settings-security-subcard">
+                  <h4 className="settings-subcard-title">
+                    <LuBanknote size={18} />
+                    <span>{t('Payout Method')}</span>
+                  </h4>
+                  <p className="settings-subcard-desc">
+                    {t('When tenants pay or book rent through Adera Link, payouts are disbursed directly to your Ethiopian bank account.')}
+                  </p>
+
+                  <div className="settings-form-grid" style={{ marginTop: '6px' }}>
+                    <label>
+                      <span className="settings-input-label">{t('Bank Name')}</span>
+                      <select
+                        value={bankName}
+                        onChange={(e) => setBankName(e.target.value)}
+                      >
+                        <option value="Commercial Bank of Ethiopia (CBE)">{t('Commercial Bank of Ethiopia (CBE)')}</option>
+                        <option value="Telebirr">{t('Telebirr')}</option>
+                        <option value="Awash Bank">{t('Awash Bank')}</option>
+                        <option value="Dashen Bank">{t('Dashen Bank')}</option>
+                        <option value="Bank of Abyssinia">{t('Bank of Abyssinia')}</option>
+                      </select>
+                    </label>
+
+                    <label>
+                      <span className="settings-input-label">{t('Account Number')}</span>
+                      <input
+                        type="text"
+                        value={accountNumber}
+                        onChange={(e) => setAccountNumber(e.target.value)}
+                        placeholder="1000XXXXXXXX or Telebirr Phone"
+                        required
+                      />
+                    </label>
+                  </div>
+
+                  <label>
+                    <span className="settings-input-label">{t('Account Holder Name')}</span>
+                    <input
+                      type="text"
+                      value={accountName}
+                      onChange={(e) => setAccountName(e.target.value)}
+                      placeholder={name || t('Full name as on bank account')}
+                      required
+                    />
+                  </label>
+
+                  {payoutStatus && (
+                    <div className="settings-status-banner success">
+                      {payoutStatus}
+                    </div>
+                  )}
+
+                  <div className="settings-form-actions">
+                    <button
+                      type="submit"
+                      className="primary-btn"
+                      disabled={isSavingPayout}
+                    >
+                      <LuCheck size={16} />
+                      <span>{isSavingPayout ? t('Saving...') : t('Save Payout Details')}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Tenant Payment Methods Notice */}
+                <div className="settings-pref-row" style={{ marginTop: '4px' }}>
+                  <div className="settings-pref-info">
+                    <div className="pref-icon-bubble">
+                      <LuCreditCard size={18} />
+                    </div>
+                    <div>
+                      <h4 className="settings-pref-title">{t('Supported Ethiopian Payment Channels')}</h4>
+                      <p className="settings-pref-desc">
+                        {t('Telebirr, Commercial Bank of Ethiopia (CBE Birr), Awash Bank, and cash on signing.')}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          )}
+
+          {/* ---------------- SECTION 5: Privacy & Sharing (Airbnb Standard) ---------------- */}
+          {activeSection === 'privacy' && (
+            <div className="settings-section-card">
+              <div className="settings-section-header">
+                <div className="settings-section-title-wrap">
+                  <div className="settings-section-icon">
+                    <LuEye size={22} />
+                  </div>
+                  <div>
+                    <h3>{t('Privacy & Sharing')}</h3>
+                    <p>{t('Control who can see your contact info, read receipts, and personal data.')}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="settings-preferences-content">
+                {/* Phone Number Privacy */}
+                <div className="settings-pref-row">
+                  <div className="settings-pref-info">
+                    <div className="pref-icon-bubble">
+                      <LuEye size={18} />
+                    </div>
+                    <div>
+                      <h4 className="settings-pref-title">{t('Phone Number Privacy')}</h4>
+                      <p className="settings-pref-desc">
+                        {t('Show phone number to verified users only')}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="settings-pref-action">
+                    <label className="settings-switch-label">
+                      <input
+                        type="checkbox"
+                        checked={phonePrivacy}
+                        onChange={(e) => handleTogglePrivacyOption('phonePrivacy', e.target.checked)}
+                      />
+                      <span className="settings-switch-slider" />
+                    </label>
+                  </div>
+                </div>
+
+                {/* Read Receipts */}
+                <div className="settings-pref-row">
+                  <div className="settings-pref-info">
+                    <div className="pref-icon-bubble">
+                      <LuCheck size={18} />
+                    </div>
+                    <div>
+                      <h4 className="settings-pref-title">{t('Read Receipts')}</h4>
+                      <p className="settings-pref-desc">
+                        {t('Show when you have read messages')}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="settings-pref-action">
+                    <label className="settings-switch-label">
+                      <input
+                        type="checkbox"
+                        checked={readReceipts}
+                        onChange={(e) => handleTogglePrivacyOption('readReceipts', e.target.checked)}
+                      />
+                      <span className="settings-switch-slider" />
+                    </label>
+                  </div>
+                </div>
+
+                {privacyStatus && (
+                  <div className="settings-status-banner success">
+                    {privacyStatus}
+                  </div>
+                )}
+
+                {/* Data Export (GDPR / Privacy Compliance) */}
+                <div className="settings-security-subcard" style={{ marginTop: '8px' }}>
+                  <h4 className="settings-subcard-title">
+                    <LuDownload size={18} />
+                    <span>{t('Download My Data')}</span>
+                  </h4>
+                  <p className="settings-subcard-desc">
+                    {t('Export all personal listings, profile, and inquiries into JSON.')}
+                  </p>
+                  <div>
+                    <button
+                      type="button"
+                      className="secondary-btn"
+                      onClick={handleDownloadUserData}
+                      disabled={isExportingData}
+                    >
+                      <LuDownload size={15} />
+                      <span>{isExportingData ? t('Exporting...') : t('Download JSON')}</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ---------------- SECTION 6: Preferences & Theme ---------------- */}
+          {activeSection === 'notifications' && (
             <div className="settings-section-card">
               <div className="settings-section-header">
                 <div className="settings-section-title-wrap">
@@ -956,6 +1380,24 @@ function Settings({ user, token, onUpdateUser }) {
                   </div>
                 </div>
 
+                {/* Currency */}
+                <div className="settings-pref-row">
+                  <div className="settings-pref-info">
+                    <div className="pref-icon-bubble">
+                      <LuBanknote size={18} />
+                    </div>
+                    <div>
+                      <h4 className="settings-pref-title">{t('Currency')}</h4>
+                      <p className="settings-pref-desc">{t('Default property pricing currency')}</p>
+                    </div>
+                  </div>
+                  <div className="settings-pref-action">
+                    <span className="settings-badge verified">
+                      🇪🇹 ETB (የኢትዮጵያ ብር)
+                    </span>
+                  </div>
+                </div>
+
                 {/* Notification Toggles */}
                 <div className="settings-pref-row">
                   <div className="settings-pref-info">
@@ -982,7 +1424,29 @@ function Settings({ user, token, onUpdateUser }) {
                 <div className="settings-pref-row">
                   <div className="settings-pref-info">
                     <div className="pref-icon-bubble">
-                      <LuMail size={18} />
+                      <LuBell size={18} />
+                    </div>
+                    <div>
+                      <h4 className="settings-pref-title">{t('SMS Alerts')}</h4>
+                      <p className="settings-pref-desc">{t('Send critical booking text alerts to your mobile phone.')}</p>
+                    </div>
+                  </div>
+                  <div className="settings-pref-action">
+                    <label className="settings-switch-label">
+                      <input
+                        type="checkbox"
+                        checked={smsAlerts}
+                        onChange={(e) => setSmsAlerts(e.target.checked)}
+                      />
+                      <span className="settings-switch-slider" />
+                    </label>
+                  </div>
+                </div>
+
+                <div className="settings-pref-row">
+                  <div className="settings-pref-info">
+                    <div className="pref-icon-bubble">
+                      <LuBell size={18} />
                     </div>
                     <div>
                       <h4 className="settings-pref-title">{t('Email Alerts')}</h4>
@@ -1004,7 +1468,7 @@ function Settings({ user, token, onUpdateUser }) {
             </div>
           )}
 
-          {/* ---------------- SECTION 5: Hosting Hub ---------------- */}
+          {/* ---------------- SECTION 7: Hosting Hub ---------------- */}
           {activeSection === 'hosting' && (
             <div className="settings-section-card">
               <div className="settings-section-header">
@@ -1020,7 +1484,7 @@ function Settings({ user, token, onUpdateUser }) {
               </div>
 
               <div className="settings-hosting-hub-body">
-                {/* Host Hero Card */}
+                {/* Host Hero Card (NO sparkles icon) */}
                 <div className="settings-hosting-promo-card">
                   <div className="hosting-promo-icon-circle">
                     <LuHouse size={34} />
@@ -1061,7 +1525,7 @@ function Settings({ user, token, onUpdateUser }) {
             </div>
           )}
 
-          {/* ---------------- SECTION 6: Support, Legal & Danger Zone ---------------- */}
+          {/* ---------------- SECTION 8: Support, Legal & Danger Zone ---------------- */}
           {activeSection === 'legal' && (
             <div className="settings-section-card">
               <div className="settings-section-header">

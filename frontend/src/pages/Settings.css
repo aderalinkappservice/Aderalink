@@ -566,6 +566,8 @@
 
 .settings-profile-form input,
 .settings-profile-form textarea,
+.settings-profile-form select,
+.settings-security-subcard select,
 .settings-security-form input,
 .settings-verification-form select,
 .settings-verification-form input[type="file"] {
@@ -580,8 +582,15 @@
   box-sizing: border-box;
 }
 
+.settings-profile-form select,
+.settings-security-subcard select {
+  cursor: pointer;
+}
+
 .settings-profile-form input:focus,
 .settings-profile-form textarea:focus,
+.settings-profile-form select:focus,
+.settings-security-subcard select:focus,
 .settings-security-form input:focus,
 .settings-verification-form select:focus {
   outline: none;
@@ -761,6 +770,30 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.settings-subcard-box {
+  padding: 20px 22px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-subcard-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logout-other-sessions-btn {
+  align-self: flex-start;
+  padding: 8px 16px;
+  font-size: 0.84rem;
+  margin-top: 6px;
 }
 
 .settings-subcard-title {
