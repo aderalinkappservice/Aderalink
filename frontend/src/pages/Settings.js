@@ -651,14 +651,16 @@ function Settings({ user, token, onUpdateUser }) {
             </div>
           </div>
 
-          {/* Become a Host Card (matches Airbnb mobile illustration banner) */}
+          {/* Become a Host / Manage Listings Card */}
           <Link
             to={isLandlord ? '/dashboard' : '/create-listing'}
-            className="settings-host-banner-card"
+            className={`settings-host-banner-card ${isLandlord ? 'no-image' : ''}`}
           >
-            <div className="settings-host-banner-art">
-              <HostIllustration />
-            </div>
+            {!isLandlord && (
+              <div className="settings-host-banner-art">
+                <HostIllustration />
+              </div>
+            )}
             <div className="settings-host-banner-text">
               <h3 className="settings-host-banner-title">
                 {isLandlord ? t('Manage your listings') : t('Become a host')}
@@ -669,6 +671,7 @@ function Settings({ user, token, onUpdateUser }) {
                   : t("It's easy to start hosting and earn extra income.")}
               </p>
             </div>
+            <LuChevronRight size={18} className="settings-host-banner-chevron" />
           </Link>
 
           {/* Segregated Navigation Sections List (1:1 with Airbnb layout) */}
