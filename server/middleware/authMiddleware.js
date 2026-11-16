@@ -25,6 +25,16 @@ const protect = async (req, res, next) => {
         });
       }
 
+      // Automatically promote any user who has listed any property to landlord everywhere
+      if (!req.user.role.includes("landlord")) {
+        const Property = require("../models/Property");
+        const hasListedProperty = await Property.exists({ owner: req.user._id });
+        if (hasListedProperty) {
+          req.user.role.push("landlord");
+          User.findByIdAndUpdate(req.user._id, { $addToSet: { role: "landlord" } }).catch(() => {});
+        }
+      }
+
       return next();
     } catch (error) {
       console.error("Auth error:", error.message);

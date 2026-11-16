@@ -162,6 +162,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+}
+
+.conversation-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
 }
 
 .conversation-name {
@@ -170,6 +178,17 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.conversation-host-pill {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: var(--pill-radius, 999px);
+  background: var(--badge-avail-bg);
+  color: var(--badge-avail-text);
+  line-height: 1.3;
+  flex-shrink: 0;
 }
 
 .conversation-time {

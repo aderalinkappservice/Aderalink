@@ -503,6 +503,12 @@ export default function Messages() {
 
   const recipient = activeConversation ? getRecipient(activeConversation) : null;
   const propertyContext = activeConversation?.property;
+  const isRecipientLandlord = Boolean(
+    recipient?.role?.includes('landlord') ||
+    (propertyContext?.owner && (
+      String(propertyContext.owner._id || propertyContext.owner) === String(recipient?._id)
+    ))
+  );
 
   return (
     <div className={`messages-page ${showMobileChat ? 'mobile-show-chat' : 'mobile-show-list'}`}>
@@ -535,6 +541,12 @@ export default function Messages() {
           ) : (
             filteredConversations.map((conv) => {
               const other = getRecipient(conv);
+              const isOtherLandlord = Boolean(
+                other?.role?.includes('landlord') ||
+                (conv.property?.owner && (
+                  String(conv.property.owner._id || conv.property.owner) === String(other?._id)
+                ))
+              );
               const isSelected = activeConversation?._id === conv._id;
               const currentUserId = user?._id || user?.id;
               const unread =
@@ -569,7 +581,12 @@ export default function Messages() {
 
                   <div className="conversation-content">
                     <div className="conversation-top-row">
-                      <strong className="conversation-name">{other.name || t('User')}</strong>
+                      <div className="conversation-name-wrap">
+                        <strong className="conversation-name">{other.name || t('User')}</strong>
+                        {isOtherLandlord && (
+                          <span className="conversation-host-pill">{t('Host')}</span>
+                        )}
+                      </div>
                       <span className="conversation-time">
                         {conv.lastMessage?.createdAt
                           ? new Date(conv.lastMessage.createdAt).toLocaleDateString([], {
@@ -635,7 +652,7 @@ export default function Messages() {
                     )}
                   </div>
                   <span className="thread-recipient-subtext">
-                    {recipient.role?.includes('landlord') ? t('Host / Landlord') : t('Tenant')}
+                    {isRecipientLandlord ? t('Host / Landlord') : t('Tenant')}
                   </span>
                 </div>
               </div>

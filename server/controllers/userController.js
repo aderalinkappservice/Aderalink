@@ -462,6 +462,12 @@ const getPublicUserProfile = async (req, res) => {
       .sort({ createdAt: -1 })
       .populate("owner", "name email phone avatar isIdentityVerified");
 
+    // Automatically ensure anyone who listed any property is a landlord
+    if (properties.length > 0 && !user.role?.includes("landlord")) {
+      user.role = user.role ? [...user.role, "landlord"] : ["landlord"];
+      User.findByIdAndUpdate(user._id, { $addToSet: { role: "landlord" } }).catch(() => {});
+    }
+
     res.json({
       user,
       properties,

@@ -551,6 +551,7 @@ const amharic = {
   'Send Message': 'መልዕክት ላክ',
   'New conversation': 'አዲስ ውይይት',
   'Back to conversations': 'ወደ ውይይቶች ተመለስ',
+  'Host': 'አከራይ',
   'Host / Landlord': 'አስተናጋጅ / አከራይ',
   'View Listing': 'ዝርዝሩን ተመልከት',
   'Loading conversation...': 'ውይይቱ በመጫን ላይ...',

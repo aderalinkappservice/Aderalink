@@ -100,6 +100,14 @@ const createProperty = async (req, res) => {
       owner: req.user._id, // owner is logged-in user
     });
 
+    // Automatically elevate user to landlord everywhere upon listing any property
+    if (!req.user.role.includes("landlord")) {
+      req.user.role.push("landlord");
+      await User.findByIdAndUpdate(req.user._id, {
+        $addToSet: { role: "landlord" },
+      });
+    }
+
     res.status(201).json(property);
   } catch (error) {
     console.error("Create property error:", error);
@@ -206,6 +214,13 @@ const getMyProperties = async (req, res) => {
     const properties = await Property.find({ owner: req.user._id })
       .sort({ createdAt: -1 })
       .populate("owner", "name email phone avatar isIdentityVerified bio role");
+
+    // Automatically elevate to landlord if user has at least one listed property
+    if (properties.length > 0 && !req.user.role.includes("landlord")) {
+      req.user.role.push("landlord");
+      User.findByIdAndUpdate(req.user._id, { $addToSet: { role: "landlord" } }).catch(() => {});
+    }
+
     res.json(properties);
   } catch (error) {
     console.error("Get my properties error:", error);
@@ -228,6 +243,13 @@ const getPropertyById = async (req, res) => {
       }
       return res.status(404).json({ message: "Property not found" });
     }
+
+    // Ensure the property owner has the landlord role
+    if (property.owner && !property.owner.role?.includes("landlord")) {
+      property.owner.role = property.owner.role ? [...property.owner.role, "landlord"] : ["landlord"];
+      User.findByIdAndUpdate(property.owner._id, { $addToSet: { role: "landlord" } }).catch(() => {});
+    }
+
     res.json(property);
   } catch (error) {
     console.error("Get property by ID error:", error);

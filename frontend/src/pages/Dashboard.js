@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { LuMapPin, LuCheck, LuPlus } from 'react-icons/lu';
 import PropertyCard from '../components/PropertyCard';
 import { apiFetch } from '../api';
+import { useAuth } from '../context/AuthContext';
 import { useI18n } from '../i18n';
 import LocationSetter from '../components/LocationSetter';
 import LuxurySelect from '../components/LuxurySelect';
@@ -281,6 +282,7 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
 }
 
 function Dashboard({ token }) {
+  const { user, updateUser } = useAuth();
   const [properties, setProperties] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
@@ -334,12 +336,18 @@ function Dashboard({ token }) {
         },
       });
       setProperties(data);
+      if (Array.isArray(data) && data.length > 0 && user && !user.role?.includes('landlord')) {
+        const currentRoles = Array.isArray(user.role) ? user.role : (user.role ? [user.role] : []);
+        if (updateUser) {
+          updateUser({ ...user, role: [...currentRoles, 'landlord'] });
+        }
+      }
     } catch (err) {
       setError(err.message);
     } finally {
       setIsLoading(false);
     }
-  }, [token]);
+  }, [token, user, updateUser]);
 
   const confirmDelete = async () => {
     if (!propertyToDelete) return;

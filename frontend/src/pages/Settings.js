@@ -204,6 +204,28 @@ function Settings({ user, token, onUpdateUser }) {
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
+  const [hasListedProperties, setHasListedProperties] = useState(false);
+
+  useEffect(() => {
+    if (!token || !user) return;
+    if ((user.role || []).includes('landlord')) {
+      setHasListedProperties(true);
+      return;
+    }
+    apiFetch('/properties/my', {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setHasListedProperties(true);
+          if (onUpdateUser && user && !(user.role || []).includes('landlord')) {
+            const currentRoles = Array.isArray(user.role) ? user.role : (user.role ? [user.role] : []);
+            onUpdateUser({ ...user, role: [...currentRoles, 'landlord'] });
+          }
+        }
+      })
+      .catch(() => {});
+  }, [token, user, onUpdateUser]);
 
   // Synchronize state with current user prop
   useEffect(() => {
@@ -525,7 +547,7 @@ function Settings({ user, token, onUpdateUser }) {
     );
   }
 
-  const isLandlord = (user.role || []).includes('landlord');
+  const isLandlord = (user.role || []).includes('landlord') || hasListedProperties;
   const userInitials = user.name ? user.name[0].toUpperCase() : 'U';
 
   // Comprehensive Airbnb-style navigation hierarchy (1:1 with Airbnb mobile profile screenshot)

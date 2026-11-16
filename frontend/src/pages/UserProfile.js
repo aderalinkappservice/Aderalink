@@ -69,7 +69,9 @@ export default function UserProfile() {
   }
 
   const { user, properties } = profileData;
-  const isLandlord = (user.role || []).includes('landlord');
+  const isLandlord =
+    (user.role || []).includes('landlord') ||
+    (Array.isArray(properties) && properties.length > 0);
   const isSelf = Boolean(
     currentUser &&
       (String(currentUser._id || currentUser.id) === String(user._id))

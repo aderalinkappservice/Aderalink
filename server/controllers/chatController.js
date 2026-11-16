@@ -3,6 +3,7 @@ const Conversation = require("../models/Conversation");
 const Message = require("../models/Message");
 const Notification = require("../models/Notification");
 const User = require("../models/User");
+const Property = require("../models/Property");
 const Report = require("../models/Report");
 
 const sanitizeString = (str) =>
@@ -117,6 +118,28 @@ const getConversations = async (req, res) => {
       if (!seenUsers.has(otherId)) {
         seenUsers.add(otherId);
         uniqueConversations.push(conv);
+      }
+    }
+
+    // Automatically elevate any participant who has listed properties to landlord
+    for (const conv of uniqueConversations) {
+      for (const p of conv.participants || []) {
+        if (!p.role?.includes("landlord")) {
+          const isPropertyOwner =
+            conv.property &&
+            conv.property.owner &&
+            conv.property.owner.toString() === p._id.toString();
+          if (isPropertyOwner) {
+            p.role = p.role ? [...p.role, "landlord"] : ["landlord"];
+            User.findByIdAndUpdate(p._id, { $addToSet: { role: "landlord" } }).catch(() => {});
+          } else {
+            const hasListings = await Property.exists({ owner: p._id });
+            if (hasListings) {
+              p.role = p.role ? [...p.role, "landlord"] : ["landlord"];
+              User.findByIdAndUpdate(p._id, { $addToSet: { role: "landlord" } }).catch(() => {});
+            }
+          }
+        }
       }
     }
 

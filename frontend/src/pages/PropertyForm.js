@@ -156,8 +156,10 @@ function PropertyForm({ token, user, onPropertyCreated, heading = 'Add Property'
         body: JSON.stringify(payload),
       });
 
+      const currentRoles = Array.isArray(user?.role) ? user.role : (user?.role ? [user.role] : []);
+      const updatedRoles = currentRoles.includes('landlord') ? currentRoles : [...currentRoles, 'landlord'];
       if (updateUser && user) {
-        updateUser({ ...user, phone: fullPhone });
+        updateUser({ ...user, phone: fullPhone, role: updatedRoles });
       }
 
       setTitle('');
