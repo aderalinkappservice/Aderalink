@@ -100,18 +100,84 @@ export function detectRegion(locationStr) {
     };
   }
 
-  // Priority 3: Match against all Ethiopian Regional cities
+  // Priority 3: South West Ethiopia Peoples' Region (ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል)
+  const southWestKeywords = [
+    'south west',
+    'southwest',
+    'ደቡብ ምዕራብ',
+    'mizan aman',
+    'ሚዛን አማን',
+    'bonga',
+    'ቦንጋ',
+    'tepi',
+    'ቴፒ',
+    'masha',
+    'ማሻ',
+    'tercha',
+    'ተርጫ',
+    'turcha',
+    'ቱርጫ',
+    'maji',
+    'ማጂ',
+    'kolsho',
+    'kolsha',
+    'ኮልሾ',
+    'ኮልሻ',
+    'bero',
+    'ቤሮ',
+    'gidole',
+    'ጊዶሌ',
+    'debub bench',
+    'ደቡብ ቤንች',
+    'yeki',
+    'የኪ',
+    'gimbo',
+    'ጊምቦ',
+    'andracha',
+    'አንድራቻ',
+    'chena',
+    'ቼና',
+    'decha',
+    'ዴቻ',
+    'sheko',
+    'ሸኮ',
+    'gesha',
+    'ገሻ',
+    'kefa',
+    'ከፋ',
+    'sheka',
+    'ሸካ',
+    'bench sheko',
+    'ቤንች ሸኮ',
+    'dawro',
+    'ዳውሮ',
+    'west omo',
+    'ምዕራብ ኦሞ',
+    'kontaa',
+    'ኮንታ',
+  ];
+  if (southWestKeywords.some((kw) => clean.includes(kw))) {
+    return {
+      id: 'south-west-ethiopia',
+      nameEn: "South West Ethiopia Peoples' Region",
+      nameAm: 'ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል',
+      searchKey: "South West Ethiopia Peoples' Region",
+    };
+  }
+
+  // Priority 4: Match against all Ethiopian Regional cities
   for (const reg of regionalLocations) {
     const rEn = reg.regionEn.toLowerCase();
-    const rAm = reg.regionAm;
+    const rAm = reg.regionAm.toLowerCase();
+    const rAmBase = reg.regionAm.replace(/^የ/, '').toLowerCase();
 
-    // Check region name match
-    if (clean.includes(rEn) || clean.includes(rAm)) {
+    // Check region name match (supports both with and without leading 'የ')
+    if (clean.includes(rEn) || clean.includes(rAm) || clean.includes(rAmBase)) {
       const friendlyEn = cleanRegionName(reg.regionEn);
       return {
         id: slugify(reg.regionEn),
         nameEn: friendlyEn,
-        nameAm: reg.regionAm,
+        nameAm: reg.regionAm.replace(/^የ/, ''),
         searchKey: friendlyEn,
       };
     }
@@ -124,7 +190,7 @@ export function detectRegion(locationStr) {
           return {
             id: slugify(reg.regionEn),
             nameEn: friendlyEn,
-            nameAm: reg.regionAm,
+            nameAm: reg.regionAm.replace(/^የ/, ''),
             searchKey: c.en,
           };
         }
@@ -133,7 +199,7 @@ export function detectRegion(locationStr) {
           return {
             id: slugify(reg.regionEn),
             nameEn: friendlyEn,
-            nameAm: reg.regionAm,
+            nameAm: reg.regionAm.replace(/^የ/, ''),
             searchKey: c.en || friendlyEn,
           };
         }

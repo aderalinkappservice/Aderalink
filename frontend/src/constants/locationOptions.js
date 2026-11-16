@@ -545,8 +545,8 @@ export const regionalLocations = [
     ]
   },
   {
-    "regionAm": "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
-    "regionEn": "South West Ethiopia Region",
+    "regionAm": "ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል",
+    "regionEn": "South West Ethiopia Peoples' Region",
     "cities": [
       {
         "am": "ሚዛን አማን",
@@ -575,6 +575,42 @@ export const regionalLocations = [
       {
         "am": "ማጂ",
         "en": "Maji"
+      },
+      {
+        "am": "ኮልሾ",
+        "en": "Kolsho"
+      },
+      {
+        "am": "ኮልሻ",
+        "en": "Kolsha"
+      },
+      {
+        "am": "ቤሮ",
+        "en": "Bero"
+      },
+      {
+        "am": "ደቡብ ቤንች",
+        "en": "Debub Bench"
+      },
+      {
+        "am": "የኪ",
+        "en": "Yeki"
+      },
+      {
+        "am": "ጊምቦ",
+        "en": "Gimbo"
+      },
+      {
+        "am": "አንድራቻ",
+        "en": "Andracha"
+      },
+      {
+        "am": "ቼና",
+        "en": "Chena"
+      },
+      {
+        "am": "ዴቻ",
+        "en": "Decha"
       },
       {
         "am": "ጊዶሌ",
@@ -751,6 +787,12 @@ export const regionalLocations = [
 ];
 
 export const locationTranslations = {
+  "ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል": "South West Ethiopia Peoples' Region",
+  "የደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል": "South West Ethiopia Peoples' Region",
+  "ደቡብ ምዕራብ ኢትዮጵያ ክልል": "South West Ethiopia Peoples' Region",
+  "ደቡብ ምዕራብ ኢትዮጵያ": "South West Ethiopia",
+  "ኮልሾ": "Kolsho",
+  "ኮልሻ": "Kolsha",
   "ጻምባ ጻላ": "Tsamba Tsala",
   "ሳዝጋ": "Sazga",
   "ያላ": "Yala",
@@ -1116,7 +1158,12 @@ export const getLocationLabel = (loc, lang = 'am') => {
   const matchedRegion = regionalLocations.find(
     (r) =>
       r.regionAm.toLowerCase() === trimmed.toLowerCase() ||
-      r.regionEn.toLowerCase() === trimmed.toLowerCase()
+      r.regionEn.toLowerCase() === trimmed.toLowerCase() ||
+      r.regionAm.replace(/^የ/, '').toLowerCase() === trimmed.toLowerCase() ||
+      trimmed.toLowerCase() === 'ደቡብ ምዕራብ ኢትዮጵያ ሕዝቦች ክልል' ||
+      trimmed.toLowerCase() === 'ደቡብ ምዕራብ ኢትዮጵያ' ||
+      trimmed.toLowerCase() === "south west ethiopia peoples' region" ||
+      trimmed.toLowerCase() === 'south west ethiopia region'
   );
   if (matchedRegion) {
     return lang === 'en' ? matchedRegion.regionEn : matchedRegion.regionAm;
