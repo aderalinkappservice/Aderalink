@@ -610,7 +610,7 @@ function Settings({ user, token, onUpdateUser }) {
     <div className={`settings-page-wrapper ${isMobileDetailView ? 'mobile-view-detail' : 'mobile-view-master'}`}>
       {/* Top Breadcrumb Nav */}
       <div className="settings-top-nav">
-        <BackToListings label={t('Back to Explore')} to="/" />
+        <BackToListings fallbackTo="/" />
       </div>
 
       <div className="settings-layout-container">

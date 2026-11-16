@@ -2,11 +2,13 @@ import React, { useMemo } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { LuArrowLeft } from 'react-icons/lu';
 import { useI18n } from '../i18n';
+import { getPreviousRoute, getRouteLabel } from '../utils/navigationHistory';
 
 function BackToListings({
   to,
   fallbackTo = '/',
   label,
+  fallbackLabel,
   className = '',
   style,
   onClick,
@@ -15,48 +17,49 @@ function BackToListings({
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Detect origin path from router state or session history tracker
+  // Detect previous route from router state or historical session navigation tracker
   const originPath = useMemo(() => {
-    if (location.state?.from) return location.state.from;
-    try {
-      return sessionStorage.getItem('aderalink_last_route') || '';
-    } catch {
-      return '';
-    }
-  }, [location.state]);
+    return getPreviousRoute(location.state?.from);
+  }, [location]);
 
-  // Compute dynamic label: always indicates where you are going back to
+  // Compute dynamic label: ALWAYS accurately reflects where clicking will navigate
   const displayLabel = useMemo(() => {
-    if (label) return label;
-
-    if (originPath.startsWith('/dashboard')) return t('Back to my properties');
-    if (originPath.startsWith('/bookmarks')) return t('Back to bookmarks');
-    if (originPath.startsWith('/messages')) return t('Back to messages');
-    if (originPath.startsWith('/settings')) return t('Back to Settings');
+    // If a custom specific label is explicitly provided (not the generic fallback), honor it
     if (
-      originPath.startsWith('/profile') ||
-      originPath.startsWith('/user-profile') ||
-      originPath.startsWith('/user/')
+      label &&
+      label !== t('Back to Explore') &&
+      label !== t('Back to listings') &&
+      label !== 'Back to Explore' &&
+      label !== 'Back to listings'
     ) {
-      return t('Back to profile');
+      return label;
     }
-    if (originPath.startsWith('/admin')) return t('Back to admin dashboard');
-    if (
-      originPath.startsWith('/properties') ||
-      originPath.includes('search') ||
-      originPath.startsWith('/listings')
-    ) {
-      return t('Back to search results');
-    }
-    if (originPath === '/') return t('Back to Explore');
 
-    // If browser history has a previous page from within our app, show "Back"
-    if (typeof window !== 'undefined' && window.history?.state?.idx > 0) {
-      return t('Back');
+    // Where will clicking actually take the user?
+    const hasHistory =
+      typeof window !== 'undefined' &&
+      window.history &&
+      window.history.state &&
+      window.history.state.idx > 0;
+
+    if (hasHistory && originPath) {
+      return getRouteLabel(originPath, t);
+    }
+
+    if (fallbackLabel) {
+      return fallbackLabel;
+    }
+
+    if (to) {
+      return getRouteLabel(to, t);
+    }
+
+    if (fallbackTo) {
+      return getRouteLabel(fallbackTo, t);
     }
 
     return t('Back to Explore');
-  }, [label, originPath, t]);
+  }, [label, originPath, fallbackLabel, to, fallbackTo, t]);
 
   const handleClick = (e) => {
     e.preventDefault();
@@ -95,4 +98,3 @@ function BackToListings({
 
 export default BackToListings;
 export { BackToListings as BackButton };
-

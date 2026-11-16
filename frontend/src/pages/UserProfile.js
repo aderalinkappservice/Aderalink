@@ -62,7 +62,7 @@ export default function UserProfile() {
       <div className="user-profile-page">
         <div className="user-profile-error">
           <p>{error || t('User not found.')}</p>
-          <BackToListings label={t('Back to Explore')} to="/" />
+          <BackToListings fallbackTo="/" />
         </div>
       </div>
     );
@@ -86,7 +86,7 @@ export default function UserProfile() {
   return (
     <div className="user-profile-page">
       <div className="user-profile-nav">
-        <BackToListings label={t('Back to Explore')} to="/" />
+        <BackToListings fallbackTo="/" />
       </div>
 
       <header className="user-profile-hero">

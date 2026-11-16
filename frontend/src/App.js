@@ -19,6 +19,7 @@ import AdminLogin from './pages/admin/AdminLogin';
 import Footer from './components/Footer';
 import MobileBottomNav from './components/MobileBottomNav';
 import ProfileCompletionModal from './components/ProfileCompletionModal';
+import { recordNavigation } from './utils/navigationHistory';
 import './App.css';
 
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -51,17 +52,10 @@ function AppContent() {
     localStorage.setItem('theme', darkMode ? 'dark' : 'light');
   }, [darkMode]);
 
-  // Track the most recent non-property route for contextual back navigation
+  // Track navigation history for contextual back navigation and accurate button labels
   useEffect(() => {
-    if (location && !location.pathname.startsWith('/property/')) {
-      try {
-        sessionStorage.setItem(
-          'aderalink_last_route',
-          location.pathname + location.search
-        );
-      } catch {
-        // ignore
-      }
+    if (location) {
+      recordNavigation(location);
     }
   }, [location]);
 

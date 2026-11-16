@@ -55,17 +55,25 @@ function PropertyCard({
   return (
     <article className="property-card">
       <div className="property-image">
-        <img
-          src={imageUrl}
-          alt={property.title}
-          loading="lazy"
-          decoding="async"
-          onError={(e) => {
-            if (e.currentTarget.src !== placeholderImg) {
-              e.currentTarget.src = placeholderImg;
-            }
-          }}
-        />
+        <Link
+          to={`/property/${property._id}`}
+          state={{ from: location.pathname + location.search }}
+          onClick={handleViewDetails}
+          tabIndex={-1}
+          aria-hidden="true"
+        >
+          <img
+            src={imageUrl}
+            alt={property.title}
+            loading="lazy"
+            decoding="async"
+            onError={(e) => {
+              if (e.currentTarget.src !== placeholderImg) {
+                e.currentTarget.src = placeholderImg;
+              }
+            }}
+          />
+        </Link>
         {showAvailabilityToggle ? (
           <button
             type="button"
@@ -122,7 +130,16 @@ function PropertyCard({
       </div>
 
       <div className="property-content">
-        <h3 className="property-title">{property.title}</h3>
+        <h3 className="property-title">
+          <Link
+            to={`/property/${property._id}`}
+            state={{ from: location.pathname + location.search }}
+            onClick={handleViewDetails}
+            style={{ color: 'inherit', textDecoration: 'none' }}
+          >
+            {property.title}
+          </Link>
+        </h3>
         <div className="property-card-subrow">
           <p className="property-location">
             {getLocationLabel(property.location, language)}

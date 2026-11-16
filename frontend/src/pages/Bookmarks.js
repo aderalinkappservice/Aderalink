@@ -18,7 +18,7 @@ function Bookmarks() {
 
   return (
     <section className="bookmarks-page">
-      <BackToListings label={t('Back to Explore')} to="/" />
+      <BackToListings fallbackTo="/" />
       <div className="bookmarks-header">
         <div>
           <h2>{t('My Bookmarks')}</h2>

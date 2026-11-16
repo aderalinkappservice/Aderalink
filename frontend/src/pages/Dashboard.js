@@ -408,7 +408,7 @@ function Dashboard({ token }) {
 
   return (
     <section className="dashboard-page">
-      <BackToListings label={t('Back to Explore')} to="/" />
+      <BackToListings fallbackTo="/" />
       <div className="dashboard-header">
         <h2>{t('My Properties')}</h2>
         <Link to="/create-listing" className="primary-btn">

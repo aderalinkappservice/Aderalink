@@ -480,7 +480,9 @@ body.dark .back-link:hover {
   .settings-top-nav,
   .listings-page-topbar,
   a[class*="back-link"],
-  a[class*="back-to"] {
+  a[class*="back-to"],
+  button[class*="back-link"],
+  button[class*="back-to"] {
     display: none !important;
   }
 }

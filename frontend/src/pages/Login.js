@@ -70,7 +70,7 @@ function Login({ loginUser }) {
 
   return (
     <section className="auth-page">
-      <BackToListings label={t('Back to Explore')} to="/" style={{ marginBottom: '20px' }} />
+      <BackToListings fallbackTo="/" style={{ marginBottom: '20px' }} />
       <h2>{t('Login')}</h2>
 
       {error && <div className="auth-error">{error}</div>}

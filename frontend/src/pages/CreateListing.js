@@ -10,7 +10,7 @@ function CreateListing({ token, user }) {
 
   return (
     <section className="create-listing-page">
-      <BackToListings label={t('Back to my properties')} to="/dashboard" />
+      <BackToListings fallbackTo="/dashboard" />
       <div className="create-listing-header">
         <h2>{t('Create Listing')}</h2>
         <button
