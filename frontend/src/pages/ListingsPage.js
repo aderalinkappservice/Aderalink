@@ -43,7 +43,6 @@ function ListingsPage() {
 
   const qParam = searchParams.get('q') || '';
   const [searchQuery, setSearchQuery] = useState(qParam);
-  const [isDesktopTextInputActive, setIsDesktopTextInputActive] = useState(Boolean(qParam));
   const [isDesktopRecsOpen, setIsDesktopRecsOpen] = useState(false);
   const [selectedRecIndex, setSelectedRecIndex] = useState(-1);
   const [recCount, setRecCount] = useState(0);
@@ -69,9 +68,6 @@ function ListingsPage() {
   // Keep internal filter state in sync if URL params change
   useEffect(() => {
     setSearchQuery(qParam);
-    if (qParam) {
-      setIsDesktopTextInputActive(true);
-    }
     setFilters({
       location: locationParam,
       minPrice: minPriceParam,
@@ -393,230 +389,214 @@ function ListingsPage() {
         className="search-panel desktop-search-panel"
         onSubmit={handleSearchSubmit}
       >
-        {isDesktopTextInputActive ? (
-          <div className="search-bar-inner text-search-mode">
-            <div className="search-text-input-wrap" ref={desktopSearchWrapRef}>
-              <LuSearch size={18} className="search-text-icon" />
-              <input
-                ref={desktopSearchInputRef}
-                type="text"
-                className="search-text-input"
-                placeholder={t('Search by city, neighborhood, keyword, or title...')}
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setSelectedRecIndex(-1);
-                  setIsDesktopRecsOpen(Boolean(e.target.value.trim()));
-                }}
-                onFocus={() => {
-                  if (searchQuery.trim()) setIsDesktopRecsOpen(true);
-                }}
-                onKeyDown={(e) => {
-                  if (!isDesktopRecsOpen || recCount === 0) return;
-                  if (e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    setSelectedRecIndex((prev) => (prev + 1 < recCount ? prev + 1 : 0));
-                  } else if (e.key === 'ArrowUp') {
-                    e.preventDefault();
-                    setSelectedRecIndex((prev) => (prev > 0 ? prev - 1 : recCount - 1));
-                  } else if (e.key === 'Escape') {
-                    setIsDesktopRecsOpen(false);
-                    setSelectedRecIndex(-1);
-                  }
-                }}
-                autoFocus
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  className="search-text-clear-btn"
-                  onClick={() => {
-                    setSearchQuery('');
-                    setIsDesktopRecsOpen(false);
-                    setSelectedRecIndex(-1);
-                    if (desktopSearchInputRef.current) desktopSearchInputRef.current.focus();
-                  }}
-                  aria-label={t('Clear search text')}
-                >
-                  <LuX size={15} />
-                </button>
-              )}
-
-              {/* Desktop Autocomplete Predictive Recommendations */}
-              {isDesktopRecsOpen && searchQuery.trim().length > 0 && (
-                <SearchRecommendations
-                  query={searchQuery}
-                  selectedIndex={selectedRecIndex}
-                  onSuggestionsCountChange={setRecCount}
-                  onSelect={(selectedText) => {
-                    setSearchQuery(selectedText);
-                    setIsDesktopRecsOpen(false);
-                    setSelectedRecIndex(-1);
-                    handleSearchSubmit(undefined, filters, selectedText);
-                  }}
-                  onClose={() => {
-                    setIsDesktopRecsOpen(false);
-                    setSelectedRecIndex(-1);
-                  }}
-                  properties={properties}
-                  variant="desktop-dropdown"
-                />
-              )}
+        <div className="search-bar-inner">
+          {/* Keyword / Text Query Segment */}
+          <div
+            className="search-segment search-segment-query"
+            ref={desktopSearchWrapRef}
+            onClick={() => desktopSearchInputRef.current?.focus()}
+          >
+            <div className="search-segment-icon">
+              <LuSearch size={18} />
             </div>
-            <button
-              type="button"
-              className={`search-filter-toggle-btn ${hasActiveFilters ? 'active' : ''}`}
-              onClick={() => setIsDesktopTextInputActive(false)}
-              title={t('Show detailed filters')}
-            >
-              <LuSlidersHorizontal size={15} />
-              <span>{t('Filters')}</span>
-              {getActiveFilterCount() > (searchQuery ? 1 : 0) && (
-                <span className="filter-badge-count">
-                  {getActiveFilterCount() - (searchQuery ? 1 : 0)}
-                </span>
-              )}
-            </button>
+            <div className="search-segment-body">
+              <span className="search-segment-label">{t('Search')}</span>
+              <div className="search-query-input-wrap">
+                <input
+                  ref={desktopSearchInputRef}
+                  type="text"
+                  className="search-segment-input"
+                  placeholder={t('Title, keyword, area...')}
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setSelectedRecIndex(-1);
+                    setIsDesktopRecsOpen(Boolean(e.target.value.trim()));
+                  }}
+                  onFocus={() => {
+                    if (searchQuery.trim()) setIsDesktopRecsOpen(true);
+                  }}
+                  onKeyDown={(e) => {
+                    if (!isDesktopRecsOpen || recCount === 0) return;
+                    if (e.key === 'ArrowDown') {
+                      e.preventDefault();
+                      setSelectedRecIndex((prev) => (prev + 1 < recCount ? prev + 1 : 0));
+                    } else if (e.key === 'ArrowUp') {
+                      e.preventDefault();
+                      setSelectedRecIndex((prev) => (prev > 0 ? prev - 1 : recCount - 1));
+                    } else if (e.key === 'Escape') {
+                      setIsDesktopRecsOpen(false);
+                      setSelectedRecIndex(-1);
+                    }
+                  }}
+                  aria-label={t('Search query')}
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    className="search-text-clear-mini"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSearchQuery('');
+                      setIsDesktopRecsOpen(false);
+                      setSelectedRecIndex(-1);
+                      if (desktopSearchInputRef.current) desktopSearchInputRef.current.focus();
+                    }}
+                    aria-label={t('Clear search text')}
+                  >
+                    <LuX size={14} />
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Desktop Autocomplete Predictive Recommendations */}
+            {isDesktopRecsOpen && searchQuery.trim().length > 0 && (
+              <SearchRecommendations
+                query={searchQuery}
+                selectedIndex={selectedRecIndex}
+                onSuggestionsCountChange={setRecCount}
+                onSelect={(selectedText) => {
+                  setSearchQuery(selectedText);
+                  setIsDesktopRecsOpen(false);
+                  setSelectedRecIndex(-1);
+                  handleSearchSubmit(undefined, filters, selectedText);
+                }}
+                onClose={() => {
+                  setIsDesktopRecsOpen(false);
+                  setSelectedRecIndex(-1);
+                }}
+                properties={properties}
+                variant="desktop-dropdown"
+              />
+            )}
+          </div>
+
+          <div className="search-bar-divider" />
+
+          {/* Location Segment */}
+          <div
+            className="search-segment search-segment-location"
+            onClick={() => desktopLocationPickerRef.current?.open()}
+          >
+            <div className="search-segment-icon">
+              <LuMapPin size={18} />
+            </div>
+            <div className="search-segment-body">
+              <span className="search-segment-label">{t('Location')}</span>
+              <LocationSearchPicker
+                ref={desktopLocationPickerRef}
+                value={filters.location}
+                onChange={(val) =>
+                  setFilters((prev) => ({ ...prev, location: val }))
+                }
+                placeholder={t('All Locations')}
+              />
+            </div>
+          </div>
+
+          <div className="search-bar-divider" />
+
+          {/* Price Range Segment */}
+          <div
+            className="search-segment search-segment-price"
+            onClick={(e) => {
+              if (e.target.tagName !== 'INPUT') {
+                desktopMinPriceRef.current?.focus();
+              }
+            }}
+          >
+            <div className="search-segment-icon">
+              <LuBanknote size={18} />
+            </div>
+            <div className="search-segment-body">
+              <span className="search-segment-label">{t('Price (ETB)')}</span>
+              <div className="search-price-inputs">
+                <input
+                  ref={desktopMinPriceRef}
+                  type="number"
+                  name="minPrice"
+                  value={filters.minPrice}
+                  onChange={handleFilterChange}
+                  onClick={(e) => e.stopPropagation()}
+                  placeholder={t('Min')}
+                  min="0"
+                  className="search-range-input"
+                  aria-label={t('Min Price')}
+                />
+                <span className="search-range-sep">–</span>
+                <input
+                  type="number"
+                  name="maxPrice"
+                  value={filters.maxPrice}
+                  onChange={handleFilterChange}
+                  onClick={(e) => e.stopPropagation()}
+                  placeholder={t('Max')}
+                  min="0"
+                  className="search-range-input"
+                  aria-label={t('Max Price')}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="search-bar-divider" />
+
+          {/* Availability Segment */}
+          <div
+            className="search-segment search-segment-status"
+            onClick={() => {
+              desktopAvailabilityRef.current?.focus();
+              try {
+                desktopAvailabilityRef.current?.showPicker?.();
+              } catch (e) {}
+            }}
+          >
+            <div className="search-segment-icon">
+              <LuTag size={18} />
+            </div>
+            <div className="search-segment-body">
+              <span className="search-segment-label">{t('Availability')}</span>
+              <select
+                ref={desktopAvailabilityRef}
+                name="availability"
+                value={filters.availability}
+                onChange={handleFilterChange}
+                className="search-segment-select"
+                aria-label={t('Availability')}
+              >
+                <option value="any">{t('Any')}</option>
+                <option value="available">{t('Available Only')}</option>
+                <option value="unavailable">{t('Unavailable')}</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Integrated Actions */}
+          <div className="search-bar-actions">
+            {hasActiveFilters && (
+              <button
+                type="button"
+                className="search-clear-pill-btn"
+                onClick={handleClearFilters}
+                title={t('Clear')}
+                aria-label={t('Clear')}
+              >
+                <LuX size={15} />
+                <span>{t('Clear')}</span>
+              </button>
+            )}
             <button
               type="submit"
               className="search-submit-pill-btn"
+              disabled={isLoading}
               aria-label={t('Search')}
             >
               <LuSearch size={16} />
               <span>{t('Search')}</span>
             </button>
           </div>
-        ) : (
-          <div className="search-bar-inner">
-            {/* Location Segment */}
-            <div
-              className="search-segment search-segment-location"
-              onClick={() => desktopLocationPickerRef.current?.open()}
-            >
-              <div className="search-segment-icon">
-                <LuMapPin size={18} />
-              </div>
-              <div className="search-segment-body">
-                <span className="search-segment-label">{t('Location')}</span>
-                <LocationSearchPicker
-                  ref={desktopLocationPickerRef}
-                  value={filters.location}
-                  onChange={(val) =>
-                    setFilters((prev) => ({ ...prev, location: val }))
-                  }
-                  placeholder={t('All Locations')}
-                />
-              </div>
-            </div>
-
-            <div className="search-bar-divider" />
-
-            {/* Price Range Segment */}
-            <div
-              className="search-segment search-segment-price"
-              onClick={(e) => {
-                if (e.target.tagName !== 'INPUT') {
-                  desktopMinPriceRef.current?.focus();
-                }
-              }}
-            >
-              <div className="search-segment-icon">
-                <LuBanknote size={18} />
-              </div>
-              <div className="search-segment-body">
-                <span className="search-segment-label">{t('Price (ETB)')}</span>
-                <div className="search-price-inputs">
-                  <input
-                    ref={desktopMinPriceRef}
-                    type="number"
-                    name="minPrice"
-                    value={filters.minPrice}
-                    onChange={handleFilterChange}
-                    onClick={(e) => e.stopPropagation()}
-                    placeholder={t('Min')}
-                    min="0"
-                    className="search-range-input"
-                    aria-label={t('Min Price')}
-                  />
-                  <span className="search-range-sep">–</span>
-                  <input
-                    type="number"
-                    name="maxPrice"
-                    value={filters.maxPrice}
-                    onChange={handleFilterChange}
-                    onClick={(e) => e.stopPropagation()}
-                    placeholder={t('Max')}
-                    min="0"
-                    className="search-range-input"
-                    aria-label={t('Max Price')}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="search-bar-divider" />
-
-            {/* Availability Segment */}
-            <div
-              className="search-segment search-segment-status"
-              onClick={() => {
-                desktopAvailabilityRef.current?.focus();
-                try {
-                  desktopAvailabilityRef.current?.showPicker?.();
-                } catch (e) {}
-              }}
-            >
-              <div className="search-segment-icon">
-                <LuTag size={18} />
-              </div>
-              <div className="search-segment-body">
-                <span className="search-segment-label">{t('Availability')}</span>
-                <select
-                  ref={desktopAvailabilityRef}
-                  name="availability"
-                  value={filters.availability}
-                  onChange={handleFilterChange}
-                  className="search-segment-select"
-                  aria-label={t('Availability')}
-                >
-                  <option value="any">{t('Any')}</option>
-                  <option value="available">{t('Available Only')}</option>
-                  <option value="unavailable">{t('Unavailable')}</option>
-                </select>
-              </div>
-            </div>
-
-            {/* Integrated Actions */}
-            <div className="search-bar-actions">
-              {hasActiveFilters && (
-                <button
-                  type="button"
-                  className="search-clear-pill-btn"
-                  onClick={handleClearFilters}
-                  title={t('Clear')}
-                  aria-label={t('Clear')}
-                >
-                  <LuX size={15} />
-                  <span>{t('Clear')}</span>
-                </button>
-              )}
-              <button
-                type="button"
-                className="search-submit-pill-btn"
-                onClick={() => {
-                  handleSearchSubmit();
-                  setIsDesktopTextInputActive(true);
-                  setTimeout(() => desktopSearchInputRef.current?.focus(), 50);
-                }}
-                disabled={isLoading}
-                aria-label={t('Search')}
-              >
-                <LuSearch size={16} />
-                <span>{t('Search')}</span>
-              </button>
-            </div>
-          </div>
-        )}
+        </div>
       </form>
 
       {/* Mobile One-Line Search Bar Trigger (Exact Home Page Filter) */}
