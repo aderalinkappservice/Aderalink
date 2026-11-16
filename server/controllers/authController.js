@@ -382,6 +382,13 @@ const googleLogin = async (req, res) => {
         user.avatar = picture;
       }
       user.lastLogin = new Date();
+      // Automatically promote to landlord if user has listed properties
+      if (!user.role.includes("landlord")) {
+        const hasListed = await Property.exists({ owner: user._id });
+        if (hasListed) {
+          user.role.push("landlord");
+        }
+      }
       await user.save();
     } else {
       // New user registering with Google: requires Terms acceptance
@@ -415,16 +422,6 @@ const googleLogin = async (req, res) => {
       sendWelcomeEmail(user.email, user.name).catch((err) =>
         console.error("Failed to send welcome email for Google user:", err)
       );
-    } else {
-      user.lastLogin = new Date();
-      // Automatically promote to landlord if user has listed properties
-      if (!user.role.includes("landlord")) {
-        const hasListed = await Property.exists({ owner: user._id });
-        if (hasListed) {
-          user.role.push("landlord");
-        }
-      }
-      await user.save();
     }
 
     // Sign JWT token
