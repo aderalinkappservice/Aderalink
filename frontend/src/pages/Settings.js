@@ -25,6 +25,8 @@ import {
   LuDownload,
   LuBanknote,
   LuShield,
+  LuSettings,
+  LuFileText,
 } from 'react-icons/lu';
 import { apiFetch, API_BASE_URL } from '../api';
 import { useAuth } from '../context/AuthContext';
@@ -46,6 +48,74 @@ function extractLocalPhone(phoneValue) {
     return digits.slice(-9);
   }
   return digits;
+}
+
+// Authentic Ethiopian Host Illustration for "Become a host" banner (matches Airbnb mobile illustration banner)
+function HostIllustration() {
+  return (
+    <svg
+      width="56"
+      height="64"
+      viewBox="0 0 56 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="settings-host-illustration"
+      aria-hidden="true"
+    >
+      <circle cx="28" cy="34" r="23" fill="var(--accent-subtle, rgba(74, 93, 78, 0.12))" />
+      <path
+        d="M28 15L43 26V46H13V26L28 15Z"
+        fill="none"
+        stroke="var(--accent-primary, #4A5D4E)"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+        opacity="0.3"
+      />
+      <rect
+        x="23.5"
+        y="33.5"
+        width="9"
+        height="12.5"
+        fill="var(--accent-primary, #4A5D4E)"
+        opacity="0.18"
+        rx="1"
+      />
+      <path
+        d="M23 48L22 59H26L27 49M29 49L30 59H34L33 48"
+        stroke="#2D3748"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <ellipse cx="23" cy="59" rx="3.5" ry="1.5" fill="#1A202C" />
+      <ellipse cx="33" cy="59" rx="3.5" ry="1.5" fill="#1A202C" />
+      <path
+        d="M20 33C20 30 22 28 28 28C34 28 36 30 36 33L35 48H21L20 33Z"
+        fill="#B25E3B"
+      />
+      <path d="M26 28L28 33L30 28" stroke="#FFFFFF" strokeWidth="1.4" strokeLinecap="round" />
+      <rect x="26" y="25" width="4" height="4" fill="#8D5524" rx="1" />
+      <circle cx="28" cy="21" r="5" fill="#8D5524" />
+      <path
+        d="M23 20C23 16.5 25 15 28 15C31 15 33 16.5 33 20C33 20 31.5 18 28 18C24.5 18 23 20 23 20Z"
+        fill="#1A202C"
+      />
+      <path
+        d="M20 34L15 41C14 42.5 15.5 44 17 43L21 38"
+        stroke="#B25E3B"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M36 34L41 39C42 40 43.5 39 43 38L39 33"
+        stroke="#B25E3B"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <circle cx="43" cy="38" r="2.2" fill="#DDA74F" stroke="#B48228" strokeWidth="0.8" />
+      <path d="M43 40.2V44M43 42H44.5" stroke="#B48228" strokeWidth="1" strokeLinecap="round" />
+    </svg>
+  );
 }
 
 function Settings({ user, token, onUpdateUser }) {
@@ -450,9 +520,17 @@ function Settings({ user, token, onUpdateUser }) {
       items: [
         {
           key: 'profile',
-          label: t('Personal Information'),
-          sublabel: t('Name, contact & location'),
+          label: t('Account settings'),
+          sublabel: t('Personal info, contact & location'),
+          icon: LuSettings,
+        },
+        {
+          key: 'view_profile',
+          label: t('View profile'),
+          sublabel: t('See your public profile'),
           icon: LuUser,
+          isExternalLink: true,
+          to: `/user/${user._id || user.id}`,
         },
         {
           key: 'verification',
@@ -467,16 +545,11 @@ function Settings({ user, token, onUpdateUser }) {
           sublabel: t('Password & active session'),
           icon: LuLock,
         },
-      ],
-    },
-    {
-      group: t('Preferences'),
-      items: [
         {
           key: 'privacy',
-          label: t('Privacy & Sharing'),
+          label: t('Privacy'),
           sublabel: t('Phone privacy & data controls'),
-          icon: LuEye,
+          icon: LuShield,
         },
         {
           key: 'notifications',
@@ -484,22 +557,36 @@ function Settings({ user, token, onUpdateUser }) {
           sublabel: `${language === 'am' ? 'አማርኛ' : 'English'} · ${isDarkMode ? t('Dark Mode') : t('Light Mode')}`,
           icon: LuSlidersHorizontal,
         },
-        {
-          key: 'hosting',
-          label: t('Hosting Hub'),
-          sublabel: isLandlord ? t('Manage My Listings') : t('Become a host'),
-          icon: LuHouse,
-        },
       ],
     },
     {
-      group: t('Support & Legal'),
+      group: t('Hosting & Support'),
       items: [
         {
+          key: 'hosting',
+          label: isLandlord ? t('Hosting Hub') : t('Become a host'),
+          sublabel: isLandlord ? t('Manage My Listings') : t('List a Property'),
+          icon: LuHouse,
+        },
+        {
           key: 'legal',
-          label: t('Support & Legal'),
-          sublabel: t('Help, terms & account deletion'),
+          label: t('Get help'),
+          sublabel: t('Support, contact & FAQs'),
           icon: LuCircleHelp,
+        },
+        {
+          key: 'terms',
+          label: t('Legal'),
+          sublabel: t('Terms of service & guidelines'),
+          icon: LuFileText,
+          targetSection: 'legal',
+        },
+        {
+          key: 'logout',
+          label: t('Log out'),
+          sublabel: t('Sign out of your account'),
+          icon: LuLogOut,
+          isLogout: true,
         },
       ],
     },
@@ -517,7 +604,7 @@ function Settings({ user, token, onUpdateUser }) {
             LEFT COLUMN / MOBILE MASTER LIST: Navigation & User Header
         ========================================================= */}
         <aside className="settings-sidebar">
-          {/* User Quick Identity Card */}
+          {/* User Quick Identity Card (Clean horizontal layout, no awkward floating pill button) */}
           <div className="settings-user-identity-card">
             <div className="settings-user-avatar-wrap">
               {avatarPreview ? (
@@ -537,59 +624,92 @@ function Settings({ user, token, onUpdateUser }) {
                 )}
               </span>
             </div>
-            <Link
-              to={`/user/${user._id || user.id}`}
-              className="settings-view-profile-pill"
-              title={t('View Profile')}
-            >
-              <LuExternalLink size={14} />
-              <span>{t('View Profile')}</span>
-            </Link>
           </div>
 
-          {/* Become a Host Card (Icon is authentic LuHouse, strictly NO sparkles) */}
-          <div className="settings-host-banner-card">
-            <div className="settings-host-banner-content">
-              <div className="settings-host-icon-bubble">
-                <LuHouse size={22} />
-              </div>
-              <div>
-                <h3 className="settings-host-banner-title">{t('Become a host')}</h3>
-                <p className="settings-host-banner-desc">
-                  {t("It's easy to start hosting and earn extra income in Ethiopia.")}
-                </p>
-              </div>
+          {/* Become a Host Card (matches Airbnb mobile illustration banner) */}
+          <Link
+            to={isLandlord ? '/dashboard' : '/create-listing'}
+            className="settings-host-banner-card"
+          >
+            <div className="settings-host-banner-art">
+              <HostIllustration />
             </div>
-            <Link
-              to={isLandlord ? '/dashboard' : '/create-listing'}
-              className="settings-host-banner-btn"
-            >
-              <span>{isLandlord ? t('Manage My Listings') : t('List a Property')}</span>
-              <LuChevronRight size={16} />
-            </Link>
-          </div>
+            <div className="settings-host-banner-text">
+              <h3 className="settings-host-banner-title">
+                {isLandlord ? t('Manage your listings') : t('Become a host')}
+              </h3>
+              <p className="settings-host-banner-desc">
+                {isLandlord
+                  ? t('Manage bookings, availability, and earnings.')
+                  : t("It's easy to start hosting and earn extra income in Ethiopia.")}
+              </p>
+            </div>
+            <LuChevronRight size={18} className="settings-host-banner-chevron" />
+          </Link>
 
           {/* Segregated Navigation Sections List */}
           <nav className="settings-nav-sections" aria-label={t('Settings')}>
-            {navigationSections.map((group) => (
-              <div key={group.group} className="settings-nav-group">
+            {navigationSections.map((group, groupIdx) => (
+              <div key={group.group || groupIdx} className="settings-nav-group">
                 <span className="settings-nav-group-title">{group.group}</span>
                 <div className="settings-nav-group-items">
                   {group.items.map((item) => {
                     const IconComponent = item.icon;
                     const isSelected = activeSection === item.key;
 
+                    if (item.isExternalLink) {
+                      return (
+                        <Link
+                          key={item.key}
+                          to={item.to}
+                          className="settings-nav-item"
+                        >
+                          <div className="settings-nav-item-icon-box">
+                            <IconComponent size={20} />
+                          </div>
+                          <div className="settings-nav-item-text">
+                            <span className="settings-nav-item-title">{item.label}</span>
+                            <span className="settings-nav-item-subtitle">{item.sublabel}</span>
+                          </div>
+                          <LuChevronRight size={18} className="settings-nav-item-chevron" />
+                        </Link>
+                      );
+                    }
+
+                    if (item.isLogout) {
+                      return (
+                        <button
+                          key={item.key}
+                          type="button"
+                          className="settings-nav-item is-logout"
+                          onClick={() => {
+                            logout();
+                            navigate('/');
+                          }}
+                        >
+                          <div className="settings-nav-item-icon-box logout-icon">
+                            <IconComponent size={20} />
+                          </div>
+                          <div className="settings-nav-item-text">
+                            <span className="settings-nav-item-title">{item.label}</span>
+                            <span className="settings-nav-item-subtitle">{item.sublabel}</span>
+                          </div>
+                          <LuChevronRight size={18} className="settings-nav-item-chevron" />
+                        </button>
+                      );
+                    }
+
                     return (
                       <button
                         key={item.key}
                         type="button"
                         className={`settings-nav-item ${isSelected ? 'is-active' : ''}`}
-                        onClick={() => handleSelectSection(item.key)}
+                        onClick={() => handleSelectSection(item.targetSection || item.key)}
                         role="tab"
                         aria-selected={isSelected}
                       >
                         <div className="settings-nav-item-icon-box">
-                          <IconComponent size={19} />
+                          <IconComponent size={20} />
                         </div>
                         <div className="settings-nav-item-text">
                           <span className="settings-nav-item-title">{item.label}</span>
@@ -612,27 +732,6 @@ function Settings({ user, token, onUpdateUser }) {
                 </div>
               </div>
             ))}
-
-            {/* Quick Log Out Action */}
-            <div className="settings-nav-group settings-nav-footer">
-              <button
-                type="button"
-                className="settings-nav-item is-logout"
-                onClick={() => {
-                  logout();
-                  navigate('/');
-                }}
-              >
-                <div className="settings-nav-item-icon-box logout-icon">
-                  <LuLogOut size={19} />
-                </div>
-                <div className="settings-nav-item-text">
-                  <span className="settings-nav-item-title">{t('Log out')}</span>
-                  <span className="settings-nav-item-subtitle">{t('Sign out of your account')}</span>
-                </div>
-                <LuChevronRight size={18} className="settings-nav-item-chevron" />
-              </button>
-            </div>
           </nav>
         </aside>
 
@@ -1398,6 +1497,18 @@ function Settings({ user, token, onUpdateUser }) {
                   <Link to="/contact" className="secondary-btn support-contact-btn">
                     <LuCircleHelp size={16} />
                     <span>{t('Contact Us')}</span>
+                  </Link>
+                </div>
+
+                {/* Terms and Privacy Policy Card */}
+                <div className="settings-support-card">
+                  <div className="support-card-info">
+                    <h4>{t('Terms & Privacy Policy')}</h4>
+                    <p>{t('Review our Ethiopian community standards, lease agreement templates, and data protection policies.')}</p>
+                  </div>
+                  <Link to="/contact" className="secondary-btn support-contact-btn">
+                    <LuFileText size={16} />
+                    <span>{t('Legal')}</span>
                   </Link>
                 </div>
 

@@ -439,11 +439,15 @@ body.dark .back-link:hover {
   color: #12140F;
 }
 
-@media (max-width: 640px) {
-  .back-link {
-    padding: 6px 14px;
-    font-size: 0.8rem;
-    margin-bottom: 12px;
+/* Hide 'Back to listings' everywhere on mobile mode (<= 880px) */
+@media (max-width: 880px) {
+  .back-link,
+  .back-to-listings-link,
+  .listings-back-link,
+  .user-profile-nav,
+  .settings-top-nav,
+  .listings-page-topbar {
+    display: none !important;
   }
 }
 

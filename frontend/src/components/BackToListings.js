@@ -8,7 +8,7 @@ function BackToListings({ to = '/', label, className = '', style }) {
   return (
     <Link
       to={to}
-      className={`back-link ${className}`.trim()}
+      className={`back-link back-to-listings-link ${className}`.trim()}
       style={style}
     >
       <LuArrowLeft size={15} />
