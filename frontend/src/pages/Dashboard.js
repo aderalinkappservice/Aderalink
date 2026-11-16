@@ -133,59 +133,24 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
   return (
     <form className="property-edit-form" onSubmit={handleSubmit}>
       <div className="property-edit-grid">
-        <label>
-          {t('Title')}
+        {/* Row 1, Col 1: Title */}
+        <div className="property-edit-field">
+          <label className="property-edit-field-label" htmlFor="property-edit-title">
+            {t('Title')}
+          </label>
           <input
+            id="property-edit-title"
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
+            placeholder={t('Listing title...')}
+            required
           />
-        </label>
-
-        <div className="dashboard-location-field" style={{ margin: '14px 0' }}>
-          <label style={{ fontWeight: 600, marginBottom: '6px', display: 'block' }}>
-            {t('Property Location')}
-          </label>
-          <LocationSetter
-            value={locationDetails || location}
-            onChange={(locObj) => {
-              setLocation(locObj.formatted || '');
-              setLocationDetails(locObj);
-            }}
-            showSummary={true}
-          />
-
-          <div className="property-map-field" style={{ marginTop: '12px' }}>
-            <div className="map-action-row" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                className="map-modal-trigger highlighted"
-                onClick={() => setIsMapOpen(true)}
-              >
-                <LuMapPin size={17} className="map-btn-icon" />
-                <span>{coordinates ? t('Edit Map Location') : t('Pick Location on Map')}</span>
-              </button>
-              {coordinates && (
-                <span className="map-coords-badge">
-                  <LuCheck size={14} />
-                  {t('Location Pinned')}: {Number(coordinates.lat).toFixed(4)}, {Number(coordinates.lng).toFixed(4)}
-                </span>
-              )}
-            </div>
-          </div>
         </div>
 
-        <MapLocationModal
-          open={isMapOpen}
-          onClose={() => setIsMapOpen(false)}
-          title="Select Property Location"
-          value={coordinates}
-          onSave={setCoordinates}
-          onError={setError}
-        />
-
-        <div className="dashboard-category-field" style={{ marginBottom: '14px' }}>
-          <label style={{ fontWeight: 600, marginBottom: '6px', display: 'block' }} htmlFor="dashboard-category-select">
+        {/* Row 1, Col 2: Category */}
+        <div className="property-edit-field dashboard-category-field">
+          <label className="property-edit-field-label" htmlFor="dashboard-category-select">
             {t('Category')}
           </label>
           <LuxurySelect
@@ -224,9 +189,56 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
           )}
         </div>
 
-        <label>
-          {t('Monthly Price')}
+        {/* Row 2: Property Location (Full Width) */}
+        <div className="property-full-width dashboard-location-field">
+          <label className="property-edit-field-label">
+            {t('Property Location')}
+          </label>
+          <LocationSetter
+            value={locationDetails || location}
+            onChange={(locObj) => {
+              setLocation(locObj.formatted || '');
+              setLocationDetails(locObj);
+            }}
+            showSummary={true}
+          />
+
+          <div className="property-map-field" style={{ marginTop: '10px' }}>
+            <div className="map-action-row" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="map-modal-trigger highlighted"
+                onClick={() => setIsMapOpen(true)}
+              >
+                <LuMapPin size={17} className="map-btn-icon" />
+                <span>{coordinates ? t('Edit Map Location') : t('Pick Location on Map')}</span>
+              </button>
+              {coordinates && (
+                <span className="map-coords-badge">
+                  <LuCheck size={14} />
+                  {t('Location Pinned')}: {Number(coordinates.lat).toFixed(4)}, {Number(coordinates.lng).toFixed(4)}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+
+        <MapLocationModal
+          open={isMapOpen}
+          onClose={() => setIsMapOpen(false)}
+          title="Select Property Location"
+          value={coordinates}
+          onSave={setCoordinates}
+          onError={setError}
+        />
+
+        {/* Row 3, Col 1: Monthly Price */}
+        <div className="property-edit-field">
+          <label className="property-edit-field-label" htmlFor="property-edit-price">
+            {t('Monthly Price')}
+          </label>
           <input
+            id="property-edit-price"
             type="number"
             inputMode="numeric"
             pattern="[0-9]*"
@@ -236,18 +248,33 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
             onChange={(e) =>
               setPrice(e.target.value.replace(/[^\d]/g, ''))
             }
+            placeholder={t('Price in ETB...')}
           />
-        </label>
+        </div>
 
-        <label className="property-edit-toggle">
-          <span>{t('Available')}</span>
-          <input
-            type="checkbox"
-            checked={isAvailable}
-            onChange={(e) => setIsAvailable(e.target.checked)}
-          />
-        </label>
+        {/* Row 3, Col 2: Availability Status Toggle */}
+        <div className="property-edit-field">
+          <label className="property-edit-field-label">
+            {t('Availability Status')}
+          </label>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={isAvailable}
+            className={`property-edit-availability-btn ${isAvailable ? 'is-available' : 'is-unavailable'}`}
+            onClick={() => setIsAvailable((prev) => !prev)}
+          >
+            <span className="property-edit-availability-indicator">
+              <span className="availability-dot" />
+              <span>{isAvailable ? t('Available') : t('Unavailable')}</span>
+            </span>
+            <div className="property-edit-switch-track">
+              <span className="property-edit-switch-thumb" />
+            </div>
+          </button>
+        </div>
 
+        {/* Row 4: Photos (Full Width) */}
         <div className="property-full-width">
           <MultiImageUploader
             images={images}
@@ -256,15 +283,19 @@ function PropertyEditor({ property, token, onCancel, onSaved }) {
           />
         </div>
 
-        <label className="property-full-width">
-          {t('Description')}
+        {/* Row 5: Description (Full Width) */}
+        <div className="property-full-width property-edit-field">
+          <label className="property-edit-field-label" htmlFor="property-edit-description">
+            {t('Description')}
+          </label>
           <textarea
+            id="property-edit-description"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            rows={2}
+            rows={3}
             placeholder={t('Add description...')}
           />
-        </label>
+        </div>
       </div>
 
       {error && <p className="property-edit-error">{error}</p>}

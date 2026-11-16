@@ -12,14 +12,21 @@
 .location-setter-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
   align-items: start;
+}
+
+@media (max-width: 640px) {
+  .location-setter-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
 }
 
 .location-setter-col {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
   position: relative;
 }
@@ -32,23 +39,31 @@
 .location-setter-label {
   display: flex;
   align-items: baseline;
-  gap: 6px;
-  font-size: 0.88rem;
+  gap: 4px;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-secondary);
   user-select: none;
   font-family: var(--font-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .location-heading-title {
   color: var(--text-primary);
   font-weight: 600;
+  font-size: 0.82rem;
+  flex-shrink: 0;
 }
 
 .location-heading-sub {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   color: var(--text-muted);
   font-weight: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .location-setter-input {

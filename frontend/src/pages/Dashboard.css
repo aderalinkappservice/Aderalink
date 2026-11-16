@@ -308,15 +308,29 @@ body.dark .property-availability-row-btn.is-unavailable .availability-dot {
 .property-edit-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 14px;
+  gap: 12px 16px;
+}
+
+.property-edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.property-edit-field-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
 }
 
 .property-edit-grid label {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: 0.82rem;
-  font-weight: 500;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
@@ -324,24 +338,26 @@ body.dark .property-availability-row-btn.is-unavailable .availability-dot {
   grid-column: 1 / -1;
 }
 
-.property-edit-grid input,
+.property-edit-grid input:not(.lux-select-search-input):not([type="checkbox"]),
 .property-edit-grid select,
 .property-edit-grid textarea {
-  padding: 7px 11px;
-  border-radius: 4px;
+  padding: 10px 14px;
+  border-radius: var(--input-radius, 10px);
   border: 1px solid var(--border-color);
   background: var(--bg-main);
   color: var(--text-primary);
   font-family: var(--font-body);
-  font-size: 0.88rem;
+  font-size: 0.90rem;
+  min-height: 42px;
+  box-sizing: border-box;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .property-edit-grid textarea {
   resize: vertical;
-  min-height: 48px;
-  max-height: 80px;
-  line-height: 1.35;
+  min-height: 64px;
+  max-height: 120px;
+  line-height: 1.45;
 }
 
 .property-edit-grid select:hover {
@@ -470,29 +486,121 @@ body.dark .property-map-field .map-coords-badge {
   color: var(--text-secondary);
 }
 
-.property-edit-toggle {
+.property-edit-availability-btn {
   display: flex;
-  flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 12px;
+  padding: 0 14px;
+  min-height: 42px;
+  height: 42px;
+  border-radius: var(--input-radius, 10px);
   border: 1px solid var(--border-color);
-  border-radius: 4px;
   background: var(--bg-main);
   color: var(--text-primary);
   cursor: pointer;
   user-select: none;
-  font-size: 0.88rem;
-  height: 35px;
-  margin-top: auto;
+  font-family: var(--font-body);
+  font-size: 0.90rem;
+  font-weight: 600;
   box-sizing: border-box;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.property-edit-toggle input {
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  cursor: pointer;
+.property-edit-availability-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.property-edit-availability-btn.is-available {
+  background: var(--badge-avail-bg);
+  border-color: rgba(37, 70, 32, 0.28);
+  color: var(--badge-avail-text);
+}
+
+.property-edit-availability-btn.is-available .availability-dot {
+  background: var(--badge-avail-text);
+  box-shadow: 0 0 6px rgba(37, 70, 32, 0.4);
+}
+
+body.dark .property-edit-availability-btn.is-available {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(74, 222, 128, 0.38);
+  color: #4ADE80;
+}
+
+body.dark .property-edit-availability-btn.is-available .availability-dot {
+  background: #4ADE80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.7);
+}
+
+.property-edit-availability-btn.is-unavailable {
+  background: var(--badge-unavail-bg);
+  border-color: rgba(138, 41, 28, 0.28);
+  color: var(--badge-unavail-text);
+}
+
+.property-edit-availability-btn.is-unavailable .availability-dot {
+  background: var(--badge-unavail-text);
+  box-shadow: 0 0 6px rgba(138, 41, 28, 0.4);
+}
+
+body.dark .property-edit-availability-btn.is-unavailable {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(248, 113, 113, 0.38);
+  color: #F87171;
+}
+
+body.dark .property-edit-availability-btn.is-unavailable .availability-dot {
+  background: #F87171;
+  box-shadow: 0 0 8px rgba(248, 113, 113, 0.7);
+}
+
+/* Switch track & thumb inside edit toggle */
+.property-edit-switch-track {
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+  position: relative;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.property-edit-availability-btn.is-available .property-edit-switch-track {
+  background: #22C55E;
+}
+
+body.dark .property-edit-availability-btn.is-available .property-edit-switch-track {
+  background: #4ADE80;
+}
+
+.property-edit-availability-btn.is-unavailable .property-edit-switch-track {
+  background: rgba(138, 41, 28, 0.3);
+}
+
+body.dark .property-edit-availability-btn.is-unavailable .property-edit-switch-track {
+  background: rgba(239, 68, 68, 0.45);
+}
+
+.property-edit-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.property-edit-availability-btn.is-available .property-edit-switch-thumb {
+  transform: translateX(14px);
+}
+
+.property-edit-availability-btn.is-unavailable .property-edit-switch-thumb {
+  transform: translateX(0);
 }
 
 .property-image-field {
