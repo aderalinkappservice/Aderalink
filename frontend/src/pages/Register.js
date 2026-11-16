@@ -6,6 +6,7 @@ import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
 import LegalModal from '../components/LegalModal';
 import BackToListings from '../components/BackToListings';
+import SEO from '../components/SEO';
 import './Auth.css';
 
 function Register({ loginUser }) {
@@ -194,6 +195,10 @@ function Register({ loginUser }) {
 
   return (
     <section className="auth-page">
+      <SEO
+        title="Create an Account | AderaLink"
+        description="Join AderaLink to list properties, rent houses and cars, or manage tenants in Ethiopia with zero commission friction."
+      />
       <BackToListings fallbackTo="/" style={{ marginBottom: '20px' }} />
       <h2>{step === 'form' ? t('Register') : t('Verify Email')}</h2>
 

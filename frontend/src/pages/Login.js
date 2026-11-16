@@ -6,6 +6,7 @@ import { apiFetch } from '../api';
 import { useI18n } from '../i18n';
 import LegalModal from '../components/LegalModal';
 import BackToListings from '../components/BackToListings';
+import SEO from '../components/SEO';
 import './Auth.css';
 
 function Login({ loginUser }) {
@@ -70,6 +71,10 @@ function Login({ loginUser }) {
 
   return (
     <section className="auth-page">
+      <SEO
+        title="Sign In | AderaLink"
+        description="Sign in to your AderaLink account to manage listings, connect with landlords, and save bookmarked properties."
+      />
       <BackToListings fallbackTo="/" style={{ marginBottom: '20px' }} />
       <h2>{t('Login')}</h2>
 

@@ -20,6 +20,7 @@ const adminRoutes = require("./routes/adminRoutes");
 const reviewRoutes = require("./routes/reviewRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
+const Property = require("./models/Property");
 
 // Middleware: CORS must be registered FIRST so all responses (including 429 errors and preflights) receive headers
 const allowedOrigins = [
@@ -113,6 +114,74 @@ app.get("/api/health", async (req, res) => {
       error: error.message,
     });
   }
+});
+
+// Dynamic Sitemap generator for search engines
+app.get("/sitemap.xml", async (req, res) => {
+  try {
+    const baseUrl = process.env.CLIENT_URL || "https://aderalink.com";
+    const properties = await Property.find({})
+      .select("_id updatedAt createdAt")
+      .lean();
+
+    const staticRoutes = [
+      { url: "/", changefreq: "daily", priority: "1.0" },
+      { url: "/listings", changefreq: "hourly", priority: "0.95" },
+      { url: "/listings?category=homes", changefreq: "daily", priority: "0.9" },
+      { url: "/listings?category=cars", changefreq: "daily", priority: "0.85" },
+      { url: "/listings?category=warehouses", changefreq: "daily", priority: "0.85" },
+      { url: "/listings?category=commercial", changefreq: "weekly", priority: "0.8" },
+      { url: "/listings?category=land", changefreq: "weekly", priority: "0.8" },
+      { url: "/contact", changefreq: "monthly", priority: "0.5" },
+    ];
+
+    let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
+
+    staticRoutes.forEach((route) => {
+      xml += `  <url>\n    <loc>${baseUrl}${route.url}</loc>\n    <changefreq>${route.changefreq}</changefreq>\n    <priority>${route.priority}</priority>\n  </url>\n`;
+    });
+
+    properties.forEach((prop) => {
+      const lastMod = (prop.updatedAt || prop.createdAt || new Date()).toISOString().split("T")[0];
+      xml += `  <url>\n    <loc>${baseUrl}/property/${prop._id}</loc>\n    <lastmod>${lastMod}</lastmod>\n    <changefreq>daily</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
+    });
+
+    xml += `</urlset>`;
+
+    res.header("Content-Type", "application/xml");
+    res.header("Cache-Control", "public, max-age=3600");
+    res.send(xml);
+  } catch (err) {
+    console.error("Sitemap generation error:", err);
+    res.status(500).send("Error generating sitemap");
+  }
+});
+
+// Dynamic robots.txt
+app.get("/robots.txt", (req, res) => {
+  const baseUrl = process.env.CLIENT_URL || "https://aderalink.com";
+  res.type("text/plain");
+  res.send(
+`User-agent: *
+Allow: /
+Allow: /listings
+Allow: /property/
+Allow: /contact
+Allow: /login
+Allow: /register
+
+Disallow: /admin-portal/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /messages/
+Disallow: /create-listing
+Disallow: /api/
+
+Host: ${baseUrl}
+Sitemap: ${baseUrl}/sitemap.xml
+`
+  );
 });
 
 // Test route

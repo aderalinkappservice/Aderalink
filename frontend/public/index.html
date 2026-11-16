@@ -2,49 +2,198 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/png" href="%PUBLIC_URL%/aderalink.png" />
-    <link rel="shortcut icon" type="image/png" href="%PUBLIC_URL%/aderalink.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AderaLink | Ethiopian Property & Vehicle Rental Platform | አደራ ሊንክ</title>
+    
+    <!-- Viewport & Mobile Optimization -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <meta name="theme-color" content="#1C1E17" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
+    <!-- Primary SEO Meta Tags -->
+    <meta
+      name="title"
+      content="AderaLink | Ethiopian Property & Vehicle Rental Platform | አደራ ሊንክ"
+    />
     <meta
       name="description"
-      content="AderaLink — Verified listings, transparent pricing, and trusted home rentals."
+      content="AderaLink (አደራ ሊንክ) is Ethiopia's leading rental marketplace. Find verified houses, apartments, condominiums, villas, car rentals, and warehouses in Addis Ababa, Hawassa, Bahir Dar, and all Ethiopian regions with transparent pricing."
     />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/aderalink.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+    <meta
+      name="keywords"
+      content="aderalink, adera link, ethiopian rentals, house for rent in ethiopia, house rent addis ababa, car rental addis ababa, warehouse rent ethiopia, condominium rent addis ababa, apartments for rent ethiopia, commercial space ethiopia, rent in addis, bole rentals, cmc apartments, አደራ ሊንክ, አደራሊንክ, የቤት ኪራይ, የመኪና ኪራይ, የመጋዘን ኪራይ, ኮንዶሚኒየም ኪራይ, ቪላ ኪራይ, አዲስ አበባ ኪራይ"
+    />
+    <meta name="author" content="AderaLink" />
+    <meta name="publisher" content="AderaLink" />
+    <meta name="application-name" content="AderaLink" />
+    <link rel="canonical" href="https://aderalink.com/" />
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
+    <!-- Search Engine Indexing & Robots Directives -->
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="bingbot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+
+    <!-- Geographic & Regional Targeting (Ethiopia / Addis Ababa) -->
+    <meta name="geo.region" content="ET-AA" />
+    <meta name="geo.placename" content="Addis Ababa, Ethiopia" />
+    <meta name="geo.position" content="9.0300;38.7400" />
+    <meta name="ICBM" content="9.0300, 38.7400" />
+    <meta name="language" content="English, Amharic" />
+
+    <!-- Open Graph (Facebook, WhatsApp, LinkedIn, Telegram) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AderaLink (አደራ ሊንክ)" />
+    <meta property="og:url" content="https://aderalink.com/" />
+    <meta
+      property="og:title"
+      content="AderaLink | Ethiopian Property & Vehicle Rental Platform | አደራ ሊንክ"
+    />
+    <meta
+      property="og:description"
+      content="Discover verified houses, apartments, vehicles, and commercial warehouses for rent across Addis Ababa and Ethiopia with transparent pricing."
+    />
+    <meta property="og:image" content="%PUBLIC_URL%/aderalink_long.png" />
+    <meta property="og:image:secure_url" content="%PUBLIC_URL%/aderalink_long.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="AderaLink - Ethiopian Rental Marketplace" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="am_ET" />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@AderaLink" />
+    <meta name="twitter:creator" content="@AderaLink" />
+    <meta name="twitter:url" content="https://aderalink.com/" />
+    <meta
+      name="twitter:title"
+      content="AderaLink | Ethiopian Property & Vehicle Rental Platform | አደራ ሊንክ"
+    />
+    <meta
+      name="twitter:description"
+      content="Browse verified homes, apartments, cars, and warehouses across Addis Ababa and Ethiopia on AderaLink."
+    />
+    <meta name="twitter:image" content="%PUBLIC_URL%/aderalink_long.png" />
+    <meta name="twitter:image:alt" content="AderaLink - Ethiopian Rental Marketplace" />
+
+    <!-- Icons & Manifest -->
+    <link rel="icon" type="image/png" href="%PUBLIC_URL%/aderalink.png" />
+    <link rel="shortcut icon" type="image/png" href="%PUBLIC_URL%/aderalink.png" />
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/aderalink.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <!-- Preconnect to Fonts for Fast Core Web Vitals (LCP) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <title>AderaLink — Home Renting App</title>
+
+    <!-- Structured Data (JSON-LD) for Search Engine Rich Snippets -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://aderalink.com/#website",
+            "url": "https://aderalink.com/",
+            "name": "AderaLink",
+            "alternateName": ["Adera Link", "አደራ ሊንክ", "አደራሊንክ"],
+            "description": "Ethiopia's premier rental platform for homes, apartments, cars, and warehouses.",
+            "inLanguage": ["en-US", "am-ET"],
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://aderalink.com/listings?query={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://aderalink.com/#organization",
+            "name": "AderaLink",
+            "alternateName": "አደራ ሊንክ",
+            "url": "https://aderalink.com",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://aderalink.com/aderalink.png",
+              "width": 526,
+              "height": 513,
+              "caption": "AderaLink Logo"
+            },
+            "sameAs": [
+              "https://www.facebook.com/aderalink",
+              "https://t.me/aderalink",
+              "https://twitter.com/aderalink"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "telephone": "+251-911-000000",
+              "areaServed": "ET",
+              "availableLanguage": ["English", "Amharic"]
+            }
+          },
+          {
+            "@type": "RealEstateAgent",
+            "@id": "https://aderalink.com/#localbusiness",
+            "name": "AderaLink Rentals Ethiopia",
+            "image": "https://aderalink.com/aderalink_long.png",
+            "url": "https://aderalink.com",
+            "telephone": "+251-911-000000",
+            "priceRange": "$$",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Addis Ababa",
+              "addressRegion": "Addis Ababa",
+              "addressCountry": "ET"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 9.03,
+              "longitude": 38.74
+            },
+            "openingHoursSpecification": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ],
+              "opens": "00:00",
+              "closes": "23:59"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>
+      <h1>AderaLink — Ethiopian Property & Vehicle Rental Platform | አደራ ሊንክ</h1>
+      <p>
+        AderaLink is Ethiopia's premier rental platform for homes, apartments, condominium units, villas, car rentals, and commercial warehouses in Addis Ababa and across Ethiopia. Please enable JavaScript to access all features.
+      </p>
+    </noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
   </body>
 </html>

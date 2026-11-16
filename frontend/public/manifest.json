@@ -1,11 +1,15 @@
 {
   "short_name": "AderaLink",
-  "name": "AderaLink Home Renting",
+  "name": "AderaLink | Ethiopian Rental Platform | አደራ ሊንክ",
+  "description": "Ethiopia's premier trusted marketplace for verified homes, apartments, vehicles, and commercial warehouses.",
+  "categories": ["business", "lifestyle", "travel"],
+  "lang": "en-US",
   "icons": [
     {
       "src": "aderalink.png",
       "type": "image/png",
-      "sizes": "526x513"
+      "sizes": "526x513",
+      "purpose": "any maskable"
     },
     {
       "src": "favicon.ico",
@@ -15,15 +19,18 @@
     {
       "src": "logo192.png",
       "type": "image/png",
-      "sizes": "192x192"
+      "sizes": "192x192",
+      "purpose": "any maskable"
     },
     {
       "src": "logo512.png",
       "type": "image/png",
-      "sizes": "512x512"
+      "sizes": "512x512",
+      "purpose": "any maskable"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "theme_color": "#1C1E17",
   "background_color": "#1C1E17"

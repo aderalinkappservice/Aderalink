@@ -17,6 +17,7 @@ import MapPicker from '../components/MapPicker';
 import PropertyGallery from '../components/PropertyGallery';
 import ReviewsSection from '../components/ReviewsSection';
 import BackToListings from '../components/BackToListings';
+import SEO from '../components/SEO';
 import './PropertyDetails.css';
 
 function PropertyDetails() {
@@ -103,6 +104,27 @@ function PropertyDetails() {
 
   return (
     <section className="property-details">
+      <SEO
+        title={`${property.title} - ${property.price ? Number(property.price).toLocaleString() : '0'} ETB/mo`}
+        description={`${property.title} in ${getLocationLabel(property.location, language)}. ${property.description ? property.description.slice(0, 150) : 'Verified rental listing on AderaLink with direct owner contact and transparent pricing.'}`}
+        image={property.images?.[0] || 'https://aderalink.com/aderalink_long.png'}
+        keywords={`aderalink, ${property.title}, ${getLocationLabel(property.location, language)}, ${property.category || 'rentals'}, rent in ethiopia`}
+        type="article"
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "Product",
+          "name": property.title,
+          "image": property.images || ["https://aderalink.com/aderalink_long.png"],
+          "description": property.description || property.title,
+          "offers": {
+            "@type": "Offer",
+            "price": property.price || "0",
+            "priceCurrency": "ETB",
+            "availability": property.isAvailable !== false ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+            "url": `https://aderalink.com/property/${property._id}`
+          }
+        }}
+      />
       <div className="property-details-header">
         <div>
           <BackToListings fallbackTo="/" />

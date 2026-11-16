@@ -1,5 +1,6 @@
 import { useI18n } from '../i18n';
 import BackToListings from '../components/BackToListings';
+import SEO from '../components/SEO';
 import './Contact.css';
 
 function Contact() {
@@ -7,6 +8,11 @@ function Contact() {
 
   return (
     <section className="contact-page">
+      <SEO
+        title={t('Contact AderaLink Support | Customer Help Desk')}
+        description="Need assistance with property or vehicle rentals on AderaLink? Contact our dedicated support team in Addis Ababa for quick guidance and help."
+        keywords="aderalink contact, aderalink support, adera link phone, ethiopian rental support, አደራ ሊንክ አድራሻ"
+      />
       <BackToListings fallbackTo="/" />
       <header className="contact-hero">
         <p className="contact-kicker">{t('Contact')}</p>

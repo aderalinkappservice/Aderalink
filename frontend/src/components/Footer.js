@@ -29,7 +29,12 @@ function Footer() {
         <div className="footer-links">
           <h3>{t('Explore')}</h3>
           <NavLink to="/">{t('Home')}</NavLink>
-          <a href="/#listings">{t('Listings')}</a>
+          <NavLink to="/listings">{t('All Listings')}</NavLink>
+          <NavLink to="/listings?category=homes">{t('Homes & Apartments')}</NavLink>
+          <NavLink to="/listings?category=cars">{t('Car Rentals')}</NavLink>
+          <NavLink to="/listings?category=warehouses">{t('Warehouses')}</NavLink>
+          <NavLink to="/listings?category=commercial">{t('Commercial Spaces')}</NavLink>
+          <NavLink to="/contact">{t('Contact')}</NavLink>
         </div>
 
         <div className="footer-contact">
@@ -57,7 +62,7 @@ function Footer() {
       </div>
 
       <div className="footer-bottom">
-        <span>{t('© 2026 Home Renting App. All rights reserved.')}</span>
+        <span>{t('© 2026 AderaLink. All rights reserved.')}</span>
         <span>{t('Mon - Sat, 8:00 AM - 6:00 PM')}</span>
       </div>
     </footer>

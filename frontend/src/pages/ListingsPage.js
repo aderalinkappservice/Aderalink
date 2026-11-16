@@ -24,6 +24,7 @@ import { useI18n } from '../i18n';
 import { getLocationLabel } from '../constants/locationOptions';
 import BackToListings from '../components/BackToListings';
 import { filterProperties } from '../utils/flexibleSearch';
+import SEO from '../components/SEO';
 import './Home.css';
 import './ListingsPage.css';
 
@@ -352,6 +353,11 @@ function ListingsPage() {
 
   return (
     <div className="listings-page-container">
+      <SEO
+        title={pageTitle}
+        description={`Browse ${filteredProperties.length} verified listings for ${pageTitle} in Ethiopia on AderaLink with transparent pricing and direct host contact.`}
+        keywords={`aderalink, ${pageTitle}, ethiopian rentals, houses for rent addis ababa, car rental ethiopia, warehouse ethiopia, አደራ ሊንክ`}
+      />
       {/* Top Breadcrumb & Navigation */}
       <div className="listings-page-topbar">
         <BackToListings

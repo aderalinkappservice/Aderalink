@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  
+  <!-- Home Page -->
+  <url>
+    <loc>https://aderalink.com/</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://aderalink.com/aderalink_long.png</image:loc>
+      <image:title>AderaLink - Ethiopian Rental Marketplace</image:title>
+      <image:caption>Find verified homes, apartments, cars, and warehouses for rent in Ethiopia.</image:caption>
+    </image:image>
+  </url>
+
+  <!-- All Listings -->
+  <url>
+    <loc>https://aderalink.com/listings</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>hourly</changefreq>
+    <priority>0.95</priority>
+  </url>
+
+  <!-- Category: Homes & Apartments -->
+  <url>
+    <loc>https://aderalink.com/listings?category=homes</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+  </url>
+
+  <!-- Category: Car Rentals -->
+  <url>
+    <loc>https://aderalink.com/listings?category=cars</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Category: Warehouses & Storage -->
+  <url>
+    <loc>https://aderalink.com/listings?category=warehouses</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- Category: Commercial Spaces -->
+  <url>
+    <loc>https://aderalink.com/listings?category=commercial</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Category: Land & Plots -->
+  <url>
+    <loc>https://aderalink.com/listings?category=land</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- Contact Us -->
+  <url>
+    <loc>https://aderalink.com/contact</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+  </url>
+
+  <!-- User Login -->
+  <url>
+    <loc>https://aderalink.com/login</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.50</priority>
+  </url>
+
+  <!-- User Registration -->
+  <url>
+    <loc>https://aderalink.com/register</loc>
+    <lastmod>2026-11-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.50</priority>
+  </url>
+</urlset>

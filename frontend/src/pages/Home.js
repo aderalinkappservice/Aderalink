@@ -29,6 +29,7 @@ import { useI18n } from '../i18n';
 import { getLocationLabel } from '../constants/locationOptions';
 import { groupPropertiesByRegion } from '../utils/regionUtils';
 import { filterProperties } from '../utils/flexibleSearch';
+import SEO from '../components/SEO';
 import './Home.css';
 
 function Home() {
@@ -616,6 +617,15 @@ function Home() {
   if (!isAuthenticated) {
     return (
       <section className="landing-page">
+        <SEO
+          title={
+            activeCategory && activeCategory !== 'all'
+              ? `${activeCategory.charAt(0).toUpperCase() + activeCategory.slice(1)} for Rent in Ethiopia`
+              : 'Ethiopian Property & Vehicle Rental Platform'
+          }
+          description="AderaLink (አደራ ሊንክ) connects you directly to verified homes, apartments, condominium units, villas, car rentals, and warehouses across Addis Ababa and all Ethiopian regional states with transparent pricing."
+          keywords="aderalink, adera link, ethiopian rentals, house for rent in ethiopia, house rent addis ababa, car rental addis ababa, warehouse rent ethiopia, condominium rent addis ababa, apartments for rent ethiopia, commercial space ethiopia, አደራ ሊንክ, አደራሊንክ, የቤት ኪራይ, የመኪና ኪራይ, የመጋዘን ኪራይ, ኮንዶሚኒየም ኪራይ, ቪላ ኪራይ"
+        />
         {/* Landing Hero */}
         <section className="landing-hero">
           <div className="landing-hero-content">
@@ -901,6 +911,15 @@ function Home() {
   // Authenticated users: directly display search filters and properties grid
   return (
     <section className="authenticated-home-page">
+      <SEO
+        title={
+          activeCategory && activeCategory !== 'all'
+            ? `${activeCategory.charAt(0).toUpperCase() + activeCategory.slice(1)} for Rent in Ethiopia`
+            : 'Ethiopian Property & Vehicle Rental Platform'
+        }
+        description="AderaLink (አደራ ሊንክ) connects you directly to verified homes, apartments, condominium units, villas, car rentals, and warehouses across Addis Ababa and all Ethiopian regional states with transparent pricing."
+        keywords="aderalink, adera link, ethiopian rentals, house for rent in ethiopia, house rent addis ababa, car rental addis ababa, warehouse rent ethiopia, condominium rent addis ababa, apartments for rent ethiopia, commercial space ethiopia, አደራ ሊንክ, አደራሊንክ, የቤት ኪራይ, የመኪና ኪራይ, የመጋዘን ኪራይ, ኮንዶሚኒየም ኪራይ, ቪላ ኪራይ"
+      />
       <div className="authenticated-home-header">
         <div>
           <h2>
@@ -994,6 +1013,62 @@ function Home() {
           </div>
         )}
       </div>
+
+      {/* SEO Informational Overview Section */}
+      <section className="home-seo-overview" aria-label="About AderaLink Rentals">
+        <div className="home-seo-container">
+          <div className="home-seo-header">
+            <h2>
+              {language === 'am'
+                ? 'አደራ ሊንክ (AderaLink) - የኢትዮጵያ አስተማማኝ የቤት፣ የመኪና እና የመጋዘን ኪራይ መድረክ'
+                : 'AderaLink - Ethiopia’s Premier Rental Marketplace for Homes, Vehicles & Commercial Properties'}
+            </h2>
+            <p className="home-seo-lead">
+              {language === 'am'
+                ? 'በአዲስ አበባ እና በመላው ኢትዮጵያ የሚገኙ የተረጋገጡ የመኖሪያ ቤቶች፣ አፓርታማዎች፣ የኪራይ መኪኖች፣ መጋዘኖች እና የንግድ ቦታዎችን በቀላሉ ያግኙ ወይም ያከራዩ።'
+                : 'Discover verified houses, modern apartments, daily & monthly car rentals, secure storage warehouses, and prime commercial spaces across Addis Ababa and Ethiopia.'}
+            </p>
+          </div>
+
+          <div className="home-seo-grid">
+            <div className="home-seo-card">
+              <h3>
+                <LuHouse size={18} />
+                <span>{language === 'am' ? 'የመኖሪያ ቤቶች እና አፓርታማዎች' : 'Houses & Condominiums'}</span>
+              </h3>
+              <p>
+                {language === 'am'
+                  ? 'ቦሌ፣ ሲኤምሲ፣ ሳርቤት፣ ካዛንቺስ፣ ገርጂ እና ሌሎች ተመራጭ አካባቢዎች የሚገኙ ኮንዶሚኒየሞች፣ ቪላዎች እና ሙሉ አፓርታማዎች በተመጣጣኝ ዋጋ።'
+                  : 'Rent quality villas, furnished studios, 20/80 condominiums, and luxury apartments in Bole, CMC, Sarbet, Kazanchis, Gerji, and top residential hubs.'}
+              </p>
+            </div>
+
+            <div className="home-seo-card">
+              <h3>
+                <LuCar size={18} />
+                <span>{language === 'am' ? 'የመኪና ኪራይ አገልግሎት' : 'Car & Vehicle Rentals'}</span>
+              </h3>
+              <p>
+                {language === 'am'
+                  ? 'ቶዮታ ቪትዝ (Vitz)፣ ኮሮላ (Corolla)፣ RAV4፣ አነስተኛ አውቶቡሶችና የጭነት መኪኖች በዕለት፣ በሳምንት ወይም በወር ኪራይ ከአስተማማኝ አከራዮች ጋር።'
+                  : 'Rent Toyota Vitz, Corolla, compact SUVs, executive cars, and minibuses with transparent daily, weekly, or monthly rates.'}
+              </p>
+            </div>
+
+            <div className="home-seo-card">
+              <h3>
+                <LuWarehouse size={18} />
+                <span>{language === 'am' ? 'መጋዘኖችና የንግድ ቦታዎች' : 'Warehouses & Commercial'}</span>
+              </h3>
+              <p>
+                {language === 'am'
+                  ? 'ለማከማቻ፣ ለማምረቻ እና ለቢሮ አገልግሎት የሚውሉ ሰፋፊ መጋዘኖች፣ ሱቆች እና የንግድ አዳራሾች በዋና ዋና የኢትዮጵያ ከተሞች።'
+                  : 'Find secure logistics warehouses, retail storefronts, and office spaces with direct owner contact and no hidden middlemen fees.'}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Sign In Required Modal Popup */}
       <Modal
