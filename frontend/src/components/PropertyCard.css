@@ -107,36 +107,36 @@
 
 /* Available state */
 .property-card-availability-toggle.is-available {
-  background: rgba(30, 60, 25, 0.88);
-  color: #a3e635;
-  border-color: rgba(163, 230, 53, 0.4);
+  background: var(--badge-avail-bg);
+  color: var(--badge-avail-text);
+  border-color: rgba(37, 70, 32, 0.3);
 }
 
 .property-card-availability-toggle.is-available .availability-toggle-switch {
-  background: #4b5320;
-  border-color: #a3e635;
+  background: var(--accent-primary);
+  border-color: var(--badge-avail-text);
 }
 
 .property-card-availability-toggle.is-available .availability-toggle-thumb {
   transform: translateX(12px);
-  background: #a3e635;
+  background: var(--badge-avail-text);
 }
 
 /* Unavailable state */
 .property-card-availability-toggle.is-unavailable {
-  background: rgba(40, 20, 20, 0.88);
-  color: #f87171;
-  border-color: rgba(248, 113, 113, 0.4);
+  background: var(--badge-unavail-bg);
+  color: var(--badge-unavail-text);
+  border-color: rgba(138, 41, 28, 0.3);
 }
 
 .property-card-availability-toggle.is-unavailable .availability-toggle-switch {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(248, 113, 113, 0.4);
+  background: rgba(138, 41, 28, 0.3);
+  border-color: var(--badge-unavail-text);
 }
 
 .property-card-availability-toggle.is-unavailable .availability-toggle-thumb {
   transform: translateX(0);
-  background: #f87171;
+  background: var(--badge-unavail-text);
 }
 
 /* Switch track & thumb inside toggle pill */

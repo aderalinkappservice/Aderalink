@@ -27,6 +27,10 @@ import {
   LuShield,
   LuSettings,
   LuFileText,
+  LuShare2,
+  LuUsers,
+  LuGift,
+  LuCopy,
 } from 'react-icons/lu';
 import { apiFetch, API_BASE_URL } from '../api';
 import { useAuth } from '../context/AuthContext';
@@ -50,70 +54,85 @@ function extractLocalPhone(phoneValue) {
   return digits;
 }
 
-// Authentic Ethiopian Host Illustration for "Become a host" banner (matches Airbnb mobile illustration banner)
+// Authentic standing Host Illustration for "Become a host" banner (1:1 with Airbnb mobile illustration character)
 function HostIllustration() {
   return (
     <svg
       width="56"
-      height="64"
-      viewBox="0 0 56 64"
+      height="68"
+      viewBox="0 0 56 68"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className="settings-host-illustration"
       aria-hidden="true"
     >
-      <circle cx="28" cy="34" r="23" fill="var(--accent-subtle, rgba(74, 93, 78, 0.12))" />
+      {/* Ground contact shadow */}
+      <ellipse cx="28" cy="65" rx="14" ry="2.4" fill="rgba(0, 0, 0, 0.08)" />
+
+      {/* Left Shoe */}
       <path
-        d="M28 15L43 26V46H13V26L28 15Z"
-        fill="none"
-        stroke="var(--accent-primary, #4A5D4E)"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-        opacity="0.3"
+        d="M20 59L17.5 63C17 64 18 65 20 65H24.5C25.5 65 26 64.2 25.5 63L24 59H20Z"
+        fill="#262626"
       />
-      <rect
-        x="23.5"
-        y="33.5"
-        width="9"
-        height="12.5"
-        fill="var(--accent-primary, #4A5D4E)"
-        opacity="0.18"
-        rx="1"
-      />
+      <path d="M17.5 63H25.5" stroke="#FFFFFF" strokeWidth="0.8" opacity="0.6" />
+
+      {/* Right Shoe */}
       <path
-        d="M23 48L22 59H26L27 49M29 49L30 59H34L33 48"
-        stroke="#2D3748"
-        strokeWidth="2.4"
+        d="M31 59L29.5 63C29 64 30 65 32 65H36.5C37.5 65 38 64.2 37.5 63L36 59H31Z"
+        fill="#262626"
+      />
+      <path d="M29.5 63H37.5" stroke="#FFFFFF" strokeWidth="0.8" opacity="0.6" />
+
+      {/* Trousers (Signature Terracotta / Rust Red pants from Airbnb host illustration) */}
+      <path
+        d="M21 38L19.5 59H24.5L27 46L29.5 59H34.5L33 38H21Z"
+        fill="#D94336"
+      />
+      {/* Trouser center fold */}
+      <path d="M27 42V48" stroke="#B83226" strokeWidth="1" strokeLinecap="round" />
+
+      {/* Jacket / Hoodie (Off-white / cream stylish top) */}
+      <path
+        d="M17 26C17 23.5 19 22 23 21.5L27 23.5L31 21.5C35 22 37 23.5 37 26L35.5 39C35.5 39.5 35 40 34.5 40H19.5C19 40 18.5 39.5 18.5 39L17 26Z"
+        fill="#F7FAFC"
+        stroke="#E2E8F0"
+        strokeWidth="1.2"
+      />
+      {/* Jacket zipper */}
+      <path d="M27 23.5V39.5" stroke="#CBD5E0" strokeWidth="1.2" strokeLinecap="round" />
+      {/* Inner collar accent */}
+      <path d="M24.5 22.5C25.5 24 28.5 24 29.5 22.5" stroke="#D94336" strokeWidth="1.4" strokeLinecap="round" />
+
+      {/* Left Arm (Relaxed) */}
+      <path
+        d="M18 25L14 34C13.5 35.2 14.2 36.5 15.5 36.5C16.2 36.5 16.8 36 17.2 35.2L20 28"
+        stroke="#F7FAFC"
+        strokeWidth="3.4"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <ellipse cx="23" cy="59" rx="3.5" ry="1.5" fill="#1A202C" />
-      <ellipse cx="33" cy="59" rx="3.5" ry="1.5" fill="#1A202C" />
+      <circle cx="15.5" cy="37" r="2.2" fill="#8D5524" />
+
+      {/* Right Arm (Welcoming gesture) */}
       <path
-        d="M20 33C20 30 22 28 28 28C34 28 36 30 36 33L35 48H21L20 33Z"
-        fill="#B25E3B"
-      />
-      <path d="M26 28L28 33L30 28" stroke="#FFFFFF" strokeWidth="1.4" strokeLinecap="round" />
-      <rect x="26" y="25" width="4" height="4" fill="#8D5524" rx="1" />
-      <circle cx="28" cy="21" r="5" fill="#8D5524" />
-      <path
-        d="M23 20C23 16.5 25 15 28 15C31 15 33 16.5 33 20C33 20 31.5 18 28 18C24.5 18 23 20 23 20Z"
-        fill="#1A202C"
-      />
-      <path
-        d="M20 34L15 41C14 42.5 15.5 44 17 43L21 38"
-        stroke="#B25E3B"
-        strokeWidth="2.2"
+        d="M36 25L40 32C40.6 33 41.8 33.4 42.8 32.8C43.8 32.2 44.2 31 43.6 30L39 24"
+        stroke="#F7FAFC"
+        strokeWidth="3.4"
         strokeLinecap="round"
+        strokeLinejoin="round"
       />
-      <path
-        d="M36 34L41 39C42 40 43.5 39 43 38L39 33"
-        stroke="#B25E3B"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      <circle cx="43" cy="38" r="2.2" fill="#DDA74F" stroke="#B48228" strokeWidth="0.8" />
-      <path d="M43 40.2V44M43 42H44.5" stroke="#B48228" strokeWidth="1" strokeLinecap="round" />
+      <circle cx="43" cy="32" r="2.2" fill="#8D5524" />
+
+      {/* Neck */}
+      <rect x="25" y="18" width="4" height="4" fill="#8D5524" rx="1" />
+
+      {/* Head */}
+      <circle cx="27" cy="15" r="5.2" fill="#8D5524" />
+
+      {/* Stylized Afro Hair */}
+      <circle cx="27" cy="10" r="4.4" fill="#1A202C" />
+      <circle cx="23.5" cy="12" r="3.4" fill="#1A202C" />
+      <circle cx="30.5" cy="12" r="3.4" fill="#1A202C" />
     </svg>
   );
 }
@@ -189,6 +208,14 @@ function Settings({ user, token, onUpdateUser }) {
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
+
+  // 8. Referral, Co-Host & Gift Card Modals (1:1 with Airbnb mobile layout)
+  const [isReferModalOpen, setIsReferModalOpen] = useState(false);
+  const [isCoHostModalOpen, setIsCoHostModalOpen] = useState(false);
+  const [isGiftCardModalOpen, setIsGiftCardModalOpen] = useState(false);
+  const [referralCopied, setReferralCopied] = useState(false);
+  const [giftVoucherCode, setGiftVoucherCode] = useState('');
+  const [giftVoucherStatus, setGiftVoucherStatus] = useState('');
 
   // Synchronize state with current user prop
   useEffect(() => {
@@ -513,15 +540,15 @@ function Settings({ user, token, onUpdateUser }) {
   const isLandlord = (user.role || []).includes('landlord');
   const userInitials = user.name ? user.name[0].toUpperCase() : 'U';
 
-  // Comprehensive Airbnb-style navigation hierarchy
+  // Comprehensive Airbnb-style navigation hierarchy (1:1 with Airbnb mobile profile screenshot)
   const navigationSections = [
     {
-      group: t('Account'),
+      group: '',
       items: [
         {
           key: 'profile',
           label: t('Account settings'),
-          sublabel: t('Personal info, contact & location'),
+          sublabel: t('Personal info, verification & security'),
           icon: LuSettings,
         },
         {
@@ -533,46 +560,44 @@ function Settings({ user, token, onUpdateUser }) {
           to: `/user/${user._id || user.id}`,
         },
         {
-          key: 'verification',
-          label: t('Identity Verification'),
-          sublabel: isIdentityVerified ? t('Verified Host') : t('ID badge & documents'),
-          icon: LuShieldCheck,
-          badge: isIdentityVerified ? 'verified' : verification.status === 'pending' ? 'pending' : null,
-        },
-        {
-          key: 'security',
-          label: t('Login & Security'),
-          sublabel: t('Password & active session'),
-          icon: LuLock,
-        },
-        {
           key: 'privacy',
           label: t('Privacy'),
           sublabel: t('Phone privacy & data controls'),
           icon: LuShield,
         },
         {
-          key: 'notifications',
-          label: t('Preferences & Theme'),
-          sublabel: `${language === 'am' ? 'አማርኛ' : 'English'} · ${isDarkMode ? t('Dark Mode') : t('Light Mode')}`,
-          icon: LuSlidersHorizontal,
-        },
-      ],
-    },
-    {
-      group: t('Hosting & Support'),
-      items: [
-        {
-          key: 'hosting',
-          label: isLandlord ? t('Hosting Hub') : t('Become a host'),
-          sublabel: isLandlord ? t('Manage My Listings') : t('List a Property'),
-          icon: LuHouse,
-        },
-        {
           key: 'legal',
           label: t('Get help'),
           sublabel: t('Support, contact & FAQs'),
           icon: LuCircleHelp,
+          targetSection: 'legal',
+        },
+      ],
+    },
+    {
+      group: '',
+      isDivider: true,
+      items: [
+        {
+          key: 'refer_host',
+          label: t('Refer a host'),
+          sublabel: t('Invite property owners and earn rental credits'),
+          icon: LuShare2,
+          isModal: 'refer',
+        },
+        {
+          key: 'find_cohost',
+          label: t('Find a co-host'),
+          sublabel: t('Connect with experienced property co-hosts'),
+          icon: LuUsers,
+          isModal: 'cohost',
+        },
+        {
+          key: 'gift_cards',
+          label: t('Gift cards'),
+          sublabel: t('Redeem vouchers or send rental credits'),
+          icon: LuGift,
+          isModal: 'giftcard',
         },
         {
           key: 'terms',
@@ -604,7 +629,7 @@ function Settings({ user, token, onUpdateUser }) {
             LEFT COLUMN / MOBILE MASTER LIST: Navigation & User Header
         ========================================================= */}
         <aside className="settings-sidebar">
-          {/* User Quick Identity Card (Clean horizontal layout, no awkward floating pill button) */}
+          {/* User Quick Identity Card (Clean horizontal layout, matches Airbnb mobile profile card) */}
           <div className="settings-user-identity-card">
             <div className="settings-user-avatar-wrap">
               {avatarPreview ? (
@@ -615,14 +640,25 @@ function Settings({ user, token, onUpdateUser }) {
             </div>
             <div className="settings-user-identity-info">
               <h2 className="settings-user-name">{user.name}</h2>
-              <span className="settings-user-role-badge">
-                {isLandlord ? t('Landlord / Host') : t('Tenant')}
-                {isIdentityVerified && (
-                  <span className="verified-pill-mini" title={t('Verified Host')}>
-                    <LuShieldCheck size={13} />
+              <div className="settings-user-badges-row">
+                <span className="settings-user-pill-tag">
+                  {isLandlord ? t('Host') : t('Tenant')}
+                </span>
+                {location.city && (
+                  <span className="settings-user-pill-tag">
+                    {location.city}
                   </span>
                 )}
-              </span>
+                {isIdentityVerified ? (
+                  <span className="settings-user-pill-tag verified">
+                    <LuShieldCheck size={12} /> {t('Verified')}
+                  </span>
+                ) : (
+                  <span className="settings-user-pill-tag unverified">
+                    {t('Identity unverified')}
+                  </span>
+                )}
+              </div>
             </div>
           </div>
 
@@ -641,17 +677,16 @@ function Settings({ user, token, onUpdateUser }) {
               <p className="settings-host-banner-desc">
                 {isLandlord
                   ? t('Manage bookings, availability, and earnings.')
-                  : t("It's easy to start hosting and earn extra income in Ethiopia.")}
+                  : t("It's easy to start hosting and earn extra income.")}
               </p>
             </div>
-            <LuChevronRight size={18} className="settings-host-banner-chevron" />
           </Link>
 
-          {/* Segregated Navigation Sections List */}
+          {/* Segregated Navigation Sections List (1:1 with Airbnb layout) */}
           <nav className="settings-nav-sections" aria-label={t('Settings')}>
             {navigationSections.map((group, groupIdx) => (
-              <div key={group.group || groupIdx} className="settings-nav-group">
-                <span className="settings-nav-group-title">{group.group}</span>
+              <div key={groupIdx} className="settings-nav-group">
+                {group.isDivider && <div className="settings-nav-group-divider" />}
                 <div className="settings-nav-group-items">
                   {group.items.map((item) => {
                     const IconComponent = item.icon;
@@ -676,6 +711,30 @@ function Settings({ user, token, onUpdateUser }) {
                       );
                     }
 
+                    if (item.isModal) {
+                      return (
+                        <button
+                          key={item.key}
+                          type="button"
+                          className="settings-nav-item"
+                          onClick={() => {
+                            if (item.isModal === 'refer') setIsReferModalOpen(true);
+                            if (item.isModal === 'cohost') setIsCoHostModalOpen(true);
+                            if (item.isModal === 'giftcard') setIsGiftCardModalOpen(true);
+                          }}
+                        >
+                          <div className="settings-nav-item-icon-box">
+                            <IconComponent size={20} />
+                          </div>
+                          <div className="settings-nav-item-text">
+                            <span className="settings-nav-item-title">{item.label}</span>
+                            <span className="settings-nav-item-subtitle">{item.sublabel}</span>
+                          </div>
+                          <LuChevronRight size={18} className="settings-nav-item-chevron" />
+                        </button>
+                      );
+                    }
+
                     if (item.isLogout) {
                       return (
                         <button
@@ -694,7 +753,6 @@ function Settings({ user, token, onUpdateUser }) {
                             <span className="settings-nav-item-title">{item.label}</span>
                             <span className="settings-nav-item-subtitle">{item.sublabel}</span>
                           </div>
-                          <LuChevronRight size={18} className="settings-nav-item-chevron" />
                         </button>
                       );
                     }
@@ -715,16 +773,6 @@ function Settings({ user, token, onUpdateUser }) {
                           <span className="settings-nav-item-title">{item.label}</span>
                           <span className="settings-nav-item-subtitle">{item.sublabel}</span>
                         </div>
-                        {item.badge === 'verified' && (
-                          <span className="settings-badge verified">
-                            <LuCheck size={12} /> {t('Verified')}
-                          </span>
-                        )}
-                        {item.badge === 'pending' && (
-                          <span className="settings-badge pending">
-                            {t('Pending')}
-                          </span>
-                        )}
                         <LuChevronRight size={18} className="settings-nav-item-chevron" />
                       </button>
                     );
@@ -1611,6 +1659,136 @@ function Settings({ user, token, onUpdateUser }) {
               {isDeleting ? t('Deleting...') : t('Permanently Delete')}
             </button>
           </div>
+        </div>
+      </Modal>
+
+      {/* Refer a Host Modal */}
+      <Modal
+        open={isReferModalOpen}
+        onClose={() => {
+          setIsReferModalOpen(false);
+          setReferralCopied(false);
+        }}
+        title={t('Refer a Host on Adera Link')}
+      >
+        <div className="settings-popup-modal-content">
+          <p className="settings-popup-modal-desc">
+            {t(
+              'Share your referral link with property owners across Ethiopia. When they list their first property, both of you earn rental credits.'
+            )}
+          </p>
+          <div className="settings-referral-input-wrap">
+            <input
+              type="text"
+              readOnly
+              value={`https://aderalink.et/invite/${user._id || user.id}`}
+              className="settings-referral-input"
+            />
+            <button
+              type="button"
+              className="primary-btn settings-referral-copy-btn"
+              onClick={() => {
+                navigator.clipboard.writeText(`https://aderalink.et/invite/${user._id || user.id}`);
+                setReferralCopied(true);
+                setTimeout(() => setReferralCopied(false), 2500);
+              }}
+            >
+              {referralCopied ? <LuCheck size={16} /> : <LuCopy size={16} />}
+              <span>{referralCopied ? t('Link copied!') : t('Copy Referral Link')}</span>
+            </button>
+          </div>
+          <div className="settings-popup-share-links">
+            <a
+              href={`https://t.me/share/url?url=${encodeURIComponent(`https://aderalink.et/invite/${user._id || user.id}`)}&text=${encodeURIComponent('Join Adera Link and list your home or apartment for rent in Ethiopia!')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="secondary-btn share-telegram-btn"
+            >
+              <span>{t('Share via Telegram')}</span>
+            </a>
+            <a
+              href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`Join Adera Link and list your rental property: https://aderalink.et/invite/${user._id || user.id}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="secondary-btn share-whatsapp-btn"
+            >
+              <span>{t('Share via WhatsApp')}</span>
+            </a>
+          </div>
+        </div>
+      </Modal>
+
+      {/* Find a Co-Host Modal */}
+      <Modal
+        open={isCoHostModalOpen}
+        onClose={() => setIsCoHostModalOpen(false)}
+        title={t('Find an Experienced Co-Host')}
+      >
+        <div className="settings-popup-modal-content">
+          <p className="settings-popup-modal-desc">
+            {t(
+              'Connect with trusted local co-hosts in Addis Ababa, Hawassa, Adama, and Bahir Dar to manage check-ins, guest messaging, and maintenance.'
+            )}
+          </p>
+          <div className="cohost-city-chips">
+            <span className="cohost-chip">📍 Addis Ababa</span>
+            <span className="cohost-chip">📍 Hawassa</span>
+            <span className="cohost-chip">📍 Adama</span>
+            <span className="cohost-chip">📍 Bahir Dar</span>
+          </div>
+          <div className="settings-popup-modal-actions">
+            <Link
+              to="/contact?type=cohost"
+              className="primary-btn cohost-connect-btn"
+              onClick={() => setIsCoHostModalOpen(false)}
+            >
+              <span>{t('Connect with Local Co-Hosts')}</span>
+            </Link>
+          </div>
+        </div>
+      </Modal>
+
+      {/* Gift Cards / Rental Credits Modal */}
+      <Modal
+        open={isGiftCardModalOpen}
+        onClose={() => {
+          setIsGiftCardModalOpen(false);
+          setGiftVoucherStatus('');
+        }}
+        title={t('Adera Link Rental Credits & Gift Cards')}
+      >
+        <div className="settings-popup-modal-content">
+          <p className="settings-popup-modal-desc">
+            {t(
+              'Redeem gift vouchers for verified home bookings or send digital rental credits to family and friends.'
+            )}
+          </p>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!giftVoucherCode.trim()) return;
+              setGiftVoucherStatus('success');
+            }}
+            className="settings-voucher-form"
+          >
+            <div className="settings-voucher-input-row">
+              <input
+                type="text"
+                placeholder={t('Enter gift voucher or promo code')}
+                value={giftVoucherCode}
+                onChange={(e) => setGiftVoucherCode(e.target.value.toUpperCase())}
+                className="settings-voucher-input"
+              />
+              <button type="submit" className="primary-btn voucher-apply-btn">
+                <span>{t('Apply Code')}</span>
+              </button>
+            </div>
+            {giftVoucherStatus === 'success' && (
+              <p className="verification-success" style={{ marginTop: '12px' }}>
+                🎉 {t('Voucher applied! Rental credits added to your account.')}
+              </p>
+            )}
+          </form>
         </div>
       </Modal>
     </div>

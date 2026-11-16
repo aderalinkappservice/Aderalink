@@ -19,7 +19,7 @@
 
 .uploader-limit {
   font-weight: 500;
-  color: var(--accent-primary, #4A5D4E);
+  color: var(--accent-primary);
 }
 
 .uploader-hint {
@@ -47,7 +47,7 @@
 .uploader-item {
   position: relative;
   aspect-ratio: 4 / 3;
-  border-radius: 6px;
+  border-radius: var(--input-radius, 10px);
   overflow: hidden;
   border: 1px solid var(--border-color);
   background: var(--bg-main);
@@ -74,12 +74,12 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  background: rgba(16, 185, 129, 0.95);
+  background: var(--accent-primary);
   color: #ffffff;
   font-size: 0.72rem;
   font-weight: 600;
-  padding: 2px 6px;
-  border-radius: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(2px);
 }
@@ -133,7 +133,7 @@
 }
 
 .uploader-action-btn.set-cover-btn:hover {
-  background: var(--accent-primary, #4A5D4E);
+  background: var(--accent-primary);
   opacity: 1;
 }
 
@@ -144,7 +144,7 @@
   justify-content: center;
   aspect-ratio: 4 / 3;
   border: 2px dashed var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--input-radius, 10px);
   background: var(--bg-main);
   cursor: pointer;
   transition: all 0.2s ease;
@@ -154,8 +154,8 @@
 
 .uploader-dropzone:hover,
 .uploader-dropzone.is-dragging {
-  border-color: var(--accent-primary, #4A5D4E);
-  background: rgba(74, 93, 78, 0.05);
+  border-color: var(--accent-primary);
+  background: var(--link-hover-bg);
 }
 
 .uploader-placeholder {
@@ -169,12 +169,12 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--surface-color, #ffffff);
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--accent-primary, #4A5D4E);
+  color: var(--accent-primary);
   margin-bottom: 2px;
 }
 
@@ -200,8 +200,8 @@
 .uploader-spinner {
   width: 24px;
   height: 24px;
-  border: 3px solid rgba(74, 93, 78, 0.2);
-  border-top-color: var(--accent-primary, #4A5D4E);
+  border: 3px solid var(--border-color);
+  border-top-color: var(--accent-primary);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }

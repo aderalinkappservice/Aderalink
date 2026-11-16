@@ -43,7 +43,7 @@
   height: 52px;
   border-radius: 6px;
   background: var(--accent-subtle, rgba(74, 93, 78, 0.12));
-  color: var(--accent-primary, #4A5D4E);
+  color: var(--accent-primary);
   flex-shrink: 0;
 }
 
@@ -257,12 +257,12 @@ body.dark .admin-toast.success {
 }
 
 .admin-tab:hover {
-  color: var(--accent-primary, #4A5D4E);
+  color: var(--accent-primary);
 }
 
 .admin-tab.active {
-  color: var(--accent-primary, #4A5D4E);
-  border-bottom-color: var(--accent-primary, #4A5D4E);
+  color: var(--accent-primary);
+  border-bottom-color: var(--accent-primary);
 }
 
 .tab-pill {
@@ -313,7 +313,7 @@ body.dark .admin-toast.success {
 .admin-link-btn {
   background: none;
   border: none;
-  color: var(--accent-primary, #4A5D4E);
+  color: var(--accent-primary);
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
@@ -430,8 +430,8 @@ body.dark .admin-toast.success {
 }
 
 .admin-icon-btn:hover {
-  color: var(--accent-primary, #4A5D4E);
-  border-color: var(--accent-primary, #4A5D4E);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
   transform: scale(1.08);
 }
 
@@ -572,7 +572,7 @@ body.dark .admin-table tbody tr:hover {
 .you-pill {
   margin-left: 6px;
   font-size: 0.75rem;
-  color: var(--accent-primary, #4A5D4E);
+  color: var(--accent-primary);
   font-weight: 600;
 }
 
@@ -699,7 +699,7 @@ body.dark .admin-table tbody tr:hover {
   align-items: center;
   gap: 4px;
   font-size: 0.75rem;
-  color: var(--accent-primary, #4A5D4E);
+  color: var(--accent-primary);
   text-decoration: none;
 }
 
@@ -1063,7 +1063,7 @@ body.dark .tab-pill {
   background: rgba(74, 93, 78, 0.08);
   padding: 10px 14px;
   border-radius: 4px;
-  border-left: 3px solid var(--accent-primary, #4A5D4E);
+  border-left: 3px solid var(--accent-primary);
 }
 
 body.dark .admin-pw-modal-hint {
@@ -1116,7 +1116,7 @@ body.dark .admin-pw-modal-hint {
 }
 
 .admin-table-link:hover {
-  color: var(--accent-primary, #4A5D4E);
+  color: var(--accent-primary);
   text-decoration: underline;
 }
 
@@ -1135,7 +1135,7 @@ body.dark .admin-pw-modal-hint {
 
 .admin-textarea:focus {
   outline: none;
-  border-color: var(--accent-primary, #4A5D4E);
+  border-color: var(--accent-primary);
   box-shadow: 0 0 0 3px rgba(74, 93, 78, 0.15);
 }
 

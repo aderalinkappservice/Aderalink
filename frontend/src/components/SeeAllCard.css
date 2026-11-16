@@ -22,10 +22,10 @@
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 14px;
+  border-radius: var(--card-radius, 14px);
   overflow: hidden;
-  background: #f1f5f9;
-  border: 1.5px dashed rgba(28, 30, 23, 0.18);
+  background: var(--bg-surface-subtle);
+  border: 1.5px dashed var(--border-color);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -34,20 +34,20 @@
 }
 
 body.dark .see-all-media-wrap {
-  background: #25281e;
-  border-color: rgba(255, 255, 255, 0.18);
+  background: var(--bg-surface-subtle);
+  border-color: var(--border-color);
 }
 
 .see-all-card:hover .see-all-media-wrap {
-  background: #e2e8f0;
-  border-color: #C8BA9F;
+  background: var(--bg-card);
+  border-color: var(--accent-secondary);
   border-style: solid;
   transform: translateY(-2px);
 }
 
 body.dark .see-all-card:hover .see-all-media-wrap {
-  background: #2f3326;
-  border-color: #C8BA9F;
+  background: var(--bg-card);
+  border-color: var(--accent-secondary);
 }
 
 /* Airbnb-style stacked thumbnails inside the See All card */
@@ -138,34 +138,22 @@ body.dark .see-all-icon-circle {
 .see-all-label {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #1C1E17;
+  color: var(--text-primary);
   display: inline-flex;
   align-items: center;
   gap: 5px;
   transition: gap 0.2s ease, color 0.2s ease;
 }
 
-body.dark .see-all-label {
-  color: #F7F5EE;
-}
-
 .see-all-card:hover .see-all-label {
-  color: #8c7650;
+  color: var(--accent-secondary);
   gap: 8px;
-}
-
-body.dark .see-all-card:hover .see-all-label {
-  color: #C8BA9F;
 }
 
 .see-all-sub {
   font-size: 0.82rem;
-  color: #64748b;
+  color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-body.dark .see-all-sub {
-  color: rgba(247, 245, 238, 0.6);
 }

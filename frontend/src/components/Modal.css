@@ -79,7 +79,7 @@
   }
 
   .modal-card {
-    border-radius: 6px;
+    border-radius: var(--card-radius, 14px);
     max-height: 95vh;
   }
 

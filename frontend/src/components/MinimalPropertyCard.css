@@ -22,14 +22,14 @@
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 14px;
+  border-radius: var(--card-radius, 14px);
   overflow: hidden;
-  background: #e2e8f0;
+  background: var(--bg-surface-subtle);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
 }
 
 body.dark .minimal-card-media {
-  background: #25281e;
+  background: var(--bg-surface-subtle);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
@@ -71,9 +71,9 @@ body.dark .minimal-card-media {
 }
 
 .minimal-bookmark-btn.is-bookmarked {
-  background: #C8BA9F;
-  color: #1C1E17;
-  border-color: #C8BA9F;
+  background: var(--accent-secondary);
+  color: var(--btn-primary-text);
+  border-color: var(--accent-secondary);
 }
 
 .minimal-card-info {
@@ -88,41 +88,29 @@ body.dark .minimal-card-media {
   font-size: 0.95rem;
   font-weight: 600;
   line-height: 1.3;
-  color: #1C1E17;
+  color: var(--text-primary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   letter-spacing: -0.01em;
 }
 
-body.dark .minimal-card-title {
-  color: #F7F5EE;
-}
-
 .minimal-card-location {
   margin: 0;
   font-size: 0.82rem;
-  color: #64748b;
+  color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-body.dark .minimal-card-location {
-  color: rgba(247, 245, 238, 0.6);
-}
-
 .minimal-card-price {
   margin: 2px 0 0;
   font-size: 0.92rem;
-  color: #1C1E17;
+  color: var(--text-primary);
   display: flex;
   align-items: baseline;
   gap: 3px;
-}
-
-body.dark .minimal-card-price {
-  color: #F7F5EE;
 }
 
 .minimal-price-value {
@@ -132,9 +120,5 @@ body.dark .minimal-card-price {
 .minimal-price-unit {
   font-size: 0.78rem;
   font-weight: 400;
-  color: #64748b;
-}
-
-body.dark .minimal-price-unit {
-  color: rgba(247, 245, 238, 0.55);
+  color: var(--text-muted);
 }

@@ -51,6 +51,18 @@
   --badge-avail-text: #254620;
   --badge-unavail-bg: #FCEBE8;
   --badge-unavail-text: #8A291C;
+  --badge-pending-bg: #FEF3C7;
+  --badge-pending-text: #92400E;
+  --badge-info-bg: #E0F2FE;
+  --badge-info-text: #0369A1;
+
+  /* Form & Interactive Elements */
+  --input-bg: var(--bg-main);
+  --input-border: var(--border-color);
+  --input-border-focus: var(--accent-primary);
+  --input-radius: 10px;
+  --card-radius: 14px;
+  --pill-radius: 999px;
 
   /* Ambient Effects */
   --focus-ring: rgba(75, 83, 65, 0.25);
@@ -140,11 +152,23 @@ body.dark {
   --link-active-color: #C8BA9F;
   --link-active-bg: rgba(200, 186, 159, 0.22);
 
-  /* Status Badges (Identical across both themes) */
-  --badge-avail-bg: #E8F0E4;
-  --badge-avail-text: #21441C;
-  --badge-unavail-bg: #FCEBE8;
-  --badge-unavail-text: #8A291C;
+  /* Status Badges */
+  --badge-avail-bg: rgba(75, 120, 65, 0.24);
+  --badge-avail-text: #B4E1A8;
+  --badge-unavail-bg: rgba(185, 45, 45, 0.24);
+  --badge-unavail-text: #F8B4AC;
+  --badge-pending-bg: rgba(217, 119, 6, 0.22);
+  --badge-pending-text: #FCD34D;
+  --badge-info-bg: rgba(14, 165, 233, 0.22);
+  --badge-info-text: #7DD3FC;
+
+  /* Form & Interactive Elements */
+  --input-bg: var(--bg-surface-subtle);
+  --input-border: var(--border-color);
+  --input-border-focus: var(--accent-primary);
+  --input-radius: 10px;
+  --card-radius: 14px;
+  --pill-radius: 999px;
 
   /* Ambient Effects */
   --focus-ring: rgba(158, 178, 143, 0.32);
@@ -450,5 +474,73 @@ body.dark .back-link:hover {
     display: none !important;
   }
 }
+
+/* ============================================================
+   GLOBAL UNIFIED FORM INPUTS & SELECTS
+============================================================ */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="file"]),
+select,
+textarea {
+  font-family: var(--font-body);
+  border: 1px solid var(--border-color);
+  border-radius: var(--input-radius, 10px);
+  background: var(--input-bg, var(--bg-main));
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="file"]):focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.75;
+}
+
+/* ============================================================
+   GLOBAL UNIFIED STATUS BADGES
+============================================================ */
+.status-badge,
+.badge-avail,
+.badge-unavail,
+.badge-pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: var(--pill-radius, 999px);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.badge-avail {
+  background: var(--badge-avail-bg);
+  color: var(--badge-avail-text);
+  border: 1px solid rgba(37, 70, 32, 0.15);
+}
+
+.badge-unavail {
+  background: var(--badge-unavail-bg);
+  color: var(--badge-unavail-text);
+  border: 1px solid rgba(138, 41, 28, 0.15);
+}
+
+.badge-pending {
+  background: var(--badge-pending-bg);
+  color: var(--badge-pending-text);
+  border: 1px solid rgba(146, 64, 14, 0.15);
+}
+
 
 

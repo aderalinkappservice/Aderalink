@@ -7,7 +7,7 @@
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 32px;
   padding: 40px 36px;
-  border-radius: 8px;
+  border-radius: var(--card-radius, 14px);
   background: linear-gradient(
       135deg,
       rgba(75, 83, 65, 0.08) 0%,

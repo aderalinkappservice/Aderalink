@@ -171,9 +171,9 @@
 }
 
 .gallery-thumb-btn.is-active {
-  border-color: var(--accent-primary, #4A5D4E);
+  border-color: var(--accent-primary);
   opacity: 1;
-  box-shadow: 0 0 0 2px rgba(74, 93, 78, 0.3);
+  box-shadow: 0 0 0 2px var(--focus-ring);
 }
 
 /* Lightbox Modal */

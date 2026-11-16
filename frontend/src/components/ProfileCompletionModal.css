@@ -88,10 +88,10 @@
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  background: rgba(75, 83, 32, 0.25);
-  color: #a3e635;
-  border: 1px solid rgba(163, 230, 53, 0.25);
-  border-radius: 999px;
+  background: var(--badge-avail-bg);
+  color: var(--badge-avail-text);
+  border: 1px solid rgba(37, 70, 32, 0.2);
+  border-radius: var(--pill-radius, 999px);
   font-size: 0.78rem;
   font-weight: 600;
   width: fit-content;
@@ -159,24 +159,24 @@
 }
 
 .profile-prompt-input:focus {
-  border-color: var(--accent-primary, #4b5320);
-  box-shadow: 0 0 0 3px rgba(75, 83, 32, 0.25);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 /* Phone input with +251 badge */
 .profile-prompt-phone-wrap {
   display: flex;
   align-items: stretch;
-  background: var(--bg-surface, rgba(255, 255, 255, 0.04));
-  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.15));
-  border-radius: 10px;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--input-radius, 10px);
   overflow: hidden;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .profile-prompt-phone-wrap:focus-within {
-  border-color: var(--accent-primary, #4b5320);
-  box-shadow: 0 0 0 3px rgba(75, 83, 32, 0.25);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .profile-prompt-phone-prefix {
@@ -184,9 +184,9 @@
   align-items: center;
   justify-content: center;
   padding: 0 14px;
-  background: rgba(255, 255, 255, 0.05);
-  border-right: 1px solid var(--border-color, rgba(255, 255, 255, 0.12));
-  color: var(--text-muted, #94a3b8);
+  background: var(--bg-surface-accent);
+  border-right: 1px solid var(--border-color);
+  color: var(--text-secondary);
   font-size: 0.92rem;
   font-weight: 600;
   user-select: none;
@@ -202,7 +202,7 @@
 
 .profile-prompt-hint {
   font-size: 0.78rem;
-  color: var(--text-muted, #94a3b8);
+  color: var(--text-muted);
   margin-top: 2px;
 }
 
@@ -214,15 +214,15 @@
   gap: 12px;
   margin-top: 8px;
   padding-top: 14px;
-  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  border-top: 1px solid var(--border-color);
 }
 
 .profile-prompt-skip-btn {
-  padding: 11px 20px;
-  border-radius: 10px;
+  padding: 10px 20px;
+  border-radius: var(--pill-radius, 999px);
   border: 1px solid transparent;
   background: transparent;
-  color: var(--text-secondary, #94a3b8);
+  color: var(--text-secondary);
   font-size: 0.92rem;
   font-weight: 500;
   cursor: pointer;
@@ -230,27 +230,27 @@
 }
 
 .profile-prompt-skip-btn:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-primary, #ffffff);
+  background: var(--bg-surface-subtle);
+  color: var(--text-primary);
 }
 
 .profile-prompt-submit-btn {
-  padding: 11px 24px;
-  border-radius: 10px;
+  padding: 10px 24px;
+  border-radius: var(--pill-radius, 999px);
   border: none;
-  background: var(--accent-primary, #4b5320);
-  color: #ffffff;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 14px rgba(75, 83, 32, 0.35);
+  box-shadow: 0 4px 14px rgba(28, 30, 23, 0.15);
 }
 
 .profile-prompt-submit-btn:hover:not(:disabled) {
-  background: var(--accent-primary-hover, #5a6428);
+  background: var(--btn-primary-hover);
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(75, 83, 32, 0.45);
+  box-shadow: 0 6px 18px rgba(28, 30, 23, 0.22);
 }
 
 .profile-prompt-submit-btn:disabled,

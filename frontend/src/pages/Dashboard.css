@@ -42,7 +42,7 @@
 .dashboard-stats article {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--card-radius, 14px);
   padding: 22px 18px;
   box-shadow: var(--shadow-soft);
   text-align: center;
@@ -97,7 +97,7 @@
 .property-manage-item {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--card-radius, 14px);
   padding: 16px;
   box-shadow: var(--shadow-soft);
   display: flex;
@@ -126,7 +126,7 @@
 .property-add-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--card-radius, 14px);
   padding: 24px;
   display: flex;
   align-items: center;
@@ -150,7 +150,7 @@
 }
 
 .property-add-card:focus-visible {
-  outline: 2px solid var(--accent-primary, #4A5D4E);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 3px;
 }
 
@@ -238,36 +238,36 @@
 }
 
 .property-availability-row-btn.is-available {
-  background: rgba(75, 83, 32, 0.15);
-  color: #a3e635;
-  border-color: rgba(163, 230, 53, 0.3);
+  background: var(--badge-avail-bg);
+  color: var(--badge-avail-text);
+  border-color: rgba(37, 70, 32, 0.25);
 }
 
 .property-availability-row-btn.is-available .availability-dot {
-  background: #a3e635;
-  box-shadow: 0 0 8px rgba(163, 230, 53, 0.6);
+  background: var(--badge-avail-text);
+  box-shadow: 0 0 6px rgba(37, 70, 32, 0.4);
 }
 
 .property-availability-row-btn.is-available:hover:not(:disabled) {
-  background: rgba(75, 83, 32, 0.25);
-  border-color: rgba(163, 230, 53, 0.5);
+  background: var(--badge-avail-bg);
+  border-color: var(--accent-primary);
   transform: translateY(-1px);
 }
 
 .property-availability-row-btn.is-unavailable {
-  background: rgba(239, 68, 68, 0.12);
-  color: #f87171;
-  border-color: rgba(248, 113, 113, 0.3);
+  background: var(--badge-unavail-bg);
+  color: var(--badge-unavail-text);
+  border-color: rgba(138, 41, 28, 0.25);
 }
 
 .property-availability-row-btn.is-unavailable .availability-dot {
-  background: #f87171;
-  box-shadow: 0 0 8px rgba(248, 113, 113, 0.5);
+  background: var(--badge-unavail-text);
+  box-shadow: 0 0 6px rgba(138, 41, 28, 0.4);
 }
 
 .property-availability-row-btn.is-unavailable:hover:not(:disabled) {
-  background: rgba(239, 68, 68, 0.2);
-  border-color: rgba(248, 113, 113, 0.5);
+  background: var(--badge-unavail-bg);
+  border-color: var(--badge-unavail-text);
   transform: translateY(-1px);
 }
 

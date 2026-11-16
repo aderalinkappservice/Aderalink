@@ -53,8 +53,8 @@
 
 .location-setter-input {
   width: 100%;
-  padding: 10px 13px;
-  border-radius: 6px;
+  padding: 11px 14px;
+  border-radius: var(--input-radius, 10px);
   border: 1px solid var(--border-color);
   background: var(--bg-card);
   color: var(--text-primary);

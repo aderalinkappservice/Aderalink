@@ -101,8 +101,41 @@
   font-weight: 500;
 }
 
+.settings-user-badges-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.settings-user-pill-tag {
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: var(--pill-radius, 999px);
+  background: var(--bg-surface-subtle);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.settings-user-pill-tag.verified {
+  background: var(--badge-avail-bg);
+  color: var(--badge-avail-text);
+  border-color: transparent;
+}
+
+.settings-user-pill-tag.unverified {
+  background: var(--badge-pending-bg);
+  color: var(--badge-pending-text);
+  border-color: transparent;
+}
+
 .verified-pill-mini {
-  color: #059669;
+  color: var(--badge-avail-text, #059669);
   display: inline-flex;
   align-items: center;
 }
@@ -1399,3 +1432,108 @@
     align-items: flex-start;
   }
 }
+
+/* Nav Group Divider (1:1 with Airbnb line divider) */
+.settings-nav-group-divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 10px 0;
+}
+
+/* Referral, Co-Host & Gift Card Modals */
+.settings-popup-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 4px;
+}
+
+.settings-popup-modal-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.settings-referral-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.settings-referral-input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--input-radius, 10px);
+  color: var(--text-primary);
+}
+
+.settings-referral-copy-btn {
+  align-self: flex-start;
+}
+
+.settings-popup-share-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.share-telegram-btn,
+.share-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.cohost-city-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.cohost-chip {
+  padding: 6px 12px;
+  border-radius: var(--pill-radius, 999px);
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-color);
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+.settings-popup-modal-actions {
+  display: flex;
+  margin-top: 6px;
+}
+
+.cohost-connect-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-voucher-input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.settings-voucher-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--input-radius, 10px);
+  background: var(--input-bg, var(--bg-card));
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+

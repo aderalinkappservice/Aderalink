@@ -45,7 +45,7 @@
   position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: var(--card-radius, 14px);
   padding: 32px 36px;
   box-shadow: var(--shadow-soft);
   display: flex;
@@ -79,7 +79,7 @@
   color: #ffffff;
   border-color: var(--accent-primary);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(74, 93, 78, 0.2);
+  box-shadow: 0 4px 14px var(--focus-ring);
 }
 
 .user-profile-edit-btn:active {
@@ -172,8 +172,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background-color: rgba(16, 185, 129, 0.1);
-  color: var(--primary-color, #10b981);
+  background-color: var(--link-hover-bg);
+  color: var(--accent-primary);
   padding: 3px 10px;
   border-radius: 999px;
   font-size: 0.82rem;
@@ -183,19 +183,19 @@
 }
 
 .user-location-add-tag:hover {
-  background-color: rgba(16, 185, 129, 0.2);
+  background-color: var(--link-active-bg);
   transform: translateY(-1px);
 }
 
 .user-location-edit-link {
-  color: var(--text-muted, #94a3b8);
+  color: var(--text-muted);
   font-size: 0.76rem;
   text-decoration: none;
   margin-left: 2px;
 }
 
 .user-location-edit-link:hover {
-  color: var(--primary-color, #10b981);
+  color: var(--accent-primary);
   text-decoration: underline;
 }
 
