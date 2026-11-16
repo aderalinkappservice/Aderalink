@@ -27,10 +27,6 @@ import {
   LuShield,
   LuSettings,
   LuFileText,
-  LuShare2,
-  LuUsers,
-  LuGift,
-  LuCopy,
 } from 'react-icons/lu';
 import { apiFetch, API_BASE_URL } from '../api';
 import { useAuth } from '../context/AuthContext';
@@ -208,14 +204,6 @@ function Settings({ user, token, onUpdateUser }) {
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
-
-  // 8. Referral, Co-Host & Gift Card Modals (1:1 with Airbnb mobile layout)
-  const [isReferModalOpen, setIsReferModalOpen] = useState(false);
-  const [isCoHostModalOpen, setIsCoHostModalOpen] = useState(false);
-  const [isGiftCardModalOpen, setIsGiftCardModalOpen] = useState(false);
-  const [referralCopied, setReferralCopied] = useState(false);
-  const [giftVoucherCode, setGiftVoucherCode] = useState('');
-  const [giftVoucherStatus, setGiftVoucherStatus] = useState('');
 
   // Synchronize state with current user prop
   useEffect(() => {
@@ -579,27 +567,6 @@ function Settings({ user, token, onUpdateUser }) {
       isDivider: true,
       items: [
         {
-          key: 'refer_host',
-          label: t('Refer a host'),
-          sublabel: t('Invite property owners and earn rental credits'),
-          icon: LuShare2,
-          isModal: 'refer',
-        },
-        {
-          key: 'find_cohost',
-          label: t('Find a co-host'),
-          sublabel: t('Connect with experienced property co-hosts'),
-          icon: LuUsers,
-          isModal: 'cohost',
-        },
-        {
-          key: 'gift_cards',
-          label: t('Gift cards'),
-          sublabel: t('Redeem vouchers or send rental credits'),
-          icon: LuGift,
-          isModal: 'giftcard',
-        },
-        {
           key: 'terms',
           label: t('Legal'),
           sublabel: t('Terms of service & guidelines'),
@@ -708,30 +675,6 @@ function Settings({ user, token, onUpdateUser }) {
                           </div>
                           <LuChevronRight size={18} className="settings-nav-item-chevron" />
                         </Link>
-                      );
-                    }
-
-                    if (item.isModal) {
-                      return (
-                        <button
-                          key={item.key}
-                          type="button"
-                          className="settings-nav-item"
-                          onClick={() => {
-                            if (item.isModal === 'refer') setIsReferModalOpen(true);
-                            if (item.isModal === 'cohost') setIsCoHostModalOpen(true);
-                            if (item.isModal === 'giftcard') setIsGiftCardModalOpen(true);
-                          }}
-                        >
-                          <div className="settings-nav-item-icon-box">
-                            <IconComponent size={20} />
-                          </div>
-                          <div className="settings-nav-item-text">
-                            <span className="settings-nav-item-title">{item.label}</span>
-                            <span className="settings-nav-item-subtitle">{item.sublabel}</span>
-                          </div>
-                          <LuChevronRight size={18} className="settings-nav-item-chevron" />
-                        </button>
                       );
                     }
 
@@ -1659,136 +1602,6 @@ function Settings({ user, token, onUpdateUser }) {
               {isDeleting ? t('Deleting...') : t('Permanently Delete')}
             </button>
           </div>
-        </div>
-      </Modal>
-
-      {/* Refer a Host Modal */}
-      <Modal
-        open={isReferModalOpen}
-        onClose={() => {
-          setIsReferModalOpen(false);
-          setReferralCopied(false);
-        }}
-        title={t('Refer a Host on Adera Link')}
-      >
-        <div className="settings-popup-modal-content">
-          <p className="settings-popup-modal-desc">
-            {t(
-              'Share your referral link with property owners across Ethiopia. When they list their first property, both of you earn rental credits.'
-            )}
-          </p>
-          <div className="settings-referral-input-wrap">
-            <input
-              type="text"
-              readOnly
-              value={`https://aderalink.et/invite/${user._id || user.id}`}
-              className="settings-referral-input"
-            />
-            <button
-              type="button"
-              className="primary-btn settings-referral-copy-btn"
-              onClick={() => {
-                navigator.clipboard.writeText(`https://aderalink.et/invite/${user._id || user.id}`);
-                setReferralCopied(true);
-                setTimeout(() => setReferralCopied(false), 2500);
-              }}
-            >
-              {referralCopied ? <LuCheck size={16} /> : <LuCopy size={16} />}
-              <span>{referralCopied ? t('Link copied!') : t('Copy Referral Link')}</span>
-            </button>
-          </div>
-          <div className="settings-popup-share-links">
-            <a
-              href={`https://t.me/share/url?url=${encodeURIComponent(`https://aderalink.et/invite/${user._id || user.id}`)}&text=${encodeURIComponent('Join Adera Link and list your home or apartment for rent in Ethiopia!')}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="secondary-btn share-telegram-btn"
-            >
-              <span>{t('Share via Telegram')}</span>
-            </a>
-            <a
-              href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`Join Adera Link and list your rental property: https://aderalink.et/invite/${user._id || user.id}`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="secondary-btn share-whatsapp-btn"
-            >
-              <span>{t('Share via WhatsApp')}</span>
-            </a>
-          </div>
-        </div>
-      </Modal>
-
-      {/* Find a Co-Host Modal */}
-      <Modal
-        open={isCoHostModalOpen}
-        onClose={() => setIsCoHostModalOpen(false)}
-        title={t('Find an Experienced Co-Host')}
-      >
-        <div className="settings-popup-modal-content">
-          <p className="settings-popup-modal-desc">
-            {t(
-              'Connect with trusted local co-hosts in Addis Ababa, Hawassa, Adama, and Bahir Dar to manage check-ins, guest messaging, and maintenance.'
-            )}
-          </p>
-          <div className="cohost-city-chips">
-            <span className="cohost-chip">📍 Addis Ababa</span>
-            <span className="cohost-chip">📍 Hawassa</span>
-            <span className="cohost-chip">📍 Adama</span>
-            <span className="cohost-chip">📍 Bahir Dar</span>
-          </div>
-          <div className="settings-popup-modal-actions">
-            <Link
-              to="/contact?type=cohost"
-              className="primary-btn cohost-connect-btn"
-              onClick={() => setIsCoHostModalOpen(false)}
-            >
-              <span>{t('Connect with Local Co-Hosts')}</span>
-            </Link>
-          </div>
-        </div>
-      </Modal>
-
-      {/* Gift Cards / Rental Credits Modal */}
-      <Modal
-        open={isGiftCardModalOpen}
-        onClose={() => {
-          setIsGiftCardModalOpen(false);
-          setGiftVoucherStatus('');
-        }}
-        title={t('Adera Link Rental Credits & Gift Cards')}
-      >
-        <div className="settings-popup-modal-content">
-          <p className="settings-popup-modal-desc">
-            {t(
-              'Redeem gift vouchers for verified home bookings or send digital rental credits to family and friends.'
-            )}
-          </p>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!giftVoucherCode.trim()) return;
-              setGiftVoucherStatus('success');
-            }}
-            className="settings-voucher-form"
-          >
-            <div className="settings-voucher-input-row">
-              <input
-                type="text"
-                placeholder={t('Enter gift voucher or promo code')}
-                value={giftVoucherCode}
-                onChange={(e) => setGiftVoucherCode(e.target.value.toUpperCase())}
-                className="settings-voucher-input"
-              />
-              <button type="submit" className="primary-btn voucher-apply-btn">
-                <span>{t('Apply Code')}</span>
-              </button>
-            </div>
-            {giftVoucherStatus === 'success' && (
-              <p className="verification-success" style={{ marginTop: '12px' }}>
-                🎉 {t('Voucher applied! Rental credits added to your account.')}
-              </p>
-            )}
-          </form>
         </div>
       </Modal>
     </div>
