@@ -72,6 +72,16 @@ function AppContent() {
             />
             <Route path="/user/:id" element={<UserProfile />} />
             <Route
+              path="/profile"
+              element={
+                token && user ? (
+                  <Navigate to={`/user/${user._id || user.id}`} replace />
+                ) : (
+                  <Navigate to="/login" replace />
+                )
+              }
+            />
+            <Route
               path="/login"
               element={<Login loginUser={login} />}
             />

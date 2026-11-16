@@ -9,6 +9,7 @@ import {
   LuUser,
   LuMessageSquare,
   LuMapPin,
+  LuPencil,
 } from 'react-icons/lu';
 import { apiFetch } from '../api';
 import { useAuth } from '../context/AuthContext';
@@ -87,6 +88,18 @@ export default function UserProfile() {
       </div>
 
       <header className="user-profile-hero">
+        {isSelf && (
+          <Link
+            to="/settings?section=profile"
+            className="user-profile-edit-btn"
+            title={t('Edit Profile')}
+            aria-label={t('Edit Profile')}
+          >
+            <LuPencil size={15} />
+            <span>{t('Edit Profile')}</span>
+          </Link>
+        )}
+
         <div className="user-profile-avatar-wrapper">
           {user.avatar ? (
             <img

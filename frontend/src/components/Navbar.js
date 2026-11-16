@@ -735,7 +735,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                         onClick={() => setIsProfileOpen(false)}
                       >
                         <LuUser size={16} />
-                        <span>{t('Public Profile')}</span>
+                        <span>{t('Profile')}</span>
                       </NavLink>
 
                       <NavLink
@@ -842,7 +842,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                 onClick={() => setIsMenuOpen(false)}
               >
                 <LuUser size={16} />
-                <span>{t('Public Profile')}</span>
+                <span>{t('Profile')}</span>
               </NavLink>
 
               <NavLink

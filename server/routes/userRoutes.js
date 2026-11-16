@@ -13,6 +13,7 @@ const {
   getPublicUserProfile,
   submitIdentityVerification,
   getVerificationStatus,
+  changeUserPassword,
 } = require("../controllers/userController");
 
 // Public profile route
@@ -24,6 +25,7 @@ router.get("/me", protect, (req, res) => {
 });
 
 router.put("/me", protect, updateUserProfile);
+router.put("/password", protect, changeUserPassword);
 router.delete("/profile", protect, deleteUserAccount);
 router.post("/avatar", protect, upload.single("avatar"), uploadUserAvatar);
 

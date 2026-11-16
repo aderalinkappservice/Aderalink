@@ -2,6 +2,7 @@ const User = require("../models/User");
 const Property = require("../models/Property");
 const cloudinary = require("../config/cloudinary");
 const { sendFarewellEmail } = require("../config/mailer");
+const bcrypt = require("bcryptjs");
 
 const normalizePhone = (value) => {
   if (!value) return "";
@@ -484,6 +485,40 @@ const submitIdentityVerification = async (req, res) => {
 };
 
 // @desc    Get current user verification status
+// @desc    Change user password
+// @route   PUT /api/users/password
+// @access  Private
+const changeUserPassword = async (req, res) => {
+  try {
+    const { currentPassword, newPassword } = req.body || {};
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ message: "Current password and new password are required." });
+    }
+    if (newPassword.length < 6) {
+      return res.status(400).json({ message: "New password must be at least 6 characters long." });
+    }
+
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found." });
+    }
+
+    const isMatch = await bcrypt.compare(currentPassword, user.password);
+    if (!isMatch) {
+      return res.status(400).json({ message: "Incorrect current password." });
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    user.password = await bcrypt.hash(newPassword, salt);
+    await user.save();
+
+    res.json({ message: "Password updated successfully." });
+  } catch (error) {
+    console.error("Change password error:", error);
+    res.status(500).json({ message: "Failed to update password. Please try again." });
+  }
+};
+
 // @route   GET /api/users/verification/status
 // @access  Private
 const getVerificationStatus = async (req, res) => {
@@ -513,4 +548,5 @@ module.exports = {
   getPublicUserProfile,
   submitIdentityVerification,
   getVerificationStatus,
+  changeUserPassword,
 };

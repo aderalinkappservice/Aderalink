@@ -1,12 +1,28 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import {
-  LuTrash2,
+  LuUser,
   LuShieldCheck,
   LuShieldAlert,
-  LuUpload,
+  LuLock,
+  LuSlidersHorizontal,
+  LuHouse,
+  LuCircleHelp,
+  LuChevronRight,
+  LuArrowLeft,
   LuExternalLink,
+  LuLogOut,
+  LuTrash2,
+  LuUpload,
   LuMapPin,
+  LuSun,
+  LuMoonStar,
+  LuGlobe,
+  LuBell,
+  LuCheck,
+  LuKeyRound,
+  LuSparkles,
+  LuMail,
 } from 'react-icons/lu';
 import { apiFetch, API_BASE_URL } from '../api';
 import { useAuth } from '../context/AuthContext';
@@ -33,6 +49,15 @@ function extractLocalPhone(phoneValue) {
 function Settings({ user, token, onUpdateUser }) {
   const { logout } = useAuth();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { language, setLanguage, t } = useI18n();
+
+  // Active section (defaults to 'profile' on desktop; on mobile root is list view unless section is set)
+  const activeSectionParam = searchParams.get('section');
+  const activeSection = activeSectionParam || 'profile';
+  const isMobileDetailView = Boolean(activeSectionParam);
+
+  // Profile Form state
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -42,8 +67,17 @@ function Settings({ user, token, onUpdateUser }) {
   const [location, setLocation] = useState(
     user?.location || { region: '', zone: '', city: '', formatted: '' }
   );
-  const [status, setStatus] = useState('');
+  const [profileStatus, setProfileStatus] = useState('');
+  const [isSavingProfile, setIsSavingProfile] = useState(false);
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
+
+  // Password / Security Form state
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [passwordStatus, setPasswordStatus] = useState('');
+  const [passwordError, setPasswordError] = useState('');
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
 
   // Verification state
   const [verification, setVerification] = useState(
@@ -58,13 +92,20 @@ function Settings({ user, token, onUpdateUser }) {
   const [docMessage, setDocMessage] = useState('');
   const [docError, setDocError] = useState('');
 
+  // Preferences state
+  const [emailAlerts, setEmailAlerts] = useState(true);
+  const [soundAlerts, setSoundAlerts] = useState(true);
+  const [isDarkMode, setIsDarkMode] = useState(() => {
+    return document.body.classList.contains('dark') || localStorage.getItem('theme') === 'dark';
+  });
+
   // Delete modal state
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
-  const { t } = useI18n();
 
+  // Sync user data
   useEffect(() => {
     setName(user?.name || '');
     setEmail(user?.email || '');
@@ -79,19 +120,29 @@ function Settings({ user, token, onUpdateUser }) {
     setIsIdentityVerified(Boolean(user?.isIdentityVerified));
   }, [user]);
 
+  // Handle section navigation
+  const handleSelectSection = (sectionKey) => {
+    setSearchParams({ section: sectionKey });
+  };
+
+  const handleMobileBackToList = () => {
+    setSearchParams({});
+  };
+
+  // Avatar upload
   const handleSelectAvatar = async (file) => {
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      setStatus(t('Please select an image file.'));
+      setProfileStatus(t('Please select an image file.'));
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
-      setStatus(t('Image must be under 5MB.'));
+      setProfileStatus(t('Image must be under 5MB.'));
       return;
     }
 
     setIsUploadingAvatar(true);
-    setStatus(t('Uploading...'));
+    setProfileStatus(t('Uploading...'));
 
     const localPreview = URL.createObjectURL(file);
     setAvatarPreview(localPreview);
@@ -104,7 +155,7 @@ function Settings({ user, token, onUpdateUser }) {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,
-          'x-lang': localStorage.getItem('lang') === 'am' ? 'am' : 'en',
+          'x-lang': language === 'am' ? 'am' : 'en',
         },
         body: formData,
       });
@@ -119,9 +170,9 @@ function Settings({ user, token, onUpdateUser }) {
       if (onUpdateUser && user) {
         onUpdateUser({ ...user, avatar: data.url });
       }
-      setStatus(t('Profile settings saved.'));
+      setProfileStatus(t('Profile settings saved.'));
     } catch (err) {
-      setStatus(err.message);
+      setProfileStatus(err.message);
       setAvatarPreview(user?.avatar || '');
     } finally {
       setIsUploadingAvatar(false);
@@ -134,14 +185,18 @@ function Settings({ user, token, onUpdateUser }) {
     setAvatarPreview('');
   };
 
-  const handleSave = async (event) => {
+  // Save profile information
+  const handleSaveProfile = async (event) => {
     event.preventDefault();
     if (!onUpdateUser || !user) return;
 
     if (phone && phone.length !== 9) {
-      setStatus(t('Phone number must be 9 digits.'));
+      setProfileStatus(t('Phone number must be 9 digits.'));
       return;
     }
+
+    setIsSavingProfile(true);
+    setProfileStatus('');
 
     const nextUser = {
       ...user,
@@ -150,8 +205,16 @@ function Settings({ user, token, onUpdateUser }) {
       phone: phone ? `${COUNTRY_CODE}${phone}` : '',
       bio: bio.trim(),
       avatar: avatar || '',
-      location: location || { region: '', zone: '', city: '', formatted: '' },
+      location: location || {
+        region: '',
+        city: '',
+        neighborhood: '',
+        village: '',
+        zone: '',
+        formatted: '',
+      },
     };
+
     try {
       const updatedUser = await apiFetch('/users/me', {
         method: 'PUT',
@@ -161,19 +224,68 @@ function Settings({ user, token, onUpdateUser }) {
         },
         body: JSON.stringify(nextUser),
       });
-      onUpdateUser(updatedUser);
-      setStatus(t('Profile settings saved.'));
+
+      onUpdateUser({ ...user, ...updatedUser });
+      setProfileStatus(t('Profile settings saved.'));
     } catch (err) {
-      setStatus(err.message);
+      setProfileStatus(err.message || t('Failed to update user. Please try again.'));
+    } finally {
+      setIsSavingProfile(false);
     }
   };
 
-  const handleUploadVerification = async (e) => {
-    e.preventDefault();
-    if (!docFile) {
-      setDocError(t('Please select an ID document file to upload.'));
+  // Change password
+  const handleChangePassword = async (event) => {
+    event.preventDefault();
+    setPasswordError('');
+    setPasswordStatus('');
+
+    if (!currentPassword || !newPassword) {
+      setPasswordError(t('Please fill in all password fields.'));
       return;
     }
+
+    if (newPassword.length < 6) {
+      setPasswordError(t('New password must be at least 6 characters long.'));
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setPasswordError(t('Passwords do not match.'));
+      return;
+    }
+
+    setIsChangingPassword(true);
+
+    try {
+      await apiFetch('/users/password', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ currentPassword, newPassword }),
+      });
+
+      setPasswordStatus(t('Password updated successfully.'));
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
+    } catch (err) {
+      setPasswordError(err.message || t('Failed to update password. Please try again.'));
+    } finally {
+      setIsChangingPassword(false);
+    }
+  };
+
+  // Submit identity verification
+  const handleSubmitVerification = async (e) => {
+    e.preventDefault();
+    if (!docFile) {
+      setDocError(t('Please select a document to upload.'));
+      return;
+    }
+
     setIsUploadingDoc(true);
     setDocError('');
     setDocMessage('');
@@ -187,22 +299,19 @@ function Settings({ user, token, onUpdateUser }) {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,
+          'x-lang': language === 'am' ? 'am' : 'en',
         },
         body: formData,
       });
 
-      const data = await response.json().catch(() => null);
+      const data = await response.json();
       if (!response.ok) {
-        throw new Error(data?.message || t('Failed to submit verification'));
+        throw new Error(data.message || t('Failed to submit verification.'));
       }
 
       setVerification(data.verification);
-      setIsIdentityVerified(false);
+      setDocMessage(data.message || t('Verification document submitted successfully!'));
       setDocFile(null);
-      setDocMessage(t('ID document submitted successfully! Our admin team will review it.'));
-      if (onUpdateUser && user) {
-        onUpdateUser({ ...user, verification: data.verification, isIdentityVerified: false });
-      }
     } catch (err) {
       setDocError(err.message);
     } finally {
@@ -210,287 +319,810 @@ function Settings({ user, token, onUpdateUser }) {
     }
   };
 
+  // Toggle dark mode
+  const handleToggleTheme = () => {
+    const nextDark = !isDarkMode;
+    setIsDarkMode(nextDark);
+    if (nextDark) {
+      document.body.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.body.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  };
+
   if (!user) {
     return (
       <section className="settings-page">
-        <BackToListings />
-        <h2>{t('Settings')}</h2>
-        <p>{t('Please log in to edit your profile settings.')}</p>
+        <div className="settings-empty-state">
+          <p>{t('Please log in to edit your profile settings.')}</p>
+        </div>
       </section>
     );
   }
 
-  return (
-    <section className="settings-page">
-      <BackToListings />
-      <header className="settings-header">
-        <h2>{t('Profile Settings')}</h2>
-        <p>{t('Update your profile details and profile photo.')}</p>
-      </header>
+  const isLandlord = (user.role || []).includes('landlord');
+  const userInitials = user.name ? user.name[0].toUpperCase() : 'U';
 
-      <form className="settings-form" onSubmit={handleSave}>
-        <div className="settings-avatar">
-          <div className="avatar-preview">
-            {avatarPreview ? (
-              <img src={avatarPreview} alt={t('Profile')} />
-            ) : (
-              <div className="avatar-placeholder">{t('No photo')}</div>
-            )}
+  // Navigation sections configuration matching user screenshot & platform capabilities
+  const navigationSections = [
+    {
+      group: t('Account'),
+      items: [
+        {
+          key: 'profile',
+          label: t('Personal Information'),
+          sublabel: t('Name, contact & location'),
+          icon: LuUser,
+        },
+        {
+          key: 'verification',
+          label: t('Identity Verification'),
+          sublabel: isIdentityVerified ? t('Verified Host') : t('ID badge & documents'),
+          icon: LuShieldCheck,
+          badge: isIdentityVerified ? 'verified' : verification.status === 'pending' ? 'pending' : null,
+        },
+        {
+          key: 'security',
+          label: t('Login & Security'),
+          sublabel: t('Password & active session'),
+          icon: LuLock,
+        },
+      ],
+    },
+    {
+      group: t('Preferences'),
+      items: [
+        {
+          key: 'preferences',
+          label: t('Preferences & Theme'),
+          sublabel: `${language === 'am' ? 'አማርኛ' : 'English'} · ${isDarkMode ? t('Dark Mode') : t('Light Mode')}`,
+          icon: LuSlidersHorizontal,
+        },
+        {
+          key: 'hosting',
+          label: t('Hosting Hub'),
+          sublabel: isLandlord ? t('Manage My Listings') : t('Become a host'),
+          icon: LuHouse,
+        },
+      ],
+    },
+    {
+      group: t('Support & Legal'),
+      items: [
+        {
+          key: 'legal',
+          label: t('Support & Legal'),
+          sublabel: t('Help, terms & account deletion'),
+          icon: LuCircleHelp,
+        },
+      ],
+    },
+  ];
+
+  return (
+    <div className={`settings-page-wrapper ${isMobileDetailView ? 'mobile-view-detail' : 'mobile-view-master'}`}>
+      {/* Top Breadcrumb Nav */}
+      <div className="settings-top-nav">
+        <BackToListings />
+      </div>
+
+      <div className="settings-layout-container">
+        {/* =========================================================
+            LEFT COLUMN / MOBILE MASTER LIST: Navigation & User Header
+        ========================================================= */}
+        <aside className="settings-sidebar">
+          {/* User Quick Identity Card */}
+          <div className="settings-user-identity-card">
+            <div className="settings-user-avatar-wrap">
+              {avatarPreview ? (
+                <img src={avatarPreview} alt={user.name} className="settings-user-avatar-img" />
+              ) : (
+                <div className="settings-user-avatar-fallback">{userInitials}</div>
+              )}
+            </div>
+            <div className="settings-user-identity-info">
+              <h2 className="settings-user-name">{user.name}</h2>
+              <span className="settings-user-role-badge">
+                {isLandlord ? t('Landlord / Host') : t('Tenant')}
+                {isIdentityVerified && (
+                  <span className="verified-pill-mini" title={t('Verified Host')}>
+                    <LuShieldCheck size={13} />
+                  </span>
+                )}
+              </span>
+            </div>
+            <Link
+              to={`/user/${user._id || user.id}`}
+              className="settings-view-profile-pill"
+              title={t('View Profile')}
+            >
+              <LuExternalLink size={14} />
+              <span>{t('View Profile')}</span>
+            </Link>
           </div>
-          <div className="avatar-actions">
-            <label className="secondary-btn">
-              {t('Upload Photo')}
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(event) => handleSelectAvatar(event.target.files?.[0])}
-              />
-            </label>
+
+          {/* Become a Host Card (Matches Airbnb reference screenshot) */}
+          <div className="settings-host-banner-card">
+            <div className="settings-host-banner-content">
+              <div className="settings-host-icon-bubble">
+                <LuSparkles size={22} />
+              </div>
+              <div>
+                <h3 className="settings-host-banner-title">{t('Become a host')}</h3>
+                <p className="settings-host-banner-desc">
+                  {t("It's easy to start hosting and earn extra income in Ethiopia.")}
+                </p>
+              </div>
+            </div>
+            <Link
+              to={isLandlord ? '/dashboard' : '/create-listing'}
+              className="settings-host-banner-btn"
+            >
+              <span>{isLandlord ? t('Manage My Listings') : t('List a Property')}</span>
+              <LuChevronRight size={16} />
+            </Link>
+          </div>
+
+          {/* Segregated Navigation Sections List */}
+          <nav className="settings-nav-sections" aria-label={t('Settings')}>
+            {navigationSections.map((group) => (
+              <div key={group.group} className="settings-nav-group">
+                <span className="settings-nav-group-title">{group.group}</span>
+                <div className="settings-nav-group-items">
+                  {group.items.map((item) => {
+                    const IconComponent = item.icon;
+                    const isSelected = activeSection === item.key;
+
+                    return (
+                      <button
+                        key={item.key}
+                        type="button"
+                        className={`settings-nav-item ${isSelected ? 'is-active' : ''}`}
+                        onClick={() => handleSelectSection(item.key)}
+                        role="tab"
+                        aria-selected={isSelected}
+                      >
+                        <div className="settings-nav-item-icon-box">
+                          <IconComponent size={19} />
+                        </div>
+                        <div className="settings-nav-item-text">
+                          <span className="settings-nav-item-title">{item.label}</span>
+                          <span className="settings-nav-item-subtitle">{item.sublabel}</span>
+                        </div>
+                        {item.badge === 'verified' && (
+                          <span className="settings-badge verified">
+                            <LuCheck size={12} /> {t('Verified')}
+                          </span>
+                        )}
+                        {item.badge === 'pending' && (
+                          <span className="settings-badge pending">
+                            {t('Pending')}
+                          </span>
+                        )}
+                        <LuChevronRight size={18} className="settings-nav-item-chevron" />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+
+            {/* Quick Log Out Action */}
+            <div className="settings-nav-group settings-nav-footer">
+              <button
+                type="button"
+                className="settings-nav-item is-logout"
+                onClick={() => {
+                  logout();
+                  navigate('/');
+                }}
+              >
+                <div className="settings-nav-item-icon-box logout-icon">
+                  <LuLogOut size={19} />
+                </div>
+                <div className="settings-nav-item-text">
+                  <span className="settings-nav-item-title">{t('Log out')}</span>
+                  <span className="settings-nav-item-subtitle">{t('Sign out of your account')}</span>
+                </div>
+                <LuChevronRight size={18} className="settings-nav-item-chevron" />
+              </button>
+            </div>
+          </nav>
+        </aside>
+
+        {/* =========================================================
+            RIGHT COLUMN / MOBILE DETAIL VIEW: Active Section Content
+        ========================================================= */}
+        <main className="settings-main-content">
+          {/* Mobile Back Button (Visible on mobile sub-screens) */}
+          <div className="settings-mobile-header-bar">
             <button
               type="button"
-              className="text-btn"
-              onClick={handleRemoveAvatar}
+              className="settings-mobile-back-btn"
+              onClick={handleMobileBackToList}
+              aria-label={t('Back to Settings')}
             >
-              {t('Remove')}
+              <LuArrowLeft size={18} />
+              <span>{t('Back to Settings')}</span>
             </button>
           </div>
-        </div>
 
-        <label>
-          {t('Full Name')}
-          <input
-            type="text"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-          />
-        </label>
-
-        <label>
-          {t('Email')}
-          <input
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-          />
-        </label>
-
-        <label>
-          {t('Phone')}
-          <div className="phone-input">
-            <span className="phone-prefix">{COUNTRY_CODE}</span>
-            <input
-              type="tel"
-              inputMode="numeric"
-              pattern="[0-9]*"
-              maxLength={9}
-              placeholder={t('9-digit number')}
-              value={phone}
-              onChange={(event) =>
-                setPhone(event.target.value.replace(/\D/g, '').slice(0, 9))
-              }
-            />
-          </div>
-        </label>
-
-        <label>
-          {t('About You / Bio')}
-          <textarea
-            rows={3}
-            value={bio}
-            onChange={(event) => setBio(event.target.value)}
-            placeholder={t('Tell renters or landlords a little bit about yourself...')}
-            className="settings-bio-textarea"
-          />
-        </label>
-
-        <div className="settings-location-field" id="location">
-          <label className="settings-field-header-label">
-            <LuMapPin size={16} />
-            <span>{t('Your Location / Address')}</span>
-          </label>
-          <p className="settings-field-hint">
-            {t(
-              'Set your region, city/town, neighborhood, and village so neighbors and tenants know where you are located.'
-            )}
-          </p>
-          <LocationSetter
-            value={location}
-            onChange={setLocation}
-            showSummary={true}
-          />
-        </div>
-
-        {status && <p className="settings-status">{status}</p>}
-
-        <button type="submit" className="primary-btn" disabled={isUploadingAvatar}>
-          {isUploadingAvatar ? t('Uploading...') : t('Save Changes')}
-        </button>
-      </form>
-
-      {/* Identity & Landlord Verification Card */}
-      <div className="settings-card verification-card">
-        <div className="verification-card-header">
-          <div
-            className={`verification-badge-icon ${
-              isIdentityVerified
-                ? 'verified'
-                : verification?.status === 'pending'
-                ? 'pending'
-                : verification?.status === 'rejected'
-                ? 'rejected'
-                : 'unverified'
-            }`}
-          >
-            {isIdentityVerified ? (
-              <LuShieldCheck size={26} />
-            ) : (
-              <LuShieldAlert size={26} />
-            )}
-          </div>
-          <div>
-            <h3>{t('Identity & Landlord Verification')}</h3>
-            <p className="verification-card-desc">
-              {t(
-                'Get a green Verified Host badge on your listings and build trust with renters by submitting your identification.'
-              )}
-            </p>
-          </div>
-        </div>
-
-        {isIdentityVerified ? (
-          <div className="verification-status-banner verified">
-            <LuShieldCheck size={22} />
-            <div>
-              <strong>{t('Verified Landlord')} 🛡️</strong>
-              <p>
-                {t(
-                  'Your identity document has been approved by the AderaLink team. The verified badge is displayed on your listings and profile.'
-                )}
-              </p>
-            </div>
-          </div>
-        ) : verification?.status === 'pending' ? (
-          <div className="verification-status-banner pending">
-            <span style={{ fontSize: '22px' }}>⏳</span>
-            <div>
-              <strong>{t('Verification Under Review')}</strong>
-              <p>
-                {t('Your document was submitted on')}{' '}
-                {verification.submittedAt
-                  ? new Date(verification.submittedAt).toLocaleDateString()
-                  : ''}
-                . {t('An administrator will review your application shortly.')}
-              </p>
-              {verification.documentUrl && (
-                <a
-                  href={verification.documentUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="view-doc-link"
+          {/* ---------------- SECTION 1: Personal Info ---------------- */}
+          {activeSection === 'profile' && (
+            <div className="settings-section-card">
+              <div className="settings-section-header">
+                <div className="settings-section-title-wrap">
+                  <div className="settings-section-icon">
+                    <LuUser size={22} />
+                  </div>
+                  <div>
+                    <h3>{t('Personal Information')}</h3>
+                    <p>{t('Update your profile details, contact info, and home location.')}</p>
+                  </div>
+                </div>
+                <Link
+                  to={`/user/${user._id || user.id}`}
+                  className="settings-external-pill-btn"
+                  title={t('View Profile')}
                 >
-                  <LuExternalLink size={14} />
-                  <span>{t('View Submitted Document')}</span>
-                </a>
-              )}
+                  <LuExternalLink size={15} />
+                  <span>{t('View Profile')}</span>
+                </Link>
+              </div>
+
+              <form onSubmit={handleSaveProfile} className="settings-profile-form">
+                {/* Avatar Uploader */}
+                <div className="settings-avatar-row">
+                  <div className="settings-avatar-preview-box">
+                    {avatarPreview ? (
+                      <img src={avatarPreview} alt={user.name} className="settings-avatar-img" />
+                    ) : (
+                      <div className="settings-avatar-fallback">{userInitials}</div>
+                    )}
+                  </div>
+                  <div className="settings-avatar-actions">
+                    <span className="settings-avatar-label">{t('Profile Photo')}</span>
+                    <span className="settings-avatar-hint">
+                      {t('A clear photo builds trust with landlords and prospective tenants.')}
+                    </span>
+                    <div className="settings-avatar-btn-group">
+                      <label className="secondary-btn upload-avatar-btn">
+                        <LuUpload size={15} />
+                        <span>{isUploadingAvatar ? t('Uploading...') : t('Upload Photo')}</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          style={{ display: 'none' }}
+                          onChange={(e) => handleSelectAvatar(e.target.files?.[0])}
+                          disabled={isUploadingAvatar}
+                        />
+                      </label>
+                      {avatar && (
+                        <button
+                          type="button"
+                          className="subtle-btn remove-avatar-btn"
+                          onClick={handleRemoveAvatar}
+                          disabled={isUploadingAvatar}
+                        >
+                          {t('Remove')}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="settings-form-grid">
+                  <label>
+                    <span className="settings-input-label">{t('Full Name')}</span>
+                    <input
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder={t('Full Name')}
+                      required
+                    />
+                  </label>
+
+                  <label>
+                    <span className="settings-input-label">{t('Email Address')}</span>
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder={t('Email')}
+                      required
+                    />
+                  </label>
+                </div>
+
+                <label>
+                  <span className="settings-input-label">{t('Phone Number')}</span>
+                  <div className="settings-phone-input-wrap">
+                    <span className="settings-phone-prefix">{COUNTRY_CODE}</span>
+                    <input
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 9))}
+                      placeholder="9XXXXXXXX"
+                    />
+                  </div>
+                  <span className="settings-field-hint">
+                    {t('9-digit Ethiopian mobile number (e.g. 911223344).')}
+                  </span>
+                </label>
+
+                <label>
+                  <span className="settings-input-label">{t('Bio / About Me')}</span>
+                  <textarea
+                    value={bio}
+                    onChange={(e) => setBio(e.target.value)}
+                    placeholder={t('Share a short introduction with hosts and tenants...')}
+                    rows={3}
+                  />
+                </label>
+
+                {/* Location Setter */}
+                <div className="settings-location-block">
+                  <div className="settings-location-header">
+                    <LuMapPin size={18} />
+                    <span className="settings-input-label">{t('Home Location')}</span>
+                  </div>
+                  <span className="settings-field-hint">
+                    {t('Helps recommend properties nearby in Addis Ababa or other regional zones.')}
+                  </span>
+                  <LocationSetter
+                    value={location}
+                    onChange={setLocation}
+                    token={token}
+                  />
+                </div>
+
+                {profileStatus && (
+                  <div className={`settings-status-banner ${profileStatus.includes('saved') || profileStatus.includes('ተቀምጠዋል') ? 'success' : 'info'}`}>
+                    {profileStatus}
+                  </div>
+                )}
+
+                <div className="settings-form-actions">
+                  <button
+                    type="submit"
+                    className="primary-btn save-settings-btn"
+                    disabled={isSavingProfile || isUploadingAvatar}
+                  >
+                    <LuCheck size={16} />
+                    <span>{isSavingProfile ? t('Saving...') : t('Save Profile Changes')}</span>
+                  </button>
+                </div>
+              </form>
             </div>
-          </div>
-        ) : (
-          <form
-            className="verification-upload-form"
-            onSubmit={handleUploadVerification}
-          >
-            {verification?.status === 'rejected' && (
-              <div className="verification-status-banner rejected">
-                <span style={{ fontSize: '22px' }}>❌</span>
-                <div>
-                  <strong>{t('Verification Declined')}</strong>
+          )}
+
+          {/* ---------------- SECTION 2: Identity Verification ---------------- */}
+          {activeSection === 'verification' && (
+            <div className="settings-section-card">
+              <div className="settings-section-header">
+                <div className="settings-section-title-wrap">
+                  <div className="settings-section-icon">
+                    <LuShieldCheck size={22} />
+                  </div>
+                  <div>
+                    <h3>{t('Identity Verification')}</h3>
+                    <p>{t('Verify your identity to get the verified host badge and build trust.')}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Status Banner */}
+              <div className={`verification-hero-badge-box ${isIdentityVerified ? 'is-verified' : verification.status === 'pending' ? 'is-pending' : 'is-unverified'}`}>
+                <div className="verification-status-icon-wrap">
+                  {isIdentityVerified ? (
+                    <LuShieldCheck size={32} />
+                  ) : verification.status === 'pending' ? (
+                    <LuShieldAlert size={32} />
+                  ) : (
+                    <LuShieldAlert size={32} />
+                  )}
+                </div>
+                <div className="verification-status-text-wrap">
+                  <h4>
+                    {isIdentityVerified
+                      ? t('Your Identity is Verified')
+                      : verification.status === 'pending'
+                      ? t('Verification Pending Review')
+                      : t('Identity Not Yet Verified')}
+                  </h4>
                   <p>
-                    {verification.adminFeedback
-                      ? `${t('Reason:')} ${verification.adminFeedback}`
-                      : t(
-                          'Your previous document could not be verified. Please upload a clearer copy.'
-                        )}
+                    {isIdentityVerified
+                      ? t('Your verified status is proudly displayed on all your property listings and profile.')
+                      : verification.status === 'pending'
+                      ? t('Our moderation team is reviewing your uploaded documents. This normally takes 24 hours.')
+                      : t('Upload a government ID or property ownership deed to receive the Verified badge.')}
                   </p>
                 </div>
               </div>
-            )}
 
-            <div className="verification-form-grid">
-              <label>
-                {t('Document Type')}
-                <select
-                  value={docType}
-                  onChange={(e) => setDocType(e.target.value)}
-                  disabled={isUploadingDoc}
-                >
-                  <option value="kebele_id">{t('Kebele ID')}</option>
-                  <option value="passport">{t('Passport / National ID')}</option>
-                  <option value="ownership_deed">
-                    {t('Property Title Deed / Agreement')}
-                  </option>
-                </select>
-              </label>
+              {/* Upload Form */}
+              {(!isIdentityVerified || verification.status === 'rejected') && (
+                <form onSubmit={handleSubmitVerification} className="settings-verification-form">
+                  <div className="settings-form-grid">
+                    <label>
+                      <span className="settings-input-label">{t('Document Type')}</span>
+                      <select
+                        value={docType}
+                        onChange={(e) => setDocType(e.target.value)}
+                        disabled={isUploadingDoc}
+                      >
+                        <option value="kebele_id">{t('Kebele ID')}</option>
+                        <option value="passport">{t('Passport / National ID')}</option>
+                        <option value="ownership_deed">{t('Property Title Deed / Agreement')}</option>
+                      </select>
+                    </label>
 
-              <label>
-                {t('Upload ID Photo or Scan')}
-                <input
-                  type="file"
-                  accept="image/*,.pdf"
-                  onChange={(e) => setDocFile(e.target.files?.[0])}
-                  disabled={isUploadingDoc}
-                  required
-                />
-              </label>
-            </div>
+                    <label>
+                      <span className="settings-input-label">{t('Upload ID Photo or Scan')}</span>
+                      <input
+                        type="file"
+                        accept="image/*,.pdf"
+                        onChange={(e) => setDocFile(e.target.files?.[0])}
+                        disabled={isUploadingDoc}
+                        required
+                      />
+                    </label>
+                  </div>
 
-            {docMessage && <p className="verification-success">{docMessage}</p>}
-            {docError && <p className="verification-error">{docError}</p>}
+                  {docMessage && <p className="verification-success-msg">{docMessage}</p>}
+                  {docError && <p className="verification-error-msg">{docError}</p>}
 
-            <button
-              type="submit"
-              className="primary-btn submit-verification-btn"
-              disabled={isUploadingDoc || !docFile}
-            >
-              <LuUpload size={16} />
-              <span>
-                {isUploadingDoc
-                  ? t('Submitting...')
-                  : t('Submit for Verification')}
-              </span>
-            </button>
-          </form>
-        )}
-      </div>
-
-      {/* Danger Zone: Account Deletion */}
-      <div className="settings-danger-card">
-        <div className="settings-danger-header">
-          <div className="settings-danger-icon">
-            <LuTrash2 size={22} />
-          </div>
-          <div>
-            <h3>{t('Delete Account')}</h3>
-            <p className="settings-danger-desc">
-              {t(
-                'Permanently delete your profile, active property listings, saved bookmarks, and all personal data. This action is irreversible.'
+                  <div className="settings-form-actions">
+                    <button
+                      type="submit"
+                      className="primary-btn"
+                      disabled={isUploadingDoc || !docFile}
+                    >
+                      <LuUpload size={16} />
+                      <span>{isUploadingDoc ? t('Submitting...') : t('Submit for Verification')}</span>
+                    </button>
+                  </div>
+                </form>
               )}
-            </p>
-          </div>
-        </div>
-        <button
-          type="button"
-          className="danger-btn delete-account-btn"
-          onClick={() => {
-            setDeleteConfirmText('');
-            setDeleteError('');
-            setIsDeleteModalOpen(true);
-          }}
-        >
-          {t('Delete My Account')}
-        </button>
+            </div>
+          )}
+
+          {/* ---------------- SECTION 3: Login & Security ---------------- */}
+          {activeSection === 'security' && (
+            <div className="settings-section-card">
+              <div className="settings-section-header">
+                <div className="settings-section-title-wrap">
+                  <div className="settings-section-icon">
+                    <LuLock size={22} />
+                  </div>
+                  <div>
+                    <h3>{t('Login & Security')}</h3>
+                    <p>{t('Update your password and review your account security.')}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Password Update Form */}
+              <form onSubmit={handleChangePassword} className="settings-security-form">
+                <div className="settings-security-subcard">
+                  <h4 className="settings-subcard-title">
+                    <LuKeyRound size={17} />
+                    <span>{t('Change Password')}</span>
+                  </h4>
+                  <p className="settings-subcard-desc">
+                    {t('Choose a strong password with at least 6 characters to keep your account safe.')}
+                  </p>
+
+                  <div className="settings-security-inputs">
+                    <label>
+                      <span className="settings-input-label">{t('Current Password')}</span>
+                      <input
+                        type="password"
+                        value={currentPassword}
+                        onChange={(e) => setCurrentPassword(e.target.value)}
+                        placeholder="••••••••"
+                        required
+                      />
+                    </label>
+
+                    <div className="settings-form-grid">
+                      <label>
+                        <span className="settings-input-label">{t('New Password')}</span>
+                        <input
+                          type="password"
+                          value={newPassword}
+                          onChange={(e) => setNewPassword(e.target.value)}
+                          placeholder="••••••••"
+                          required
+                        />
+                      </label>
+
+                      <label>
+                        <span className="settings-input-label">{t('Confirm New Password')}</span>
+                        <input
+                          type="password"
+                          value={confirmPassword}
+                          onChange={(e) => setConfirmPassword(e.target.value)}
+                          placeholder="••••••••"
+                          required
+                        />
+                      </label>
+                    </div>
+                  </div>
+
+                  {passwordStatus && <p className="verification-success-msg">{passwordStatus}</p>}
+                  {passwordError && <p className="verification-error-msg">{passwordError}</p>}
+
+                  <div className="settings-form-actions">
+                    <button
+                      type="submit"
+                      className="primary-btn"
+                      disabled={isChangingPassword || !currentPassword || !newPassword}
+                    >
+                      <LuLock size={16} />
+                      <span>{isChangingPassword ? t('Updating...') : t('Update Password')}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Active Sessions & Security Info */}
+                <div className="settings-security-subcard session-info">
+                  <h4 className="settings-subcard-title">{t('Active Sessions & Devices')}</h4>
+                  <p className="settings-subcard-desc">
+                    {t('Your current authenticated session on Adera Link.')}
+                  </p>
+                  <div className="settings-session-pill">
+                    <div className="session-green-dot" />
+                    <div>
+                      <strong>{t('Current Web Session')}</strong>
+                      <span>{new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })} · {t('Active')}</span>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          )}
+
+          {/* ---------------- SECTION 4: Preferences & Theme ---------------- */}
+          {activeSection === 'preferences' && (
+            <div className="settings-section-card">
+              <div className="settings-section-header">
+                <div className="settings-section-title-wrap">
+                  <div className="settings-section-icon">
+                    <LuSlidersHorizontal size={22} />
+                  </div>
+                  <div>
+                    <h3>{t('Preferences & Theme')}</h3>
+                    <p>{t('Customize your language, appearance, and notifications.')}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="settings-preferences-content">
+                {/* Language Picker */}
+                <div className="settings-pref-row">
+                  <div className="settings-pref-info">
+                    <div className="pref-icon-bubble">
+                      <LuGlobe size={18} />
+                    </div>
+                    <div>
+                      <h4 className="settings-pref-title">{t('Language')}</h4>
+                      <p className="settings-pref-desc">{t('Choose your preferred platform language.')}</p>
+                    </div>
+                  </div>
+                  <div className="settings-pref-action">
+                    <div className="settings-lang-toggle-pill">
+                      <button
+                        type="button"
+                        className={`lang-pill-opt ${language === 'en' ? 'is-selected' : ''}`}
+                        onClick={() => setLanguage('en')}
+                      >
+                        English
+                      </button>
+                      <button
+                        type="button"
+                        className={`lang-pill-opt ${language === 'am' ? 'is-selected' : ''}`}
+                        onClick={() => setLanguage('am')}
+                      >
+                        አማርኛ
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Dark Mode Toggle */}
+                <div className="settings-pref-row">
+                  <div className="settings-pref-info">
+                    <div className="pref-icon-bubble">
+                      {isDarkMode ? <LuMoonStar size={18} /> : <LuSun size={18} />}
+                    </div>
+                    <div>
+                      <h4 className="settings-pref-title">{t('Appearance')}</h4>
+                      <p className="settings-pref-desc">{isDarkMode ? t('Dark Mode') : t('Light Mode')}</p>
+                    </div>
+                  </div>
+                  <div className="settings-pref-action">
+                    <button
+                      type="button"
+                      className="secondary-btn theme-toggle-btn"
+                      onClick={handleToggleTheme}
+                    >
+                      {isDarkMode ? <LuSun size={16} /> : <LuMoonStar size={16} />}
+                      <span>{isDarkMode ? t('Switch to Light Mode') : t('Switch to Dark Mode')}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Notification Toggles */}
+                <div className="settings-pref-row">
+                  <div className="settings-pref-info">
+                    <div className="pref-icon-bubble">
+                      <LuBell size={18} />
+                    </div>
+                    <div>
+                      <h4 className="settings-pref-title">{t('Inquiry & Chat Notifications')}</h4>
+                      <p className="settings-pref-desc">{t('Receive instant updates for messages from hosts and tenants.')}</p>
+                    </div>
+                  </div>
+                  <div className="settings-pref-action">
+                    <label className="settings-switch-label">
+                      <input
+                        type="checkbox"
+                        checked={soundAlerts}
+                        onChange={(e) => setSoundAlerts(e.target.checked)}
+                      />
+                      <span className="settings-switch-slider" />
+                    </label>
+                  </div>
+                </div>
+
+                <div className="settings-pref-row">
+                  <div className="settings-pref-info">
+                    <div className="pref-icon-bubble">
+                      <LuMail size={18} />
+                    </div>
+                    <div>
+                      <h4 className="settings-pref-title">{t('Email Alerts')}</h4>
+                      <p className="settings-pref-desc">{t('Receive email summaries for property booking inquiries.')}</p>
+                    </div>
+                  </div>
+                  <div className="settings-pref-action">
+                    <label className="settings-switch-label">
+                      <input
+                        type="checkbox"
+                        checked={emailAlerts}
+                        onChange={(e) => setEmailAlerts(e.target.checked)}
+                      />
+                      <span className="settings-switch-slider" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ---------------- SECTION 5: Hosting Hub ---------------- */}
+          {activeSection === 'hosting' && (
+            <div className="settings-section-card">
+              <div className="settings-section-header">
+                <div className="settings-section-title-wrap">
+                  <div className="settings-section-icon">
+                    <LuHouse size={22} />
+                  </div>
+                  <div>
+                    <h3>{t('Hosting Hub')}</h3>
+                    <p>{t('Tools and resources for hosts and property owners.')}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="settings-hosting-hub-body">
+                {/* Host Hero Card */}
+                <div className="settings-hosting-promo-card">
+                  <div className="hosting-promo-icon-circle">
+                    <LuHouse size={34} />
+                  </div>
+                  <div className="hosting-promo-text">
+                    <h4>{isLandlord ? t('Manage My Listings') : t('Become a host on Adera Link')}</h4>
+                    <p>
+                      {t('Connect with thousands of verified tenants across Addis Ababa, Hawassa, Adama, Bahir Dar, and regional cities.')}
+                    </p>
+                    <div className="hosting-promo-buttons">
+                      <Link to="/create-listing" className="primary-btn hosting-cta-btn">
+                        <LuHouse size={16} />
+                        <span>{t('List a Property')}</span>
+                      </Link>
+                      <Link to="/dashboard" className="secondary-btn hosting-cta-btn">
+                        <span>{t('Manage My Listings')}</span>
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Host Benefits Grid */}
+                <div className="settings-host-guidelines-grid">
+                  <div className="host-guideline-box">
+                    <strong>🛡️ {t('Verified Tenants')}</strong>
+                    <p>{t('Screen prospective tenants with verified phone numbers and identification before renting.')}</p>
+                  </div>
+                  <div className="host-guideline-box">
+                    <strong>🇪🇹 {t('Ethiopian Currency (ETB)')}</strong>
+                    <p>{t('Set your prices per month in Ethiopian Birr with transparent terms.')}</p>
+                  </div>
+                  <div className="host-guideline-box">
+                    <strong>⚡ {t('Instant Messaging')}</strong>
+                    <p>{t('Communicate in real-time in Amharic or English with integrated direct messaging.')}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* ---------------- SECTION 6: Support, Legal & Danger Zone ---------------- */}
+          {activeSection === 'legal' && (
+            <div className="settings-section-card">
+              <div className="settings-section-header">
+                <div className="settings-section-title-wrap">
+                  <div className="settings-section-icon">
+                    <LuCircleHelp size={22} />
+                  </div>
+                  <div>
+                    <h3>{t('Support & Legal')}</h3>
+                    <p>{t('Help resources, terms of service, and account management.')}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="settings-legal-body">
+                {/* Contact Card */}
+                <div className="settings-support-card">
+                  <div className="support-card-info">
+                    <h4>{t('Help & Contact')}</h4>
+                    <p>{t('Have questions about listing, verification, or payments? Contact our local support.')}</p>
+                  </div>
+                  <Link to="/contact" className="secondary-btn support-contact-btn">
+                    <LuCircleHelp size={16} />
+                    <span>{t('Contact Us')}</span>
+                  </Link>
+                </div>
+
+                {/* Danger Zone: Account Deletion */}
+                <div className="settings-danger-card">
+                  <div className="settings-danger-header">
+                    <div className="settings-danger-icon">
+                      <LuTrash2 size={22} />
+                    </div>
+                    <div>
+                      <h3>{t('Delete Account')}</h3>
+                      <p className="settings-danger-desc">
+                        {t(
+                          'Permanently delete your profile, active property listings, saved bookmarks, and all personal data. This action is irreversible.'
+                        )}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    className="danger-btn delete-account-btn"
+                    onClick={() => {
+                      setDeleteConfirmText('');
+                      setDeleteError('');
+                      setIsDeleteModalOpen(true);
+                    }}
+                  >
+                    {t('Delete My Account')}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+        </main>
       </div>
 
-      {/* Confirmation Modal */}
+      {/* Confirmation Modal for Account Deletion */}
       <Modal
         open={isDeleteModalOpen}
         onClose={() => {
@@ -558,7 +1190,7 @@ function Settings({ user, token, onUpdateUser }) {
           </div>
         </div>
       </Modal>
-    </section>
+    </div>
   );
 }
 
