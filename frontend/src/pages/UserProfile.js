@@ -62,7 +62,7 @@ export default function UserProfile() {
       <div className="user-profile-page">
         <div className="user-profile-error">
           <p>{error || t('User not found.')}</p>
-          <BackToListings />
+          <BackToListings label={t('Back to Explore')} to="/" />
         </div>
       </div>
     );
@@ -86,7 +86,7 @@ export default function UserProfile() {
   return (
     <div className="user-profile-page">
       <div className="user-profile-nav">
-        <BackToListings />
+        <BackToListings label={t('Back to Explore')} to="/" />
       </div>
 
       <header className="user-profile-hero">
@@ -235,7 +235,11 @@ export default function UserProfile() {
               <PropertyCard
                 key={property._id}
                 property={property}
-                onViewDetails={(prop) => navigate(`/property/${prop._id}`)}
+                onViewDetails={(prop) =>
+                  navigate(`/property/${prop._id}`, {
+                    state: { from: `/user/${user._id}` },
+                  })
+                }
               />
             ))}
           </div>

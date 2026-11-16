@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { LuBookmark, LuBookmarkCheck } from 'react-icons/lu';
 import { useI18n } from '../i18n';
 import { useBookmarks } from '../context/BookmarkContext';
@@ -10,6 +10,7 @@ import './MinimalPropertyCard.css';
 function MinimalPropertyCard({ property, onRequireLogin, onViewDetails }) {
   const { t, language } = useI18n();
   const { isBookmarked, toggleBookmark } = useBookmarks();
+  const location = useLocation();
 
   if (!property) return null;
 
@@ -41,6 +42,7 @@ function MinimalPropertyCard({ property, onRequireLogin, onViewDetails }) {
     <article className="minimal-property-card">
       <Link
         to={`/property/${property._id}`}
+        state={{ from: location.pathname + location.search }}
         className="minimal-card-link"
         onClick={handleCardClick}
       >

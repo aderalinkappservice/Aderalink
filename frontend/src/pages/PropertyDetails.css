@@ -476,6 +476,12 @@ body.dark .host-badge {
 }
 
 @media (max-width: 900px) {
+  .back-link,
+  .back-to-listings-link,
+  .is-desktop-only-back {
+    display: none !important;
+  }
+
   .property-details-grid {
     grid-template-columns: 1fr;
   }

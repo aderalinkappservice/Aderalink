@@ -51,6 +51,20 @@ function AppContent() {
     localStorage.setItem('theme', darkMode ? 'dark' : 'light');
   }, [darkMode]);
 
+  // Track the most recent non-property route for contextual back navigation
+  useEffect(() => {
+    if (location && !location.pathname.startsWith('/property/')) {
+      try {
+        sessionStorage.setItem(
+          'aderalink_last_route',
+          location.pathname + location.search
+        );
+      } catch {
+        // ignore
+      }
+    }
+  }, [location]);
+
   return (
     <div className={`app-shell ${isMessagesPage ? 'messages-shell' : ''}`}>
       <ScrollToTop />

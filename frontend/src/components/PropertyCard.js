@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { LuBookmark, LuBookmarkCheck, LuCamera, LuStar } from 'react-icons/lu';
 import { useI18n } from '../i18n';
 import { useBookmarks } from '../context/BookmarkContext';
@@ -18,6 +18,7 @@ function PropertyCard({
 }) {
   const { t, language } = useI18n();
   const { isBookmarked, toggleBookmark } = useBookmarks();
+  const location = useLocation();
   if (!property) return null;
 
   const placeholderImg = getPropertyPlaceholder(property.category, property.title);
@@ -143,6 +144,7 @@ function PropertyCard({
 
           <Link
             to={`/property/${property._id}`}
+            state={{ from: location.pathname + location.search }}
             className="view-btn"
             onClick={handleViewDetails}
           >

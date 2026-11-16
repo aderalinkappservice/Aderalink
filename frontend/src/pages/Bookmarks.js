@@ -18,7 +18,7 @@ function Bookmarks() {
 
   return (
     <section className="bookmarks-page">
-      <BackToListings />
+      <BackToListings label={t('Back to Explore')} to="/" />
       <div className="bookmarks-header">
         <div>
           <h2>{t('My Bookmarks')}</h2>
@@ -65,7 +65,9 @@ function Bookmarks() {
             <PropertyCard
               key={property._id}
               property={property}
-              onViewDetails={(prop) => navigate(`/property/${prop._id}`)}
+              onViewDetails={(prop) =>
+                navigate(`/property/${prop._id}`, { state: { from: '/bookmarks' } })
+              }
             />
           ))}
         </div>

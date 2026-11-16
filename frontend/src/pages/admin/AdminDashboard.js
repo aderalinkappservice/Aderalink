@@ -383,7 +383,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="admin-container">
-      <BackToListings style={{ marginBottom: '16px' }} />
+      <BackToListings label={t('Back to Site')} to="/" style={{ marginBottom: '16px' }} />
       {/* Top Banner / Header */}
       <header className="admin-header">
         <div className="admin-title-group">
@@ -676,6 +676,7 @@ export default function AdminDashboard() {
                         </div>
                         <Link
                           to={`/property/${p._id}`}
+                          state={{ from: '/admin/dashboard' }}
                           className="admin-icon-btn"
                           title="View Listing Details"
                         >

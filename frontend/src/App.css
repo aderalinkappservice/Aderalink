@@ -463,14 +463,21 @@ body.dark .back-link:hover {
   color: #12140F;
 }
 
-/* Hide 'Back to listings' everywhere on mobile mode (<= 880px) */
-@media (max-width: 880px) {
+/* ============================================================
+   HIDE ALL BACK BUTTONS/LINKS ON MOBILE MODE (<= 900px)
+   The user explicitly requested: "I do not need any back to anything on the mobile mode"
+============================================================ */
+@media (max-width: 900px) {
   .back-link,
   .back-to-listings-link,
   .listings-back-link,
+  .is-desktop-only-back,
+  .back-to-site-link,
   .user-profile-nav,
   .settings-top-nav,
-  .listings-page-topbar {
+  .listings-page-topbar,
+  a[class*="back-link"],
+  a[class*="back-to"] {
     display: none !important;
   }
 }

@@ -7,7 +7,7 @@ function Contact() {
 
   return (
     <section className="contact-page">
-      <BackToListings />
+      <BackToListings label={t('Back to Explore')} to="/" />
       <header className="contact-hero">
         <p className="contact-kicker">{t('Contact')}</p>
         <h1>{t('We are here to help')}</h1>

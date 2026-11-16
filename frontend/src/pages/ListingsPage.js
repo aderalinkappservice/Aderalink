@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, useMemo, useRef } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams, useLocation } from 'react-router-dom';
 import {
   LuSearch,
   LuSlidersHorizontal,
@@ -29,6 +29,7 @@ import './ListingsPage.css';
 
 function ListingsPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [properties, setProperties] = useState([]);
@@ -314,7 +315,9 @@ function ListingsPage() {
   };
 
   const handleViewDetails = (property) => {
-    navigate(`/property/${property._id}`);
+    navigate(`/property/${property._id}`, {
+      state: { from: location.pathname + location.search },
+    });
   };
 
   const handleRequireLogin = (propertyId) => {

@@ -515,7 +515,7 @@ export default function Messages() {
       {/* Left Column: Conversations List */}
       <aside className="conversations-sidebar">
         <div className="conversations-header">
-          <BackToListings style={{ marginBottom: '10px' }} />
+          <BackToListings label={t('Back to Explore')} to="/" style={{ marginBottom: '10px' }} />
           <h2>{t('Messages')}</h2>
         </div>
 

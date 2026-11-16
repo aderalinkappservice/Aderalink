@@ -66,7 +66,7 @@ export default function AdminLogin() {
   return (
     <div className="admin-login-page">
       <div className="admin-login-card">
-        <BackToListings style={{ marginBottom: '18px' }} />
+        <BackToListings label={t('Back to Site')} to="/" style={{ marginBottom: '18px' }} />
         <div className="admin-login-header">
           <div className="admin-login-shield">
             <LuShieldCheck size={36} />

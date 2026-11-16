@@ -41,6 +41,14 @@ body.dark .listings-back-link:hover {
   color: #12140F;
 }
 
+@media (max-width: 900px) {
+  .listings-back-link,
+  .back-link,
+  .listings-page-topbar {
+    display: none !important;
+  }
+}
+
 .listings-page-header {
   display: flex;
   align-items: flex-end;

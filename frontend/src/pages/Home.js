@@ -271,7 +271,7 @@ function Home() {
   };
 
   const handleViewDetails = (property) => {
-    navigate(`/property/${property._id}`);
+    navigate(`/property/${property._id}`, { state: { from: '/' } });
   };
 
   const handleRequireLogin = (propertyId) => {

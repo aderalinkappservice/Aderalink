@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useEffect, useState, useMemo } from 'react';
+import { Link, useParams, useLocation, useNavigate } from 'react-router-dom';
 import {
   LuBookmark,
   LuBookmarkCheck,
@@ -27,6 +27,75 @@ function PropertyDetails() {
   const [isLoading, setIsLoading] = useState(true);
   const { t, language } = useI18n();
   const { isBookmarked, toggleBookmark } = useBookmarks();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Contextual back navigation: automatically returns to the origin page (e.g. My Properties, Bookmarks, Search, Admin)
+  const backNavigation = useMemo(() => {
+    const stateFrom = location.state?.from;
+    let sessionFrom = '';
+    try {
+      sessionFrom = sessionStorage.getItem('aderalink_last_route') || '';
+    } catch {
+      sessionFrom = '';
+    }
+
+    const effectiveFrom = stateFrom || sessionFrom || '';
+
+    if (effectiveFrom.startsWith('/dashboard')) {
+      return {
+        to: '/dashboard',
+        label: t('Back to my properties'),
+      };
+    }
+    if (effectiveFrom.startsWith('/bookmarks')) {
+      return {
+        to: '/bookmarks',
+        label: t('Back to bookmarks'),
+      };
+    }
+    if (effectiveFrom.startsWith('/messages')) {
+      return {
+        to: '/messages',
+        label: t('Back to messages'),
+      };
+    }
+    if (
+      effectiveFrom.startsWith('/profile') ||
+      effectiveFrom.startsWith('/user-profile') ||
+      effectiveFrom.startsWith('/user/')
+    ) {
+      return {
+        to: effectiveFrom || '/profile',
+        label: t('Back to profile'),
+      };
+    }
+    if (effectiveFrom.startsWith('/admin')) {
+      return {
+        to: effectiveFrom,
+        label: t('Back to admin dashboard'),
+      };
+    }
+    if (effectiveFrom.startsWith('/properties') || effectiveFrom.includes('search')) {
+      return {
+        to: effectiveFrom,
+        label: t('Back to search results'),
+      };
+    }
+
+    return {
+      to: '/',
+      label: t('Back to Explore'),
+    };
+  }, [location.state, t]);
+
+  const handleBackClick = (e) => {
+    // If browser history has a previous page within our app, navigate back naturally to preserve scroll position
+    if (window.history.state && window.history.state.idx > 0) {
+      e.preventDefault();
+      navigate(-1);
+    }
+  };
 
   const isOwner = Boolean(
     user && (
@@ -87,7 +156,11 @@ function PropertyDetails() {
     return (
       <section className="property-details">
         <p className="property-details-error">{error}</p>
-        <BackToListings />
+        <BackToListings
+          to={backNavigation.to}
+          label={backNavigation.label}
+          onClick={handleBackClick}
+        />
       </section>
     );
   }
@@ -96,7 +169,11 @@ function PropertyDetails() {
     return (
       <section className="property-details">
         <p>{t('Property not found.')}</p>
-        <BackToListings />
+        <BackToListings
+          to={backNavigation.to}
+          label={backNavigation.label}
+          onClick={handleBackClick}
+        />
       </section>
     );
   }
@@ -105,7 +182,11 @@ function PropertyDetails() {
     <section className="property-details">
       <div className="property-details-header">
         <div>
-          <BackToListings />
+          <BackToListings
+            to={backNavigation.to}
+            label={backNavigation.label}
+            onClick={handleBackClick}
+          />
           <h2>{property.title}</h2>
           <div className="property-header-meta">
             <span className="property-location">
