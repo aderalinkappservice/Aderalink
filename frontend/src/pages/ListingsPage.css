@@ -24,6 +24,10 @@
   font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 600;
+  line-height: 1.2;
+  outline: none;
+  box-sizing: border-box;
+  cursor: pointer;
   box-shadow: 0 2px 8px rgba(28, 30, 23, 0.05);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }

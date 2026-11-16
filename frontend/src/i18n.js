@@ -268,6 +268,7 @@ const amharic = {
   'Exact Map Location Protected': 'ትክክለኛ የካርታ ቦታ ጥበቃ ተደርጎበታል',
   'Sign in to view precise coordinates, interactive map, and directions.': 'ትክክለኛ መጋጠሚያዎችን፣ ካርታውን እና አቅጣጫዎችን ለማየት ይግቡ።',
   'Sign in to View Map': 'ካርታውን ለማየት ይግቡ',
+  'Back': 'ተመለስ',
   'Back to listings': 'ወደ ዝርዝሮች ተመለስ',
   'Back to my properties': 'ወደ እኔ ንብረቶች ተመለስ',
   'Back to bookmarks': 'ወደ ተቀመጡት ተመለስ',
