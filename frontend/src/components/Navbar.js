@@ -30,6 +30,7 @@ import { useAuth } from '../context/AuthContext';
 import { apiFetch } from '../api';
 import { getLocationLabel } from '../constants/locationOptions';
 import LocationSearchPicker from './LocationSearchPicker';
+import SearchRecommendations from './SearchRecommendations';
 import './Navbar.css';
 
 function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false }) {
@@ -57,6 +58,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
     (location.pathname === '/' || location.pathname === '/listings');
 
   const [navbarFilters, setNavbarFilters] = useState(() => ({
+    q: searchParams.get('q') || '',
     location: searchParams.get('location') || '',
     minPrice: searchParams.get('minPrice') || '',
     maxPrice: searchParams.get('maxPrice') || '',
@@ -104,14 +106,20 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
   }, []);
 
   const [isExpandedSearchOpen, setIsExpandedSearchOpen] = useState(false);
-  const [activeExpandedSegment, setActiveExpandedSegment] = useState('location');
+  const [activeExpandedSegment, setActiveExpandedSegment] = useState('query');
 
+  const expandedSearchWrapRef = useRef(null);
+  const expandedSearchInputRef = useRef(null);
   const expandedLocationPickerRef = useRef(null);
   const expandedMinPriceRef = useRef(null);
   const expandedAvailabilityRef = useRef(null);
 
+  const [isNavbarRecsOpen, setIsNavbarRecsOpen] = useState(false);
+  const [selectedNavbarRecIndex, setSelectedNavbarRecIndex] = useState(-1);
+  const [navbarRecCount, setNavbarRecCount] = useState(0);
+
   // When clicking compact pill in navbar: expand in-place without scrolling to top!
-  const handleOpenExpandedSearch = (segment = 'location') => {
+  const handleOpenExpandedSearch = (segment = 'query') => {
     setActiveExpandedSegment(segment);
     setIsExpandedSearchOpen(true);
   };
@@ -119,7 +127,11 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
   // When expanded search opens, auto-trigger the clicked segment's popup / focus
   useEffect(() => {
     if (!isExpandedSearchOpen) return;
-    if (activeExpandedSegment === 'location') {
+    if (activeExpandedSegment === 'query') {
+      setTimeout(() => {
+        expandedSearchInputRef.current?.focus();
+      }, 50);
+    } else if (activeExpandedSegment === 'location') {
       setTimeout(() => {
         expandedLocationPickerRef.current?.open();
       }, 50);
@@ -139,6 +151,21 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
       }, 50);
     }
   }, [isExpandedSearchOpen, activeExpandedSegment]);
+
+  // Close navbar recommendations dropdown on outside click
+  useEffect(() => {
+    if (!isNavbarRecsOpen) return undefined;
+    const handleClickOutside = (e) => {
+      if (
+        expandedSearchWrapRef.current &&
+        !expandedSearchWrapRef.current.contains(e.target)
+      ) {
+        setIsNavbarRecsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isNavbarRecsOpen]);
 
   // Close expanded search on Escape key
   useEffect(() => {
@@ -175,23 +202,26 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
     setNavbarFilters((prev) => ({ ...prev, location: val }));
   };
 
-  const handleExpandedSearchSubmit = (e) => {
+  const handleExpandedSearchSubmit = (e, customFilters) => {
     if (e?.preventDefault) e.preventDefault();
     setIsExpandedSearchOpen(false);
+    setIsNavbarRecsOpen(false);
+    const targetFilters = customFilters || navbarFilters;
 
     if (location.pathname === '/' || location.pathname === '/listings') {
       window.dispatchEvent(
-        new CustomEvent('aderalink:trigger-search', { detail: navbarFilters })
+        new CustomEvent('aderalink:trigger-search', { detail: targetFilters })
       );
     } else {
       const params = new URLSearchParams();
-      if (navbarFilters.location) params.set('location', navbarFilters.location);
-      if (navbarFilters.minPrice) params.set('minPrice', navbarFilters.minPrice);
-      if (navbarFilters.maxPrice) params.set('maxPrice', navbarFilters.maxPrice);
-      if (navbarFilters.availability && navbarFilters.availability !== 'any') {
+      if (targetFilters.q && targetFilters.q.trim()) params.set('q', targetFilters.q.trim());
+      if (targetFilters.location) params.set('location', targetFilters.location);
+      if (targetFilters.minPrice) params.set('minPrice', targetFilters.minPrice);
+      if (targetFilters.maxPrice) params.set('maxPrice', targetFilters.maxPrice);
+      if (targetFilters.availability && targetFilters.availability !== 'any') {
         params.set(
           'isAvailable',
-          navbarFilters.availability === 'available' ? 'true' : 'false'
+          targetFilters.availability === 'available' ? 'true' : 'false'
         );
       }
       navigate(params.toString() ? `/?${params.toString()}` : '/');
@@ -200,12 +230,14 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
 
   const handleExpandedClear = () => {
     const cleared = {
+      q: '',
       location: '',
       minPrice: '',
       maxPrice: '',
       availability: 'any',
     };
     setNavbarFilters(cleared);
+    setIsNavbarRecsOpen(false);
     window.dispatchEvent(
       new CustomEvent('aderalink:trigger-search', { detail: cleared })
     );
@@ -508,17 +540,32 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
               className={`navbar-compact-search ${
                 isScrolled && !isExpandedSearchOpen ? 'is-visible' : ''
               }`}
-              onClick={() => handleOpenExpandedSearch('location')}
+              onClick={() => handleOpenExpandedSearch('query')}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  handleOpenExpandedSearch('location');
+                  handleOpenExpandedSearch('query');
                 }
               }}
               aria-label={t('Search')}
             >
+              <button
+                type="button"
+                className="compact-search-segment compact-search-segment-query"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleOpenExpandedSearch('query');
+                }}
+              >
+                <span className="compact-search-text">
+                  {navbarFilters.q || t('Search')}
+                </span>
+              </button>
+
+              <span className="compact-search-divider" />
+
               <button
                 type="button"
                 className="compact-search-segment"
@@ -579,7 +626,7 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
                 aria-hidden="true"
                 onClick={(e) => {
                   e.stopPropagation();
-                  handleOpenExpandedSearch('location');
+                  handleOpenExpandedSearch('query');
                 }}
               >
                 <LuSearch size={14} />
@@ -966,6 +1013,91 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
             onSubmit={handleExpandedSearchSubmit}
           >
             <div className="search-bar-inner">
+              {/* Keyword / Text Query Segment */}
+              <div
+                className="search-segment search-segment-query"
+                ref={expandedSearchWrapRef}
+                onClick={() => expandedSearchInputRef.current?.focus()}
+              >
+                <div className="search-segment-icon">
+                  <LuSearch size={18} />
+                </div>
+                <div className="search-segment-body">
+                  <span className="search-segment-label">{t('Search')}</span>
+                  <div className="search-query-input-wrap">
+                    <input
+                      ref={expandedSearchInputRef}
+                      type="text"
+                      className="search-segment-input"
+                      placeholder={t('Title, keyword, area...')}
+                      value={navbarFilters.q || ''}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setNavbarFilters((prev) => ({ ...prev, q: val }));
+                        setSelectedNavbarRecIndex(-1);
+                        setIsNavbarRecsOpen(Boolean(val.trim()));
+                      }}
+                      onFocus={() => {
+                        if ((navbarFilters.q || '').trim()) setIsNavbarRecsOpen(true);
+                      }}
+                      onKeyDown={(e) => {
+                        if (!isNavbarRecsOpen || navbarRecCount === 0) return;
+                        if (e.key === 'ArrowDown') {
+                          e.preventDefault();
+                          setSelectedNavbarRecIndex((prev) => (prev + 1 < navbarRecCount ? prev + 1 : 0));
+                        } else if (e.key === 'ArrowUp') {
+                          e.preventDefault();
+                          setSelectedNavbarRecIndex((prev) => (prev > 0 ? prev - 1 : navbarRecCount - 1));
+                        } else if (e.key === 'Escape') {
+                          setIsNavbarRecsOpen(false);
+                          setSelectedNavbarRecIndex(-1);
+                        }
+                      }}
+                      aria-label={t('Search query')}
+                    />
+                    {navbarFilters.q && (
+                      <button
+                        type="button"
+                        className="search-text-clear-mini"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setNavbarFilters((prev) => ({ ...prev, q: '' }));
+                          setIsNavbarRecsOpen(false);
+                          setSelectedNavbarRecIndex(-1);
+                          if (expandedSearchInputRef.current) expandedSearchInputRef.current.focus();
+                        }}
+                        aria-label={t('Clear search text')}
+                      >
+                        <LuX size={14} />
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Autocomplete Predictive Recommendations */}
+                {isNavbarRecsOpen && (navbarFilters.q || '').trim().length > 0 && (
+                  <SearchRecommendations
+                    query={navbarFilters.q}
+                    selectedIndex={selectedNavbarRecIndex}
+                    onSuggestionsCountChange={setNavbarRecCount}
+                    onSelect={(selectedText) => {
+                      const updated = { ...navbarFilters, q: selectedText };
+                      setNavbarFilters(updated);
+                      setIsNavbarRecsOpen(false);
+                      setSelectedNavbarRecIndex(-1);
+                      handleExpandedSearchSubmit(undefined, updated);
+                    }}
+                    onClose={() => {
+                      setIsNavbarRecsOpen(false);
+                      setSelectedNavbarRecIndex(-1);
+                    }}
+                    variant="desktop-dropdown"
+                  />
+                )}
+              </div>
+
+              <div className="search-bar-divider" />
+
               {/* Location Segment */}
               <div
                 className="search-segment search-segment-location"
@@ -1065,7 +1197,8 @@ function Navbar({ user, logoutUser, darkMode, setDarkMode, isAdminPortal = false
 
               {/* Integrated Actions */}
               <div className="search-bar-actions">
-                {(navbarFilters.location ||
+                {(navbarFilters.q ||
+                  navbarFilters.location ||
                   navbarFilters.minPrice ||
                   navbarFilters.maxPrice ||
                   navbarFilters.availability !== 'any') && (

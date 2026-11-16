@@ -145,7 +145,12 @@
   pointer-events: none;
   position: absolute;
   user-select: none;
-  max-width: 480px;
+  max-width: 580px;
+}
+
+.compact-search-segment-query {
+  max-width: 150px;
+  font-weight: 600;
 }
 
 .navbar-compact-search.is-visible {
@@ -244,7 +249,7 @@
 }
 
 .navbar-expanded-search-panel {
-  max-width: 860px;
+  max-width: 960px;
   width: 100%;
   margin: 0 auto;
   border-radius: 16px;

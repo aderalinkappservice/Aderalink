@@ -66,9 +66,11 @@ function Home() {
   // Broadcast filter updates to Navbar compact search pill
   useEffect(() => {
     window.dispatchEvent(
-      new CustomEvent('aderalink:filters-changed', { detail: filters })
+      new CustomEvent('aderalink:filters-changed', {
+        detail: { ...filters, q: searchQuery },
+      })
     );
-  }, [filters]);
+  }, [filters, searchQuery]);
 
   // Listen for mobile search bar clicked on Navbar
   useEffect(() => {
@@ -196,8 +198,10 @@ function Home() {
   useEffect(() => {
     const handleTriggerSearch = (e) => {
       if (e.detail) {
-        setFilters(e.detail);
-        executeSearch(e.detail, searchQuery);
+        const { q: nextQ, ...nextFilters } = e.detail;
+        if (nextQ !== undefined) setSearchQuery(nextQ);
+        setFilters(nextFilters);
+        executeSearch(nextFilters, nextQ !== undefined ? nextQ : searchQuery);
       }
     };
     window.addEventListener('aderalink:trigger-search', handleTriggerSearch);

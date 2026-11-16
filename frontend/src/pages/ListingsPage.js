@@ -79,9 +79,11 @@ function ListingsPage() {
   // Broadcast filter updates to Navbar compact search pill
   useEffect(() => {
     window.dispatchEvent(
-      new CustomEvent('aderalink:filters-changed', { detail: filters })
+      new CustomEvent('aderalink:filters-changed', {
+        detail: { ...filters, q: searchQuery },
+      })
     );
-  }, [filters]);
+  }, [filters, searchQuery]);
 
   // Listen for mobile search bar clicked on Navbar
   useEffect(() => {
@@ -198,8 +200,18 @@ function ListingsPage() {
     const handleTriggerSearch = (e) => {
       if (e.detail) {
         const next = e.detail;
+        if (next.q !== undefined) {
+          setSearchQuery(next.q);
+        }
         setFilters(next);
         const newParams = new URLSearchParams(searchParams);
+        if (next.q !== undefined) {
+          if (next.q && next.q.trim()) {
+            newParams.set('q', next.q.trim());
+          } else {
+            newParams.delete('q');
+          }
+        }
         if (next.location && next.location.trim()) {
           newParams.set('location', next.location.trim());
         } else {
