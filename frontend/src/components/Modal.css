@@ -15,8 +15,8 @@
   border: 1px solid var(--border-color);
   border-radius: 12px;
   box-shadow: var(--shadow-hover);
-  display: grid;
-  gap: 12px;
+  display: flex;
+  flex-direction: column;
   max-height: 90vh;
   overflow: hidden;
 }
@@ -29,14 +29,14 @@
 .modal-card.is-edit {
   width: min(760px, 100%);
   border-radius: 12px;
-  gap: 8px;
 }
 
 .modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 20px 0;
+  padding: 18px 20px 12px;
+  flex-shrink: 0;
 }
 
 .modal-header h4 {
@@ -69,8 +69,12 @@
 }
 
 .modal-body {
-  padding: 0 18px 18px;
-  overflow: auto;
+  padding: 0 20px 20px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
 }
 
 @media (max-width: 720px) {

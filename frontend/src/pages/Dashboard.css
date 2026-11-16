@@ -693,29 +693,59 @@ body.dark .property-edit-availability-btn.is-unavailable .property-edit-switch-t
 
 .property-edit-actions {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
-  gap: 10px;
-  margin-top: 8px;
-  padding-top: 10px;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px 0 4px;
   border-top: 1px solid var(--border-color);
   position: sticky;
   bottom: 0;
   background: var(--bg-card);
-  z-index: 5;
+  z-index: 10;
 }
 
 .property-edit-actions .primary-btn,
 .property-edit-actions .secondary-btn {
-  padding: 8px 20px;
-  font-size: 0.88rem;
+  padding: 10px 24px;
+  font-size: 0.90rem;
+  font-weight: 600;
   border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.property-edit-actions .secondary-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.property-edit-actions .secondary-btn:hover {
+  background: var(--bg-surface-subtle);
+  border-color: var(--text-secondary);
 }
 
 .property-edit-actions .primary-btn.save-changes-btn {
-  background: var(--btn-primary-bg);
-  color: var(--btn-primary-text);
-  font-weight: 600;
-  box-shadow: 0 4px 14px rgba(28, 30, 23, 0.16);
+  background: var(--btn-primary-bg, #4B5341);
+  color: var(--btn-primary-text, #ffffff);
+  border: 1px solid var(--btn-primary-bg, #4B5341);
+  box-shadow: 0 4px 14px rgba(28, 30, 23, 0.2);
+}
+
+.property-edit-actions .primary-btn.save-changes-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(28, 30, 23, 0.28);
+}
+
+.property-edit-actions .primary-btn.save-changes-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .property-edit-error {
