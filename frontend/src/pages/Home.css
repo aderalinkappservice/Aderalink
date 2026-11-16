@@ -270,11 +270,34 @@ body.dark .desktop-search-panel:hover {
   width: 100%;
 }
 
+/* Ensure all inputs and selects inside desktop search panel have no borders, no boxes, no backgrounds */
+.desktop-search-panel input,
+.desktop-search-panel select,
+.desktop-search-panel .search-segment-input,
+.desktop-search-panel .search-range-input,
+.desktop-search-panel .search-segment-select,
+.desktop-search-panel .location-picker-input {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  box-sizing: border-box;
+}
+
+.desktop-search-panel input:focus,
+.desktop-search-panel select:focus {
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
 .search-segment {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 4px 10px;
+  gap: 11px;
+  padding: 6px 12px;
   min-width: 0;
   border-radius: 12px;
   cursor: pointer;
@@ -286,28 +309,29 @@ body.dark .desktop-search-panel:hover {
 }
 
 body.dark .search-segment:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.05);
 }
 
+/* Let the search query bar be prominently longer than the filter segments */
 .search-segment-query {
-  flex: 1.5;
-  min-width: 150px;
+  flex: 3.5;
+  min-width: 240px;
   position: relative;
 }
 
 .search-segment-location {
-  flex: 1.25;
-  min-width: 130px;
+  flex: 1.35;
+  min-width: 140px;
 }
 
 .search-segment-price {
-  flex: 1.15;
-  min-width: 120px;
+  flex: 1.25;
+  min-width: 125px;
 }
 
 .search-segment-status {
-  flex: 0.95;
-  min-width: 105px;
+  flex: 1.05;
+  min-width: 110px;
 }
 
 .search-query-input-wrap {
@@ -319,22 +343,24 @@ body.dark .search-segment:hover {
 }
 
 .search-query-input-wrap .search-segment-input {
-  padding-right: 22px;
+  padding-right: 24px !important;
 }
 
 .search-text-clear-mini {
   position: absolute;
-  right: 0;
+  right: 2px;
   top: 50%;
   transform: translateY(-50%);
-  border: none;
-  background: transparent;
+  border: none !important;
+  background: transparent !important;
   color: var(--text-muted);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2px;
+  width: 20px;
+  height: 20px;
+  padding: 0 !important;
   border-radius: 50%;
   transition: all 0.15s ease;
   z-index: 2;
@@ -343,7 +369,7 @@ body.dark .search-segment:hover {
 
 .search-text-clear-mini:hover {
   color: var(--text-primary);
-  background: var(--link-hover-bg);
+  background: var(--link-hover-bg) !important;
 }
 
 .search-segment-icon {
@@ -351,12 +377,12 @@ body.dark .search-segment:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: transparent;
   flex-shrink: 0;
-  opacity: 0.85;
+  opacity: 0.9;
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
@@ -377,17 +403,29 @@ body.dark .search-segment-icon {
   gap: 2px;
   flex: 1;
   min-width: 0;
-  height: 40px;
+  height: 42px;
 }
 
 .search-segment .location-picker-input-wrap {
   height: 22px;
+  display: flex;
+  align-items: center;
+  position: relative;
 }
 
 .search-segment .location-picker-input {
   height: 22px;
   line-height: 22px;
   font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  padding: 0 24px 0 0 !important;
+}
+
+.search-segment .location-picker-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+  opacity: 0.85;
 }
 
 .search-segment-label {
@@ -398,23 +436,24 @@ body.dark .search-segment-icon {
   color: var(--text-muted);
   user-select: none;
   line-height: 1;
-  margin-bottom: 1px;
+  margin-bottom: 2px;
+  display: block;
 }
 
 .search-segment-select {
   appearance: none;
   -webkit-appearance: none;
-  border: none;
-  background-color: transparent;
+  border: none !important;
+  background-color: transparent !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23787D6E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-9'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right center;
+  background-position: right 4px center;
   background-size: 11px;
   font-family: var(--font-body);
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
-  padding: 0 16px 0 0;
+  padding: 0 20px 0 0 !important;
   height: 22px;
   line-height: 22px;
   cursor: pointer;
@@ -434,11 +473,11 @@ body.dark .search-segment-select {
 }
 
 .search-segment-input {
-  border: none;
-  background: transparent;
+  border: none !important;
+  background: transparent !important;
   font-family: var(--font-body);
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
   padding: 0;
   height: 22px;
@@ -449,9 +488,15 @@ body.dark .search-segment-select {
   white-space: nowrap;
 }
 
+.search-segment-input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+  opacity: 0.85;
+}
+
 .search-segment-clear {
-  border: none;
-  background: transparent;
+  border: none !important;
+  background: transparent !important;
   color: var(--text-muted);
   cursor: pointer;
   padding: 4px;
@@ -465,7 +510,7 @@ body.dark .search-segment-select {
 
 .search-segment-clear:hover {
   color: var(--text-primary);
-  background: var(--link-hover-bg);
+  background: var(--link-hover-bg) !important;
 }
 
 .search-price-inputs {
@@ -476,16 +521,16 @@ body.dark .search-segment-select {
 }
 
 .search-range-input {
-  border: none;
-  background: transparent;
+  border: none !important;
+  background: transparent !important;
   font-family: var(--font-body);
   font-size: 0.92rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
   width: 100%;
-  max-width: 90px;
-  min-width: 64px;
-  padding: 0;
+  max-width: 55px;
+  min-width: 38px;
+  padding: 0 !important;
   height: 22px;
   line-height: 22px;
   outline: none;
@@ -501,23 +546,24 @@ body.dark .search-segment-select {
 .search-range-input::placeholder {
   color: var(--text-muted);
   font-weight: 400;
+  opacity: 0.85;
 }
 
 .search-range-sep {
   color: var(--text-muted);
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 400;
   user-select: none;
   line-height: 22px;
 }
 
 .search-bar-divider {
   width: 1px;
-  height: 32px;
+  height: 30px;
   background: var(--border-color);
-  opacity: 0.7;
+  opacity: 0.55;
   flex-shrink: 0;
-  margin: 0 4px;
+  margin: 0 3px;
 }
 
 .search-bar-actions {
@@ -525,7 +571,7 @@ body.dark .search-segment-select {
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
-  margin-left: 6px;
+  margin-left: 8px;
   padding-left: 2px;
 }
 
