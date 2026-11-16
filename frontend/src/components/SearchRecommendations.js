@@ -1,72 +1,43 @@
-import React, { useMemo, useRef } from 'react';
+import React, { useMemo, useRef, useEffect } from 'react';
 import { LuSearch, LuArrowUpRight } from 'react-icons/lu';
 import { useI18n } from '../i18n';
+import { regionalLocations } from '../constants/locationOptions';
 import './SearchRecommendations.css';
 
 /**
- * Curated list of popular Ethiopian destinations, categories, and realistic search phrases
- * in both English and Amharic.
+ * Compile authentic Ethiopian locations from official hierarchy dataset.
  */
-const BASE_RECOMMENDATIONS = [
-  // Top Ethiopian Hubs & Neighborhoods
-  { textEn: 'Bole, Addis Ababa', textAm: 'ቦሌ፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Bole Bulbula, Addis Ababa', textAm: 'ቦሌ ቡልቡላ፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Bole Atlas, Addis Ababa', textAm: 'ቦሌ አትላስ፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Bole Medhanialem, Addis Ababa', textAm: 'ቦሌ መድኃኔዓለም፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Kazanchis, Addis Ababa', textAm: 'ካዛንቺስ፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'CMC, Addis Ababa', textAm: 'ሲኤምሲ፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Ayat, Addis Ababa', textAm: 'አያት፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Sarbet, Addis Ababa', textAm: 'ሳርቤት፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Old Airport, Addis Ababa', textAm: 'ኦልድ ኤርፖርት፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Megenagna, Addis Ababa', textAm: 'መገናኛ፣ አዲስ አበባ', category: 'location' },
-  { textEn: '22 Mazoriya, Addis Ababa', textAm: '22 ማዞሪያ፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Piassa, Addis Ababa', textAm: 'ፒያሳ፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Lebu, Addis Ababa', textAm: 'ሌቡ፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Lideta, Addis Ababa', textAm: 'ልደታ፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Jemo, Addis Ababa', textAm: 'ጀሞ፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Gerji, Addis Ababa', textAm: 'ገርጂ፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Summit, Addis Ababa', textAm: 'ሰሚት፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Gotera, Addis Ababa', textAm: 'ጎተራ፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Kera, Addis Ababa', textAm: 'ቄራ፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Mexico, Addis Ababa', textAm: 'ሜክሲኮ፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Gullele, Addis Ababa', textAm: 'ጉለሌ፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Akaki Kality, Addis Ababa', textAm: 'አቃቂ ቃሊቲ፣ አዲስ አበባ', category: 'location' },
-  { textEn: 'Hawassa, Sidama', textAm: 'ሐዋሳ፣ ሲዳማ', category: 'location' },
-  { textEn: 'Hawassa Lake area, Sidama', textAm: 'ሐዋሳ ሐይቅ ዳርቻ፣ ሲዳማ', category: 'location' },
-  { textEn: 'Adama, Oromia', textAm: 'አዳማ፣ ኦሮሚያ', category: 'location' },
-  { textEn: 'Bahir Dar, Amhara', textAm: 'ባህር ዳር፣ አማራ', category: 'location' },
-  { textEn: 'Dire Dawa Administration', textAm: 'ድሬዳዋ አስተዳደር', category: 'location' },
-  { textEn: 'Mekelle, Tigray', textAm: 'መቐለ፣ ትግራይ', category: 'location' },
-  { textEn: 'Hawelti, Mekelle', textAm: 'ሀወልቲ፣ መቐለ', category: 'location' },
-  { textEn: 'Bishoftu, Oromia', textAm: 'ቢሾፍቱ፣ ኦሮሚያ', category: 'location' },
-  { textEn: 'Gondar, Amhara', textAm: 'ጎንደር፣ አማራ', category: 'location' },
-  { textEn: 'Arba Minch, South Ethiopia', textAm: 'አርባ ምንጭ፣ ደቡብ ኢትዮጵያ', category: 'location' },
-  { textEn: 'Jimma, Oromia', textAm: 'ጅማ፣ ኦሮሚያ', category: 'location' },
-  { textEn: 'Shashemene, Oromia', textAm: 'ሻሸመኔ፣ ኦሮሚያ', category: 'location' },
-
-  // Property Types & Popular Search Queries
-  { textEn: 'Apartment in Bole', textAm: 'አፓርታማ ቦሌ', category: 'popular' },
-  { textEn: 'Furnished Studio in Kazanchis', textAm: 'ስቱዲዮ ካዛንቺስ', category: 'popular' },
-  { textEn: 'Luxury Villa in CMC', textAm: 'ዘመናዊ ቪላ ሲኤምሲ', category: 'popular' },
-  { textEn: 'Condominium in Ayat', textAm: 'ኮንዶሚኒየም አያት', category: 'popular' },
-  { textEn: 'Villa in Old Airport', textAm: 'ቪላ ኦልድ ኤርፖርት', category: 'popular' },
-  { textEn: 'Warehouse in Akaki', textAm: 'መጋዘን አቃቂ', category: 'popular' },
-  { textEn: 'Commercial Office in Bole', textAm: 'የቢሮ ቦታ ቦሌ', category: 'popular' },
-  { textEn: 'Toyota Vitz for rent', textAm: 'ቶዮታ ቪትዝ ኪራይ', category: 'popular' },
-  { textEn: 'Commercial Shop in Piassa', textAm: 'የንግድ ሱቅ ፒያሳ', category: 'popular' },
-  { textEn: 'Family House in Hawassa', textAm: 'መኖሪያ ቤት ሐዋሳ', category: 'popular' },
-  { textEn: 'Lake View Villa in Bishoftu', textAm: 'ቪላ ቢሾፍቱ ሐይቅ', category: 'popular' },
-  { textEn: 'Apartment in Bahir Dar', textAm: 'አፓርታማ ባህር ዳር', category: 'popular' },
-  { textEn: 'Storage Depot in Gelan', textAm: 'የእቃ ዴፖ ገላን', category: 'popular' },
-  { textEn: 'G+2 Villa in Summit', textAm: 'ቪላ ሰሚት', category: 'popular' },
-  { textEn: 'Studio Apartment in Sarbet', textAm: 'ስቱዲዮ አፓርታማ ሳርቤት', category: 'popular' },
-  { textEn: 'Land for rent', textAm: 'ባዶ መሬት ወይም ቦታ', category: 'popular' },
-  { textEn: 'Minibus for rent in Adama', textAm: 'ሚኒባስ አዳማ', category: 'popular' },
-  { textEn: 'Single Bedroom in Megenagna', textAm: 'አንድ መኝታ ቤት መገናኛ', category: 'popular' },
-];
+const ETHIOPIA_LOCATIONS = [];
+if (Array.isArray(regionalLocations)) {
+  regionalLocations.forEach((reg) => {
+    if (reg.regionEn && reg.regionAm) {
+      ETHIOPIA_LOCATIONS.push({
+        textEn: reg.regionEn,
+        textAm: reg.regionAm,
+        category: 'region',
+      });
+    }
+    if (Array.isArray(reg.cities)) {
+      reg.cities.forEach((c) => {
+        if (c.en && c.am) {
+          ETHIOPIA_LOCATIONS.push({
+            textEn: `${c.en}, ${reg.regionEn}`,
+            textAm: `${c.am}፣ ${reg.regionAm}`,
+            category: 'city',
+          });
+          ETHIOPIA_LOCATIONS.push({
+            textEn: c.en,
+            textAm: c.am,
+            category: 'city',
+          });
+        }
+      });
+    }
+  });
+}
 
 /**
- * Highlights matching substring with distinct visual emphasis.
+ * Highlights matching prefix or substring with visual emphasis.
  */
 function HighlightedText({ text, query }) {
   if (!query || !query.trim()) {
@@ -102,82 +73,129 @@ export default function SearchRecommendations({
   variant = 'mobile-sheet', // 'mobile-sheet' | 'desktop-dropdown'
   maxSuggestions = 8,
   selectedIndex = -1,
+  onSuggestionsCountChange,
 }) {
   const { language, t } = useI18n();
   const listRef = useRef(null);
 
-  // Compile combined suggestion pool including live property titles from database
-  const suggestions = useMemo(() => {
-    const trimmed = (query || '').trim().toLowerCase();
+  // If query is empty, do NOT show any recommendations (no popular searches)
+  const trimmed = (query || '').trim().toLowerCase();
 
-    // 1. Dynamic titles & locations from loaded listings
+  // Compile strictly matching suggestions with tiered relevance indexing
+  const suggestions = useMemo(() => {
+    if (!trimmed) {
+      return [];
+    }
+
+    // 1. Live property titles & locations from loaded database listings
     const liveItems = [];
-    const seenTitles = new Set();
+    const seenTexts = new Set();
 
     if (Array.isArray(properties) && properties.length > 0) {
       properties.forEach((p) => {
         if (!p) return;
         const title = (p.title || '').trim();
-        if (title && !seenTitles.has(title.toLowerCase())) {
-          seenTitles.add(title.toLowerCase());
+        if (title && !seenTexts.has(title.toLowerCase())) {
+          seenTexts.add(title.toLowerCase());
           liveItems.push({
             text: title,
             type: 'listing',
-            property: p,
+          });
+        }
+        const loc = (p.location || '').trim();
+        if (loc && !seenTexts.has(loc.toLowerCase())) {
+          seenTexts.add(loc.toLowerCase());
+          liveItems.push({
+            text: loc,
+            type: 'location',
           });
         }
       });
     }
 
-    // 2. Base curated items translated by active language
-    const baseItems = BASE_RECOMMENDATIONS.map((item) => {
+    // 2. Authentic Ethiopian locations localized by active language
+    const locationItems = [];
+    ETHIOPIA_LOCATIONS.forEach((item) => {
       const localized = language === 'am' ? item.textAm : item.textEn;
-      return {
-        text: localized,
-        type: item.category,
-      };
+      if (localized && !seenTexts.has(localized.toLowerCase())) {
+        seenTexts.add(localized.toLowerCase());
+        locationItems.push({
+          text: localized,
+          type: item.category,
+        });
+      }
     });
 
-    const fullPool = [...liveItems, ...baseItems];
+    const fullPool = [...liveItems, ...locationItems];
 
-    // If query is empty, surface popular trending suggestions
-    if (!trimmed) {
-      return baseItems
-        .filter((i) => i.type === 'popular' || i.type === 'location')
-        .slice(0, maxSuggestions);
-    }
+    // Tier 1: Exact prefix matches (starts with trimmed query) -> e.g. "L" -> "Lebu", "Lideta"
+    const tier1Prefix = [];
+    // Tier 2: Word-boundary prefix matches (any word in string starts with trimmed query)
+    const tier2WordPrefix = [];
+    // Tier 3: Substring contains matches anywhere else
+    const tier3Contains = [];
 
-    // Filter by matching prefix or substring
-    const startsWithMatches = [];
-    const containsMatches = [];
-    const addedTexts = new Set();
+    const added = new Set();
 
     for (const item of fullPool) {
       const lower = item.text.toLowerCase();
-      if (addedTexts.has(lower)) continue;
+      if (added.has(lower)) continue;
 
       if (lower.startsWith(trimmed)) {
-        addedTexts.add(lower);
-        startsWithMatches.push(item);
-      } else if (lower.includes(trimmed)) {
-        addedTexts.add(lower);
-        containsMatches.push(item);
+        added.add(lower);
+        tier1Prefix.push(item);
+      } else {
+        const words = lower.split(/[\s,፣/\\-]+/);
+        if (words.some((w) => w.startsWith(trimmed))) {
+          added.add(lower);
+          tier2WordPrefix.push(item);
+        } else if (lower.includes(trimmed)) {
+          added.add(lower);
+          tier3Contains.push(item);
+        }
       }
 
-      if (startsWithMatches.length + containsMatches.length >= maxSuggestions * 2) {
+      if (tier1Prefix.length + tier2WordPrefix.length >= maxSuggestions * 2) {
         break;
       }
     }
 
-    return [...startsWithMatches, ...containsMatches].slice(0, maxSuggestions);
-  }, [query, properties, language, maxSuggestions]);
+    // Sort tier 1 by length (shorter / more concise matches first)
+    tier1Prefix.sort((a, b) => a.text.length - b.text.length);
+    tier2WordPrefix.sort((a, b) => a.text.length - b.text.length);
+
+    return [...tier1Prefix, ...tier2WordPrefix, ...tier3Contains].slice(0, maxSuggestions);
+  }, [trimmed, properties, language, maxSuggestions]);
+
+  // Inform parent of suggestions length for keyboard navigation
+  useEffect(() => {
+    if (onSuggestionsCountChange) {
+      onSuggestionsCountChange(suggestions.length);
+    }
+  }, [suggestions.length, onSuggestionsCountChange]);
+
+  // Auto-scroll active item into view
+  useEffect(() => {
+    if (selectedIndex >= 0 && listRef.current) {
+      const selectedEl = listRef.current.querySelector(`.search-rec-item.is-selected`);
+      if (selectedEl && typeof selectedEl.scrollIntoView === 'function') {
+        selectedEl.scrollIntoView({ block: 'nearest' });
+      }
+    }
+  }, [selectedIndex]);
+
+  // If query is empty, render nothing
+  if (!trimmed) {
+    return null;
+  }
 
   if (suggestions.length === 0) {
-    if (!query.trim()) return null;
     return (
       <div className={`search-recommendations-box ${variant}`}>
         <div className="search-rec-empty">
-          <span>{t('Press Enter to search for')} &ldquo;<strong>{query}</strong>&rdquo;</span>
+          <span>
+            {t('Press Enter to search for')} &ldquo;<strong>{query}</strong>&rdquo;
+          </span>
         </div>
       </div>
     );
@@ -191,9 +209,7 @@ export default function SearchRecommendations({
       aria-label={t('Search suggestions')}
     >
       <div className="search-rec-header">
-        <span className="search-rec-header-title">
-          {query.trim() ? t('Suggested Searches') : t('Popular Searches')}
-        </span>
+        <span className="search-rec-header-title">{t('Suggested Searches')}</span>
       </div>
 
       <div className="search-rec-list">

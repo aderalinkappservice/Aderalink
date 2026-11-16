@@ -45,6 +45,8 @@ function ListingsPage() {
   const [searchQuery, setSearchQuery] = useState(qParam);
   const [isDesktopTextInputActive, setIsDesktopTextInputActive] = useState(Boolean(qParam));
   const [isDesktopRecsOpen, setIsDesktopRecsOpen] = useState(false);
+  const [selectedRecIndex, setSelectedRecIndex] = useState(-1);
+  const [recCount, setRecCount] = useState(0);
   const desktopSearchWrapRef = useRef(null);
   const desktopSearchInputRef = useRef(null);
   const desktopLocationPickerRef = useRef(null);
@@ -403,9 +405,25 @@ function ListingsPage() {
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
-                  setIsDesktopRecsOpen(true);
+                  setSelectedRecIndex(-1);
+                  setIsDesktopRecsOpen(Boolean(e.target.value.trim()));
                 }}
-                onFocus={() => setIsDesktopRecsOpen(true)}
+                onFocus={() => {
+                  if (searchQuery.trim()) setIsDesktopRecsOpen(true);
+                }}
+                onKeyDown={(e) => {
+                  if (!isDesktopRecsOpen || recCount === 0) return;
+                  if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    setSelectedRecIndex((prev) => (prev + 1 < recCount ? prev + 1 : 0));
+                  } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    setSelectedRecIndex((prev) => (prev > 0 ? prev - 1 : recCount - 1));
+                  } else if (e.key === 'Escape') {
+                    setIsDesktopRecsOpen(false);
+                    setSelectedRecIndex(-1);
+                  }
+                }}
                 autoFocus
               />
               {searchQuery && (
@@ -415,6 +433,7 @@ function ListingsPage() {
                   onClick={() => {
                     setSearchQuery('');
                     setIsDesktopRecsOpen(false);
+                    setSelectedRecIndex(-1);
                     if (desktopSearchInputRef.current) desktopSearchInputRef.current.focus();
                   }}
                   aria-label={t('Clear search text')}
@@ -424,15 +443,21 @@ function ListingsPage() {
               )}
 
               {/* Desktop Autocomplete Predictive Recommendations */}
-              {isDesktopRecsOpen && (
+              {isDesktopRecsOpen && searchQuery.trim().length > 0 && (
                 <SearchRecommendations
                   query={searchQuery}
+                  selectedIndex={selectedRecIndex}
+                  onSuggestionsCountChange={setRecCount}
                   onSelect={(selectedText) => {
                     setSearchQuery(selectedText);
                     setIsDesktopRecsOpen(false);
+                    setSelectedRecIndex(-1);
                     handleSearchSubmit(undefined, filters, selectedText);
                   }}
-                  onClose={() => setIsDesktopRecsOpen(false)}
+                  onClose={() => {
+                    setIsDesktopRecsOpen(false);
+                    setSelectedRecIndex(-1);
+                  }}
                   properties={properties}
                   variant="desktop-dropdown"
                 />

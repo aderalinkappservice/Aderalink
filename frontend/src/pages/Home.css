@@ -225,6 +225,8 @@ body.dark .hero-card {
 ================================= */
 
 .desktop-search-panel {
+  position: relative;
+  z-index: 100;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: 16px;
@@ -503,6 +505,7 @@ body.dark .search-segment-select {
 }
 
 .search-text-input-wrap {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;

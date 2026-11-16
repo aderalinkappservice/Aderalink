@@ -14,11 +14,13 @@
 /* Variant 1: Mobile Sheet Embedded (under the search bar) */
 .search-recommendations-box.mobile-sheet {
   width: 100%;
-  border-radius: 16px;
-  padding: 10px 12px;
+  border-radius: 12px;
+  padding: 8px 10px;
   margin-top: 10px;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
   background: var(--bg-card);
+  position: relative;
+  z-index: 100;
 }
 
 /* Variant 2: Desktop Dropdown Floating Overlay */
@@ -28,11 +30,13 @@
   left: 0;
   right: 0;
   width: 100%;
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 8px 10px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
-  z-index: 1050;
-  max-height: 420px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.08);
+  z-index: 9999;
+  max-height: 400px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
