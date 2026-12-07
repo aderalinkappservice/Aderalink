@@ -136,115 +136,6 @@ const sendOtpEmail = async (toEmail, otp) => {
   };
 
 /**
- * Sends a welcome email to a newly registered user.
- * @param {string} toEmail - Recipient email
- * @param {string} userName - User's name
- */
-const sendWelcomeEmail = async (toEmail, userName) => {
-  const transporter = getTransporter();
-  const displayName = userName ? String(userName).trim() : "there";
-  const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
-
-  // If email credentials aren't configured yet, log in console for seamless dev testing
-  if (!transporter) {
-    console.log("================================================================================");
-    console.log("[DEV MODE - SIMULATED EMAIL - NOT SENT OVER THE INTERNET]");
-    console.log(`Type: Welcome Email`);
-    console.log(`Intended Recipient: ${toEmail} (${displayName})`);
-    console.log(`Notice: This email was printed here locally and NOT delivered to the receiver's inbox.`);
-    console.log(`Reason: EMAIL_PASS in server/.env is still set to placeholder 'your_google_app_password_here'.`);
-    console.log(`To deliver real emails: Put your 16-character Google App Password in server/.env`);
-    console.log("================================================================================");
-    return { success: true, mode: "dev_logged" };
-  }
-
-  const fromAddress = process.env.EMAIL_FROM || `"AderaLink" <${process.env.EMAIL_USER}>`;
-
-  const htmlContent = `
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <meta charset="utf-8">
-      <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f7f5ee; margin: 0; padding: 20px; }
-        .card { max-width: 520px; margin: 0 auto; background: #ffffff; border-radius: 8px; border: 1px solid #e5e7eb; padding: 36px 28px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
-        .header { text-align: center; margin-bottom: 24px; }
-        .logo { font-size: 26px; font-weight: 700; color: #4A5D4E; margin: 0; }
-        .title { font-size: 22px; font-weight: 700; color: #111827; margin: 16px 0 8px; }
-        .greeting { font-size: 16px; color: #374151; font-weight: 600; margin: 0 0 16px; }
-        .text { font-size: 14.5px; color: #4b5563; line-height: 1.6; margin: 0 0 24px; }
-        .feature-box { background: #faf9f6; border: 1px solid #ede9e0; border-radius: 6px; padding: 18px 20px; margin: 0 0 28px; }
-        .feature-item { font-size: 14px; color: #374151; margin-bottom: 12px; display: flex; align-items: flex-start; line-height: 1.5; }
-        .feature-item:last-child { margin-bottom: 0; }
-        .feature-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background-color: #4A5D4E; margin-right: 12px; margin-top: 7px; flex-shrink: 0; }
-        .btn-wrapper { text-align: center; margin: 28px 0; }
-        .cta-btn { display: inline-block; background-color: #4A5D4E; color: #ffffff !important; text-decoration: none; padding: 13px 28px; font-size: 14px; font-weight: 600; border-radius: 6px; box-shadow: 0 4px 10px rgba(74, 93, 78, 0.25); }
-        .footer { border-top: 1px solid #f3f4f6; padding-top: 20px; font-size: 12px; color: #9ca3af; text-align: center; line-height: 1.5; }
-        .footer a { color: #4A5D4E; text-decoration: none; }
-      </style>
-    </head>
-    <body>
-      <div class="card">
-        <div class="header">
-          <h1 class="logo">AderaLink</h1>
-          <h2 class="title">Welcome to AderaLink</h2>
-        </div>
-        <p class="greeting">Hello ${displayName},</p>
-        <p class="text">We're thrilled to have you join our community. AderaLink makes finding and renting verified homes straightforward, transparent, and secure.</p>
-        
-        <div class="feature-box">
-          <div class="feature-item">
-            <span class="feature-dot"></span>
-            <span><strong>Explore Verified Listings:</strong> High-resolution photos, exact pricing, and detailed amenities.</span>
-          </div>
-          <div class="feature-item">
-            <span class="feature-dot"></span>
-            <span><strong>Interactive Map:</strong> Pinpoint properties in your favorite neighborhoods with accurate GPS coordinates.</span>
-          </div>
-          <div class="feature-item">
-            <span class="feature-dot"></span>
-            <span><strong>Save Bookmarks:</strong> Keep track of your favorite homes and review them anytime.</span>
-          </div>
-        </div>
-
-        <div class="btn-wrapper">
-          <a href="${clientUrl}" class="cta-btn">Start Exploring Homes</a>
-        </div>
-
-        <p class="text" style="font-size: 13px; color: #6b7280; text-align: center; margin-bottom: 24px;">
-          Need assistance or have feedback? Reach out to our support team anytime at <a href="mailto:aderalink.app.service@gmail.com" style="color: #4A5D4E;">aderalink.app.service@gmail.com</a>.
-        </p>
-
-        <div class="footer">
-          &copy; ${new Date().getFullYear()} AderaLink Home Renting. All rights reserved.<br>
-          Connecting renters with trusted landlords.
-        </div>
-      </div>
-    </body>
-    </html>
-  `;
-
-    try {
-      const info = await transporter.sendMail({
-        from: fromAddress,
-        to: toEmail,
-        subject: `Welcome to AderaLink, ${displayName}!`,
-        text: `Hello ${displayName},\n\nWelcome to AderaLink! Your account is active. Start exploring verified home rentals at ${clientUrl}.\n\nNeed help? Email aderalink.app.service@gmail.com`,
-        html: htmlContent,
-      });
-
-      console.log(`[SMTP SUCCESS] Welcome email sent to ${toEmail} (ID: ${info.messageId})`);
-      return { success: true, mode: "smtp_sent", messageId: info.messageId };
-    } catch (err) {
-      console.error(`[SMTP ERROR] Failed to send welcome email to ${toEmail}:`, err.message);
-      if (err.message && (err.message.includes("535") || err.message.includes("Username and Password not accepted"))) {
-        console.error("[SMTP AUTH HINT] Google rejected email credentials. Ensure you are using a 16-character Google App Password (not your Gmail account password) in server/.env.");
-      }
-      throw err;
-    }
-  };
-
-/**
  * Sends a farewell email confirming that the user's account has been permanently deleted.
  * @param {string} toEmail - Recipient email
  * @param {string} userName - User's name
@@ -337,6 +228,6 @@ const sendFarewellEmail = async (toEmail, userName) => {
     }
   };
 
-module.exports = { sendOtpEmail, sendWelcomeEmail, sendFarewellEmail };
+module.exports = { sendOtpEmail, sendFarewellEmail };
 
 
