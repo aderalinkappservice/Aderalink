@@ -70,14 +70,23 @@ const authLimiter = rateLimit({
   message: { message: "Too many authentication attempts. Please try again after 15 minutes." },
 });
 
+// Strict daily rate limiter for OTP email sending (protects daily email quota)
+const otpEmailLimiter = rateLimit({
+  windowMs: 24 * 60 * 60 * 1000, // 24 hours
+  max: 10, // max 10 OTP email requests per IP per 24 hours
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: "Daily verification email limit reached from this device. Please try again tomorrow." },
+});
+
 app.use(express.json({ limit: "1mb" })); // allows us to receive JSON
 
 // Routes with auth rate limiters applied
 app.use("/api/auth/login", authLimiter);
 app.use("/api/auth/register", authLimiter);
-app.use("/api/auth/send-otp", authLimiter);
+app.use("/api/auth/send-otp", otpEmailLimiter);
 app.use("/api/auth/verify-otp", authLimiter);
-app.use("/api/auth/resend-otp", authLimiter);
+app.use("/api/auth/resend-otp", otpEmailLimiter);
 app.use("/api/auth/google", authLimiter);
 app.use("/api/admin/login", authLimiter);
 

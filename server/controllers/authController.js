@@ -1,6 +1,7 @@
 const User = require("../models/User");
 const Property = require("../models/Property");
 const Otp = require("../models/Otp");
+const EmailQuota = require("../models/EmailQuota");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const { OAuth2Client } = require("google-auth-library");
@@ -174,6 +175,36 @@ const sendOtp = async (req, res) => {
       return res.status(400).json({ message: "An account with this email already exists. Please log in." });
     }
 
+    // Enforce per-email cooldown (60s) and daily cap (5 emails per 24 hours)
+    const MAX_DAILY_OTP_EMAILS = 5;
+    const RESEND_COOLDOWN_MS = 60 * 1000;
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    let quota = await EmailQuota.findOne({ email: normalizedEmail });
+    const now = Date.now();
+
+    if (quota) {
+      const windowAge = now - new Date(quota.windowStart).getTime();
+      if (windowAge >= DAY_MS) {
+        // Reset expired 24-hour window if MongoDB TTL hasn't swept it yet
+        quota.count = 0;
+        quota.windowStart = new Date(now);
+      } else {
+        if (quota.count >= MAX_DAILY_OTP_EMAILS) {
+          return res.status(429).json({
+            message: `Daily verification email limit reached (${MAX_DAILY_OTP_EMAILS} per 24 hours). Please try again tomorrow.`,
+          });
+        }
+        const elapsedSinceLast = now - new Date(quota.lastSentAt).getTime();
+        if (elapsedSinceLast < RESEND_COOLDOWN_MS) {
+          const waitSeconds = Math.ceil((RESEND_COOLDOWN_MS - elapsedSinceLast) / 1000);
+          return res.status(429).json({
+            message: `Please wait ${waitSeconds} seconds before requesting another verification code.`,
+          });
+        }
+      }
+    }
+
     // Generate random 6-digit numeric OTP
     const rawOtp = String(Math.floor(100000 + Math.random() * 900000));
 
@@ -194,9 +225,26 @@ const sendOtp = async (req, res) => {
     // Send email via nodemailer (or logs to console in dev mode)
     await sendOtpEmail(normalizedEmail, rawOtp);
 
+    // Record successful send against the 24-hour email quota
+    if (quota) {
+      quota.count += 1;
+      quota.lastSentAt = new Date(now);
+      await quota.save();
+    } else {
+      await EmailQuota.create({
+        email: normalizedEmail,
+        count: 1,
+        lastSentAt: new Date(now),
+        windowStart: new Date(now),
+      });
+    }
+
+    const remainingToday = Math.max(0, MAX_DAILY_OTP_EMAILS - (quota ? quota.count : 1));
+
     res.status(200).json({
       success: true,
       message: `A 6-digit verification code has been sent to ${normalizedEmail}`,
+      remainingToday,
     });
   } catch (error) {
     console.error("Error in sendOtp:", error);
